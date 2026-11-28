@@ -262,7 +262,7 @@
 /* the frozen h1 sits above the comp's display line in the quiet role the
    plan leaves it; the display line and lede carry the first screen */
 .hero-copy h1 {
-  font-size: 15px;
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--text-muted);
   margin: 0 0 10px;
@@ -782,6 +782,16 @@ input[type="range"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* the download control is a real anchor (href is the blob, download is the
+   filename) — keep it visually identical to the primary button beside it */
+a.primary {
+  text-decoration: none;
+}
+.pick-hint {
+  margin: 10px 0 0;
+  font-size: var(--type-small);
+  color: var(--text-muted);
+}
 .primary[aria-disabled="true"] {
   background: var(--notready-fill);
   color: var(--notready-text);
@@ -1080,13 +1090,25 @@ input[type="range"]:focus-visible {
   border-bottom: 1px solid var(--border);
   margin-top: var(--space-4);
 }
-.faq-inner {
+.faq-grid {
   padding-block: var(--space-5);
 }
-.faq-inner h2 {
+.faq-intro h2 {
   font-size: var(--type-title);
   margin: 0 0 18px;
-  max-width: 72ch;
+}
+.faq-contact {
+  margin: 20px 0 0;
+  padding: 16px 18px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  font-size: var(--type-small);
+}
+.faq-contact a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .faq-list {
   display: grid;
@@ -1369,6 +1391,18 @@ main li a {
   .brand {
     font-size: 17px;
   }
+  /* the phone first screen keeps the headline and the tool: the lede folds
+     away and the hero's padding tightens so the drop zone sits in the upper
+     half of the screen */
+  .hero {
+    padding-block: 14px 8px;
+  }
+  .hero-copy .lede {
+    display: none;
+  }
+  .tagline {
+    margin: 8px 0 14px;
+  }
   .site-header nav.primary {
     gap: 2px;
   }
@@ -1426,6 +1460,15 @@ main li a {
 .journey { border: none; }
 .faq-band { border-top: none; border-bottom: none; }
 
+/* page freshness: the footer smallprint carries the page's last-updated date */
+.updated-line {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+.updated-line time {
+  font-variant-numeric: tabular-nums;
+}
+
 /* the composition's section rows: prose 7, media 5, alternating sides */
 .content-grid {
   display: grid;
@@ -1457,10 +1500,19 @@ main li a {
   }
 }
 
-/* the FAQ reading column sits centred in the page */
-.faq-inner {
-  max-width: 880px;
-  margin-inline: auto;
+/* the FAQ band reads as one two-column row: heading and lede hold the
+   narrower column, the questions fill the width beside it, and every block
+   on the page starts at the same content edge */
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+@media (max-width: 1020px) {
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* one section rhythm across the pages */

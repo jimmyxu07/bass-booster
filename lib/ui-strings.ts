@@ -21,11 +21,15 @@ const primary = {
   skipToContent: "Skip to content",
   navAria: "Main",
   footerCopyright: "© 2026 Bass Booster",
+  footerUpdated: "Updated",
+  faqContactLead: "Still stuck?",
+  faqContactLink: "Write to us",
+  faqContactTail: "Every message reaches the people who build this tool.",
 
   // home hero: the comp's display line and short lede (approved design copy)
   displayLine: "Bass Booster: feel the low end, keep the song.",
   heroLede:
-    "Drop a song in, choose how much bass to add, hear it against the original, and download it — all in your browser, nothing uploaded.",
+    "Drop a song in, boost its low end, hear it against the original — nothing leaves your browser.",
 
   // tool: panel and import
   panelTitle: "Boost bass",
@@ -98,7 +102,10 @@ const primary = {
   demoCreditBefore: "Demo track: “Pamgaea” by",
   demoArtist: "Kevin MacLeod",
   demoCreditAfter: "(incompetech.com), CC BY 4.0.",
-  demoCreditShort: "(CC BY, credited)",
+  demoCreditShortBefore: "\"Pamgaea\" by",
+  demoCreditShortAfter: ", CC BY 4.0",
+  pickInDialog: "Pick a song in the dialog…",
+  pickingHint: "The file dialog just opened — choose your song there. Nothing is uploaded.",
   savedCleared: "Saved settings cleared.",
   resetSaved: "Reset saved settings",
 

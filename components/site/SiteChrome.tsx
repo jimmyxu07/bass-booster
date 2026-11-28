@@ -59,10 +59,36 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   );
 }
 
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** "2026-11-28" -> "28 November 2026", hand-formatted so the server render
+ * and the browser agree without depending on runtime locale data. */
+function formatUpdatedDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  return `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}`;
+}
+
 /** The shared footer: the config's link groups, the owner's note, and the
- * page-view analytics so every page of the site reports the same way. */
-export function SiteFooter({ config }: { config: SiteConfig }) {
+ * page-view analytics so every page of the site reports the same way. The
+ * smallprint carries the page's own last-updated date. */
+export function SiteFooter({ config, updated }: { config: SiteConfig; updated?: string }) {
   const t = uiStringsFor(config.language);
+  const pathname = usePathname();
+  const here = normalizePath(pathname ?? "");
   const tags = ((config as SiteConfig & { analyticsTags?: AnalyticsTags }).analyticsTags ?? null) as AnalyticsTags | null;
   return (
     <>
@@ -74,7 +100,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
               <ul>
                 {group.links.map((link) => (
                   <li key={`${group.title}:${link.href}`}>
-                    <a href={link.href}>{link.label}</a>
+                    <a
+                      href={link.href}
+                      aria-current={normalizePath(link.href) === here ? "page" : undefined}
+                    >{link.label}</a>
                   </li>
                 ))}
               </ul>
@@ -84,6 +113,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <div className="wrap footer-note">
           <p>{config.footerNote}</p>
           <p className="fine">{t.footerCopyright}</p>
+          {updated ? (
+            <p className="fine updated-line">
+              {t.footerUpdated}{" "}
+              <time dateTime={updated}>{formatUpdatedDate(updated)}</time>
+            </p>
+          ) : null}
         </div>
       </footer>
       <SiteAnalytics tags={tags} production={!isPreviewDeployment()} />

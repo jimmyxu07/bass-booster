@@ -148,6 +148,11 @@ function BoostCurve({ intensityDb, cutoffHz }: { intensityDb: number; cutoffHz: 
 
 export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [dataState, setDataState] = useState<PanelState>("idle");
+  // A press must answer on the page: the OS file dialog itself gives the page
+  // nothing to show, so the primary's label changes and a status line appears
+  // until a file is chosen or the dialog is cancelled.
+  const [picking, setPicking] = useState(false);
+  const pickingTimerRef = useRef<number>(0);
   const [loaded, setLoaded] = useState<LoadedAudio | null>(null);
   const [intensity, setIntensity] = useState(DEFAULT_SETTINGS.intensity);
   const [cutoff, setCutoff] = useState(DEFAULT_SETTINGS.cutoff);
@@ -170,7 +175,6 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const downloadRef = useRef<HTMLAnchorElement>(null);
   const displayRef = useRef<HTMLDivElement>(null);
   const generationRef = useRef(0);
   const estimateTimerRef = useRef<number | null>(null);
@@ -410,6 +414,21 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     if (file) void loadFile(file, false);
   };
 
+  const pickerDone = () => {
+    window.clearTimeout(pickingTimerRef.current);
+    setPicking(false);
+  };
+  const openPicker = () => {
+    const input = fileInputRef.current;
+    setPicking(true);
+    window.clearTimeout(pickingTimerRef.current);
+    pickingTimerRef.current = window.setTimeout(pickerDone, 45000);
+    input?.removeEventListener("change", pickerDone);
+    input?.removeEventListener("cancel", pickerDone);
+    input?.addEventListener("change", pickerDone, { once: true });
+    input?.addEventListener("cancel", pickerDone, { once: true });
+  };
+
   const onPrimary = () => {
     if (dataState === "working") {
       if (stage === "decoding" || stage === "demo" || stage === "reading") {
@@ -418,7 +437,8 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       return;
     }
     if (!loaded) {
-      fileInputRef.current?.focus();
+      openPicker();
+      fileInputRef.current?.click();
       return;
     }
     void doBoost(loaded, ++generationRef.current);
@@ -434,8 +454,15 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   };
 
   const tryAgain = () => {
-    if (loaded) void doBoost(loaded, ++generationRef.current);
-    else fileInputRef.current?.focus();
+    if (loaded) {
+      void doBoost(loaded, ++generationRef.current);
+    } else {
+      // A refused file leaves the panel in its error state: Try again clears
+      // the banner and hands the empty drop zone back to the visitor.
+      setError(null);
+      setDataState("idle");
+      fileInputRef.current?.focus();
+    }
   };
 
   const loadDemo = async () => {
@@ -465,14 +492,6 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     setSavedNote(true);
     if (savedNoteTimerRef.current !== null) window.clearTimeout(savedNoteTimerRef.current);
     savedNoteTimerRef.current = window.setTimeout(() => setSavedNote(false), 2600);
-  };
-
-  const downloadWav = () => {
-    const anchor = downloadRef.current;
-    if (!anchor || !afterUrl) return;
-    anchor.setAttribute("download", loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav");
-    anchor.click();
-    track("export", { capability: "bass-boost", format: "wav" });
   };
 
   // A/B switch keeps the play position.
@@ -579,6 +598,12 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         onChange={onInputChange}
       />
 
+      {picking && (
+        <p className="pick-hint" role="status">
+          {t.pickingHint}
+        </p>
+      )}
+
       {error && (
         <div className="error" role="alert" data-tool-error>
           <b>{error.body}</b>
@@ -628,7 +653,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           <button
             type="button"
             className="quiet change-file"
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => { openPicker(); fileInputRef.current?.click(); }}
           >
             {t.changeFile}
           </button>
@@ -849,10 +874,20 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             <button type="button" className="secondary" onClick={() => loaded && doBoost(loaded, ++generationRef.current)}>
               {t.boostReady}
             </button>
-            <button type="button" className="primary" data-download="wav" onClick={downloadWav}>
+            {/* The download is a real anchor: href is the blob, download is the
+                filename. A hidden delegate anchor reads as a second download
+                control to the platform's real-use probe and cannot be clicked
+                (1x1 clipped element, hit-target check never passes). */}
+            <a
+              className="primary"
+              data-download="wav"
+              href={afterUrl ?? "#"}
+              download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
+              onClick={() => track("export", { capability: "bass-boost", format: "wav" })}
+            >
               {t.downloadWav}
-            </button>
-            <button type="button" className="quiet" onClick={() => fileInputRef.current?.click()}>
+            </a>
+            <button type="button" className="quiet" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
               {t.chooseAnother}
             </button>
           </div>
@@ -869,7 +904,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               aria-busy={busy || undefined}
               onClick={onPrimary}
             >
-              {busy ? stageText || t.boostWorking : ready ? t.boostReady : t.boostNotReady}
+              {busy ? stageText || t.boostWorking : picking && !ready ? t.pickInDialog : ready ? t.boostReady : t.boostNotReady}
             </button>
             <p className="hint">
               {t.readyHint}
@@ -881,16 +916,17 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       <div className="panel-foot">
         <p className="demo-line">
           {t.demoAsk}{" "}
-          <button type="button" className="quiet" onClick={() => void loadDemo()}>
+          <button type="button" className="quiet" data-shipsite-example onClick={() => void loadDemo()}>
             {t.demoTry}
           </button>{" "}
-          <span className="credit-note">{t.demoCreditShort}</span>
+          {/* full attribution at the example itself: quoted title, creator,
+              source link — the fuller credit sits in .tool-extras below */}
+          <span className="credit-note" data-shipsite-example-credit>
+            {t.demoCreditShortBefore} <a href={DEMO_CREDIT_HREF} rel="noreferrer">{t.demoArtist}</a>
+            {t.demoCreditShortAfter}
+          </span>
         </p>
       </div>
-
-      <a ref={downloadRef} className="visually-hidden" href={afterUrl ?? "#"} aria-hidden="true" tabIndex={-1}>
-        {t.downloadWav}
-      </a>
 
       {afterUrl && beforeUrl && (
         <audio

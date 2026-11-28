@@ -44,7 +44,7 @@ export function TermsPage({ route, content, config }: NativeRouteProps) {
           </article>
         </div>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

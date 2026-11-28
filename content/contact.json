@@ -54,6 +54,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    "dateModified": "2026-11-28",
     "name": "Contact Bass Booster",
     "description": "Reach Bass Booster through the message form for wrong results, feature requests or privacy questions."
   }

@@ -62,11 +62,17 @@ function HomeSection({
     return (
       <section className="faq-band" id="faq">
         <div className="wrap">
-          <div className="faq-inner">
-            <h2>{section.title}</h2>
-            {section.body ? (
-              <p className="faq-lede">{renderInlineCopy(section.body, "faq-lede")}</p>
-            ) : null}
+          <div className="faq-grid">
+            <div className="faq-intro">
+              <h2>{section.title}</h2>
+              {section.body ? (
+                <p className="faq-lede">{renderInlineCopy(section.body, "faq-lede")}</p>
+              ) : null}
+              <p className="faq-contact">
+                {t.faqContactLead} <a href="/contact/">{t.faqContactLink}</a>{" "}
+                {t.faqContactTail}
+              </p>
+            </div>
             <div className="faq-list">
               {faq.map((item) => (
                 <details className="faq-item" key={item.question}>
@@ -169,7 +175,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           ))}
         </article>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

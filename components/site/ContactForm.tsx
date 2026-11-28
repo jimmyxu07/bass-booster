@@ -36,17 +36,22 @@ export function ContactForm({ uiStrings }: { uiStrings: UiStrings }) {
     }
     setState("sending");
     setStatus(t.sending);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
+        signal: controller.signal,
       });
+      clearTimeout(timer);
       if (!response.ok) throw new Error(`status_${response.status}`);
       setState("sent");
       setStatus(t.sentOk);
       form.reset();
     } catch {
+      clearTimeout(timer);
       setState("error");
       setStatus(t.sentError);
     }
