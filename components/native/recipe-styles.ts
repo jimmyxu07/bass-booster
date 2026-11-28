@@ -1,0 +1,6 @@
+// The site's own visual recipe, written by the design stage and owned by the
+// site's engineer from then on. PageRenderer links it in every page's <head>;
+// the platform ships no stylesheet of its own, so the site's look is this
+// recipe and the styles its engineer writes. Rules that fetch, execute or
+// cover the page are not allowed in it.
+export const recipeStyles: string = ":root{--background:#17140f;--surface:#241e15;--surface-2:#2e271b;--text:#f4eee1;--text-muted:#c7bda9;--accent:#f4a83b;--accent-ink:#17140f;--original:#7cc7b2;--border:#3a3223;--radius:14px;--radius-sm:9px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--container:1200px;--measure:72ch;--font-display:'Bricolage Grotesque',system-ui,sans-serif;--font-body:'Instrument Sans',system-ui,sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;}body{margin:0;}h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;line-height:1.15;text-wrap:balance;}p,li,figcaption{text-wrap:pretty;}a{color:var(--accent);}::selection{background:var(--accent);color:var(--accent-ink);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}";

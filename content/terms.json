@@ -1,0 +1,40 @@
+{
+  "title": "Terms of Use – Bass Booster",
+  "description": "The simple terms for using Bass Booster: use the tool at your own discretion, and use only audio you have the rights to.",
+  "h1": "Terms of Use",
+  "heroText": "The terms are short because the tool is simple: it changes a copy of the file you give it, on your own device, and claims nothing from you.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "Bass Booster is provided free of charge, as it is, for personal use. It processes an audio file in your browser and returns a modified copy of it. You choose the boost level; you listen to the preview and decide whether the result is what you want before you rely on it."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files and your rights",
+      "body": "Use the tool only with audio you have the rights to work with. The tool claims no rights over your files and keeps no copies of them. What you may do with a boosted file — share it, publish it, play it publicly — depends on the rights in the original recording, which remains your responsibility."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is offered without any guarantee of a particular result. Audio processing can behave differently on different files and devices, and you use the tool at your own discretion."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to any other audio tool or platform that may be named on these pages, including Audioalter. Questions about these terms go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use – Bass Booster"
+  }
+}

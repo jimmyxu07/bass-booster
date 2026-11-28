@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T06:40:21.484Z",
+  "assets": {
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0a0b0a",
+        "#161d23",
+        "#1b2229",
+        "#171a1d",
+        "#4a4439"
+      ],
+      "contentDescription": "A study desk at night lit by a white clip lamp, with open books, an open notebook, a mug, a snack bowl, a tablet, and a bookshelf of books above.",
+      "subjectTags": [
+        "desk",
+        "lamp",
+        "notebook",
+        "books",
+        "night",
+        "study"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T06:40:21.484Z",
+      "sourceEtag": "3029109f3b38adbdf3534d38cedc41c4"
+    },
+    "/images/hero-car-audio.png": {
+      "path": "/images/hero-car-audio.png",
+      "width": 1880,
+      "height": 1251,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0a0a07",
+        "#2a2619",
+        "#191a16",
+        "#483b28",
+        "#544629"
+      ],
+      "contentDescription": "Rear view of a dark hatchback with the boot open on a forest road, a dual-subwoofer enclosure visible in the cargo area, taillights lit.",
+      "subjectTags": [
+        "car",
+        "subwoofer",
+        "car-audio",
+        "forest",
+        "night"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T06:40:21.484Z",
+      "sourceEtag": "0602b3ad04fead1d5a433831cee63fa3"
+    },
+    "/images/section-formats.png": {
+      "path": "/images/section-formats.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#3a4747",
+        "#989a95",
+        "#767b75",
+        "#293436",
+        "#7d827c"
+      ],
+      "contentDescription": "Monochrome close-up of a 3.5mm audio jack plug and adapter lying on a dark wooden desk with a coiled cable, shallow depth of field.",
+      "subjectTags": [
+        "audio-jack",
+        "cable",
+        "close-up",
+        "desk",
+        "monochrome"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T06:40:21.484Z",
+      "sourceEtag": "073be1e9e487a86051d20b6740845eed"
+    },
+    "/images/section-local.png": {
+      "path": "/images/section-local.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#25160a",
+        "#5b392c",
+        "#1e1107",
+        "#180d04",
+        "#4a3117"
+      ],
+      "contentDescription": "A woman with short grey hair reclining on cushions at home, wearing over-ear headphones and holding one earcup, warm indoor light.",
+      "subjectTags": [
+        "woman",
+        "headphones",
+        "listening",
+        "home",
+        "portrait"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T06:40:21.484Z",
+      "sourceEtag": "c676faf0ca4484ec05ae7db9ae6a0d0c"
+    },
+    "/images/section-workflow.png": {
+      "path": "/images/section-workflow.png",
+      "width": 1880,
+      "height": 1059,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#777c85",
+        "#9ba3ac",
+        "#676e77",
+        "#39353a",
+        "#171e23"
+      ],
+      "contentDescription": "Overhead close-up of hands using a laptop keyboard and trackpad, with an orange-cased smartphone and a black pen on a grey desk.",
+      "subjectTags": [
+        "hands",
+        "laptop",
+        "smartphone",
+        "desk",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T06:40:21.484Z",
+      "sourceEtag": "569b648296ff9061539793f8a35640f2"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T06:40:21.484Z"
+  }
+}

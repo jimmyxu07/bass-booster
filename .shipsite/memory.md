@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-11-28 · 深色工具面板的控件边色用 #5a5140（不是 #3a3223），否则对表面底不到 3:1 被质检阻断；手机成功态结果必须替换面板内波形而不是堆叠在下方，否则主按钮被挤出 390 首屏。 — why: 首页首屏 render_draft 实测：控件边缘 1.1–1.3:1、手机成功态 Download 落在 1307px > 844px，均为阻断项；修复规则已写入契约"结果时刻与首屏纪律"。 (from run_40e21db6-a2e-design)

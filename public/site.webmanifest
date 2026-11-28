@@ -1,0 +1,16 @@
+{
+  "name": "Bass Booster",
+  "short_name": "Bass Booster",
+  "description": "Boost the bass of any song right in your browser. Free, no upload, no sign-up, no watermark — pick a boost level, hear it, download it. MP3, WAV, FLAC, OGG.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#17140f",
+  "theme_color": "#17140f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

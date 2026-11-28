@@ -1,0 +1,60 @@
+{
+  "title": "Contact Bass Booster",
+  "description": "Reach the Bass Booster team through the message form: report a result that looks wrong, suggest a feature, or ask a privacy question.",
+  "h1": "Contact Bass Booster",
+  "heroText": "This site is an independent tool run by its owner. The message form below is the fastest way to reach a person, and every message is read.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "Three kinds of messages come in most often, and each is easier to act on when it carries a few specifics.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the format and rough size of the file, the boost level you used, and what you expected to hear. That is usually enough to trace what happened."
+        },
+        {
+          "title": "A feature request or a bug",
+          "body": "Say what you tried to do and where the page fell short. Requests for things the tool cannot do today are welcome and shape what gets built next."
+        },
+        {
+          "title": "A privacy or deletion question",
+          "body": "Files never leave your device, so there is normally nothing stored to delete — but if you have a question about data, ask it here and it will be answered plainly."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "The tool boosts bass in a file you already have. It cannot help recover lost files, settle copyright disputes over a recording, or provide real-time sound enhancement for streaming or system audio."
+    },
+    {
+      "id": "reply-times",
+      "title": "What to expect",
+      "body": "Messages are read personally, and a reply usually follows within a few days. Include the details listed above so the first answer can be a useful one."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Bass Booster",
+    "description": "Reach Bass Booster through the message form for wrong results, feature requests or privacy questions."
+  }
+}
