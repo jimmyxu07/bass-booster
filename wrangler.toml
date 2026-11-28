@@ -42,6 +42,11 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-851942ab-a37-bass-booster.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "bass-booster-preview"
+database_id = "ebcd54b4-646e-426d-9512-d7b58b052183"
+
 [env.production]
 name = "shipsite-site-prj-851942ab-a37-bass-booster"
 workers_dev = true
@@ -61,3 +66,8 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-851942ab-a37-bass-booster.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "bass-booster-production"
+database_id = "e09a75fe-11ae-422f-944a-30a6c28ff36c"

@@ -17,8 +17,119 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  navAria: "Main",
+  footerCopyright: "© 2026 Bass Booster",
+
+  // home hero: the comp's display line and short lede (approved design copy)
+  displayLine: "Bass Booster: feel the low end, keep the song.",
+  heroLede:
+    "Drop a song in, choose how much bass to add, hear it against the original, and download it — all in your browser, nothing uploaded.",
+
+  // tool: panel and import
+  panelTitle: "Boost bass",
+  formatsLine: "MP3 · WAV · FLAC · OGG",
+  chooseFile: "Add an audio file",
+  dropHint: "or drop it here",
+  fileInputAria: "Choose an audio file",
+  changeFile: "Choose a different file",
+  fileMetaLine: "{duration} · {size} · {format}",
+
+  // tool: presets and controls
+  presetsLabel: "Boost level",
+  presetGentle: "Gentle · headphones",
+  presetWarm: "Warm · home",
+  presetStrong: "Strong · car",
+  presetDeep: "Deep · subwoofer",
+  presetExtreme: "Extreme",
+  intensityLabel: "Boost intensity",
+  cutoffLabel: "Bass frequency",
+  anticlipLabel: "Anti-clipping guard",
+  anticlipHint: "keeps heavy bass from distorting",
+  guardOffWarn: "Without the guard, loud boosted passages distort.",
+
+  // tool: start button states
+  boostReady: "Boost bass",
+  boostNotReady: "Add an audio file",
+  boostWorking: "Boosting bass…",
+  hintNotReady: "Pick a file to enable the boost.",
+  readyHint: "Your file never leaves this page.",
+
+  // tool: working state
+  stageReading: "Reading file…",
+  stageDecoding: "Decoding audio…",
+  stageBoosting: "Boosting lows…",
+  stageFinishing: "Finishing…",
+  stageDemo: "Loading demo track…",
+  workingHint: "Usually a few seconds — it runs on your device.",
+  cancel: "Cancel",
+
+  // tool: result
+  play: "Play",
+  pause: "Pause",
+  playAriaBefore: "Play the original",
+  playAriaAfter: "Play the boosted track",
+  pauseAriaBefore: "Pause the original",
+  pauseAriaAfter: "Pause the boosted track",
+  sideBefore: "Before",
+  sideAfter: "After",
+  abGroupLabel: "Compare before and after",
+  waveformAria: "Boosted waveform — click to jump",
+  waveformBeforeAria: "Original waveform — click to jump",
+  metaLine: "+{db} dB · {hz} Hz · WAV · {size}",
+  guardNote: "guard lowered level by {db} dB",
+  downloadWav: "Download WAV",
+  downloadAria: "Download the boosted track as a WAV file",
+
+  // tool: warnings and errors
+  sizeWarn: "Big file ({size}) — this runs on your device and can take a minute on some machines.",
+  errorEmpty: "That file is empty (0 KB). Pick an audio file with sound in it.",
+  errorUnknownExt: "That's a .{ext} file — drop an MP3, WAV, FLAC or OGG file.",
+  errorDecodeNamed: "This {fmt} file couldn't be decoded — it may be damaged, or in a variant this browser can't read.",
+  errorDecodeGeneric: "That file couldn't be decoded as audio.",
+  errorFormatsLine: "Bass Booster reads MP3, WAV, FLAC or OGG files.",
+  errorJob: "Something went wrong while boosting. Your file never left this page — try again.",
+  tryAgain: "Try again",
+
+  // tool: sample, credit and saved settings
+  demoAsk: "No file handy?",
+  demoTry: "Try the demo track",
+  demoCreditBefore: "Demo track: “Pamgaea” by",
+  demoArtist: "Kevin MacLeod",
+  demoCreditAfter: "(incompetech.com), CC BY 4.0.",
+  demoCreditShort: "(CC BY, credited)",
+  savedCleared: "Saved settings cleared.",
+  resetSaved: "Reset saved settings",
+
+  // contact form
+  formTitle: "Send a message",
+  emailLabel: "Your email",
+  emailPlaceholder: "you@example.com",
+  messageLabel: "Your message",
+  messagePlaceholder: "What happened, and with which file?",
+  send: "Send message",
+  sending: "Sending…",
+  sentOk: "Thanks — your message is saved. We read every message and reply by email.",
+  sentError: "That didn't send. Check your connection and try again.",
+  invalidEmail: "Enter a valid email address so we can reply.",
+  emptyMessage: "Write a short message first.",
+
+  // inner pages
+  nameLabel: "Your name (optional)",
+  namePlaceholder: "Name",
+  faqHeading: "Common questions",
+
+  // page figures (alt text and captions the pages render beside their copy)
+  figureWorkflowAlt: "Hands working on a laptop with a phone beside them, seen from above.",
+  figureWorkflowCaption: "The whole job runs in a browser tab: open the page, drop a song, download the boosted file.",
+  figureLocalAlt: "A listener at home in over-ear headphones, holding one earcup.",
+  figureLocalCaption: "Boosted at home, checked on headphones — the file never left the listener's device.",
+  figureFormatsAlt: "A 3.5 mm audio jack plug and adapter on a dark wooden desk.",
+  figureFormatsCaption: "The formats stereos and laptops actually take: MP3, WAV, FLAC or OGG in, WAV out.",
+  contactFigureAlt: "A study desk at night under a clip lamp, with an open notebook.",
+  contactFigureCaption: "Read by a person, answered by email.",
+  chooseAnother: "Boost another song",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
