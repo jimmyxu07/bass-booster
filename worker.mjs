@@ -96,7 +96,9 @@ export function httpsRedirectFor(requestUrl) {
 //   local hosts (wrangler dev, the local stack) and every non-workers.dev
 //   host are left alone; only a workers.dev host is moved, always to the
 //   https canonical origin, so this runs before httpsRedirectFor and an
-//   http workers.dev request reaches the domain in one hop.
+//   http workers.dev request reaches the domain in one hop. Production
+//   only: the fetch handler gates this on SHIPSITE_ENVIRONMENT, because a
+//   preview never leaves its own address.
 export function canonicalRedirectFor(requestUrl, siteUrl) {
   if (!siteUrl || !String(siteUrl).trim()) return null;
   let canonical;
@@ -141,11 +143,15 @@ export default {
     // A workers.dev host must not serve the site once the domain is bound:
     // this is evaluated before the http->https hop, so an http workers.dev
     // request lands on the https domain in one redirect (see
-    // canonicalRedirectFor; no noindex header needed here, the branch below
-    // already handles previews).
-    const canonicalUrl = canonicalRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
-    if (canonicalUrl) {
-      return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+    // canonicalRedirectFor). Production only: a preview never leaves its own
+    // address, so the preview and local dev skip this branch and fall
+    // through to the handling below (its preview branch already adds the
+    // noindex header).
+    if (env.SHIPSITE_ENVIRONMENT === "production") {
+      const canonicalUrl = canonicalRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
+      if (canonicalUrl) {
+        return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+      }
     }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
