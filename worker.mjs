@@ -88,6 +88,30 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - Once the custom domain is bound it is the site's only public address:
+//   the deploy check refuses a workers.dev deployment URL that still serves
+//   the site itself (Bass Booster run_3d07da8a-de9, 2026-11-29). The
+//   canonical host comes from the platform-bound NEXT_PUBLIC_SITE_URL var;
+//   with no var (local dev) nothing redirects. The canonical host itself,
+//   local hosts (wrangler dev, the local stack) and every non-workers.dev
+//   host are left alone; only a workers.dev host is moved, always to the
+//   https canonical origin, so this runs before httpsRedirectFor and an
+//   http workers.dev request reaches the domain in one hop.
+export function canonicalRedirectFor(requestUrl, siteUrl) {
+  if (!siteUrl || !String(siteUrl).trim()) return null;
+  let canonical;
+  try { canonical = new URL(siteUrl); } catch { return null; }
+  if (canonical.protocol !== "https:") return null;
+  let request;
+  try { request = new URL(requestUrl); } catch { return null; }
+  const canonicalHost = canonical.hostname.toLowerCase();
+  const host = request.hostname.toLowerCase();
+  if (host === canonicalHost) return null;
+  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  return canonical.origin + request.pathname + request.search;
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -114,6 +138,15 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env, ctx) {
+    // A workers.dev host must not serve the site once the domain is bound:
+    // this is evaluated before the http->https hop, so an http workers.dev
+    // request lands on the https domain in one redirect (see
+    // canonicalRedirectFor; no noindex header needed here, the branch below
+    // already handles previews).
+    const canonicalUrl = canonicalRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
+    if (canonicalUrl) {
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
       const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
