@@ -165,6 +165,14 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [boostedPeaks, setBoostedPeaks] = useState<number[] | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
   const [limitedNote, setLimitedNote] = useState<string | null>(null);
+  // What the played result was actually rendered with, recorded by doBoost —
+  // never the live sliders: the meta line and the stale note read this, so
+  // the line always describes the audio the visitor hears right now.
+  const [renderedSettings, setRenderedSettings] = useState<{
+    intensity: number;
+    cutoff: number;
+    anticlip: boolean;
+  } | null>(null);
   const [beforeUrl, setBeforeUrl] = useState<string | null>(null);
   const [afterUrl, setAfterUrl] = useState<string | null>(null);
   const [abSide, setAbSide] = useState<"before" | "after">("after");
@@ -283,6 +291,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         setBoostedPeaks(computePeaks(boost.buffer, PEAK_BARS));
         setOriginalPeaks((current) => current ?? computePeaks(source.buffer, PEAK_BARS));
         setResultBytes(afterBlob.size);
+        setRenderedSettings({ intensity, cutoff, anticlip });
         setLimitedNote(
           boost.limited
             ? formatMessage(t.guardNote, { db: boost.limitReductionDb.toFixed(1) })
@@ -339,6 +348,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       setLoaded(null);
       setBoostedPeaks(null);
       setOriginalPeaks(null);
+      setRenderedSettings(null);
       setBeforeUrl((current) => {
         if (current) URL.revokeObjectURL(current);
         return null;
@@ -652,7 +662,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           </span>
           <button
             type="button"
-            className="quiet change-file"
+            className="btn-ghost change-file"
             onClick={() => { openPicker(); fileInputRef.current?.click(); }}
           >
             {t.changeFile}
@@ -791,16 +801,30 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         </div>
       )}
 
+      {dataState === "success" && loaded && (
+        <p className="hint" data-ab-hint>
+          {t.abHint}
+        </p>
+      )}
+
       {dataState === "success" && (
         <div className="meta" data-tool-output>
           <span>
             {formatMessage(t.metaLine, {
-              db: intensity,
-              hz: cutoff,
+              db: renderedSettings?.intensity ?? intensity,
+              hz: renderedSettings?.cutoff ?? cutoff,
               size: formatBytes(resultBytes),
             })}
           </span>
           {limitedNote && <span className="limited-note">{limitedNote}</span>}
+          {renderedSettings &&
+            (renderedSettings.intensity !== intensity ||
+              renderedSettings.cutoff !== cutoff ||
+              renderedSettings.anticlip !== anticlip) && (
+              <span className="stale-note" data-stale-note>
+                {t.settingsChanged}
+              </span>
+            )}
         </div>
       )}
 
@@ -887,7 +911,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             >
               {t.downloadWav}
             </a>
-            <button type="button" className="quiet" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
+            <button type="button" className="btn-ghost" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
               {t.chooseAnother}
             </button>
           </div>

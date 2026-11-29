@@ -84,6 +84,8 @@ const primary = {
   waveformBeforeAria: "Original waveform — click to jump",
   metaLine: "+{db} dB · {hz} Hz · WAV · {size}",
   guardNote: "guard lowered level by {db} dB",
+  settingsChanged: "Settings changed — press “Boost bass” to hear the new settings.",
+  abHint: "Hearing little difference? Phone and laptop speakers cannot reproduce the boosted lows — compare on headphones.",
   downloadWav: "Download WAV",
   downloadAria: "Download the boosted track as a WAV file",
 
