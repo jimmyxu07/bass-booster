@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { isPreviewDeployment } from "@/lib/site-config";
@@ -17,11 +18,14 @@ function normalizePath(path: string | undefined): string {
 
 /** The shared header: brand on the left, the site's links grouped close
  * together on the right (the config's nav, then the contact action), spaced
- * links, aria-current on the page you are on. */
+ * links, aria-current on the page you are on. On a phone the inline links
+ * fold behind the Menu toggle, whose panel under the header carries the
+ * same links. */
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
   const pathname = usePathname();
   const here = normalizePath(pathname ?? currentPath);
+  const [menuOpen, setMenuOpen] = useState(false);
   const navEntries: NavLink[] = (config.nav ?? []).filter((entry) => normalizePath(entry.href) !== "/");
   const contactEntry: NavLink | undefined =
     (config.footerGroups ?? []).flatMap((group: FooterGroup) => group.links).find((link) => link.href.startsWith("/contact"));
@@ -52,8 +56,31 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
                 {contactEntry.label}
               </a>
             ) : null}
+            {navEntries.length ? (
+              <button
+                type="button"
+                className="menu-toggle"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {t.menuLabel}
+              </button>
+            ) : null}
           </nav>
         </div>
+        <nav id="mobile-nav" className="mobile-nav" aria-label={t.navAria} hidden={!menuOpen}>
+          {navEntries.map((entry) => (
+            <a
+              key={entry.href}
+              href={entry.href}
+              aria-current={here === normalizePath(entry.href) ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {entry.label}
+            </a>
+          ))}
+        </nav>
       </header>
     </>
   );

@@ -167,6 +167,14 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+/* the phone's Menu toggle and its panel: both only exist inside the
+   max-width 640 block below */
+.site-header .menu-toggle {
+  display: none;
+}
+.site-header .mobile-nav {
+  display: none;
+}
 
 /* ---------- footer ---------- */
 
@@ -1390,6 +1398,58 @@ main li a {
   }
   .site-header nav.site-nav a:not(.action) {
     display: none;
+  }
+  .site-header .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    margin-left: 2px;
+    border: 2px solid var(--edge);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--type-small);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .site-header .menu-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .site-header .mobile-nav {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 4px 16px 10px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    z-index: 30;
+  }
+  .site-header .mobile-nav[hidden] {
+    display: none;
+  }
+  .site-header .mobile-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 16px;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header .mobile-nav a:last-child {
+    border-bottom: none;
+  }
+  .site-header .mobile-nav a:hover {
+    color: var(--text);
+  }
+  .site-header .mobile-nav a[aria-current="page"] {
+    color: var(--text);
+    font-weight: 700;
   }
   .brand {
     font-size: 17px;

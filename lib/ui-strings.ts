@@ -20,6 +20,7 @@ const primary = {
   // chrome
   skipToContent: "Skip to content",
   navAria: "Main",
+  menuLabel: "Menu",
   footerCopyright: "© 2026 Bass Booster",
   footerUpdated: "Updated",
   faqContactLead: "Still stuck?",
