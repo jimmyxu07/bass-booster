@@ -78,7 +78,7 @@
   "faq": [
     {
       "question": "Can I boost bass on my phone?",
-      "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer, because your device does all the processing itself. A very large file is never refused for its size — the tool warns you about memory and processing time before it starts, and only a file the browser cannot decode at all is stopped."
+      "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer, because your device does all the processing itself."
     },
     {
       "question": "Do I need an account or a subscription?",
