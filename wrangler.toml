@@ -50,6 +50,15 @@ database_id = "ebcd54b4-646e-426d-9512-d7b58b052183"
 [env.production]
 name = "shipsite-site-prj-851942ab-a37-bass-booster"
 workers_dev = true
+# The owner's domain, zone bassbooster.online: Workers custom domains for the
+# apex and www, attached by the deploy (they are already attached on the live
+# Worker). workers_dev stays on so the workers.dev address keeps answering —
+# with a 301 to the domain (worker.mjs canonicalHostRedirectFor, production
+# only; the preview never redirects).
+routes = [
+  { pattern = "bassbooster.online", custom_domain = true },
+  { pattern = "www.bassbooster.online", custom_domain = true },
+]
 
 [env.production.assets]
 directory = "dist"
@@ -64,7 +73,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-851942ab-a37-bass-booster.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bassbooster.online"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.production.d1_databases]]

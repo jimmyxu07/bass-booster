@@ -320,6 +320,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     name: config.brandName,
     url: homeUrl,
     ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),
+    // The site's own mailbox once it is live (lib/site-config.json
+    // contactEmail); answer engines resolve contact this way.
+    ...(config.contactEmail ? { email: config.contactEmail } : {}),
   } : null;
   const websiteSchema = isHome ? {
     "@context": "https://schema.org",

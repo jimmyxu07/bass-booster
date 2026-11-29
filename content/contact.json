@@ -2,7 +2,7 @@
   "title": "Contact Bass Booster",
   "description": "Reach the Bass Booster team through the message form: report a result that looks wrong, suggest a feature, or ask a privacy question.",
   "h1": "Contact Bass Booster",
-  "heroText": "This site is an independent tool run by its owner. The message form below is the fastest way to reach a person, and every message is read.",
+  "heroText": "This site is an independent tool run by its owner. The message form below is the fastest way to reach a person, and every message is read. Prefer email? Write to hello@bassbooster.online — it reaches the same person.",
   "ctas": [
     {
       "label": "Send a message",
@@ -56,6 +56,11 @@
     "@type": "ContactPage",
     "dateModified": "2026-11-28",
     "name": "Contact Bass Booster",
-    "description": "Reach Bass Booster through the message form for wrong results, feature requests or privacy questions."
+    "description": "Reach Bass Booster through the message form for wrong results, feature requests or privacy questions.",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "Bass Booster",
+      "email": "hello@bassbooster.online"
+    }
   }
 }
