@@ -95,29 +95,6 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
-// - In production the Worker is reachable on its workers.dev address and on
-//   the owner's domain, but the canonical, sitemap and robots.txt advertise
-//   exactly one host: NEXT_PUBLIC_SITE_URL. Any other host (the workers.dev
-//   address, the www alias) moves to that host, same path and query, so
-//   visitors and ranking follow the domain when it is connected. Production
-//   only — the preview never redirects — and a request already on the
-//   canonical host is answered where it is. GET/HEAD move with 301, every
-//   other method with 308 so a form POST keeps its method and body.
-export function canonicalHostRedirectFor(requestUrl, env) {
-  if (env?.SHIPSITE_ENVIRONMENT !== "production") return null;
-  const siteUrl = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
-  if (!siteUrl) return null;
-  let target;
-  try { target = new URL(siteUrl); } catch { return null; }
-  let url;
-  try { url = new URL(requestUrl); } catch { return null; }
-  if (url.hostname.toLowerCase() === target.hostname.toLowerCase()) return null;
-  url.protocol = target.protocol;
-  url.hostname = target.hostname;
-  url.port = target.port;
-  return url.toString();
-}
-
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -142,16 +119,6 @@ export default {
       const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
       if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
-    }
-    // Production only: every host that is not the site's own domain moves to
-    // it, so the workers.dev address (and the www alias) follow the domain
-    // the canonical, sitemap and robots.txt advertise.
-    const canonicalUrl = canonicalHostRedirectFor(request.url, env);
-    if (canonicalUrl) {
-      return new Response(null, {
-        status: httpsRedirectStatus(request.method),
-        headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" },
-      });
     }
     // The site's own /api routes (events, contact form) are worker code, not
     // static assets. They go out with the same security headers a page gets.
