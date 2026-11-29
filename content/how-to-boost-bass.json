@@ -1,0 +1,93 @@
+{
+  "title": "How to Boost Bass in an Audio File (MP3, WAV, FLAC)",
+  "description": "Learn how to boost bass in any audio file online for free — MP3, WAV, FLAC or OGG — in your browser with presets, custom boost strength and anti-clipping protection.",
+  "h1": "How to Boost Bass in an Audio File",
+  "heroText": "Yes — you can boost bass in an audio file online for free, right in your browser with Bass Booster. No software to install, no sign-up, no watermark, and your files never leave your device. This guide walks you through the exact steps, then helps you tune the boost for your speakers and keep the result free of distortion.",
+  "ctas": [
+    {
+      "label": "Open the Bass Booster",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "about-the-tool",
+      "title": "The tool this guide walks through",
+      "body": "Bass Booster is a free online bass booster for MP3, WAV, FLAC and OGG files that runs entirely in your browser. There is no upload step: the audio is processed locally on your own device, which is why it works in seconds and stays private. The free tool on the home page is the same one every step below describes — you can follow along as you read."
+    },
+    {
+      "id": "steps",
+      "title": "How to boost bass, step by step",
+      "body": "The whole job takes under a minute. Here is exactly what to do, using the tool's real controls.",
+      "items": [
+        {
+          "title": "1. Drop in your audio file",
+          "body": "Open the tool on the home page and either drag your file onto it or pick one from your device. MP3, WAV, FLAC and OGG are all supported, so whatever format your music or recording is in, it will load straight into the browser."
+        },
+        {
+          "title": "2. Choose a preset or set the boost yourself",
+          "body": "Pick a preset ranging from Gentle — a good starting point for headphones — up to Extreme. If you'd rather dial it in yourself, set the boost strength anywhere from 2 to 18 dB and choose the bass frequency to lift, anywhere from 40 to 250 Hz. Presets are just starting points: you can always adjust from one."
+        },
+        {
+          "title": "3. Keep anti-clipping protection on",
+          "body": "Leave anti-clipping protection switched on. It normalizes the boosted audio so that raising the low end doesn't push the signal past its ceiling and distort. The next section explains what it's protecting you from and how to check the result."
+        },
+        {
+          "title": "4. Preview, then export",
+          "body": "Use the A/B preview to flip between the original and the boosted version, and watch the waveform to see the difference. Happy with it? Export — the processed file is saved straight back to your device, with no watermark added."
+        }
+      ]
+    },
+    {
+      "id": "scene-tuning",
+      "title": "Tune the boost to where you'll play it",
+      "body": "The right amount of bass depends on the speakers, not just your taste. A few settings that work well in common situations:",
+      "items": [
+        {
+          "title": "Start around 6 dB",
+          "body": "A moderate boost near 6 dB is the safe default for most tracks. Listen first, and only raise it if the track genuinely needs more weight — it's much easier to add bass than to undo distortion."
+        },
+        {
+          "title": "Car speakers and home systems: around 60–100 Hz",
+          "body": "Car speakers and home stereos usually have dedicated drivers that reproduce deep lows well, so pick a lower bass frequency in the 60–100 Hz range for music destined for those systems."
+        },
+        {
+          "title": "Thin voice recordings: 150–250 Hz",
+          "body": "Voice recordings that sound thin or tinny benefit from a higher boost point — around 150–250 Hz — which adds warmth and body to speech rather than a sub-bass rumble."
+        },
+        {
+          "title": "Judge on headphones first",
+          "body": "Whatever you're boosting, do your first listen on headphones. They reveal distortion and imbalance that small phone or laptop speakers smooth over, so if it sounds clean on headphones, it will hold up elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "clipping",
+      "title": "Why boosting bass can cause distortion — and how anti-clipping protection stops it",
+      "body": "Clipping is a harsh, crackling distortion that happens when an audio signal is pushed louder than the format can represent: the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy — lift them by a few dB and a track that was already near its maximum level overshoots. Anti-clipping protection (normalize) prevents this by scaling the boosted signal back down so its peaks stay inside the ceiling, keeping the added bass without the distortion. You can confirm it worked yourself: flip the before/after A/B preview and watch the waveform — a clean result keeps smooth peaks, while an over-boosted, unprotected one shows them squared off."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does boosting bass lower audio quality?",
+      "answer": "Not if it's done carefully. Boosting low frequencies is a straightforward EQ change, and with anti-clipping protection on, the boosted file stays clean at any strength you choose. The quality loss people associate with bass boosting almost always comes from unmanaged clipping — which is exactly what the protection prevents."
+    },
+    {
+      "question": "Which audio formats can I boost bass in?",
+      "answer": "MP3, WAV, FLAC and OGG. Drop any of them straight into the tool on the home page and they'll process in the browser."
+    },
+    {
+      "question": "What does anti-clipping protection actually do?",
+      "answer": "It normalizes the boosted audio — scaling it down just enough that the peaks stay below the maximum level the format allows. That stops the harsh distortion a strong bass boost would otherwise cause."
+    },
+    {
+      "question": "Is the output really a WAV file?",
+      "answer": "Yes. The boosted audio exports as WAV, so you get an uncompressed file that plays on any device with no watermark."
+    },
+    {
+      "question": "Are my files uploaded anywhere?",
+      "answer": "No. All processing happens locally in your browser — the audio never leaves your device, and no upload step ever happens. You can verify it yourself: with the tool open, your network inspector shows no audio data being sent anywhere."
+    }
+  ]
+}

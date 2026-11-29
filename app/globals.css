@@ -133,12 +133,12 @@
   display: block;
 }
 
-.site-header nav.primary {
+.site-header nav.site-nav {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.site-header nav.primary a {
+.site-header nav.site-nav a {
   color: var(--text-muted);
   text-decoration: none;
   font-size: 15px;
@@ -148,22 +148,22 @@
   align-items: center;
   border-radius: var(--radius-sm);
 }
-.site-header nav.primary a:hover {
+.site-header nav.site-nav a:hover {
   color: var(--text);
 }
-.site-header nav.primary a[aria-current="page"] {
+.site-header nav.site-nav a[aria-current="page"] {
   color: var(--text);
   font-weight: 700;
 }
-.site-header nav.primary a.action {
+.site-header nav.site-nav a.action {
   color: var(--text);
   border: 2px solid var(--edge);
   padding: 8px 14px;
   margin-left: 8px;
   font-weight: 700;
 }
-.site-header nav.primary a.action:hover,
-.site-header nav.primary a.action[aria-current="page"] {
+.site-header nav.site-nav a.action:hover,
+.site-header nav.site-nav a.action[aria-current="page"] {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -1308,20 +1308,20 @@ details.faq-item p {
 /* Chrome: the action pill keeps dark ink on the amber fill in every state,
    including the page you are on; links inside prose are underlined so they
    never rely on hue alone to be recognised. */
-.site-header nav.primary a.action {
+.site-header nav.site-nav a.action {
   color: #17140f;
   background: var(--accent);
   border: 1px solid var(--accent);
 }
-.site-header nav.primary a.action:hover {
+.site-header nav.site-nav a.action:hover {
   background: #ffc35c;
   border-color: #ffc35c;
 }
-.site-header nav.primary a.action:active {
+.site-header nav.site-nav a.action:active {
   background: #e0921f;
   border-color: #e0921f;
 }
-.site-header nav.primary a.action[aria-current="page"] {
+.site-header nav.site-nav a.action[aria-current="page"] {
   color: #17140f;
   background: var(--accent);
   border-color: #17140f;
@@ -1388,6 +1388,9 @@ main li a {
     height: 56px;
     gap: 12px;
   }
+  .site-header nav.site-nav a:not(.action) {
+    display: none;
+  }
   .brand {
     font-size: 17px;
   }
@@ -1403,14 +1406,14 @@ main li a {
   .tagline {
     margin: 8px 0 14px;
   }
-  .site-header nav.primary {
+  .site-header nav.site-nav {
     gap: 2px;
   }
-  .site-header nav.primary a {
+  .site-header nav.site-nav a {
     padding: 10px 8px;
     font-size: 14px;
   }
-  .site-header nav.primary a.action {
+  .site-header nav.site-nav a.action {
     padding: 7px 10px;
     margin-left: 2px;
   }

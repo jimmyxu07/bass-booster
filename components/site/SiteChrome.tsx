@@ -41,7 +41,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span>{config.brandName}</span>
           </a>
-          <nav className="primary" aria-label={t.navAria}>
+          <nav className="site-nav" aria-label={t.navAria}>
             {navEntries.map((entry) => (
               <a key={entry.href} href={entry.href} aria-current={here === normalizePath(entry.href) ? "page" : undefined}>
                 {entry.label}
