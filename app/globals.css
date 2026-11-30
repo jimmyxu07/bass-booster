@@ -1344,6 +1344,16 @@ details.faq-item p {
   color: var(--accent-ink);
   text-decoration: none;
 }
+/* the CTA's label sits on the column's shared left edge: the button's own
+   22px padding would otherwise start its text a step in from every heading
+   and paragraph. Optical hang, wide screens only — below the article's
+   centered-column break the page hugs the viewport and the hang would clip
+   the button off the left edge. */
+@media (min-width: 1021px) {
+  .legal a.primary {
+    margin-left: -22px;
+  }
+}
 
 /* Chrome: the action pill keeps dark ink on the amber fill in every state,
    including the page you are on; links inside prose are underlined so they
