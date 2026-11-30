@@ -138,6 +138,17 @@
       "navLabel": "How to boost bass",
       "lastModified": "2026-11-29",
       "canonical": "/how-to-boost-bass/"
+    },
+    {
+      "path": "/massively-bass-boost-mp3/",
+      "contentKey": "massively-bass-boost-mp3",
+      "role": "guide",
+      "title": "How to Massively Bass Boost an MP3 File Online (Free)",
+      "description": "Step-by-step guide to massively bass boost an MP3 file online for free with no watermark — heavy low-shelf gain, no clipping, exported right in your browser.",
+      "index": true,
+      "navLabel": "Massive MP3 bass boost",
+      "lastModified": "2026-11-30",
+      "canonical": "/massively-bass-boost-mp3/"
     }
   ],
   "nav": [
@@ -148,6 +159,10 @@
     {
       "label": "How to boost bass",
       "href": "/how-to-boost-bass/"
+    },
+    {
+      "label": "Massive MP3 bass boost",
+      "href": "/massively-bass-boost-mp3/"
     }
   ],
   "navGroups": [],
@@ -958,6 +973,10 @@
         {
           "label": "How to boost bass",
           "href": "/how-to-boost-bass/"
+        },
+        {
+          "label": "Massive MP3 bass boost",
+          "href": "/massively-bass-boost-mp3/"
         }
       ]
     },

@@ -26,11 +26,17 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
             ) : null}
             {content.ctas?.length ? (
               <p className="hero-ctas">
-                {content.ctas.map((cta) => (
-                  <a key={cta.href} className="quiet" href={cta.href}>
-                    {renderInlineCopy(cta.label)}
-                  </a>
-                ))}
+                {content.ctas.map((cta) =>
+                  cta.primary ? (
+                    <a key={cta.href} className="primary" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ) : (
+                    <a key={cta.href} className="quiet" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ),
+                )}
               </p>
             ) : null}
             {sections.map((section) => (
@@ -69,6 +75,7 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
             <section id="more-on-this-site">
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
+                <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>

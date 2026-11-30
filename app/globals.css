@@ -1340,6 +1340,10 @@ details.faq-item p {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.legal a.primary {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
 
 /* Chrome: the action pill keeps dark ink on the amber fill in every state,
    including the page you are on; links inside prose are underlined so they
