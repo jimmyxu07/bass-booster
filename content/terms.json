@@ -1,34 +1,60 @@
 {
-  "title": "Terms of Use – Bass Booster",
-  "description": "The terms for using Bass Booster: what the free tool gives you, what a Pro plan covers, acceptable use, and the limits of our responsibility.",
-  "h1": "Terms of Use",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service — Bass Booster",
+  "description": "Terms of Service for Bass Booster: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Bass Booster. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "use",
-      "title": "Using the site",
-      "body": "Bass Booster is provided as is. Use it only on audio you have the right to modify. You keep the rights to your files and to the boosted results you make from them."
+      "id": "acceptable-use-user-bears-responsibility-for-rig",
+      "title": "Acceptable Use; User Bears Responsibility For Rights In Files They Process",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
-      "id": "plans",
-      "title": "Free and paid use",
-      "body": "The free tool gives you single-file bass boosting, presets and WAV download without an account. A Pro plan adds batch processing, larger files and priority processing, billed monthly or yearly, cancellable any time through your account page."
+      "id": "warranty-boundary-and-liability-limits",
+      "title": "Warranty Boundary And Liability Limits",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
     },
     {
-      "id": "liability",
-      "title": "Responsibility",
-      "body": "We work hard to keep results faithful, but you listen to and judge every result before using it. We are not liable for damage to your files, devices or projects. The site is independent and not affiliated with any audio platform or tool named here."
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Bass Booster you agree to these terms. If you do not agree, please stop using the site. The site is free to use and needs no account; you can stop using it at any time without telling anyone."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Bass Booster or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "limitation-of-liability",
+      "title": "Limitation Of Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-01"
   }
 }

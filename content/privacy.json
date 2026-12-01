@@ -1,34 +1,40 @@
 {
-  "title": "Privacy Policy – Bass Booster",
-  "description": "Bass Booster processes your audio in your browser and never uploads it. Read what the site stores, what paid accounts hold, and how to ask for deletion.",
+  "title": "Privacy Policy — Bass Booster",
+  "description": "Privacy Policy for Bass Booster: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the privacy policy for Bass Booster. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "processing",
-      "title": "Your audio stays with you",
-      "body": "The bass boost runs in your browser. Your file is never uploaded to a server, never stored by us, and never seen by anyone but you. Closing the tab discards it."
+      "id": "audio-never-leaves-the-visitor-s-device-no-uploa",
+      "title": "Audio Never Leaves The Visitor'S Device (No Upload Retention Clause Needed)",
+      "body": "How long each kind of data is kept: usage: aggregate counts only; no per-visitor record; none: nothing retained anywhere by the site; none: until visitor clears site data. When that period ends, the data is deleted."
     },
     {
-      "id": "accounts",
-      "title": "What a paid account holds",
-      "body": "If you buy a Pro plan, we store your email address and payment status with our payment provider so the plan works when you sign in. We do not store your songs."
+      "id": "data-categories-aggregate-cookieless-counts-only",
+      "title": "Data Categories: Aggregate Cookieless Counts Only",
+      "body": "This site processes the following categories of data: usage (source: server; purpose: aggregate, cookieless page/interaction counts, no identifiers; retention: aggregate counts only; no per-visitor record; processor: first party (hosting platform request logs); legal basis: legitimate interest); none (source: browser; purpose: visitor audio file processed in device memory only, zero network egress, never stored; retention: nothing retained anywhere by the site; processor: first party (in-browser DSP); legal basis: not_applicable); none (source: browser; purpose: device-local storage remembers intensity/anti-clip settings; readable only by the visitor's own device; retention: until visitor clears site data; processor: first party; legal basis: not_applicable). No personal data beyond what is listed here is collected."
     },
     {
-      "id": "contact",
-      "title": "Questions and deletion",
-      "body": "You can ask what we hold about you or ask us to delete it through the message form on the contact page. We remove the data within 30 days."
+      "id": "processors-hosting-platform-only-future-paid-lan",
+      "title": "Processors: Hosting Platform Only; Future Paid Lane Adds A Payment Processor",
+      "body": "Who processes this data: first party (hosting platform request logs) handles usage; first party (in-browser DSP) handles none; first party handles none. No other party receives it."
+    },
+    {
+      "id": "rights-contact-via-contact-page-honest-note-that",
+      "title": "Rights/Contact Via Contact Page; Honest Note That No Personal Data Is Held To Delete",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-01"
   }
 }
