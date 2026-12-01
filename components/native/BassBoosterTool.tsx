@@ -552,13 +552,22 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   };
 
   // A click that landed before hydration (a fast visitor, or an automated
-  // pass) would be lost: the capture script rendered with the tool stores
-  // it, and the ready tool replays it exactly once.
+  // pass) would be lost: the example buttons submit a GET form, so such a
+  // click lands back on this page as ?example=…, and the ready tool
+  // consumes it exactly once here.
   useEffect(() => {
-    const w = window as unknown as { __bbToolReady?: boolean; __bbQueuedExample?: string | null };
-    w.__bbToolReady = true;
-    const queued = w.__bbQueuedExample;
-    w.__bbQueuedExample = null;
+    const params = new URLSearchParams(window.location.search);
+    const queued = params.get("example");
+    if (queued) {
+      // Consumed once: strip it, so a reload or a shared link never re-runs it.
+      params.delete("example");
+      const rest = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`,
+      );
+    }
     if (!queued || busyRef.current) return;
     if (queued === "__demo__") {
       void runBundled({ url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" });
@@ -585,7 +594,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     }
     // An example queued before hydration is already on its way: its result
     // lands on its own, so this press neither refuses nor double-runs.
-    if ((window as unknown as { __bbQueuedExample?: string | null }).__bbQueuedExample) return;
+    if (new URLSearchParams(window.location.search).has("example")) return;
     if (loaded) {
       boost();
       return;
@@ -1091,11 +1100,18 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
       </div>
 
       {!loaded && !busy ? (
-        <div className="panel-foot">
+        // A GET form, not bare buttons: a click that lands before hydration
+        // (no script can have run yet) still reaches the tool — the
+        // submission reloads this page with ?example=…, which the ready
+        // tool replays exactly once. Once hydrated, onSubmit keeps the
+        // click on the page and the buttons run the example directly.
+        <form className="panel-foot" method="get" action="/" onSubmit={(e) => e.preventDefault()}>
           <div className="demo-line" data-shipsite-example>
             <span>{t.demoAsk}</span>
             <button
-              type="button"
+              type="submit"
+              name="example"
+              value="__demo__"
               className="demo-btn"
               data-example-action="__demo__"
               onClick={() =>
@@ -1110,7 +1126,9 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
             {SAMPLE_LIBRARY.map((sample) => (
               <button
                 key={sample.file}
-                type="button"
+                type="submit"
+                name="example"
+                value={sample.file}
                 className="chip sample-chip"
                 data-example-action={sample.file}
                 onClick={() => void runBundled({ url: sample.file, name: sample.name, label: "MP3", source: "sample" })}
@@ -1127,17 +1145,9 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
               {t.libraryCreditAfter}
             </span>
           </div>
-        </div>
+        </form>
       ) : null}
 
-      {/* Captures a click on a ready input that landed before hydration and
-          hands it to the tool once it is ready, so the example still runs. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            "document.addEventListener('click',function(e){try{if(window.__bbToolReady)return;var t=e.target;if(t&&t.closest){var el=t.closest('[data-example-action]');if(el){window.__bbQueuedExample=el.getAttribute('data-example-action');e.preventDefault();}}}catch(_){}},true);",
-        }}
-      />
       <audio
         ref={audioRef}
         onLoadedMetadata={() => {
