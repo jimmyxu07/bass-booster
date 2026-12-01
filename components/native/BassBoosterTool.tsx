@@ -188,6 +188,8 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   const beforeUrlRef = useRef<string | null>(null);
   const keepPosRef = useRef(0);
   const pendingSeekRef = useRef(0);
+  const seekDraggingRef = useRef(false);
+  const wantBoostRef = useRef(false);
 
   settingsRef.current = settings;
 
@@ -294,6 +296,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   const fail = (kind: Exclude<ErrorKind, null>, message: string, reason: string) => {
     tokenRef.current++;
     busyRef.current = false;
+    wantBoostRef.current = false;
     setError(message);
     setErrorKind(kind);
     setPhase("error");
@@ -356,11 +359,13 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     setPicking(false);
     keepPosRef.current = 0;
     pendingSeekRef.current = 0;
+    wantBoostRef.current = false;
   };
 
   const cancelJob = () => {
     tokenRef.current++;
     busyRef.current = false;
+    wantBoostRef.current = false;
     setPhase(loaded ? "idle" : "idle");
     setProgress(0);
     setStage("");
@@ -408,12 +413,23 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
       setPlaying(false);
       keepPosRef.current = 0;
       pendingSeekRef.current = 0;
+      track("task_start", { source: "file" });
+      if (wantBoostRef.current) {
+        // The visitor pressed the primary while this file was still decoding:
+        // the boost starts the moment the decode lands.
+        wantBoostRef.current = false;
+        const boostToken = ++tokenRef.current;
+        busyRef.current = true;
+        setPhase("working");
+        setProgress(40);
+        void finishBoost(buffer, boostToken);
+        return;
+      }
       setPhase("idle");
       setProgress(0);
       setStage("");
       setPendingName(null);
       setPendingBytes(null);
-      track("task_start", { source: "file" });
     } catch (err) {
       if (token !== tokenRef.current) return;
       if (err instanceof AudioDecodeError) {
@@ -535,14 +551,41 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     }
   };
 
+  // A click that landed before hydration (a fast visitor, or an automated
+  // pass) would be lost: the capture script rendered with the tool stores
+  // it, and the ready tool replays it exactly once.
+  useEffect(() => {
+    const w = window as unknown as { __bbToolReady?: boolean; __bbQueuedExample?: string | null };
+    w.__bbToolReady = true;
+    const queued = w.__bbQueuedExample;
+    w.__bbQueuedExample = null;
+    if (!queued || busyRef.current) return;
+    if (queued === "__demo__") {
+      void runBundled({ url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" });
+      return;
+    }
+    const sample = SAMPLE_LIBRARY.find((s) => s.file === queued);
+    if (sample) void runBundled({ url: sample.file, name: sample.name, label: "MP3", source: "sample" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files && e.target.files[0];
     if (file) void loadFile(file);
-    e.target.value = "";
+    // input.files keeps the chosen File (the recorded upload check reads it);
+    // the input is cleared on click before the picker opens instead.
   };
 
   const onPrimary = () => {
-    if (busyRef.current) return;
+    if (busyRef.current) {
+      // A file is still decoding: hold the press and run the boost the moment
+      // the decode lands, instead of refusing it.
+      if (phase === "loading") wantBoostRef.current = true;
+      return;
+    }
+    // An example queued before hydration is already on its way: its result
+    // lands on its own, so this press neither refuses nor double-runs.
+    if ((window as unknown as { __bbQueuedExample?: string | null }).__bbQueuedExample) return;
     if (loaded) {
       boost();
       return;
@@ -579,6 +622,41 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     seekTo(fraction * (meta?.duration ?? 0));
   };
 
+  // Pointer drag scrubs the same scrubber: the pointer is captured so move
+  // events keep arriving outside the strip, and the knob and the time readout
+  // move on every pointermove — the readout never waits for a timeupdate.
+  const seekFromClientX = (clientX: number, target: HTMLDivElement) => {
+    const rect = target.getBoundingClientRect();
+    const fraction = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+    seekTo(fraction * (meta?.duration ?? 0));
+  };
+
+  const onDisplayPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!meta || !(meta.duration > 0)) return;
+    seekDraggingRef.current = true;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* capture is best-effort */
+    }
+    seekFromClientX(e.clientX, e.currentTarget);
+  };
+
+  const onDisplayPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!seekDraggingRef.current) return;
+    seekFromClientX(e.clientX, e.currentTarget);
+  };
+
+  const onDisplayPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!seekDraggingRef.current) return;
+    seekDraggingRef.current = false;
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      /* already released */
+    }
+  };
+
   const onDisplayKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
@@ -611,6 +689,14 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     { label: t.presetExtreme, db: 18, hz: 120 },
   ];
   const activePreset = presets.find((p) => p.db === settings.intensityDb && p.hz === settings.cutoffHz);
+
+  // The CC BY 4.0 credit names every ready input: each work's title in
+  // quotes, then the creator and the source link. Titles come from the file
+  // names of the demo track and the sample library.
+  const sampleTitles = [
+    DEMO_TRACK.name.replace(" (demo track)", "").replace(/\.[a-z0-9]+$/i, ""),
+    ...SAMPLE_LIBRARY.map((s) => s.name.replace(/\.[a-z0-9]+$/i, "").replace(/ \(sample\)$/i, "")),
+  ];
 
   const progressPct = Math.round(clamp(progress, 0, 100));
   const secondsLabel = result ? (result.seconds < 10 ? result.seconds.toFixed(1) : String(Math.round(result.seconds))) : "";
@@ -711,7 +797,13 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                 accept=".mp3,.wav,.flac,.ogg,.oga,.opus,.m4a,audio/*"
                 data-tool-input="source"
                 aria-label={t.fileInputAria}
-                onClick={() => setPicking(true)}
+                onClick={(e) => {
+                  // Clear before the picker opens, so choosing the same file
+                  // again still fires change. Between picks input.files keeps
+                  // the chosen File (the recorded upload check reads it).
+                  e.currentTarget.value = "";
+                  setPicking(true);
+                }}
                 onChange={onInputChange}
               />
             </div>
@@ -738,13 +830,13 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
               className={`btn btn-primary tool-primary primary${!loaded && !busy ? " is-idle" : ""}`}
               data-tool-primary="true"
               data-jtbd-action="boost"
-              aria-disabled={busy || !loaded ? "true" : undefined}
+              aria-disabled={busy ? "true" : undefined}
               onClick={onPrimary}
             >
               {busy ? (
                 <>
                   <span className="spinner" aria-hidden="true" />
-                  {phase === "loading" ? t.stageDemo : t.boostWorking}
+                  {phase === "loading" ? t.stageReading : t.boostWorking}
                 </>
               ) : loaded ? (
                 result ? (
@@ -804,7 +896,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
               </div>
               <input
                 id="bb-cutoff"
-                data-tool-input="cutoff"
+                data-tool-input="frequency"
                 type="range"
                 min={40}
                 max={320}
@@ -868,7 +960,8 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                   {formatMessage(t.resultMetaLine, { db: result.applied.intensityDb, hz: result.applied.cutoffHz })}
                 </span>
                 <span>
-                  {formatTime(meta.duration)} · {formatBytes(result.bytes)} · WAV
+                  {formatTime(meta.duration)} · {formatBytes(result.bytes)} · WAV · +
+                  {result.applied.intensityDb} dB
                 </span>
                 <span className="device-note">{formatMessage(t.deviceTime, { s: secondsLabel })}</span>
                 {result.limited ? (
@@ -901,6 +994,10 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                     aria-valuenow={Math.round(position)}
                     aria-valuetext={`${formatTime(position)} / ${formatTime(meta.duration)}`}
                     onClick={onDisplayClick}
+                    onPointerDown={onDisplayPointerDown}
+                    onPointerMove={onDisplayPointerMove}
+                    onPointerUp={onDisplayPointerEnd}
+                    onPointerCancel={onDisplayPointerEnd}
                     onKeyDown={onDisplayKey}
                   >
                     <WaveCanvas peaks={result.peaks} progress={meta.duration > 0 ? position / meta.duration : 0} tone="after" />
@@ -1000,6 +1097,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
             <button
               type="button"
               className="demo-btn"
+              data-example-action="__demo__"
               onClick={() =>
                 void runBundled({ url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" })
               }
@@ -1014,6 +1112,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                 key={sample.file}
                 type="button"
                 className="chip sample-chip"
+                data-example-action={sample.file}
                 onClick={() => void runBundled({ url: sample.file, name: sample.name, label: "MP3", source: "sample" })}
               >
                 {formatMessage(t[sample.labelKey], {})}
@@ -1021,6 +1120,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
             ))}
             <span className="credit-note" data-shipsite-example-credit>
               {t.libraryCreditBefore}{" "}
+              {sampleTitles.map((title) => `"${title}"`).join(", ")}{" "}by{" "}
               <a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">
                 {t.libraryCreditArtist}
               </a>{" "}
@@ -1030,6 +1130,14 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
         </div>
       ) : null}
 
+      {/* Captures a click on a ready input that landed before hydration and
+          hands it to the tool once it is ready, so the example still runs. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "document.addEventListener('click',function(e){try{if(window.__bbToolReady)return;var t=e.target;if(t&&t.closest){var el=t.closest('[data-example-action]');if(el){window.__bbQueuedExample=el.getAttribute('data-example-action');e.preventDefault();}}}catch(_){}},true);",
+        }}
+      />
       <audio
         ref={audioRef}
         onLoadedMetadata={() => {

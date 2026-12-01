@@ -29,11 +29,10 @@ CREATE TABLE IF NOT EXISTS shipsite_events (
   props TEXT,
   created_at TEXT NOT NULL
 );
-CREATE TABLE IF NOT EXISTS shipsite_contacts (
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  email TEXT NOT NULL,
-  message TEXT NOT NULL,
+  path TEXT NOT NULL DEFAULT '/contact/',
+  payload TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS shipsite_sessions (
@@ -115,9 +114,38 @@ const SESSION_COOKIE = "shipsite_session";
 const STATE_COOKIE = "shipsite_oauth_state";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30;
 
+function escHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+// Human-readable HTML page for routes a browser may open (never raw JSON, never
+// a raw error page). `body` is trusted HTML written by this module.
+function htmlPage(url, title, body, status = 200) {
+  return new Response(
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n" +
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+    "<meta name=\"robots\" content=\"noindex\">\n<title>" + escHtml(title) + "</title>\n" +
+    "<style>body{font-family:system-ui,sans-serif;max-width:36rem;margin:8vh auto;padding:0 1.25rem;line-height:1.5;color:#17181a}h1{font-size:1.35rem}a{color:#0b57d0}</style>\n" +
+    "</head>\n<body>\n<h1>" + escHtml(title) + "</h1>\n" + body +
+    "\n<p><a href=\"/\">Bass Booster home</a></p>\n</body>\n</html>",
+    {
+      status,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "x-robots-tag": "noindex, nofollow",
+      },
+    }
+  );
+}
+
 export async function handleSiteApi(request, env, ctx) {
   const url = new URL(request.url);
-  const route = url.pathname;
+  // The platform's contract addresses these routes as /api/_site/…; they are the
+  // same handlers the site's own pages call under /api/….
+  const route = url.pathname.replace(/^\/api\/_site\//, "/api/");
 
   try {
     await ensureSchema(ctx, env.DB, SCHEMA_SQL);
@@ -132,7 +160,7 @@ export async function handleSiteApi(request, env, ctx) {
   }
 
   // ---- telemetry ----------------------------------------------------------
-  if (route === "/api/_site/events") {
+  if (route === "/api/events") {
     return handleEvents(request, env, ctx, url);
   }
 
@@ -677,10 +705,10 @@ async function hmacHex(secret, value) {
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-function humanFallback(url, status = 405) {
-  const title = "This address is part of the app's plumbing";
+function humanFallback(url, status = 404) {
+  const title = "Nothing lives at this address";
   const body = `
-    <p>${title}. It answers the site's own pages, not something to read.</p>
+    <p>This address is part of the app's plumbing and answers the site's own pages, not something to read.</p>
     <p><a href="/">Back to Bass Booster</a> — boost the bass of an MP3, WAV, FLAC or OGG right in your browser.</p>`;
   return htmlPage(url, title, body, status);
 }
@@ -733,7 +761,16 @@ async function storeEvent(db, name, props) {
 }
 
 async function handleContact(request, env, ctx) {
-  if (request.method !== "POST") return humanFallback(new URL(request.url));
+  const url = new URL(request.url);
+  if (request.method === "GET" || request.method === "HEAD") {
+    // A browser opening this address gets a human page pointing at the form,
+    // never raw JSON and never a raw error page.
+    const body = `<p>This address is where the contact form delivers its messages. To write to the owner, use the <a href="/contact/">contact form</a> — it stores your message, and a person reads and answers it by email.</p>`;
+    return htmlPage(url, "Contact Bass Booster", body);
+  }
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "method_not_allowed" }, 405);
+  }
   let body;
   try {
     body = await request.json();
@@ -743,20 +780,27 @@ async function handleContact(request, env, ctx) {
   const name = typeof body?.name === "string" ? body.name.trim().slice(0, 120) : "";
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 200) : "";
   const message = typeof body?.message === "string" ? body.message.trim().slice(0, 4000) : "";
-  if (!name || !/.+@.+\..+/.test(email) || message.length < 2) {
-    return jsonResponse({ error: "invalid_fields" }, 422);
+  // A validation refusal is a 400 JSON answer, never a throw; nothing is
+  // stored until every required field checks out. The visitor's name is
+  // optional — the form only asks for email and message.
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return jsonResponse({ error: "invalid_email" }, 400);
   }
-  await ctx.waitUntil(storeContact(env.DB, { name, email, message }));
-  return jsonResponse({ ok: true });
-}
-
-async function storeContact(db, { name, email, message }) {
+  if (message.length < 2) {
+    return jsonResponse({ error: "invalid_message" }, 400);
+  }
   try {
-    await db
-      .prepare("INSERT INTO shipsite_contacts (id, name, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(crypto.randomUUID(), name, email, message, new Date().toISOString())
+    const id = crypto.randomUUID();
+    // The messages table stores one JSON payload per message (name optional,
+    // email + message required); `path` says which form sent it.
+    const payload = JSON.stringify({ name, email, message });
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+    )
+      .bind(id, "/contact/", payload, new Date().toISOString())
       .run();
+    return jsonResponse({ ok: true, id });
   } catch {
-    // best effort
+    return jsonResponse({ error: "storage_unavailable" }, 503);
   }
 }

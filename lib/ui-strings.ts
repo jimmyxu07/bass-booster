@@ -208,7 +208,7 @@ const primary = {
   // tool: intensity readout, result facts, share card (the site's own words)
   intensityDbValue: "+{db} dB",
   deviceTime: "Processed on your device in {s}s",
-  resultMetaLine: "+{db} dB · {hz} Hz · WAV",
+  resultMetaLine: "Boosted at intensity {db}, {hz} Hz",
   moreOptions: "More options",
   resultPlaceholderTitle: "Your boosted file takes shape here",
   resultPlaceholderBody:
@@ -228,7 +228,7 @@ const primary = {
   sampleElectro: "Electrodoodle · electro",
   sampleFunk: "Digital Lemonade · funk",
   sampleJazz: "George Street Shuffle · jazz",
-  libraryCreditBefore: "Samples by",
+  libraryCreditBefore: "Samples:",
   libraryCreditArtist: "Kevin MacLeod",
   libraryCreditAfter: "(incompetech.com), CC BY 4.0.",
   errorDemoLoad: "The demo track wouldn't load — check your connection and try again.",

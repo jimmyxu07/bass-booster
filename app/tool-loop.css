@@ -339,6 +339,19 @@ input[type="range"] {
 .display {
   height: 68px;
   border-radius: 6px;
+  overflow: hidden;
+  /* The strip is a scrubber: a touch drag scrubs, it never scrolls. */
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+/* The canvas's width/height attributes are backing-store pixels (client size
+   × devicePixelRatio); CSS must pin the drawn box to the container, or at
+   dpr 2 the canvas renders twice as big and covers the player below it. */
+.wave-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .display:focus-visible {
   outline: 2px solid var(--accent);
@@ -615,4 +628,23 @@ section.tool-card .tool-grid { row-gap: 7px; }
   section.tool-card .actions { margin-top: 0; }
   section.tool-card .panel-foot { gap: 6px; padding: 6px 0 0; }
   section.tool-card .credit-note { display: inline; margin: 0; }
+}
+
+/* Loaded-file chip: the filename keeps a real column and never crushes to one
+   character per line, and the change-file button never covers it. */
+.fileinfo.file-chip .wave-bars-holder.load-wave {
+  flex: 0 1 auto;
+  min-width: 88px;
+}
+.fileinfo.file-chip .file-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.fileinfo.file-chip .file-name,
+.fileinfo.file-chip .file-meta {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
