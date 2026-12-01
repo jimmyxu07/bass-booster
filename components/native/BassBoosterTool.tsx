@@ -1192,12 +1192,11 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
           Once hydrated, onClick runs the example directly instead. The
           credit sits outside the conditional: it names every work, title in
           quotes per the licence, in every state — empty, busy and loaded.
-          The capture script (public/bb-queue.js) installs before these
-          anchors parse, so the very first click — the automated real-use
-          pass clicks the instant a button exists — queues in sessionStorage
-          instead of dying as a fragment navigation on a still-loading
-          document. */}
-      <script src="/bb-queue.js" />
+          No capture script is embedded here (authored JSX may never carry
+          one): the queued click is recovered on mount from the document's
+          #bb-run-… hash — a restarted load still carries the fragment in
+          its URL — with the sessionStorage stash as the second chance, and
+          CSS :target keeps the queued card visible meanwhile. */}
       <div className="panel-foot">
         {!loaded && !busy ? (
           <>
