@@ -1,15 +1,9 @@
 {
-  "title": "Terms of Use – Bass Booster",
-  "description": "The simple terms for using Bass Booster: use the tool at your own discretion, and use only audio you have the rights to.",
-  "h1": "Terms of Use",
-  "heroText": "The terms are short because the tool is simple: it changes a copy of the file you give it, on your own device, and claims nothing from you.",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service — Bass Booster",
+  "description": "Terms of Service for Bass Booster: data practices, commitments, and how to reach the operator.",
+  "h1": "Terms of Service",
+  "heroText": "This page states the terms of service for Bass Booster. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
       "id": "using-the-tool",
@@ -35,6 +29,8 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use – Bass Booster"
-  }
+    "name": "Terms of Service",
+    "dateModified": "2026-12-01"
+  },
+  "faq": []
 }

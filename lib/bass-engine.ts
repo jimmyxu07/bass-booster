@@ -82,9 +82,17 @@ function decodeInContext(ctx: BaseAudioContext, bytes: ArrayBuffer): Promise<Aud
 /** Decode a visitor's file. Throws AudioDecodeError with a reason the panel
  * can name in place: "empty" for a 0-byte file, "decode" for anything the
  * browser's decoder refuses. */
-export async function decodeAudioFile(file: File, ctx: BaseAudioContext): Promise<AudioBuffer> {
+export async function decodeAudioFile(
+  file: File,
+  ctx: BaseAudioContext,
+  onStage?: (stage: "reading" | "decoding") => void,
+): Promise<AudioBuffer> {
   if (file.size === 0) throw new AudioDecodeError("empty", extensionOf(file.name));
+  // The wait is honest: each phase is reported as it starts, so the panel's
+  // status line names the work that is running right now.
+  onStage?.("reading");
   const bytes = await file.arrayBuffer();
+  onStage?.("decoding");
   try {
     return await decodeInContext(ctx, bytes);
   } catch {

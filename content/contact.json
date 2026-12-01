@@ -1,23 +1,13 @@
 {
   "title": "Contact Bass Booster",
-  "description": "Reach the Bass Booster team through the message form: report a result that looks wrong, suggest a feature, or ask a privacy question.",
+  "description": "Write to Bass Booster through the message form. Tell us about a result that sounds wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact Bass Booster",
-  "heroText": "This site is an independent tool run by its owner. The message form below is the fastest way to reach a person, and every message is read.",
+  "heroText": "",
   "ctas": [
-    {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
-    },
     {
       "label": "Back to the tool",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Privacy Policy",
-      "href": "/privacy/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
@@ -53,9 +43,7 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "dateModified": "2026-11-28",
-    "name": "Contact Bass Booster",
-    "description": "Reach Bass Booster through the message form for wrong results, feature requests or privacy questions."
-  }
+    "@type": "WebPage"
+  },
+  "faq": []
 }

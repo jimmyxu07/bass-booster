@@ -1,154 +1,118 @@
 "use client";
 
-import { useState } from "react";
+// The site's chrome, built on the site config: the header paints
+// config.brandLogo, renders config.nav with aria-current and shows the
+// page's actions; the footer renders config.footerGroups, config.footerNote
+// and the site's one last-updated line. A client component takes the config
+// as props from the page — it never imports lib/site-config for runtime
+// values (the type import below is erased at build time).
+
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
-import { isPreviewDeployment } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { SiteAnalytics, type AnalyticsTags } from "./SiteAnalytics";
 
-type NavLink = { label: string; href: string };
-type FooterGroup = { title: string; links: NavLink[] };
+export type NavEntry = { label: string; href: string };
+export type FooterGroup = { title: string; links: NavEntry[] };
 
-function normalizePath(path: string | undefined): string {
-  const value = (path ?? "/").trim();
-  if (!value.startsWith("/")) return `/${value}`;
-  return value.length > 1 && value.endsWith("/") ? value.slice(0, -1) : value;
+/** The site's one content date, rendered in the footer smallprint. */
+const CONTENT_UPDATED = "2026-12-01";
+
+function normalize(path: string): string {
+  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 }
 
-/** The shared header: brand on the left, the site's links grouped close
- * together on the right (the config's nav, then the contact action), spaced
- * links, aria-current on the page you are on. On a phone the inline links
- * fold behind the Menu toggle, whose panel under the header carries the
- * same links. */
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
-  const t = uiStringsFor(config.language);
-  const pathname = usePathname();
-  const here = normalizePath(pathname ?? currentPath);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const navEntries: NavLink[] = (config.nav ?? []).filter((entry) => normalizePath(entry.href) !== "/");
-  const contactEntry: NavLink | undefined =
-    (config.footerGroups ?? []).flatMap((group: FooterGroup) => group.links).find((link) => link.href.startsWith("/contact"));
-
+export function BrandMark({ size = 30 }: { size?: number }) {
   return (
-    <>
-      <a className="skip" href="#main">
-        {t.skipToContent}
-      </a>
-      <header className="site-header">
-        <div className="wrap header-row">
-          <a
-            className="brand"
-            href="/"
-            aria-current={here === "/" ? "page" : undefined}
-          >
-            {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
-            <span>{config.brandName}</span>
-          </a>
-          <nav className="site-nav" aria-label={t.navAria}>
-            {navEntries.map((entry) => (
-              <a key={entry.href} href={entry.href} aria-current={here === normalizePath(entry.href) ? "page" : undefined}>
-                {entry.label}
-              </a>
-            ))}
-            {contactEntry ? (
-              <a className="action" href={contactEntry.href} aria-current={here === normalizePath(contactEntry.href) ? "page" : undefined}>
-                {contactEntry.label}
-              </a>
-            ) : null}
-            {navEntries.length ? (
-              <button
-                type="button"
-                className="menu-toggle"
-                aria-expanded={menuOpen}
-                aria-controls="mobile-nav"
-                onClick={() => setMenuOpen((open) => !open)}
-              >
-                {t.menuLabel}
-              </button>
-            ) : null}
-          </nav>
-        </div>
-        <nav id="mobile-nav" className="mobile-nav" aria-label={t.navAria} hidden={!menuOpen}>
-          {navEntries.map((entry) => (
-            <a
-              key={entry.href}
-              href={entry.href}
-              aria-current={here === normalizePath(entry.href) ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {entry.label}
-            </a>
-          ))}
-        </nav>
-      </header>
-    </>
+    <span className="brand-mark" aria-hidden="true" style={{ width: size, height: size }}>
+      <svg viewBox="0 0 48 48" width={size * 0.62} height={size * 0.62}>
+        <circle cx="24" cy="24" r="14" fill="none" stroke="#201404" strokeWidth="4" />
+        <circle cx="24" cy="24" r="5" fill="#201404" />
+        <rect x="2" y="22.4" width="6" height="3.2" rx="1.6" fill="#201404" />
+        <rect x="40" y="22.4" width="6" height="3.2" rx="1.6" fill="#201404" />
+      </svg>
+    </span>
   );
 }
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/** "2026-11-28" -> "28 November 2026", hand-formatted so the server render
- * and the browser agree without depending on runtime locale data. */
-function formatUpdatedDate(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-  if (!m) return iso;
-  return `${Number(m[3])} ${MONTH_NAMES[Number(m[2]) - 1]} ${m[1]}`;
+export function SiteHeader({
+  config,
+  actions,
+  currentPath,
+}: {
+  config: SiteConfig;
+  actions?: ReactNode;
+  currentPath?: string;
+}) {
+  const fromRouter = usePathname();
+  const pathname = normalize(currentPath ?? fromRouter ?? "/");
+  const isCurrent = (href: string) => {
+    const target = normalize(href);
+    return target === pathname || (target !== "/" && pathname.startsWith(target));
+  };
+  return (
+    <header className="site-header">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <div className="wrap header-row">
+        <Link href="/" className="brand" aria-label={`${config.brandName} — home`}>
+          {config.brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.brandLogo} alt="" width={30} height={30} className="brand-logo" />
+          ) : (
+            <BrandMark />
+          )}
+          <span className="brand-name">{config.brandName}</span>
+        </Link>
+        <nav className="site-nav" aria-label="Main">
+          {(config.nav ?? []).map((entry) => (
+            <Link
+              key={entry.href}
+              href={entry.href}
+              className="nav-link"
+              aria-current={isCurrent(entry.href) ? "page" : undefined}
+            >
+              {entry.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="header-actions">{actions}</div>
+      </div>
+    </header>
+  );
 }
 
-/** The shared footer: the config's link groups, the owner's note, and the
- * page-view analytics so every page of the site reports the same way. The
- * smallprint carries the page's own last-updated date. */
-export function SiteFooter({ config, updated }: { config: SiteConfig; updated?: string }) {
-  const t = uiStringsFor(config.language);
-  const pathname = usePathname();
-  const here = normalizePath(pathname ?? "");
-  const tags = ((config as SiteConfig & { analyticsTags?: AnalyticsTags }).analyticsTags ?? null) as AnalyticsTags | null;
+export function SiteFooter({ config, smallprint }: { config: SiteConfig; smallprint?: ReactNode }) {
+  const groups = config.footerGroups ?? [];
   return (
-    <>
-      <footer className="site-footer">
-        <div className="wrap footer-grid">
-          {(config.footerGroups ?? []).map((group: FooterGroup) => (
-            <div className="footer-col" key={group.title}>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          {groups.map((group) => (
+            <nav key={group.title} className="footer-group" aria-label={group.title}>
               <h3>{group.title}</h3>
-              <ul>
-                {group.links.map((link) => (
-                  <li key={`${group.title}:${link.href}`}>
-                    <a
-                      href={link.href}
-                      aria-current={normalizePath(link.href) === here ? "page" : undefined}
-                    >{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              {group.links.map((link) => (
+                <Link key={link.href} href={link.href} className="footer-link">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
           ))}
         </div>
-        <div className="wrap footer-note">
-          <p>{config.footerNote}</p>
-          <p className="fine">{t.footerCopyright}</p>
-          {updated ? (
-            <p className="fine updated-line">
-              {t.footerUpdated}{" "}
-              <time dateTime={updated}>{formatUpdatedDate(updated)}</time>
-            </p>
-          ) : null}
+        {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
+        <div className="footer-small">
+          <span>© {new Date().getFullYear()} {config.brandName}</span>
+          <span className="footer-updated">
+            Content last updated{" "}
+            <time dateTime={CONTENT_UPDATED}>1 December 2026</time>
+          </span>
+          {smallprint}
+          <a className="footer-built" href="https://shipsite.ai" rel="noopener noreferrer">
+            Built with ShipSite
+          </a>
         </div>
-      </footer>
-      <SiteAnalytics tags={tags} production={!isPreviewDeployment()} />
-    </>
+      </div>
+    </footer>
   );
 }

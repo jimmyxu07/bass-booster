@@ -1,93 +1,83 @@
-import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { renderInlineCopy } from "@/lib/md-inline";
+import { ACTIONS } from "./chrome-bits";
+import {
+  ClosingCta,
+  FaqList,
+  PicFigure,
+  StepsList,
+  ctasOf,
+  faqOf,
+  sectionsOf,
+  type ContentShape,
+  type SecView,
+  ItemsList,
+} from "./blocks";
+import { InlineText } from "./inline";
+import type { Route, SiteConfig } from "@/lib/content";
 
-type FaqEntry = { question: string; answer: string };
+type Props = { content: ContentShape; config: SiteConfig; route: Route };
 
-/** The massive-boost guide, on the legal pages' reading column — the same
- * ink, type and section bones as /how-to-boost-bass/; the copy agent's
- * words render untouched. It answers the extreme-gain end of the job the
- * general guide leaves open (heavy low-shelf gain, where distortion
- * starts, how anti-clipping keeps it clean), then hands the reader to the
- * tool and the neighbouring pages. The CTA into the tool renders as the
- * primary button, not an underlined link — the owner rejected the quiet
- * link for the one action a visitor needs to find. */
-export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRouteProps) {
+// Massively boost guide: the three steps, how far to push before it stops
+// helping, the guard. The spectrum before/after figure sits beside "how far".
+export default function MassivelyBassBoostMp3Page({ content, config }: Props) {
   const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
-  const faq = (content.faq ?? []) as FaqEntry[];
+  const faq = faqOf(content);
+  const closing = ctasOf(content).find((c) => c.primary) ?? ctasOf(content)[0];
+
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="site-main">
-        <div className="wrap">
-          <article className="legal">
+      <SiteHeader config={config} actions={ACTIONS} />
+      <main id="main">
+        <div className="container">
+          <header className="page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? (
-              <p>{renderInlineCopy(content.heroText, "hero")}</p>
+              <p className="lead">
+                <InlineText text={content.heroText} />
+              </p>
             ) : null}
-            {content.ctas?.length ? (
-              <p className="hero-ctas">
-                {content.ctas.map((cta) =>
-                  cta.primary ? (
-                    <a key={cta.href} className="primary" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ) : (
-                    <a key={cta.href} className="quiet" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ),
+          </header>
+
+          {sectionsOf(content).map((s: SecView) => {
+            const figure = s.id === "what-massive-means";
+            const body = s.body ? (
+              <p className="prose">
+                <InlineText text={s.body} />
+              </p>
+            ) : null;
+            return (
+              <section className="section" id={s.id} key={s.id}>
+                {s.title ? <h2>{s.title}</h2> : null}
+                {figure ? (
+                  <div className="split">
+                    <div>
+                      {body}
+                      {s.steps ? <StepsList steps={s.steps} /> : null}
+            {s.items ? <ItemsList items={s.items} /> : null}
+                    </div>
+                    <PicFigure
+                      src="/images/diagram-spectrum-before-after.svg"
+                      alt={t.figSpectrumAlt}
+                      caption={t.figSpectrumCaption}
+                    />
+                  </div>
+                ) : (
+                  <>
+                    {body}
+                    {s.steps ? <StepsList steps={s.steps} /> : null}
+            {s.items ? <ItemsList items={s.items} /> : null}
+                  </>
                 )}
-              </p>
-            ) : null}
-            {sections.map((section) => (
-              <section id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
-                ) : null}
-                {section.items?.length ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        {item.body ? (
-                          <span>{` ${item.body}`}</span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
               </section>
-            ))}
-            {faq.length ? (
-              <section id="faq">
-                <h2>{t.faqHeading}</h2>
-                <div className="faq-list">
-                  {faq.map((item) => (
-                    <details className="faq-item" key={item.question}>
-                      <summary>{item.question}</summary>
-                      <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-            <section id="more-on-this-site">
-              <p className="hero-ctas">
-                <a className="quiet" href="/">Bass Booster</a>
-                <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
-                <a className="quiet" href="/privacy/">Privacy Policy</a>
-                <a className="quiet" href="/contact/">Contact</a>
-              </p>
-            </section>
-          </article>
+            );
+          })}
+
+          <FaqList faq={faq} heading={t.faqListHeading} />
+          {closing ? <ClosingCta label={closing.label} href="/#tool" /> : null}
         </div>
       </main>
-      <SiteFooter config={config} updated={route.lastModified} />
+      <SiteFooter config={config} />
     </>
   );
 }

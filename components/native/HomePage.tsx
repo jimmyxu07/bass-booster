@@ -1,181 +1,139 @@
-import type { NativeRouteProps } from "./registry";
-import type { PageSection } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { BassBoosterTool } from "./BassBoosterTool";
-import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
-import { renderInlineCopy } from "@/lib/md-inline";
+import BassBoosterTool from "@/components/native/BassBoosterTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { ACTIONS } from "./chrome-bits";
+import {
+  ClosingCta,
+  FaqList,
+  ItemsList,
+  PicFigure,
+  StepsList,
+  TableBlock,
+  ctasOf,
+  faqOf,
+  findSection,
+  sectionsOf,
+  type ContentShape,
+} from "./blocks";
+import { InlineText } from "./inline";
+import type { Route, SiteConfig } from "@/lib/content";
 
-type FaqEntry = { question: string; answer: string };
+type Props = { content: ContentShape; config: SiteConfig; route: Route };
 
-/* Split a list item written as "**Lead** rest" into its title and body. */
-function splitLead(item: string) {
-  const m = /^\*\*(.+?)\*\*\s*([\s\S]*)$/.exec(item);
-  return m ? { lead: m[1], rest: m[2] } : { lead: item, rest: "" };
-}
-
-/** The page's own pictures, one per section row: each sits beside the prose
- * it illustrates, alternating sides the way the composition draws the rows. */
-type PagePicture = {
-  src: string;
-  width: number;
-  height: number;
-  altKey: keyof UiStrings;
-  captionKey: keyof UiStrings;
-  flip?: boolean;
-};
-
-const PICTURES: Record<string, PagePicture> = {
-  "how-it-works": {
-    src: "/images/section-workflow.png",
-    width: 1880,
-    height: 1059,
-    altKey: "figureWorkflowAlt",
-    captionKey: "figureWorkflowCaption",
-  },
-  "why-local": {
-    src: "/images/section-local.png",
-    width: 867,
-    height: 1300,
-    altKey: "figureLocalAlt",
-    captionKey: "figureLocalCaption",
-    flip: true,
-  },
-  "formats-limits": {
-    src: "/images/section-formats.png",
-    width: 1880,
-    height: 1253,
-    altKey: "figureFormatsAlt",
-    captionKey: "figureFormatsCaption",
-  },
-};
-
-function HomeSection({
-  section,
-  faq,
-  t,
-}: {
-  section: PageSection;
-  faq: FaqEntry[];
-  t: UiStrings;
-}) {
-  if (section.id === "faq") {
-    return (
-      <section className="faq-band" id="faq">
-        <div className="wrap">
-          <div className="faq-grid">
-            <div className="faq-intro">
-              <h2>{section.title}</h2>
-              {section.body ? (
-                <p className="faq-lede">{renderInlineCopy(section.body, "faq-lede")}</p>
-              ) : null}
-              <p className="faq-contact">
-                {t.faqContactLead} <a href="/contact/">{t.faqContactLink}</a>{" "}
-                {t.faqContactTail}
-              </p>
-            </div>
-            <div className="faq-list">
-              {faq.map((item) => (
-                <details className="faq-item" key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-  const picture = PICTURES[section.id];
-  return (
-    <section className="content-section" id={section.id}>
-      <div className={`wrap content-grid${picture?.flip ? " flip" : ""}`}>
-        <div className="section-copy">
-          <h2>{section.title}</h2>
-          {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
-          {section.steps?.length ? (
-            <ol className="steps">
-              {section.steps.map((step) => (
-                <li key={step.title}>
-                  <b>{step.title}</b>
-                  {step.body ? <span className="step-body">{` ${step.body}`}</span> : null}
-                </li>
-              ))}
-            </ol>
-          ) : null}
-          {section.items?.length ? (
-            <ul className="points">
-              {section.items.map((item) => (
-                <li key={item.title}>
-                  <b>{item.title}</b>
-                  {item.body ? <span>{` ${item.body}`}</span> : null}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-        {picture ? (
-          <figure className="section-figure">
-            <img
-              src={picture.src}
-              alt={t[picture.altKey]}
-              width={picture.width}
-              height={picture.height}
-              loading="lazy"
-            />
-            <figcaption>{t[picture.captionKey]}</figcaption>
-          </figure>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-/** The home page: claim and tool share the first screen (the comp's one
- * photo sits under everything at low opacity); the approved sections run
- * below it in the order the copy sets. */
-export function HomePage({ route, content, config }: NativeRouteProps) {
+// The home: headline, one lede, the tool, then the sections that answer what a
+// first-time booster asks (how it works, why local, what formats), FAQ, and a
+// closing action that names the tool's own verb.
+export default function HomePage({ content, config }: Props) {
   const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
-  const faq = (content.faq ?? []) as FaqEntry[];
+  const faq = faqOf(content);
+  const closing = ctasOf(content).find((c) => c.primary) ?? ctasOf(content)[0];
+
+  const how = findSection(content, "how-it-works");
+  const why = findSection(content, "why-local");
+  const formats = findSection(content, "formats-limits");
+  const placed = new Set(["how-it-works", "why-local", "formats-limits", "faq"]);
+  const rest = sectionsOf(content).filter((s) => !placed.has(s.id));
+
+  // The planned photos: two anchor the steps band; the other two sit beside
+  // their own sections. If a section id ever moves, its photo joins the band,
+  // so every planned picture still renders.
+  const bandPhotos: { src: string; alt: string; caption: string }[] = [
+    { src: "/images/section-workflow.png", alt: t.figWorkflowAlt, caption: t.figWorkflowCaption },
+    { src: "/images/hero-car-audio.png", alt: t.figCarAlt, caption: t.figCarCaption },
+  ];
+  if (!why) bandPhotos.push({ src: "/images/section-local.png", alt: t.figLocalAlt, caption: t.figLocalCaption });
+  if (!formats) bandPhotos.push({ src: "/images/section-formats.png", alt: t.figFormatsAlt, caption: t.figFormatsCaption });
+
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="site-main">
-        <article>
-          <div className="backdrop" aria-hidden="true">
-            <img src="/images/hero-car-audio.png" alt="" />
-          </div>
-          <div className="wrap">
-            <section className="hero">
-              <div className="hero-copy">
-                <h1 className="site-claim">{content.h1}</h1>
-                <p className="tagline">{t.displayLine}</p>
-                <p className="lede">{t.heroLede}</p>
-              </div>
-              <BassBoosterTool uiStrings={t} />
-              <div className="hero-foot">
-                {content.heroText ? (
-                  <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
-                ) : null}
-                {content.ctas?.length ? (
-                  <p className="hero-ctas">
-                    {content.ctas.map((cta) => (
-                      <a key={cta.href} className="quiet" href={cta.href}>
-                        {cta.label}
-                      </a>
-                    ))}
-                  </p>
-                ) : null}
+      <SiteHeader config={config} actions={ACTIONS} />
+      <main id="main">
+        <div className="container">
+          <section className="hero">
+            <h1>{content.h1}</h1>
+            {content.heroText ? (
+              <p className="lead">
+                <InlineText text={content.heroText} />
+              </p>
+            ) : null}
+          </section>
+
+          <section id="tool" className="tool-band">
+            <BassBoosterTool uiStrings={t} />
+          </section>
+
+          {how ? (
+            <section className="section" id={how.id}>
+              <h2>{how.title}</h2>
+              {how.body ? (
+                <p className="prose">
+                  <InlineText text={how.body} />
+                </p>
+              ) : null}
+              {how.steps ? <StepsList steps={how.steps} /> : null}
+              <div className="figure-row">
+                {bandPhotos.map((p) => (
+                  <PicFigure key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
+                ))}
               </div>
             </section>
-          </div>
-          {sections.map((section) => (
-            <HomeSection key={section.id} section={section} faq={faq} t={t} />
+          ) : null}
+
+          {why ? (
+            <section className="section section-alt" id={why.id}>
+              <div className="split">
+                <div>
+                  <h2>{why.title}</h2>
+                  {why.body ? (
+                    <p className="prose">
+                      <InlineText text={why.body} />
+                    </p>
+                  ) : null}
+                  {why.items ? <ItemsList items={why.items} two /> : null}
+                </div>
+                <PicFigure src="/images/section-local.png" alt={t.figLocalAlt} caption={t.figLocalCaption} />
+              </div>
+            </section>
+          ) : null}
+
+          {formats ? (
+            <section className="section" id={formats.id}>
+              <div className="split">
+                <div>
+                  <h2>{formats.title}</h2>
+                  {formats.body ? (
+                    <p className="prose">
+                      <InlineText text={formats.body} />
+                    </p>
+                  ) : null}
+                  {formats.table ? <TableBlock table={formats.table} /> : null}
+                  {formats.items ? <ItemsList items={formats.items} two /> : null}
+                </div>
+                <PicFigure src="/images/section-formats.png" alt={t.figFormatsAlt} caption={t.figFormatsCaption} />
+              </div>
+            </section>
+          ) : null}
+
+          {rest.map((s) => (
+            <section className="section" id={s.id} key={s.id}>
+              {s.title ? <h2>{s.title}</h2> : null}
+              {s.body ? (
+                <p className="prose">
+                  <InlineText text={s.body} />
+                </p>
+              ) : null}
+              {s.steps ? <StepsList steps={s.steps} /> : null}
+              {s.items ? <ItemsList items={s.items} /> : null}
+              {s.table ? <TableBlock table={s.table} /> : null}
+            </section>
           ))}
-        </article>
+
+          <FaqList faq={faq} heading={t.faqListHeading} id="faq" />
+
+          {closing ? <ClosingCta label={closing.label} href="/#tool" /> : null}
+        </div>
       </main>
-      <SiteFooter config={config} updated={route.lastModified} />
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -1,0 +1,39 @@
+{
+  "title": "About Bass Booster – Independent, Private, In-Browser",
+  "description": "Bass Booster is an independent site run by its owner. Boost bass in MP3, WAV, FLAC and OGG files right in your browser, with no upload and no account.",
+  "h1": "About Bass Booster",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Boost a song now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "who",
+      "title": "Who this is for",
+      "body": "Bass Booster is for anyone who wants more low end in a song: a track that sounds thin in the car, a mix that needs weight, a video's audio that feels flat. You pick a file, pick an intensity, and download a boosted copy."
+    },
+    {
+      "id": "how",
+      "title": "How a result is made",
+      "body": "The tool reads your MP3, WAV, FLAC or OGG file, lifts its low frequencies by the intensity you chose, and applies anti-clipping protection to keep the loud parts clean. Everything runs offline in your browser: the file never leaves your device. Presets give you a starting point, and a before/after preview lets you judge the result with headphones on before you download."
+    },
+    {
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "Bass Booster does one job. It is not an editor: no cutting, no merging, no effects beyond the bass boost and its volume protection. No account is needed for the free tool, and nothing you play or process is sent anywhere. If you need multitrack editing, a full editor is the better fit."
+    },
+    {
+      "id": "runs",
+      "title": "Who runs it",
+      "body": "It is an independent site run by its owner, with no ties to any audio tool or platform named on these pages. Paid Pro plans keep the site running; the free tool stays free. Questions about a result, a bug, billing or privacy? [Write to the owner through the contact page](/contact/) — a person reads it the same day."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

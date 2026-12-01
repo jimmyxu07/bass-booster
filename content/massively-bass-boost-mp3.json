@@ -1,11 +1,11 @@
 {
   "title": "How to Massively Bass Boost an MP3 File Online (Free)",
-  "description": "Step-by-step guide to massively bass boost an MP3 file online for free with no watermark — heavy low-shelf gain, no clipping, exported right in your browser.",
-  "h1": "How to Massively Bass Boost an MP3 File Online",
-  "heroText": "You can massively bass boost an MP3 file online for free, right in your browser, with no watermark and no upload — Bass Booster processes the file on your own device and hands back a heavier, still-clean track. \"Massive\" just means a strong low-shelf boost at a low cutoff frequency, and there's a real limit before distortion sets in. This guide explains what a heavy boost actually is, walks you through it step by step, and helps you judge the result on the speakers you'll actually use.",
+  "description": "Make an MP3 bass boosted online, free, with no sign-up. Set a big intensity, prevent clipping with volume protection, preview with headphones, download the WAV.",
+  "h1": "How to massively bass boost an MP3",
+  "heroText": "Pick the MP3, push the intensity high, keep the loud parts clean, and download the result. Free, in your browser, no sign-up.",
   "ctas": [
     {
-      "label": "Boost Your MP3 Now",
+      "label": "Bass boost my MP3",
       "href": "/",
       "primary": true
     }
@@ -92,6 +92,26 @@
     {
       "question": "Why does my boosted file sound a little quieter overall?",
       "answer": "That's anti-clipping protection at work. Normalizing scales the whole signal down slightly so the boosted bass peaks stay inside the format's ceiling — a small drop in overall loudness in exchange for a clean, distortion-free result. If it bothers you, raise the volume where you're listening rather than removing the protection."
+    },
+    {
+      "question": "Is it really free with no sign-up?",
+      "answer": "Yes. Boosting one MP3, the presets and the WAV download need no account and no sign-up. Pro only enters when you want batch boosting or much larger files."
+    },
+    {
+      "question": "Why does my bass boosted MP3 sound distorted?",
+      "answer": "The boost pushed the signal past its ceiling. Lower the intensity or leave volume normalization on, and the peaks stay clean."
+    },
+    {
+      "question": "What file do I get?",
+      "answer": "A WAV download of the boosted copy, rendered in your browser. Your original MP3 is untouched."
+    },
+    {
+      "question": "Will it work for a whole playlist?",
+      "answer": "One at a time on the free tool. Pro adds batch boosting for a whole folder."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage"
+  }
 }

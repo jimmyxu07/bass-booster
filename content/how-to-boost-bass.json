@@ -1,13 +1,18 @@
 {
-  "title": "How to Boost Bass in Audio File (MP3, WAV, FLAC)",
-  "description": "Learn how to boost bass in any audio file online for free — MP3, WAV, FLAC or OGG — in your browser with presets, custom boost strength and anti-clipping protection.",
-  "h1": "How to Boost Bass in an Audio File",
-  "heroText": "Yes — you can boost bass in an audio file online for free, right in your browser with Bass Booster. No software to install, no sign-up, no watermark, and your files never leave your device. This guide walks you through the exact steps, then helps you tune the boost for your speakers and keep the result free of distortion.",
+  "title": "How to Boost Bass in Audio File (MP3, WAV, FLAC) – Bass Booster",
+  "description": "A clear way to boost bass in an audio file: pick a good source, set the intensity, avoid clipping distortion, and tune the result for car, headphones or home speakers.",
+  "h1": "How to boost bass in an audio file",
+  "heroText": "Boosting the bass well is mostly three decisions: a clean enough source file, an intensity that fits where you will listen, and settings that keep the loudest peaks from clipping. This guide walks through all three, with a worked example for each.",
   "ctas": [
     {
-      "label": "Open the Bass Booster",
+      "label": "Boost a song now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "What is a bass booster?",
+      "href": "/bass-booster/",
+      "primary": false
     }
   ],
   "sections": [
@@ -88,6 +93,43 @@
     {
       "question": "Are my files uploaded anywhere?",
       "answer": "No. All processing happens locally in your browser — the audio never leaves your device, and no upload step ever happens. You can verify it yourself: with the tool open, your network inspector shows no audio data being sent anywhere."
+    },
+    {
+      "question": "Does boosting the bass change the rest of the song?",
+      "answer": "No. The boost adds gain to the low frequencies only. Pitch, tempo and the vocal range are untouched, so the song stays the same length and key. What changes is the balance: too much bass can mask quieter mid-range parts."
+    },
+    {
+      "question": "Why does the exported file come out as WAV?",
+      "answer": "WAV is lossless, so exporting to it avoids compressing the boosted audio a second time. Converting a boosted track to MP3 would discard some of the very detail you just amplified. Convert afterwards if you need a smaller file."
+    },
+    {
+      "question": "Can I boost several songs at once?",
+      "answer": "The free tool handles one file at a time, which suits fixing a single track. If you batch-process a whole folder regularly, that is what [the paid plan](/pricing/) is for."
+    },
+    {
+      "question": "Is a lossless source really worth it?",
+      "answer": "For heavy boosts, yes. Lossy compression discards quiet low-frequency detail first, so a heavily compressed MP3 has less bass to bring back, and pushing it hard mostly amplifies what remains of the artefacts. FLAC or WAV gives the boost clean material."
+    },
+    {
+      "question": "Where can I read about the tool itself?",
+      "answer": "Start with [what a bass booster is](/bass-booster/), which compares online tools, apps and extensions. If something on this page is unclear or a result looks wrong, the [contact form](/contact/) is the fastest way to reach the site's owner."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to boost bass in an audio file",
+    "url": "https://bassbooster.online/how-to-boost-bass/",
+    "description": "A step-by-step guide to boosting bass in MP3, WAV and FLAC files without clipping distortion, tuned for car, headphone and home listening.",
+    "author": {
+      "@type": "Organization",
+      "name": "Bass Booster",
+      "url": "https://bassbooster.online/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bass Booster",
+      "url": "https://bassbooster.online/"
+    }
+  }
 }

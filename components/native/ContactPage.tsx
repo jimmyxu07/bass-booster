@@ -1,77 +1,82 @@
-import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { ContactForm } from "@/components/site/ContactForm";
+import ContactForm from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { renderInlineCopy } from "@/lib/md-inline";
+import { ACTIONS } from "./chrome-bits";
+import { ItemsList, PicFigure, findSection, sectionsOf, type ContentShape } from "./blocks";
+import { InlineText } from "./inline";
+import type { Route, SiteConfig } from "@/lib/content";
 
-/** The contact page: the form sits where the eye lands — left, widest,
- * beside the copy that says what to put in it. One page, one job: reach a
- * person. */
-export function ContactPage({ route, content, config }: NativeRouteProps) {
+type Props = { content: ContentShape; config: SiteConfig; route: Route };
+
+// Contact: the form is the first thing after the headline; what to include and
+// what the mail reaches sit beside it as a sticky aside.
+export default function ContactPage({ content, config }: Props) {
   const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
-  const whatToWrite = sections.find((section) => section.id === "what-to-write");
-  const rest = sections.filter((section) => section.id !== "what-to-write");
+  const write = findSection(content, "what-to-write");
+  const include = findSection(content, "reply-times");
+  const scope = findSection(content, "what-we-cannot-help");
+  const rest = sectionsOf(content).filter((s) => !["what-to-write", "reply-times", "what-we-cannot-help"].includes(s.id));
+
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="site-main">
-        <div className="wrap">
-          <article>
-            <section className="page-head">
-              <h1>{content.h1}</h1>
-              {content.heroText ? <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p> : null}
-              {content.ctas?.length ? (
-                <p className="hero-ctas">
-                  {content.ctas.map((cta) => (
-                    <a key={cta.href} className="quiet" href={cta.href}>
-                      {cta.label}
-                    </a>
-                  ))}
+      <SiteHeader config={config} actions={ACTIONS} />
+      <main id="main">
+        <div className="container">
+          <header className="page-head">
+            <h1>{content.h1}</h1>
+            {content.heroText ? (
+              <p className="lead">
+                <InlineText text={content.heroText} />
+              </p>
+            ) : null}
+          </header>
+
+          <PicFigure src="/images/contact-desk.png" alt={t.figDeskAlt} caption={t.figDeskCaption} />
+
+          <div className="split">
+            <section id={write?.id}>
+              {write?.title ? <h2>{write.title}</h2> : null}
+              {write?.body ? (
+                <p className="prose">
+                  <InlineText text={write.body} />
+                </p>
+              ) : null}
+              {write?.items ? <ItemsList items={write.items} /> : null}
+              <ContactForm uiStrings={t} />
+            </section>
+            <aside className="aside-card" aria-label="What to know before writing">
+              <section id={include?.id}>
+                {include?.title ? <h2>{include.title}</h2> : null}
+                {include?.body ? (
+                  <p>
+                    <InlineText text={include.body} />
+                  </p>
+                ) : null}
+              </section>
+              <section id={scope?.id}>
+                {scope?.title ? <h2>{scope.title}</h2> : null}
+                {scope?.body ? (
+                  <p>
+                    <InlineText text={scope.body} />
+                  </p>
+                ) : null}
+              </section>
+            </aside>
+          </div>
+
+          {rest.map((s) => (
+            <section className="section" id={s.id} key={s.id}>
+              {s.title ? <h2>{s.title}</h2> : null}
+              {s.body ? (
+                <p className="prose">
+                  <InlineText text={s.body} />
                 </p>
               ) : null}
             </section>
-            <div className="contact-grid">
-              <ContactForm uiStrings={t} />
-              <div className="contact-aside">
-                {whatToWrite ? (
-                  <section id={whatToWrite.id}>
-                    <h2>{whatToWrite.title}</h2>
-                    {whatToWrite.body ? <p className="sub">{renderInlineCopy(whatToWrite.body, `${whatToWrite.id}-body`)}</p> : null}
-                    {whatToWrite.items?.length ? (
-                      <ul className="points">
-                        {whatToWrite.items.map((item) => (
-                          <li key={item.title}>
-                            <b>{item.title}</b>
-                            {item.body ? <span>{` ${item.body}`}</span> : null}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </section>
-                ) : null}
-                <figure className="section-figure contact-figure">
-                  <img
-                    src="/images/contact-desk.png"
-                    alt={t.contactFigureAlt}
-                    width={975}
-                    height={1300}
-                    loading="lazy"
-                  />
-                  <figcaption>{t.contactFigureCaption}</figcaption>
-                </figure>
-                {rest.map((section) => (
-                  <section id={section.id} key={section.id}>
-                    <h2>{section.title}</h2>
-                    {section.body ? <p className="sub">{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
-                  </section>
-                ))}
-              </div>
-            </div>
-          </article>
+          ))}
         </div>
       </main>
-      <SiteFooter config={config} updated={route.lastModified} />
+      <SiteFooter config={config} />
     </>
   );
 }

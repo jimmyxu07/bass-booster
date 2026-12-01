@@ -1,0 +1,112 @@
+{
+  "title": "Pricing – Free & Pro Bass Booster Plans",
+  "description": "Bass Booster is free for single songs: presets, WAV download, no account. Pro at $5/month or $39/year adds batch boosting, MP3 320 export and synced presets; Studio at $12/month or $89/year adds FLAC and 24-bit WAV export.",
+  "h1": "Bass Booster pricing",
+  "heroText": "Boost bass in one song for free, with no account. Pro is for whole playlists: batch boosting, MP3 320 export and synced presets. Studio adds FLAC and 24-bit WAV export.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Three plans: a free tier for the everyday job, plus two paid tiers, Pro and Studio, for heavier work.",
+      "items": [
+        {
+          "title": "Free — for one song at a time",
+          "body": "Single-file bass boost, the five presets, anti-clipping protection, before/after preview and WAV download. No account, no sign-up."
+        },
+        {
+          "title": "Pro — for playlists and bigger jobs",
+          "body": "Batch-boost a whole folder, more headroom per job, MP3 320 export and presets synced to your account."
+        },
+        {
+          "title": "Studio — for clean masters",
+          "body": "Everything in Pro, plus FLAC and 24-bit WAV export so a boosted track keeps its full detail."
+        }
+      ],
+      "table": {
+        "caption": "What differs between Free, Pro and Studio",
+        "columns": [
+          "",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Export formats",
+              "WAV",
+              "WAV, MP3 320",
+              "WAV, MP3 320, FLAC, 24-bit WAV"
+            ]
+          },
+          {
+            "cells": [
+              "Files per job",
+              "1",
+              "Batch",
+              "Batch"
+            ]
+          },
+          {
+            "cells": [
+              "Synced presets",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Account needed",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "upgrade",
+      "title": "When the paid tiers appear",
+      "body": "You meet Pro and Studio inside the tool, at the moment a batch, an MP3 export or a FLAC render asks for them. The free result you are on never changes: no watermark, no export wall."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel Pro or Studio?",
+      "answer": "Open your account page and cancel there. The plan stays active until the end of the period you paid for, and you drop back to the free tool with nothing to reinstall."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If a payment went out and the plan did not work for you, write to us through the contact form within 14 days of the charge and we will refund it."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "Checkout runs on Stripe: pay by card after signing in with Google. Yearly billing costs less than paying month to month: $39 a year against $60 for twelve months of Pro, and $89 against $144 for Studio."
+    },
+    {
+      "question": "Do free results expire or disappear?",
+      "answer": "No. A boosted result is a file you download and keep, made on your own device. Ending or never starting a paid plan changes nothing about results you already made."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
