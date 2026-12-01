@@ -1,4 +1,5 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import GoogleAuthButton from "@/components/site/GoogleAuthButton";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { ACTIONS } from "./chrome-bits";
 import { FaqList, ItemsList, ctasOf, faqOf, findSection, sectionsOf, type ContentShape } from "./blocks";
@@ -37,9 +38,7 @@ export default function SigninPage({ content, config }: Props) {
             {benefits?.title ? <h2>{benefits.title}</h2> : null}
             {benefits?.items ? <ItemsList items={benefits.items} /> : null}
             <div className="signin-actions">
-              <a className="btn btn-primary" href="/api/auth/google/start" data-shipsite-google-login>
-                {googleCta?.label ?? t.signinGoogleAria}
-              </a>
+              <GoogleAuthButton label={googleCta?.label ?? t.signinGoogleAria} uiStrings={t} />
               <a className="quiet" href="/">
                 {t.signinSkip}
               </a>

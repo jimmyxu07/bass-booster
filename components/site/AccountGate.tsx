@@ -5,7 +5,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
 // The account panel on /account/. It asks the site's own Worker who is signed
 // in and shows the plan; the static sections below the card stay server-side.
-type Acct = { email?: string; plan?: string; billing?: string } | null;
+type Acct = { email?: string; plan?: string; billing?: string; billing_ready?: boolean } | null;
 type GateState = "loading" | "out" | "in" | "error";
 
 export default function AccountGate({ uiStrings: t }: { uiStrings: UiStrings }) {
@@ -80,9 +80,17 @@ export default function AccountGate({ uiStrings: t }: { uiStrings: UiStrings }) 
           {acct.billing ? <p>{acct.billing}</p> : null}
           <p className="acct-actions">
             {acct.plan && acct.plan !== "Free" ? (
-              <a className="btn btn-ghost btn-sm" href="/api/pay/billing">
-                {t.acctManageBilling}
-              </a>
+              // The billing portal is a live link only when the backend says it
+              // can open; otherwise the control stays at rest — never a dead link.
+              acct.billing_ready === false ? (
+                <span className="btn btn-ghost btn-sm is-idle" aria-disabled="true">
+                  {t.acctManageBilling}
+                </span>
+              ) : (
+                <a className="btn btn-ghost btn-sm" href="/api/pay/billing">
+                  {t.acctManageBilling}
+                </a>
+              )
             ) : (
               <a className="btn btn-ghost btn-sm" href="/pricing/">
                 {t.ctaGetPro}

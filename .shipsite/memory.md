@@ -11,10 +11,10 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-01 · No visitor-facing link may point at a route that answers a browser navigation with HTTP 405 (or any raw error page): /api/pay/checkout?plan=… and /api/auth/google/start must answer navigations (Accept: text/html) with a  — why: run_5e0891aa-f74-infra-qa blocked on all three buy/sign-in links 405ing; the missing Google keys explain why sign-in cannot complete but never excuse a dead link — degrade to not-ready instead. (from run_5e0891aa-f74-infra-qa)
 
 ## Product decisions
-_(none yet)_
+- 2026-12-01 · Maker chose build: On / the whole tool loop — inputs, start button, result, adjust controls, download/share — sits inside one 1440x900 first screen (tighten the 65px header and 24 — why: QA blocked on two frontend defects on the core page: the tool loop starts at 399px and its reset control ends at 935px, below the 900px fold, and the demo-track path errors 0.1s after start (primary button stays disabled, "Choose an audio f (from run_5e0891aa-f74-infra-qa)
 
 ## Open issues
 - 2026-11-29 · bassbooster.online zone: GET bot_management and the http_request_firewall_custom ruleset answer 403 to the platform token (grant lacks Bot Management Write) — the AI-crawler openings (ai_bots_protection, ai_training/ai_s — why: Both reads refused with 403 on 2026-11-29, so per the brief nothing was written and no rule touched; a later run will hit the same 403 until the owner's grant changes. (from run_aca59aa2-747)

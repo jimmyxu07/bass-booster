@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./tool-loop.css";
 // The Big Shoulders Display package's exports map is "./*" -> "./*.css", so the
 // specifier carries no ".css" suffix; Public Sans maps ".css" directly.
 import "@fontsource/big-shoulders-display/500";

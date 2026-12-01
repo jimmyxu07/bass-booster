@@ -1066,10 +1066,9 @@
       "Take an uploaded MP3, WAV, FLAC or OGG audio file, boost its low frequencies by a chosen intensity with anti-clipping protection, offline in the browser with no upload, and render a downloadable boosted copy with a before/after preview."
     ],
     "requiresAuth": true,
-    "requiresBilling": true
+    "requiresBilling": false
   },
-  "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
+  "publicSalesAllowed": false,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1494,5 +1493,13 @@
       ]
     }
   ],
-  "footerNote": "Bass Booster is an independent site run by its owner, with no ties to any audio tool or platform named on these pages. The free tool needs no account; paid plans add batch processing, higher-quality export and synced presets."
+  "footerNote": "Bass Booster is an independent site run by its owner, with no ties to any audio tool or platform named on these pages. The free tool needs no account; paid plans add batch processing, higher-quality export and synced presets.",
+  "analyticsTags": {
+    "clarity": "zl67q00t1z",
+    "cloudflare": "ee09ed9b1f8d47e9bb80adf5ca8a11ad",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "bassbooster.online"
+    }
+  }
 }

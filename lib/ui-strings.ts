@@ -204,6 +204,43 @@ const primary = {
   acctSignOut: "Sign out",
   acctError: "Couldn’t load your account — check your connection and try again.",
   acctRetry: "Try again",
+
+  // tool: intensity readout, result facts, share card (the site's own words)
+  intensityDbValue: "+{db} dB",
+  deviceTime: "Processed on your device in {s}s",
+  resultMetaLine: "+{db} dB · {hz} Hz · WAV",
+  moreOptions: "More options",
+  resultPlaceholderTitle: "Your boosted file takes shape here",
+  resultPlaceholderBody:
+    "Pick a file (or a sample below), choose a boost level, and press “Boost bass”. Nothing uploads — it all runs in this tab.",
+  readyFileHint: "This is your file's low end right now. Press “Boost bass” to hear it lifted.",
+  playLabel: "Play",
+  pauseLabel: "Pause",
+  boostAgain: "Boost bass again",
+  resetSavedLabel: "Reset saved settings",
+  shareMade: "made with Bass Booster",
+  shareCopy: "Copy link",
+  shareCopied: "Link copied",
+
+  // tool: sample library (P18/P25: real, credited, CC BY 4.0)
+  samplesLabel: "Sample library:",
+  sampleCinematic: "Impact Lento · cinematic",
+  sampleElectro: "Electrodoodle · electro",
+  sampleFunk: "Digital Lemonade · funk",
+  sampleJazz: "George Street Shuffle · jazz",
+  libraryCreditBefore: "Samples by",
+  libraryCreditArtist: "Kevin MacLeod",
+  libraryCreditAfter: "(incompetech.com), CC BY 4.0.",
+  errorDemoLoad: "The demo track wouldn't load — check your connection and try again.",
+
+  // sell / sign-in not-ready states: with the owner's keys absent the controls
+  // say coming soon — they never render a link that answers an error page.
+  tierComingSoon: "Checkout is coming soon.",
+  tierNotReadyNote:
+    "The paid tiers are being wired up. The free tool needs no account — every boost, preview and WAV download is free right now.",
+  signinComingSoon: "Google sign-in is coming soon.",
+  signinNotReadyNote:
+    "You don't need an account to boost bass: the free tool runs entirely in your browser, with no sign-up.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

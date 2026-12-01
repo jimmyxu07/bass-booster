@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatMessage, formatPrice, type UiStrings } from "@/lib/ui-strings";
 import { InlineText } from "@/components/native/inline";
 
@@ -17,6 +17,23 @@ const TIERS: { id: string; monthly: number; yearly: number; recommended?: boolea
 
 export default function TiersPanel({ items, uiStrings }: { items: TierItem[]; uiStrings: UiStrings }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  // A paid tier renders as a live checkout link only when the backend says the
+  // sale can complete (GET /api/pay/plan → checkout_ready). Until the owner's
+  // payment keys exist, the button shows at rest with a coming-soon note —
+  // never a link that opens an error page.
+  const [checkoutReady, setCheckoutReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/plan", { headers: { accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { checkout_ready?: boolean } | null) => {
+        if (alive && data?.checkout_ready) setCheckoutReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
   const money = (v: number) => formatPrice(v, "USD", "en-US");
 
   return (
@@ -78,16 +95,24 @@ export default function TiersPanel({ items, uiStrings }: { items: TierItem[]; ui
                 <a className="btn btn-ghost" href="/">
                   {label}
                 </a>
-              ) : (
+              ) : checkoutReady ? (
                 <a className="btn btn-primary" href={href} data-shipsite-checkout data-product={tier.id}>
                   {label}
                 </a>
+              ) : (
+                <span className="btn btn-primary is-idle" aria-disabled="true">
+                  {label}
+                </span>
               )}
             </div>
           );
         })}
       </div>
-      <p className="billing-note">{uiStrings.billingNote}</p>
+      <p className="billing-note">
+        {checkoutReady
+          ? uiStrings.billingNote
+          : `${uiStrings.tierComingSoon} ${uiStrings.tierNotReadyNote}`}
+      </p>
     </div>
   );
 }
