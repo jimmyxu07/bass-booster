@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T06:40:21.484Z",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
   "assets": {
     "/images/contact-desk.png": {
       "path": "/images/contact-desk.png",
@@ -167,6 +167,167 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-28T06:40:21.484Z",
       "sourceEtag": "569b648296ff9061539793f8a35640f2"
+    },
+    "/images/diagram-bass-eq-curve.svg": {
+      "path": "/images/diagram-bass-eq-curve.svg",
+      "width": 900,
+      "height": 540,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1d1812",
+        "#f4a83b",
+        "#2a2217",
+        "#b3a488",
+        "#8a7b5f"
+      ],
+      "contentDescription": "Diagram of a low-shelf equalizer curve on a dark panel: the gain line runs flat at +12 dB below a 120 Hz cutoff, rolls down through the knee, and stays flat at 0 dB above it; the boosted area under the curve is shaded amber.",
+      "subjectTags": [
+        "equalizer",
+        "low-shelf",
+        "frequency-response",
+        "cutoff",
+        "diagram"
+      ],
+      "composition": "diagram",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-01T00:00:00.000Z",
+      "sourceEtag": "e38131d3a4a2c0b86bf5e7a4555b33adb6cc848680719aba37051d8062e293d0"
+    },
+    "/images/diagram-spectrum-before-after.svg": {
+      "path": "/images/diagram-spectrum-before-after.svg",
+      "width": 900,
+      "height": 540,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1d1812",
+        "#f4a83b",
+        "#7a6a4c",
+        "#2a2217",
+        "#b3a488"
+      ],
+      "contentDescription": "Two side-by-side bar spectra labeled Before and After: in After the four bars left of the cutoff line are taller and amber with a +12 dB arrow, while the bars right of the cutoff match Before.",
+      "subjectTags": [
+        "spectrum",
+        "before-after",
+        "low-frequency",
+        "comparison",
+        "diagram"
+      ],
+      "composition": "diagram",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-01T00:00:00.000Z",
+      "sourceEtag": "2ad4c3bf05340bdb12bd44529f450e2e22c483258ec882e31e4194b59e5b9301"
+    },
+    "/images/diagram-boost-workflow.svg": {
+      "path": "/images/diagram-boost-workflow.svg",
+      "width": 960,
+      "height": 300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1d1812",
+        "#f4a83b",
+        "#2a2217",
+        "#f2e8d5",
+        "#7a6a4c"
+      ],
+      "contentDescription": "Four numbered step cards joined by arrows: drop an audio file into the tool, boost the lows with rising bars marked +dB, compare the A and B versions, and download the WAV file.",
+      "subjectTags": [
+        "workflow",
+        "steps",
+        "diagram",
+        "upload",
+        "download"
+      ],
+      "composition": "diagram",
+      "textDensity": "some",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-01T00:00:00.000Z",
+      "sourceEtag": "65c5a6c60ef6cedb5b2c9f9442f332d5212c9b9f383e48258b1df1a935e21b9e"
+    },
+    "/images/badge-audio-formats.svg": {
+      "path": "/images/badge-audio-formats.svg",
+      "width": 760,
+      "height": 200,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1d1812",
+        "#f4a83b",
+        "#2a2217",
+        "#b3a488",
+        "#5a5140"
+      ],
+      "contentDescription": "Four rounded badges reading MP3, WAV, FLAC and OGG on a dark panel, with the note 'read in · WAV out' beneath them.",
+      "subjectTags": [
+        "formats",
+        "badges",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg"
+      ],
+      "composition": "diagram",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-01T00:00:00.000Z",
+      "sourceEtag": "212f9f9ca2881a39229d70d0e4e5d4e5ef0b734d3503a9ee53a3ef8a924c6fca"
+    },
+    "/images/chart-bass-frequency-ranges.svg": {
+      "path": "/images/chart-bass-frequency-ranges.svg",
+      "width": 900,
+      "height": 420,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1d1812",
+        "#f4a83b",
+        "#5a472a",
+        "#b3a488",
+        "#8a7b5f"
+      ],
+      "contentDescription": "Band chart of the audible range on a log scale: sub-bass 20–60 Hz and bass 60–250 Hz highlighted, low mids, mids and treble muted, a cutoff marker at 120 Hz and the 40–250 Hz slider span shown beneath.",
+      "subjectTags": [
+        "frequency-range",
+        "sub-bass",
+        "bass",
+        "cutoff",
+        "diagram"
+      ],
+      "composition": "diagram",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-01T00:00:00.000Z",
+      "sourceEtag": "562c3e68426f6e0e843cce88ec899665ef87e6b1d38dc857f21c74af6cbee545"
     }
   },
   "vision": {

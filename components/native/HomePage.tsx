@@ -13,41 +13,63 @@ function splitLead(item: string) {
   return m ? { lead: m[1], rest: m[2] } : { lead: item, rest: "" };
 }
 
-/** The page's own pictures, one per section row: each sits beside the prose
- * it illustrates, alternating sides the way the composition draws the rows. */
+/** The page's own pictures per section row: each sits beside the prose it
+ * illustrates, alternating sides the way the composition draws the rows.
+ * A section may carry two — a photograph of the scene and a diagram of the
+ * mechanism — stacked in the media column. */
 type PagePicture = {
   src: string;
   width: number;
   height: number;
   altKey: keyof UiStrings;
   captionKey: keyof UiStrings;
-  flip?: boolean;
 };
 
-const PICTURES: Record<string, PagePicture> = {
-  "how-it-works": {
-    src: "/images/section-workflow.png",
-    width: 1880,
-    height: 1059,
-    altKey: "figureWorkflowAlt",
-    captionKey: "figureWorkflowCaption",
-  },
-  "why-local": {
-    src: "/images/section-local.png",
-    width: 867,
-    height: 1300,
-    altKey: "figureLocalAlt",
-    captionKey: "figureLocalCaption",
-    flip: true,
-  },
-  "formats-limits": {
-    src: "/images/section-formats.png",
-    width: 1880,
-    height: 1253,
-    altKey: "figureFormatsAlt",
-    captionKey: "figureFormatsCaption",
-  },
+const PICTURES: Record<string, PagePicture[]> = {
+  "how-it-works": [
+    {
+      src: "/images/section-workflow.png",
+      width: 1880,
+      height: 1059,
+      altKey: "figureWorkflowAlt",
+      captionKey: "figureWorkflowCaption",
+    },
+    {
+      src: "/images/diagram-boost-workflow.svg",
+      width: 960,
+      height: 300,
+      altKey: "figureFlowDiagramAlt",
+      captionKey: "figureFlowDiagramCaption",
+    },
+  ],
+  "why-local": [
+    {
+      src: "/images/section-local.png",
+      width: 867,
+      height: 1300,
+      altKey: "figureLocalAlt",
+      captionKey: "figureLocalCaption",
+    },
+  ],
+  "formats-limits": [
+    {
+      src: "/images/section-formats.png",
+      width: 1880,
+      height: 1253,
+      altKey: "figureFormatsAlt",
+      captionKey: "figureFormatsCaption",
+    },
+    {
+      src: "/images/badge-audio-formats.svg",
+      width: 760,
+      height: 200,
+      altKey: "figureBadgesAlt",
+      captionKey: "figureBadgesCaption",
+    },
+  ],
 };
+
+const FLIPPED_SECTIONS = new Set(["why-local"]);
 
 function HomeSection({
   section,
@@ -89,7 +111,7 @@ function HomeSection({
   const picture = PICTURES[section.id];
   return (
     <section className="content-section" id={section.id}>
-      <div className={`wrap content-grid${picture?.flip ? " flip" : ""}`}>
+      <div className={`wrap content-grid${FLIPPED_SECTIONS.has(section.id) ? " flip" : ""}`}>
         <div className="section-copy">
           <h2>{section.title}</h2>
           {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
@@ -114,17 +136,21 @@ function HomeSection({
             </ul>
           ) : null}
         </div>
-        {picture ? (
-          <figure className="section-figure">
-            <img
-              src={picture.src}
-              alt={t[picture.altKey]}
-              width={picture.width}
-              height={picture.height}
-              loading="lazy"
-            />
-            <figcaption>{t[picture.captionKey]}</figcaption>
-          </figure>
+        {picture && picture.length ? (
+          <div className="figure-stack">
+            {picture.map((item) => (
+              <figure className="section-figure" key={item.src}>
+                <img
+                  src={item.src}
+                  alt={t[item.altKey]}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                />
+                <figcaption>{t[item.captionKey]}</figcaption>
+              </figure>
+            ))}
+          </div>
         ) : null}
       </div>
     </section>

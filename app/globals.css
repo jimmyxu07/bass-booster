@@ -591,6 +591,68 @@
   align-items: baseline;
   flex-wrap: wrap;
 }
+.working .stage .stage-file {
+  overflow-wrap: anywhere;
+}
+
+/* the loading card sits where the drop zone was while a picked file is
+   being read and decoded: spinner, name, size, current stage */
+.loadcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  border: 2px dashed var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.loadcard .load-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.loadcard .load-name {
+  color: var(--text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.loadcard .load-meta {
+  color: var(--text-muted);
+  font-size: var(--type-small);
+  min-width: 0;
+}
+
+@keyframes bb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid #4a4232;
+  border-top-color: var(--accent);
+  animation: bb-spin 800ms linear infinite;
+}
+.primary .spinner {
+  border-color: rgba(32, 24, 10, 0.28);
+  border-top-color: var(--accent-ink);
+}
+.primary:disabled,
+.primary:disabled:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: progress;
+}
+.quiet:disabled {
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: default;
+}
 
 /* warnings */
 
@@ -974,6 +1036,71 @@ a.primary {
   outline: 2px solid var(--accent);
   outline-offset: -3px;
 }
+/* the side that is sounding right now: a clear ring, unmistakable while the
+   preview plays; it clears the moment playback stops */
+.ab button.is-playing {
+  background: #453a24;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.ab button.is-playing:hover {
+  background: #453a24;
+  color: var(--accent);
+}
+
+.nowplaying {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+.eqbars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex: none;
+}
+.eqbars i {
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: bb-eq 900ms ease-in-out infinite;
+}
+.eqbars i:nth-child(1) {
+  animation-delay: -120ms;
+}
+.eqbars i:nth-child(2) {
+  animation-delay: -420ms;
+}
+.eqbars i:nth-child(3) {
+  animation-delay: -700ms;
+}
+.eqbars i:nth-child(4) {
+  animation-delay: -260ms;
+}
+@keyframes bb-eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+  .eqbars i {
+    animation: none;
+    transform: scaleY(0.55);
+  }
+}
 
 .meta {
   display: flex;
@@ -1116,6 +1243,13 @@ a.primary {
 .section-figure figcaption a {
   color: var(--accent);
   text-underline-offset: 3px;
+}
+/* diagrams inside the reading-column guides breathe like the sections do */
+.legal .section-figure {
+  margin: 22px 0 10px;
+}
+.legal .section-figure img {
+  background: transparent;
 }
 
 /* FAQ */
@@ -1584,15 +1718,22 @@ main li a {
 .content-grid.flip {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
-.content-grid.flip .section-figure {
+.content-grid.flip .figure-stack {
   order: -1;
+}
+/* a section can carry two pictures (a scene photo and a mechanism diagram):
+   they stack in the media column, never spilling into the prose column */
+.figure-stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
 }
 @media (max-width: 1020px) {
   .content-grid,
   .content-grid.flip {
     grid-template-columns: minmax(0, 1fr);
   }
-  .content-grid.flip .section-figure {
+  .content-grid.flip .figure-stack {
     order: 0;
   }
 }

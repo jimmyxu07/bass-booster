@@ -181,6 +181,9 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [position, setPosition] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
+  // The file a load job is reading right now: set synchronously when the job
+  // starts, so the loading card can name it before the decode has finished.
+  const [pendingFile, setPendingFile] = useState<{ name: string; bytes: number } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -330,6 +333,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       setLoaded(source);
       setOriginalPeaks(computePeaks(source.buffer, PEAK_BARS));
       setSizeWarn(source.bytes > LARGE_FILE_BYTES);
+      setPendingFile(null);
       setStage(null);
       setProgress(0);
       if (pendingBoostRef.current) {
@@ -362,11 +366,17 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       setPlaying(false);
       setPosition(0);
       setDataState("working");
-      setStage(autoBoost ? "demo" : "decoding");
+      setPendingFile({ name: file.name, bytes: file.size });
+      setStage(autoBoost ? "demo" : "reading");
       setProgress(5);
       startEstimate(Math.max(1.5, file.size / (12 * 1024 * 1024)), generation);
       try {
-        const buffer = await decodeAudioFile(file, audioContext());
+        const buffer = await decodeAudioFile(file, audioContext(), (phase) => {
+          // The demo keeps its own stage label through fetch and decode; a
+          // dropped or picked file walks reading → decoding as each starts.
+          if (autoBoost || generationRef.current !== generation) return;
+          setStage(phase);
+        });
         if (generationRef.current !== generation) return;
         stopEstimate();
         setProgress(100);
@@ -383,6 +393,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         stopEstimate();
         setStage(null);
         setProgress(0);
+        setPendingFile(null);
         pendingBoostRef.current = false;
         setDataState("error");
         if (decodeError instanceof AudioDecodeError) {
@@ -471,6 +482,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     stopEstimate();
     setStage(null);
     setProgress(0);
+    setPendingFile(null);
     setDataState(loaded ? "idle" : "idle");
   };
 
@@ -487,17 +499,33 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   };
 
   const loadDemo = async () => {
+    // The busy state must land before the first await: the fetch itself is
+    // the wait, so the panel shows the demo stage before any bytes move.
+    const generation = ++generationRef.current;
+    pendingBoostRef.current = false;
+    setError(null);
+    setLoaded(null);
+    setPlaying(false);
+    setPendingFile(null);
+    setDataState("working");
+    setStage("demo");
+    setProgress(5);
     try {
       const response = await fetch(DEMO_PATH);
       if (!response.ok) throw new Error("demo fetch failed");
       const blob = await response.blob();
+      if (generationRef.current !== generation) return;
       const file = new File([blob], "Pamgaea (demo track).mp3", {
         type: blob.type || "audio/mpeg",
       });
       await loadFile(file, true);
     } catch {
+      if (generationRef.current !== generation) return;
       track("task_error", { capability: "bass-boost", reason: "demo_fetch_failed" });
       setError({ body: t.errorJob });
+      setStage(null);
+      setProgress(0);
+      setPendingFile(null);
       setDataState("error");
     }
   };
@@ -589,6 +617,15 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               ? t.stageFinishing
               : t.stageDemo;
 
+  // The status line names the stage and, once it is known, the file it runs
+  // on; the boosting stage spells out the gain and frequency being applied.
+  const busyFile =
+    stage === null ? null : pendingFile ?? (loaded ? { name: loaded.file.name } : null);
+  const stageStatusText =
+    stage === "boosting"
+      ? formatMessage(t.stageBoostingDetail, { db: intensity, hz: cutoff })
+      : stageText;
+
   const ready = loaded !== null && dataState !== "working";
   const busy = dataState === "working";
   const showWave = loaded !== null && dataState !== "working";
@@ -656,6 +693,22 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         </div>
       )}
 
+      {!loaded && dataState === "working" && (
+        <div className="zone">
+          <div className="loadcard" role="status" data-load-card>
+            <span className="spinner" aria-hidden="true" />
+            <span className="load-body">
+              {pendingFile && <span className="load-name">{pendingFile.name}</span>}
+              <span className="load-meta">
+                {pendingFile
+                  ? `${formatBytes(pendingFile.bytes)} · ${stageStatusText}`
+                  : stageStatusText}
+              </span>
+            </span>
+          </div>
+        </div>
+      )}
+
       {loaded && dataState !== "success" && dataState !== "working" && (
         <div className="fileinfo">
           <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" className="fileicon">
@@ -707,8 +760,15 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       >
         {dataState === "working" ? (
           <div className="working">
-            <p className="stage" aria-live="polite">
-              {stageText}
+            <p className="stage" aria-live="polite" data-stage-status>
+              {busyFile ? (
+                <>
+                  <span className="stage-file">{busyFile.name}</span>
+                  <span> — {stageStatusText}</span>
+                </>
+              ) : (
+                stageStatusText
+              )}
             </p>
             <div
               className="bar"
@@ -792,11 +852,17 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           <span className="time">
             <span>{formatTime(position)}</span> / <span>{formatTime(duration)}</span>
           </span>
-          <div className="ab" role="group" aria-label={t.abGroupLabel}>
+          <div
+            className="ab"
+            role="group"
+            aria-label={t.abGroupLabel}
+            data-playing={playing || undefined}
+          >
             <button
               type="button"
               data-ab-toggle="before"
               aria-pressed={abSide === "before"}
+              className={playing && abSide === "before" ? "is-playing" : undefined}
               onClick={() => setAbSide("before")}
             >
               {t.sideBefore}
@@ -805,11 +871,23 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               type="button"
               data-ab-toggle="after"
               aria-pressed={abSide === "after"}
+              className={playing && abSide === "after" ? "is-playing" : undefined}
               onClick={() => setAbSide("after")}
             >
               {t.sideAfter}
             </button>
           </div>
+          {playing && (
+            <span className="nowplaying" role="status" data-now-playing>
+              <span className="eqbars" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+              {abSide === "before" ? t.playingBefore : t.playingAfter}
+            </span>
+          )}
         </div>
       )}
 
@@ -938,8 +1016,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               // the press re-points at the input instead of refusing.
               aria-disabled={busy || (!ready && dataState !== "error") || undefined}
               aria-busy={busy || undefined}
+              disabled={busy || undefined}
               onClick={onPrimary}
             >
+              {busy && <span className="spinner" aria-hidden="true" />}
               {busy ? stageText || t.boostWorking : picking && !ready ? t.pickInDialog : ready ? t.boostReady : t.boostNotReady}
             </button>
             <p className="hint">
@@ -952,7 +1032,13 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       <div className="panel-foot">
         <p className="demo-line">
           {t.demoAsk}{" "}
-          <button type="button" className="quiet" data-shipsite-example onClick={() => void loadDemo()}>
+          <button
+            type="button"
+            className="quiet"
+            data-shipsite-example
+            disabled={busy || undefined}
+            onClick={() => void loadDemo()}
+          >
             {t.demoTry}
           </button>{" "}
           {/* full attribution at the example itself: quoted title, creator,
