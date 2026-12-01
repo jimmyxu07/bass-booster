@@ -4,8 +4,8 @@
   "description": "Boost the bass of any song right in your browser. Free, no upload, no sign-up, no watermark — pick a boost level, hear it, download it. MP3, WAV, FLAC, OGG.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#17140f",
-  "theme_color": "#17140f",
+  "background_color": "#0e0b08",
+  "theme_color": "#0e0b08",
   "icons": [
     {
       "src": "/favicon.svg",

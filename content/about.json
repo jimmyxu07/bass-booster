@@ -1,60 +1,39 @@
 {
   "title": "About Bass Booster – Independent, Private, In-Browser",
-  "description": "Who runs Bass Booster, why your audio never leaves your device, and how to reach us. Independent, free, no account, no watermark, no upload required.",
+  "description": "Bass Booster is an independent site run by its owner. Boost bass in MP3, WAV, FLAC and OGG files right in your browser, with no upload and no account.",
   "h1": "About Bass Booster",
-  "heroText": "Bass Booster is an independent, free web tool that adds low end to your songs entirely in your browser — nothing to install, no account to create, and your audio never leaves your device. This page tells you who is behind it, why it was built the way it is, and how to get in touch.",
+  "heroText": "",
   "ctas": [
     {
-      "label": "Open the Bass Booster",
+      "label": "Boost a song now",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "who-runs-it",
-      "title": "Who runs this site",
-      "body": "Bass Booster is run by an independent site owner — a small operation, not a company, and not affiliated with, endorsed by or connected to any audio software, music player or streaming brand. The tool stands on its own: there is no app store behind it, no parent product it exists to upsell, and no third-party audio engine in the middle. When you use it, you're dealing directly with the people who built and maintain it."
+      "id": "who",
+      "title": "Who this is for",
+      "body": "Bass Booster is for anyone who wants more low end in a song: a track that sounds thin in the car, a mix that needs weight, a video's audio that feels flat. You pick a file, pick an intensity, and download a boosted copy."
     },
     {
-      "id": "why-it-was-built",
-      "title": "Why it was built",
-      "body": "The site exists because adding bass to a song shouldn't require installing software or handing your music over to a server. Most online tools make you upload your file, wait for a remote server to process it, then download the result — a slow trip for something your own device can do by itself, and an uncomfortable one when the file is personal. Bass Booster skips that trip: it was built to take a song you already have and make it hit harder, right where it sits, in seconds."
+      "id": "how",
+      "title": "How a result is made",
+      "body": "The tool reads your MP3, WAV, FLAC or OGG file, lifts its low frequencies by the intensity you chose, and applies anti-clipping protection to keep the loud parts clean. Everything runs offline in your browser: the file never leaves your device. Presets give you a starting point, and a before/after preview lets you judge the result with headphones on before you download."
     },
     {
-      "id": "how-it-works",
-      "title": "How the tool works",
-      "body": "Everything happens in your browser. When you drop a file in, the audio is decoded and processed locally on your own device using your browser's built-in audio engine — the same technology that plays sound on a web page does the boosting. The file is never uploaded, and no account is needed: there's nothing to sign into because there's no server doing the work. The full flow — drop in a file, choose a boost strength, preview, export — is described step by step in the [how-to guide](/how-to-boost-bass/) if you want it before you start."
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "Bass Booster does one job. It is not an editor: no cutting, no merging, no effects beyond the bass boost and its volume protection. No account is needed for the free tool, and nothing you play or process is sent anywhere. If you need multitrack editing, a full editor is the better fit."
     },
     {
-      "id": "privacy",
-      "title": "Privacy and what you get out",
-      "body": "Because processing happens on your device, nothing about your audio is ever stored on a server — there is no copy of your file anywhere but your own machine, before and after. The export is a WAV file saved straight back to your device, free of charge and free of watermarks: the finished song is yours, with nothing stamped into it and nothing held back."
-    },
-    {
-      "id": "contact",
-      "title": "How to reach us",
-      "body": "If something doesn't work, a file won't load, or you have a question this page doesn't answer, the [contact page](/contact/) has a message form — write there and you'll get a reply by email. Bug reports and suggestions are genuinely useful: this is a one-tool site, so feedback goes straight to the person building it."
-    },
-    {
-      "id": "what-its-for",
-      "title": "What it's for",
-      "body": "Bass Booster is for one job: taking an MP3, WAV, FLAC or OGG file and giving it more low end for your car, headphones or home speakers — quickly, privately and without paying. If that's the job you came for, the tool on the home page is ready."
+      "id": "runs",
+      "title": "Who runs it",
+      "body": "It is an independent site run by its owner, with no ties to any audio tool or platform named on these pages. Paid Pro plans keep the site running; the free tool stays free."
     }
   ],
-  "faq": [
-    {
-      "question": "Can you see or keep the files I process?",
-      "answer": "No. There is nothing for us to see: the processing happens in your browser on your own device, and no audio data is ever sent to or stored on a server. Your file exists only on your machine."
-    },
-    {
-      "question": "Is there a paid version or subscription?",
-      "answer": "No — the tool on the home page is entirely free, with no account, no watermark and no locked features. If that ever changes, it will be announced clearly on this site first."
-    }
-  ],
-  "moreOn": [
-    { "label": "How to boost bass", "href": "/how-to-boost-bass/" },
-    { "label": "Privacy Policy", "href": "/privacy/" },
-    { "label": "Contact", "href": "/contact/" }
-  ]
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

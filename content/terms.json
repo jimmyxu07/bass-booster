@@ -1,8 +1,8 @@
 {
   "title": "Terms of Use – Bass Booster",
-  "description": "The simple terms for using Bass Booster: use the tool at your own discretion, and use only audio you have the rights to.",
+  "description": "The terms for using Bass Booster: what the free tool gives you, what a Pro plan covers, acceptable use, and the limits of our responsibility.",
   "h1": "Terms of Use",
-  "heroText": "The terms are short because the tool is simple: it changes a copy of the file you give it, on your own device, and claims nothing from you.",
+  "heroText": "",
   "ctas": [
     {
       "label": "Back to the tool",
@@ -12,29 +12,23 @@
   ],
   "sections": [
     {
-      "id": "using-the-tool",
-      "title": "Using the tool",
-      "body": "Bass Booster is provided free of charge, as it is, for personal use. It processes an audio file in your browser and returns a modified copy of it. You choose the boost level; you listen to the preview and decide whether the result is what you want before you rely on it."
+      "id": "use",
+      "title": "Using the site",
+      "body": "Bass Booster is provided as is. Use it only on audio you have the right to modify. You keep the rights to your files and to the boosted results you make from them."
     },
     {
-      "id": "your-files",
-      "title": "Your files and your rights",
-      "body": "Use the tool only with audio you have the rights to work with. The tool claims no rights over your files and keeps no copies of them. What you may do with a boosted file — share it, publish it, play it publicly — depends on the rights in the original recording, which remains your responsibility."
+      "id": "plans",
+      "title": "Free and paid use",
+      "body": "The free tool gives you single-file bass boosting, presets and WAV download without an account. A Pro plan adds batch processing, larger files and priority processing, billed monthly or yearly, cancellable any time through your account page."
     },
     {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The tool is offered without any guarantee of a particular result. Audio processing can behave differently on different files and devices, and you use the tool at your own discretion."
-    },
-    {
-      "id": "independence",
-      "title": "Independence",
-      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to any other audio tool or platform that may be named on these pages, including Audioalter. Questions about these terms go through the [contact form](/contact/)."
+      "id": "liability",
+      "title": "Responsibility",
+      "body": "We work hard to keep results faithful, but you listen to and judge every result before using it. We are not liable for damage to your files, devices or projects. The site is independent and not affiliated with any audio platform or tool named here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use – Bass Booster"
+    "@type": "WebPage"
   }
 }

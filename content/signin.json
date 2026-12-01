@@ -1,0 +1,65 @@
+{
+  "title": "Sign In – Bass Booster",
+  "description": "Sign in to Bass Booster to manage your paid plan and synced presets. The free bass booster itself needs no account: open the site and boost your song.",
+  "h1": "Sign in to Bass Booster",
+  "heroText": "You only need an account to manage a paid plan. The free tool works without one: pick a song, apply a bass boost effect, and download the result with no sign-up. Sign in below if you already have a plan, or start boosting first and upgrade when you need more.",
+  "ctas": [
+    {
+      "label": "Sign in with Google",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    },
+    {
+      "label": "Boost a song without an account",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-signing-in-does",
+      "title": "What your account holds",
+      "body": "An account does not change how the tool works. It holds your plan and your presets so they follow you to another device.",
+      "items": [
+        {
+          "title": "Your plan and billing",
+          "body": "See which plan you are on, when it renews, and open your receipts. The free tool stays exactly as it is, whichever plan you hold."
+        },
+        {
+          "title": "Synced presets",
+          "body": "Presets you save while signed in are stored for your account, so the same settings load on your phone and your laptop."
+        },
+        {
+          "title": "What a paid plan unlocks",
+          "body": "Longer and larger files per job, batch processing of several songs at once, and higher-quality export. Downloads carry no watermark on any plan, free or paid."
+        }
+      ]
+    },
+    {
+      "id": "privacy-of-signin",
+      "title": "Signing in stays private",
+      "body": "The tool processes your audio in your browser, and a signed-in session does not change that. Your file is not uploaded to make a boost, on the free tool or on a paid plan."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the free tool?",
+      "answer": "No. Bass Booster works with no sign-up: you open the site, choose a song, boost the bass and download the result. An account is only for managing a paid plan and keeping presets in sync."
+    },
+    {
+      "question": "How do I cancel my paid plan?",
+      "answer": "Sign in, open Your Account and cancel in its plan and billing section. That page explains what happens to your billing when you do."
+    },
+    {
+      "question": "I have a question about a charge. Who do I write to?",
+      "answer": "Use the message form on the contact page and include the date and amount of the charge and the email you signed in with. Billing questions are answered there, not by an address on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Sign in to Bass Booster",
+    "url": "https://bassbooster.online/signin/"
+  }
+}

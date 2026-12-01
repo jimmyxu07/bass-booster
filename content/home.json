@@ -1,17 +1,17 @@
 {
   "title": "Bass Booster – Boost Bass in MP3, WAV, FLAC & OGG Online",
-  "description": "Boost the bass of any MP3, WAV, FLAC or OGG file right in your browser. No upload, no sign-up, no watermark — preview the result and download your bass boosted track.",
-  "h1": "Bass Booster",
-  "heroText": "Drop in a song and boost its low frequencies right on this page. Everything runs in your browser: your file is never uploaded, no account is needed and the finished bass boosted track downloads straight to your device. MP3, WAV, FLAC and OGG all work, and the result carries no watermark. [How your file stays private](/privacy/)",
+  "description": "Free online bass booster for MP3, WAV, FLAC and OGG files. Set the intensity, preview before and after, and download a boosted WAV. No upload required.",
+  "h1": "Bass Booster – boost your song's low frequencies online",
+  "heroText": "Drop in an MP3, WAV, FLAC or OGG file, choose how much bass to add, and download a boosted copy. This free bass booster runs entirely in your browser, so there is no upload required and your song never leaves your device. No account, no watermark. New to the job? [Read the step-by-step guide](/how-to-boost-bass/).",
   "ctas": [
     {
-      "label": "Boost my song now",
+      "label": "Boost the bass now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Contact us",
-      "href": "/contact/",
+      "label": "See the step-by-step guide",
+      "href": "/how-to-boost-bass/",
       "primary": false
     }
   ],
@@ -19,141 +19,158 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps stand between the song you have and the bass-boosted version you want — and every one of them happens on this page. Most songs are done in seconds, because your device does the computing. For the scene-by-scene version — which preset suits headphones, the car or a subwoofer, and how to keep a strong boost clean — read [how to boost bass in an audio file](/how-to-boost-bass/).",
+      "body": "Three decisions stand between your song and the boosted version: the file, the intensity, and the export.",
       "steps": [
         {
-          "title": "Choose a song",
-          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel, or click to pick one. Before anything runs, the tool shows the file's duration, size and format, so you can check it read the right thing."
+          "title": "Choose a file",
+          "body": "Pick an MP3, WAV, FLAC or OGG from your device. It opens straight into the tool: no upload step, no sign-in."
         },
         {
-          "title": "Set the boost level",
-          "body": "Pick one of the five scene presets — Gentle for headphones, Warm for home speakers, Strong for the car, Deep for a subwoofer, or Extreme — or set it yourself with the intensity (2–18 dB) and bass frequency (40–250 Hz) sliders. The anti-clipping guard is on by default; switch it off only if you want the full, unrestrained push."
+          "title": "Set the intensity",
+          "body": "Choose how far to push the low frequencies, from a gentle lift to a heavy boost. Anti-clipping protection keeps the loudest parts from breaking up as the bass grows."
         },
         {
-          "title": "Preview, then download",
-          "body": "Flip between Before and After to hear exactly what the boost changed, then download the result as a WAV file. It plays anywhere, carries no watermark, and nothing was uploaded to make it."
+          "title": "Compare before and after",
+          "body": "Listen to the original and the boosted version side by side. Headphones or car speakers show the difference best."
+        },
+        {
+          "title": "Download the result",
+          "body": "Export a WAV file of the boosted song. The render happens on your own device, so a typical track is ready in seconds."
         }
       ]
     },
     {
       "id": "why-local",
-      "title": "Why local beats upload",
-      "body": "Most online bass boosters, such as [Audioalter's Bass Booster](https://audioalter.com/bass-booster) (as of 28 Nov 2026), ask you to upload your song and process it on their server. This site does the opposite: the boost is computed by your own browser, and the difference shows.",
+      "title": "Why local processing wins",
+      "body": "Not every online tool keeps your song on your device. Audioalter's bass booster, for example, works on a file only after you upload it to them ([Audioalter](https://audioalter.com/bass-booster), read 28 Nov 2026). This site takes the opposite approach, and the difference shows up in three places.",
       "items": [
         {
-          "title": "Your file stays yours",
-          "body": "The audio is decoded, boosted and encoded on your own device. Nothing is sent anywhere, so there is no upload queue to wait in and no copy of your song left on someone else's disk."
+          "title": "Private",
+          "body": "No upload required means nothing to leak: your file is decoded, processed and rendered by your own browser, on your own machine."
         },
         {
-          "title": "Works wherever you do",
-          "body": "Everything runs in the browser, so the tool works on a laptop at home or a phone before a drive. Open the page, boost the bass, take the file."
+          "title": "Free where it counts",
+          "body": "Boosting a single file costs nothing here because it uses no server time. Heavier jobs, such as batch processing, belong to [the paid plan](/pricing/)."
         },
         {
-          "title": "Free, with nothing to sign",
-          "body": "There is no plan, no trial clock and no account. Boost one song or fifty — the tool asks for nothing in return."
+          "title": "Quick",
+          "body": "There is no queue and no round trip to a server, so the boosted copy is ready as fast as your device can render it."
         }
       ]
     },
     {
       "id": "formats-limits",
-      "title": "Formats and honest limits",
-      "body": "The tool reads MP3, WAV, FLAC and OGG files and hands back a downloadable WAV copy of the boosted result. What it changes is the low end of the sound; it does not split stems, change tempo or retune the track.",
+      "title": "Formats and limits",
+      "body": "The tool accepts four audio formats and exports WAV, which keeps the boosted result free of a second round of lossy compression.",
       "items": [
         {
-          "title": "Anti-clipping protection",
-          "body": "A strong bass boost can push a track past its loudest clean level, which arrives as crackling distortion. The anti-clipping guard, on by default, pulls the overall level down when that would happen and tells you by how many dB. Switch it off if you would rather judge the clipping yourself."
+          "title": "Device limits",
+          "body": "Processing happens in your browser, so very large files are bounded by your device's memory. A recent desktop browser such as Chrome or Edge gives the most headroom."
         },
         {
-          "title": "Very large files",
-          "body": "There is no hard size limit: everything happens on your device, so the real limits are your machine's memory and patience. The tool warns you before it starts on an unusually large file, and only a file the browser cannot decode at all is refused."
+          "title": "Playback support",
+          "body": "Some phones decode fewer formats than desktops. If a file will not open, converting it to MP3 or WAV first solves it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Supported audio formats",
+        "columns": [
+          "Format",
+          "Accepted",
+          "Note"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MP3",
+              "Yes",
+              "The most common source; quality depends on how it was encoded"
+            ],
+            "status": "working",
+            "recordKey": "fmt-mp3",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "WAV",
+              "Yes",
+              "Lossless source, usually the largest files"
+            ],
+            "status": "working",
+            "recordKey": "fmt-wav",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "FLAC",
+              "Yes",
+              "Lossless; keeps the most bass detail to work with"
+            ],
+            "status": "working",
+            "recordKey": "fmt-flac",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "OGG",
+              "Yes",
+              "Compressed like MP3, less widespread"
+            ],
+            "status": "working",
+            "recordKey": "fmt-ogg",
+            "observedAt": "2026-11-28"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
     },
     {
       "id": "faq",
-      "title": "Questions people ask",
-      "body": "Quick answers to what visitors most often want to know before they boost their first track."
+      "title": "Frequently asked questions",
+      "body": "The questions people ask before their first boost."
     }
   ],
   "faq": [
     {
-      "question": "Can I boost bass on my phone?",
-      "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer, because your device does all the processing itself."
+      "question": "Will it boost songs playing on Spotify or YouTube?",
+      "answer": "No. This tool works on audio files stored on your device, not on live streams. If the song lives in a streaming app, download or export it as a file first, then drop that file in here. Streams and downloaded files are different things: a stream is played back in real time, while this tool renders a permanent, boosted copy of a file."
     },
     {
-      "question": "Do I need an account or a subscription?",
-      "answer": "No. There is no sign-up, no plan and nothing to cancel. Open the page, drop in a song and download the boosted result — the full tool is free."
+      "question": "Do I have to install anything?",
+      "answer": "Nothing. The whole tool runs in your browser, so there is no app to download and no browser extension to add. Open this page, drop in a file and work. It asks for no account at any point of the job."
     },
     {
-      "question": "What exactly do the sliders change?",
-      "answer": "Boost intensity sets how many decibels are added to the low end (2–18 dB here). Bass frequency sets where the low end ends, between 40 and 250 Hz: a low value thickens only the deepest notes, a higher value adds weight further up. The five presets are starting points for these two sliders."
+      "question": "How is this different from an equalizer app?",
+      "answer": "An equalizer changes what you hear while the music plays; the setting dies with the session and never touches the file. This bass booster renders a new file with the bass permanently raised, so you can copy it to a USB stick for the car, another device or a playlist, and the boost travels with the file."
     },
     {
-      "question": "Will boosting the bass change the rest of the song?",
-      "answer": "The boost lifts only the frequencies below the bass frequency you set; vocals and instruments above it keep their level. With the anti-clipping guard on, a very strong boost can make the whole track slightly quieter overall, because the guard pulls the level down to keep the sound clean."
-    },
-    {
-      "question": "What if a result sounds distorted?",
-      "answer": "Distorted bass usually means the boost is too strong for that track, or the guard was switched off. Turn the guard back on or take a lower intensity, and use the Before/After flip to check the difference. If a result still seems wrong, [write to us](/contact/) with the file's format and the settings you used."
-    },
-    {
-      "question": "Can I use the boosted file however I like?",
-      "answer": "The tool gives you a modified copy of the file you gave it and claims no rights over your audio. What you may do with the result depends on your rights in the original recording, which is yours to check — see the [Terms of Use](/terms/)."
+      "question": "Who runs this site?",
+      "answer": "It is an independent site run by its owner, with no ties to any audio tool or platform named on these pages. The [about page](/about/) explains what the tool does and where it runs, and the [contact form](/contact/) takes feedback, bug reports and feature requests."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Bass Booster",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any (browser)",
-        "dateModified": "2026-11-28",
-        "description": "Online bass booster that raises the low frequencies of an MP3, WAV, FLAC or OGG file in the visitor's browser, with anti-clipping protection, a before/after preview and a downloadable result.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I boost bass on my phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The tool runs entirely in your phone's browser, so it works on Android and iPhone without installing anything."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an account or a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. There is no sign-up, no plan and nothing to cancel. The full tool is free to use."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will boosting the bass change the rest of the song?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The boost targets the low frequencies and leaves vocals and other instruments where they are; a very strong boost can make the whole track sound heavier and slightly quieter overall."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the boosted file however I like?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The tool claims no rights over your audio. What you may do with the result depends on your rights in the original recording."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Bass Booster",
+    "url": "https://bassbooster.online/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "description": "Free browser-based bass booster for MP3, WAV, FLAC and OGG files with anti-clipping protection and before/after preview.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bass Booster",
+      "url": "https://bassbooster.online/"
+    }
+  },
+  "hero": {
+    "src": "/images/hero-car-audio.png",
+    "alt": "Car with speakers mounted in an open trunk, ready for bass heavy music",
+    "credit": "Luke Miller via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/black-car-with-speakers-on-car-trunk-13811109/"
   }
 }

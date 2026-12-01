@@ -1,0 +1,111 @@
+{
+  "title": "Pricing – Free & Pro Bass Booster Plans",
+  "description": "Bass Booster is free for single songs: presets, WAV download, no account. Pro at $4/month or $24/year adds batch boosting, larger files and priority processing.",
+  "h1": "Bass Booster pricing",
+  "heroText": "Boost bass in one song for free, with no account. Pro is for whole playlists and bigger files: batch boosting, larger files and priority processing.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Three plans: a free tier for the everyday job, plus two paid tiers, Pro and Studio, for heavy work.",
+      "items": [
+        {
+          "title": "Free – for one song at a time",
+          "body": "$0. Single-file bass boost, presets, anti-clipping protection, before/after preview and WAV download. No account, no sign-up."
+        },
+        {
+          "title": "Pro – for playlists and bigger files",
+          "body": "$4/month or $24/year (save 50%). Batch-boost a whole folder, larger and longer files, priority processing, all export options. Sign in with Google, pay through Stripe, cancel any time."
+        }
+      ],
+      "table": {
+        "caption": "What differs between Free and Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files per job",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "plan-files",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "File size and length",
+              "Typical song"
+            ],
+            "status": "working",
+            "recordKey": "plan-size",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Processing",
+              "Standard"
+            ],
+            "status": "working",
+            "recordKey": "plan-speed",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Account needed",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "plan-account",
+            "observedAt": "2026-11-28"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "upgrade",
+      "title": "When Pro appears",
+      "body": "You meet Pro inside the tool, at the moment a batch or a big file asks for it. The free result you are on never changes."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel Pro?",
+      "answer": "Open your account page and cancel there. The plan stays active until the end of the period you paid for, and you drop back to the free tool with nothing to reinstall."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If a Pro payment went out and Pro did not work for you, write to us through the contact form within 14 days of the charge and we will refund it."
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "Checkout runs on Stripe: pay by card and sign in with Google. Yearly billing halves what the monthly plan costs over a year."
+    },
+    {
+      "question": "Do free results expire or disappear?",
+      "answer": "No. A boosted result is a file you download and keep, made on your own device. Ending or never starting a Pro plan changes nothing about results you already made."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
