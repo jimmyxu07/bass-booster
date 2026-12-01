@@ -232,6 +232,7 @@ const primary = {
   libraryCreditArtist: "Kevin MacLeod",
   libraryCreditAfter: "(incompetech.com), CC BY 4.0.",
   errorDemoLoad: "The demo track wouldn't load — check your connection and try again.",
+  exampleQueued: "Loading “{name}” — the boost starts the moment it decodes.",
 
   // sell / sign-in not-ready states: with the owner's keys absent the controls
   // say coming soon — they never render a link that answers an error page.

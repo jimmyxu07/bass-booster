@@ -648,3 +648,38 @@ section.tool-card .tool-grid { row-gap: 7px; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* --- ready-input queue: a click landing before hydration (no script has
+   run yet) arrives as a #bb-run-… target on this same document; the card
+   says the picked track is loading, and the ready tool takes over on
+   mount. The example anchors keep button styling (no underline). --- */
+.demo-btn,
+.sample-chip {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.queued-card {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 10px;
+  font-size: 13px;
+  color: inherit;
+}
+.queued-card:target,
+.queued-card.is-queued {
+  display: flex;
+}
+/* once the tool leaves the empty state the queue card has done its job */
+section.tool-card:not([data-state="idle"]) .queued-card {
+  display: none;
+}
+.queued-card .spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}

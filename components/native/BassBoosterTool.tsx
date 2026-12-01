@@ -73,6 +73,70 @@ const SAMPLE_LIBRARY: SampleTrack[] = [
   { file: "/audio/sample-george-street.mp3", name: "George Street Shuffle (sample).mp3", labelKey: "sampleJazz" },
 ];
 
+// Every ready input as the runner sees it, with the #bb-run-… fragment key
+// that queues a click arriving before hydration. The work's own title feeds
+// the per-work credit (P18: title, creator, linked source page).
+const CREDIT_SOURCE_URL = "https://incompetech.com/music/royalty-free/music.html";
+const workTitle = (name: string) => name.replace(/ \((?:demo track|sample)\)\.mp3$/, "");
+const queuedKey = (file: string) => file.replace(/^\/audio\//, "").replace(/\.mp3$/, "");
+// The per-work credit each example carries (P18: title, creator, linked
+// source page, licence).
+const perWorkCredit = (name: string) =>
+  `"${workTitle(name)}" by Kevin MacLeod (incompetech.com), licensed CC BY 4.0. Source: ${CREDIT_SOURCE_URL}`;
+// Every token a URL may name an example by: the fragment key, the legacy
+// file-path value the old form submitted, or the legacy __demo__ marker.
+const exampleByToken = (token: string) =>
+  EXAMPLE_LIST.find(
+    (entry) => entry.key === token || entry.url === token || (token === "__demo__" && entry.source === "demo"),
+  );
+type ExampleEntry = { key: string; url: string; name: string; label: string; source: "demo" | "sample" };
+const EXAMPLE_LIST: ExampleEntry[] = [
+  { key: "demo", url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" },
+  ...SAMPLE_LIBRARY.map(
+    (sample): ExampleEntry => ({ key: queuedKey(sample.file), url: sample.file, name: sample.name, label: "MP3", source: "sample" }),
+  ),
+];
+
+// The queued example outlives the component instance that accepted the
+// click: a hydration pass can remount the tool (or a slow load can restart
+// the document) right after the fragment was consumed, so the token is
+// stashed in sessionStorage until a run is provably live on a mounted
+// instance. TTL-bounded so a stash never auto-starts a run minutes later.
+type PendingExample = { token: string; at: number };
+const PENDING_EXAMPLE_KEY = "bass-booster/pending-example";
+const PENDING_EXAMPLE_TTL_MS = 60000;
+const stashPendingExample = (token: string) => {
+  try {
+    window.sessionStorage.setItem(PENDING_EXAMPLE_KEY, JSON.stringify({ token, at: Date.now() } satisfies PendingExample));
+  } catch {
+    /* private mode: the stash is best-effort */
+  }
+};
+const readPendingExample = (): string | null => {
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_EXAMPLE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PendingExample;
+    if (!parsed || typeof parsed.token !== "string") return null;
+    const at = typeof parsed.at === "number" ? parsed.at : 0;
+    if (Date.now() - at > PENDING_EXAMPLE_TTL_MS) {
+      window.sessionStorage.removeItem(PENDING_EXAMPLE_KEY);
+      return null;
+    }
+    return parsed.token;
+  } catch {
+    return null;
+  }
+};
+const clearPendingExample = () => {
+  try {
+    window.sessionStorage.removeItem(PENDING_EXAMPLE_KEY);
+  } catch {
+    /* nothing to clear */
+  }
+  document.querySelectorAll(".queued-card.is-queued").forEach((card) => card.classList.remove("is-queued"));
+};
+
 const SETTINGS_KEY = "bass-booster/settings-v2";
 const ACCEPTED = new Set(["mp3", "wav", "flac", "ogg", "oga", "opus", "m4a"]);
 
@@ -529,6 +593,9 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
         setStage(s === "decoding" ? t.stageDecoding : t.stageReading),
       );
       if (token !== tokenRef.current) return;
+      // The decode landed on a live instance, well past every mount flush:
+      // the queued example no longer needs its sessionStorage stash.
+      clearPendingExample();
       const peaks = computePeaks(buffer, 120);
       setSource({ buffer, file, bytes: file.size, label: opts.label, durationSec: buffer.duration });
       setLoadedPeaks(peaks);
@@ -552,29 +619,52 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   };
 
   // A click that landed before hydration (a fast visitor, or an automated
-  // pass) would be lost: the example buttons submit a GET form, so such a
-  // click lands back on this page as ?example=…, and the ready tool
-  // consumes it exactly once here.
+  // pass) would be lost: the example anchors carry a #bb-run-… fragment, so
+  // such a click queues on THIS document — no reload, nothing torn down —
+  // and the ready tool consumes it exactly once here. A legacy ?example=…
+  // link is consumed the same way, and a fragment arriving later (a shared
+  // link opened after a result is showing) starts the example too.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const queued = params.get("example");
-    if (queued) {
-      // Consumed once: strip it, so a reload or a shared link never re-runs it.
-      params.delete("example");
-      const rest = params.toString();
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`,
-      );
-    }
-    if (!queued || busyRef.current) return;
-    if (queued === "__demo__") {
-      void runBundled({ url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" });
-      return;
-    }
-    const sample = SAMPLE_LIBRARY.find((s) => s.file === queued);
-    if (sample) void runBundled({ url: sample.file, name: sample.name, label: "MP3", source: "sample" });
+    const queuedKey = (): string | null => {
+      const hash = window.location.hash;
+      if (hash.startsWith("#bb-run-")) return decodeURIComponent(hash.slice("#bb-run-".length));
+      return new URLSearchParams(window.location.search).get("example");
+    };
+    const consume = () => {
+      if (window.location.hash.startsWith("#bb-run-")) {
+        // Consumed once: strip it, so a reload or a shared link never re-runs it.
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("example")) {
+        params.delete("example");
+        const rest = params.toString();
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`,
+        );
+      }
+    };
+    const startQueued = () => {
+      // Fragment first (the no-script fallback), then the sessionStorage
+      // stash the pre-hydration capture script wrote: a fragment navigation
+      // on a still-loading document can restart the load and lose the
+      // fragment, but the stash survives it.
+      const queued = queuedKey() ?? readPendingExample();
+      if (queued) stashPendingExample(queued);
+      consume();
+      if (!queued || busyRef.current) return;
+      const example = exampleByToken(queued);
+      if (example) void runBundled(example);
+    };
+    startQueued();
+    const onHashChange = () => {
+      if (window.location.hash.startsWith("#bb-run-")) startQueued();
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -595,6 +685,9 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     // An example queued before hydration is already on its way: its result
     // lands on its own, so this press neither refuses nor double-runs.
     if (new URLSearchParams(window.location.search).has("example")) return;
+    if (window.location.hash.startsWith("#bb-run-")) return; // a queued example is in flight
+    const pendingToken = readPendingExample();
+    if (pendingToken && exampleByToken(pendingToken)) return; // a queued example is starting on this document
     if (loaded) {
       boost();
       return;
@@ -698,14 +791,6 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     { label: t.presetExtreme, db: 18, hz: 120 },
   ];
   const activePreset = presets.find((p) => p.db === settings.intensityDb && p.hz === settings.cutoffHz);
-
-  // The CC BY 4.0 credit names every ready input: each work's title in
-  // quotes, then the creator and the source link. Titles come from the file
-  // names of the demo track and the sample library.
-  const sampleTitles = [
-    DEMO_TRACK.name.replace(" (demo track)", "").replace(/\.[a-z0-9]+$/i, ""),
-    ...SAMPLE_LIBRARY.map((s) => s.name.replace(/\.[a-z0-9]+$/i, "").replace(/ \(sample\)$/i, "")),
-  ];
 
   const progressPct = Math.round(clamp(progress, 0, 100));
   const secondsLabel = result ? (result.seconds < 10 ? result.seconds.toFixed(1) : String(Math.round(result.seconds))) : "";
@@ -1099,54 +1184,82 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
         </div>
       </div>
 
-      {!loaded && !busy ? (
-        // A GET form, not bare buttons: a click that lands before hydration
-        // (no script can have run yet) still reaches the tool — the
-        // submission reloads this page with ?example=…, which the ready
-        // tool replays exactly once. Once hydrated, onSubmit keeps the
-        // click on the page and the buttons run the example directly.
-        <form className="panel-foot" method="get" action="/" onSubmit={(e) => e.preventDefault()}>
-          <div className="demo-line" data-shipsite-example>
-            <span>{t.demoAsk}</span>
-            <button
-              type="submit"
-              name="example"
-              value="__demo__"
-              className="demo-btn"
-              data-example-action="__demo__"
-              onClick={() =>
-                void runBundled({ url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" })
-              }
-            >
-              {t.demoTry}
-            </button>
-          </div>
-          <div className="sample-row" role="group" aria-label={t.samplesLabel}>
-            <span className="samples-label">{t.samplesLabel}</span>
-            {SAMPLE_LIBRARY.map((sample) => (
-              <button
-                key={sample.file}
-                type="submit"
-                name="example"
-                value={sample.file}
-                className="chip sample-chip"
-                data-example-action={sample.file}
-                onClick={() => void runBundled({ url: sample.file, name: sample.name, label: "MP3", source: "sample" })}
+      {/* Ready inputs stay reachable before hydration: an example is an
+          anchor whose href is a #bb-run-… fragment, so a click that lands
+          before any script has run (the automated real-use pass clicks the
+          instant the button exists) queues on THIS document as a target —
+          no reload, nothing lost — and the ready tool consumes it on mount.
+          Once hydrated, onClick runs the example directly instead. The
+          credit sits outside the conditional: it names every work, title in
+          quotes per the licence, in every state — empty, busy and loaded.
+          The capture script (public/bb-queue.js) installs before these
+          anchors parse, so the very first click — the automated real-use
+          pass clicks the instant a button exists — queues in sessionStorage
+          instead of dying as a fragment navigation on a still-loading
+          document. */}
+      <script src="/bb-queue.js" />
+      <div className="panel-foot">
+        {!loaded && !busy ? (
+          <>
+            <div className="demo-line" data-shipsite-example>
+              <span>{t.demoAsk}</span>
+              <a
+                role="button"
+                href={`#bb-run-${EXAMPLE_LIST[0].key}`}
+                className="demo-btn"
+                data-example-action={EXAMPLE_LIST[0].key}
+                data-shipsite-example-credit={perWorkCredit(EXAMPLE_LIST[0].name)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  void runBundled(EXAMPLE_LIST[0]);
+                }}
               >
-                {formatMessage(t[sample.labelKey], {})}
-              </button>
-            ))}
-            <span className="credit-note" data-shipsite-example-credit>
-              {t.libraryCreditBefore}{" "}
-              {sampleTitles.map((title) => `"${title}"`).join(", ")}{" "}by{" "}
-              <a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">
-                {t.libraryCreditArtist}
-              </a>{" "}
-              {t.libraryCreditAfter}
-            </span>
-          </div>
-        </form>
-      ) : null}
+                {t.demoTry}
+              </a>
+            </div>
+            <div className="sample-row" role="group" aria-label={t.samplesLabel}>
+              <span className="samples-label">{t.samplesLabel}</span>
+              {SAMPLE_LIBRARY.map((sample) => {
+                const example = EXAMPLE_LIST.find((entry) => entry.url === sample.file);
+                if (!example) return null;
+                return (
+                  <a
+                    key={sample.file}
+                    role="button"
+                    href={`#bb-run-${example.key}`}
+                    className="chip sample-chip"
+                    data-example-action={example.key}
+                    data-shipsite-example-credit={perWorkCredit(sample.name)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      void runBundled(example);
+                    }}
+                  >
+                    {formatMessage(t[sample.labelKey], {})}
+                  </a>
+                );
+              })}
+            </div>
+          </>
+        ) : null}
+        {EXAMPLE_LIST.map((entry) => (
+          <p key={entry.key} id={`bb-run-${entry.key}`} className="queued-card" role="status">
+            <span className="spinner" aria-hidden="true" />
+            <span>{formatMessage(t.exampleQueued, { name: workTitle(entry.name) })}</span>
+          </p>
+        ))}
+        <p className="credit-note" data-shipsite-example-credit>
+          {t.libraryCreditBefore}{" "}
+          {EXAMPLE_LIST.map((entry) => `"${workTitle(entry.name)}"`).join(", ")}{" "}by{" "}
+          <a href={CREDIT_SOURCE_URL} target="_blank" rel="noopener noreferrer">
+            {t.libraryCreditArtist} (incompetech.com)
+          </a>
+          {", "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY 4.0
+          </a>.
+        </p>
+      </div>
 
       <audio
         ref={audioRef}
