@@ -79,6 +79,7 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
+                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>

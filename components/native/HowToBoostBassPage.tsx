@@ -76,6 +76,7 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
+                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>

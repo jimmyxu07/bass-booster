@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { TermsPage } from "./TermsPage";
+import { BassBoosterGuidePage } from "./BassBoosterGuidePage";
 import { HowToBoostBassPage } from "./HowToBoostBassPage";
 import { MassivelyBassBoostMp3Page } from "./MassivelyBassBoostMp3Page";
 
@@ -26,6 +27,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/bass-booster/": BassBoosterGuidePage,
   "/how-to-boost-bass/": HowToBoostBassPage,
   "/massively-bass-boost-mp3/": MassivelyBassBoostMp3Page,
 };
