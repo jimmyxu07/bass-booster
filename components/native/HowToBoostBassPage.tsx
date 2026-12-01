@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { ACTIONS, NAV } from "./chrome-bits";
+import { ACTIONS } from "./chrome-bits";
 import {
   ClosingCta,
   FaqList,
@@ -27,7 +27,7 @@ export default function HowToBoostBassPage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader brandName={config.brandName} brandLogo={config.brandLogo} nav={NAV} actions={ACTIONS} />
+      <SiteHeader config={config} actions={ACTIONS} />
       <main id="main">
         <div className="container">
           <header className="page-head">
@@ -72,7 +72,7 @@ export default function HowToBoostBassPage({ content, config }: Props) {
           {closing ? <ClosingCta label={closing.label} href="/#tool" /> : null}
         </div>
       </main>
-      <SiteFooter brandName={config.brandName} groups={config.footerGroups ?? []} note={config.footerNote ?? undefined} />
+      <SiteFooter config={config} />
     </>
   );
 }

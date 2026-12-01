@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import AccountGate from "@/components/site/AccountGate";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { ACTIONS, NAV } from "./chrome-bits";
+import { ACTIONS } from "./chrome-bits";
 import { FaqList, ItemsList, faqOf, sectionsOf, type ContentShape, type SecView } from "./blocks";
 import { InlineText } from "./inline";
 import type { Route, SiteConfig } from "@/lib/content";
@@ -16,7 +16,7 @@ export default function AccountPage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader brandName={config.brandName} brandLogo={config.brandLogo} nav={NAV} actions={ACTIONS} />
+      <SiteHeader config={config} actions={ACTIONS} />
       <main id="main">
         <div className="container">
           <header className="page-head">
@@ -45,7 +45,7 @@ export default function AccountPage({ content, config }: Props) {
           <FaqList faq={faq} heading={t.faqListHeading} />
         </div>
       </main>
-      <SiteFooter brandName={config.brandName} groups={config.footerGroups ?? []} note={config.footerNote ?? undefined} />
+      <SiteFooter config={config} />
     </>
   );
 }

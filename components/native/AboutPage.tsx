@@ -1,5 +1,5 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { ACTIONS, NAV } from "./chrome-bits";
+import { ACTIONS } from "./chrome-bits";
 import { ClosingCta, ctasOf, sectionsOf, type ContentShape } from "./blocks";
 import { InlineText } from "./inline";
 import type { Route, SiteConfig } from "@/lib/content";
@@ -12,7 +12,7 @@ export default function AboutPage({ content, config }: Props) {
   const closing = ctasOf(content).find((c) => c.primary) ?? ctasOf(content)[0];
   return (
     <>
-      <SiteHeader brandName={config.brandName} brandLogo={config.brandLogo} nav={NAV} actions={ACTIONS} />
+      <SiteHeader config={config} actions={ACTIONS} />
       <main id="main">
         <div className="container">
           <header className="page-head">
@@ -38,7 +38,7 @@ export default function AboutPage({ content, config }: Props) {
           {closing ? <ClosingCta label={closing.label} href={closing.href === "/" ? "/#tool" : closing.href} /> : null}
         </div>
       </main>
-      <SiteFooter brandName={config.brandName} groups={config.footerGroups ?? []} note={config.footerNote ?? undefined} />
+      <SiteFooter config={config} />
     </>
   );
 }

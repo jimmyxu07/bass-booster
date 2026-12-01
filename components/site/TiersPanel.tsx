@@ -64,7 +64,11 @@ export default function TiersPanel({ items, uiStrings }: { items: TierItem[]; ui
                 </p>
               ) : (
                 <p className="price-note">
-                  {tier.monthly === 0 ? uiStrings.priceFreeNote : uiStrings.priceMonthlyNote}
+                  {tier.monthly === 0
+                  ? uiStrings.priceFreeNote
+                  : tier.id === "studio"
+                    ? uiStrings.priceStudioNote
+                    : uiStrings.priceMonthlyNote}
                 </p>
               )}
               <p className="tier-body">

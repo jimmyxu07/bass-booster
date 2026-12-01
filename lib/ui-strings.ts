@@ -171,6 +171,7 @@ const primary = {
   priceSave: "save {pct}%",
   priceFreeNote: "free forever",
   priceMonthlyNote: "billed monthly · cancel any time",
+  priceStudioNote: "monthly billing · cancel any time",
   ctaGetPro: "Get Pro",
   ctaGetStudio: "Get Studio",
   ctaStartFree: "Start free",

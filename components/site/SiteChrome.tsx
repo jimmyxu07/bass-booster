@@ -1,16 +1,22 @@
 "use client";
 
-// The site's chrome: the header (brand, nav with aria-current, actions) and
-// the footer (the config's groups, the note, the smallprint). Both take their
-// words as props from the page — a client component never imports
-// lib/site-config itself.
+// The site's chrome, built on the site config: the header paints
+// config.brandLogo, renders config.nav with aria-current and shows the
+// page's actions; the footer renders config.footerGroups, config.footerNote
+// and the site's one last-updated line. A client component takes the config
+// as props from the page — it never imports lib/site-config for runtime
+// values (the type import below is erased at build time).
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import type { SiteConfig } from "@/lib/site-config";
 
 export type NavEntry = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavEntry[] };
+
+/** The site's one content date, rendered in the footer smallprint. */
+const CONTENT_UPDATED = "2026-12-01";
 
 function normalize(path: string): string {
   return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
@@ -30,17 +36,16 @@ export function BrandMark({ size = 30 }: { size?: number }) {
 }
 
 export function SiteHeader({
-  brandName,
-  brandLogo,
-  nav,
+  config,
   actions,
+  currentPath,
 }: {
-  brandName: string;
-  brandLogo?: string | null;
-  nav: NavEntry[];
+  config: SiteConfig;
   actions?: ReactNode;
+  currentPath?: string;
 }) {
-  const pathname = normalize(usePathname() || "/");
+  const fromRouter = usePathname();
+  const pathname = normalize(currentPath ?? fromRouter ?? "/");
   const isCurrent = (href: string) => {
     const target = normalize(href);
     return target === pathname || (target !== "/" && pathname.startsWith(target));
@@ -51,17 +56,17 @@ export function SiteHeader({
         Skip to content
       </a>
       <div className="wrap header-row">
-        <Link href="/" className="brand" aria-label={`${brandName} — home`}>
-          {brandLogo ? (
+        <Link href="/" className="brand" aria-label={`${config.brandName} — home`}>
+          {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brandLogo} alt="" width={30} height={30} className="brand-logo" />
+            <img src={config.brandLogo} alt="" width={30} height={30} className="brand-logo" />
           ) : (
             <BrandMark />
           )}
-          <span className="brand-name">{brandName}</span>
+          <span className="brand-name">{config.brandName}</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
-          {nav.map((entry) => (
+          {(config.nav ?? []).map((entry) => (
             <Link
               key={entry.href}
               href={entry.href}
@@ -78,17 +83,8 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter({
-  brandName,
-  groups,
-  note,
-  smallprint,
-}: {
-  brandName: string;
-  groups: FooterGroup[];
-  note?: string;
-  smallprint?: ReactNode;
-}) {
+export function SiteFooter({ config, smallprint }: { config: SiteConfig; smallprint?: ReactNode }) {
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -104,9 +100,13 @@ export function SiteFooter({
             </nav>
           ))}
         </div>
-        {note ? <p className="footer-note">{note}</p> : null}
+        {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
         <div className="footer-small">
-          <span>© {new Date().getFullYear()} {brandName}</span>
+          <span>© {new Date().getFullYear()} {config.brandName}</span>
+          <span className="footer-updated">
+            Content last updated{" "}
+            <time dateTime={CONTENT_UPDATED}>1 December 2026</time>
+          </span>
           {smallprint}
           <a className="footer-built" href="https://shipsite.ai" rel="noopener noreferrer">
             Built with ShipSite

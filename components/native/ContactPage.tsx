@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { ACTIONS, NAV } from "./chrome-bits";
+import { ACTIONS } from "./chrome-bits";
 import { PicFigure, findSection, sectionsOf, type ContentShape } from "./blocks";
 import { InlineText } from "./inline";
 import type { Route, SiteConfig } from "@/lib/content";
@@ -19,7 +19,7 @@ export default function ContactPage({ content, config }: Props) {
 
   return (
     <>
-      <SiteHeader brandName={config.brandName} brandLogo={config.brandLogo} nav={NAV} actions={ACTIONS} />
+      <SiteHeader config={config} actions={ACTIONS} />
       <main id="main">
         <div className="container">
           <header className="page-head">
@@ -75,7 +75,7 @@ export default function ContactPage({ content, config }: Props) {
           ))}
         </div>
       </main>
-      <SiteFooter brandName={config.brandName} groups={config.footerGroups ?? []} note={config.footerNote ?? undefined} />
+      <SiteFooter config={config} />
     </>
   );
 }

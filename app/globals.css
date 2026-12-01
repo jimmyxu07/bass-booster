@@ -1454,3 +1454,12 @@ section.tool-card .result { padding: 14px; }
   .hero .lead { font-size: 15.5px; line-height: 1.5; }
   .zone { min-height: 140px; }
 }
+
+/* Painted tone bands bleed into the page gutter so their text keeps the
+   container edge while the band itself keeps inner padding. */
+.section-alt {
+  margin-inline: calc(-1 * clamp(16px, 4vw, 32px));
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+.section-alt .split { align-items: center; }
+.footer-updated { color: var(--mute); }
