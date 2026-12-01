@@ -259,6 +259,17 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   // a re-render never shows or reports it twice for the same boost.
   const upsellShownForRef = useRef<string | null>(null);
 
+  // The tool's own job event: set when a job starts (any path — file load,
+  // boost, bundled example), given its outcome when the job ends, and read
+  // by the first visitor action afterwards, so the site sees what a boost
+  // is worth: played, downloaded, adjusted or another song.
+  const jobRef = useRef<{ startedAt: number; outcome: "success" | "error"; reason: string; durS: number | null; fmt: string } | null>(null);
+  const jobOutcome = (outcome: "success" | "error", reason: string) => {
+    if (!jobRef.current) return;
+    jobRef.current.outcome = outcome;
+    jobRef.current.reason = reason;
+  };
+
   settingsRef.current = settings;
 
   const busy = phase === "loading" || phase === "working";
@@ -514,9 +525,11 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     } catch (err) {
       if (token !== tokenRef.current) return;
       if (err instanceof AudioDecodeError) {
+        jobOutcome("error", err.reason === "empty" ? "empty_file" : "decode_failed");
         if (err.reason === "empty") fail("file", t.errorEmpty, "empty_file");
         else fail("decode", formatMessage(t.errorDecodeNamed, { fmt: `.${err.ext}` }), "decode_failed");
       } else {
+        jobOutcome("error", "decode_failed");
         fail("decode", t.errorDecodeGeneric, "decode_failed");
       }
     } finally {
@@ -529,6 +542,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   // the progress bar respond on the same tick as the click.
   const finishBoost = async (buffer: AudioBuffer, token: number) => {
     const boostSettings = { ...settingsRef.current };
+    jobRef.current = { startedAt: performance.now(), outcome: "success", reason: "", durS: null, fmt: "" };
     setStage(formatMessage(t.stageBoostingDetail, { db: boostSettings.intensityDb, hz: boostSettings.cutoffHz }));
     setProgress(45);
     const started = performance.now();
@@ -560,8 +574,13 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
       setPendingName(null);
       setPendingBytes(null);
       track("task_complete", { seconds: Math.round(seconds * 10) / 10 });
+      if (jobRef.current) {
+        jobRef.current.durS = loaded?.durationSec ?? null;
+        jobRef.current.fmt = meta?.formatLabel ?? "";
+      }
     } catch {
       if (token !== tokenRef.current) return;
+      jobOutcome("error", "boost_failed");
       fail("job", t.errorJob, "boost_failed");
     } finally {
       if (token === tokenRef.current) busyRef.current = false;
@@ -597,7 +616,15 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     setProgress(5);
     let fetched = false;
     try {
-      const res = await fetch(opts.url);
+      let res: Response;
+      try {
+        res = await fetch(opts.url);
+      } catch {
+        // A load-time click can race the network stack on the first attempt;
+        // one quiet retry keeps the example on its way to a result.
+        await new Promise((r) => setTimeout(r, 120));
+        res = await fetch(`${opts.url}${opts.url.includes("?") ? "&" : "?"}r=1`, { cache: "reload" });
+      }
       fetched = true;
       if (!res.ok) throw new Error(`sample fetch ${res.status}`);
       const blob = await res.blob();
@@ -622,12 +649,15 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
     } catch (err) {
       if (token !== tokenRef.current) return;
       if (!fetched) {
+        jobOutcome("error", "demo_fetch_failed");
         fail("file", t.errorDemoLoad, "demo_fetch_failed");
         return;
       }
       if (err instanceof AudioDecodeError) {
+        jobOutcome("error", "decode_failed");
         fail("decode", err.name ? formatMessage(t.errorDecodeNamed, { fmt: err.name }) : t.errorDecodeGeneric, "decode_failed");
       } else {
+        jobOutcome("error", "boost_failed");
         fail("job", t.errorJob, "boost_failed");
       }
     } finally {
@@ -716,6 +746,7 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   const togglePlay = () => {
     const a = audioRef.current;
     if (!a || !a.src) return;
+    reportJob("play");
     if (a.paused) void a.play().catch(() => setPlaying(false));
     else a.pause();
   };
@@ -812,6 +843,25 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
   const progressPct = Math.round(clamp(progress, 0, 100));
   const secondsLabel = result ? (result.seconds < 10 ? result.seconds.toFixed(1) : String(Math.round(result.seconds))) : "";
 
+  // The first visitor action after a job ends reports the job once: what
+  // they did next, how the job went, and how long it took.
+  const reportJob = (next: string) => {
+    const job = jobRef.current;
+    jobRef.current = null;
+    if (!job) return;
+    track("tool_job", {
+      next,
+      outcome: job.outcome,
+      reason: job.reason,
+      ms: Math.round(performance.now() - job.startedAt),
+      lane: "device",
+      dur_s: job.durS != null ? Math.round(job.durS) : -1,
+      fmt: job.fmt,
+      db: settings.intensityDb,
+      hz: settings.cutoffHz,
+    });
+  };
+
   return (
     <section
       className="tool-card"
@@ -830,7 +880,13 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
         <div className="error-box" role="alert" data-tool-error>
           <p className="error-message">{error}</p>
           {errorKind === "ext" ? <p className="error-formats">{t.errorFormatsLine}</p> : null}
-          <button className="btn btn-ghost btn-sm" onClick={clearError}>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={() => {
+              reportJob("retry");
+              clearError();
+            }}
+          >
             {t.tryAgain}
           </button>
         </div>
@@ -970,7 +1026,10 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                 className={`chip${activePreset === p ? " on" : ""}`}
                 aria-pressed={activePreset === p}
                 aria-label={`${p.label}: +${p.db} dB at ${p.hz} Hz`}
-                onClick={() => applyPreset(p.db, p.hz)}
+                onClick={() => {
+                  reportJob("adjust");
+                  applyPreset(p.db, p.hz);
+                }}
               >
                 {p.label}
               </button>
@@ -994,7 +1053,10 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                 step={1}
                 value={settings.intensityDb}
                 aria-valuetext={formatMessage(t.intensityDbValue, { db: settings.intensityDb })}
-                onChange={(e) => applySettings({ ...settings, intensityDb: Number(e.target.value) })}
+                onChange={(e) => {
+                  reportJob("adjust");
+                  applySettings({ ...settings, intensityDb: Number(e.target.value) });
+                }}
               />
               <p className="field-hint">{t.intensityHint}</p>
             </div>
@@ -1014,7 +1076,10 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                 step={10}
                 value={settings.cutoffHz}
                 aria-valuetext={`${settings.cutoffHz} Hz`}
-                onChange={(e) => applySettings({ ...settings, cutoffHz: Number(e.target.value) })}
+                onChange={(e) => {
+                  reportJob("adjust");
+                  applySettings({ ...settings, cutoffHz: Number(e.target.value) });
+                }}
               />
               <p className="field-hint">{t.cutoffHint}</p>
             </div>
@@ -1040,11 +1105,11 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
                   <option value="off">{t.anticlipOff}</option>
                 </select>
               </div>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={resetSaved}>
-                {t.resetSavedLabel}
-              </button>
             </div>
           </details>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={resetSaved}>
+            {t.resetSavedLabel}
+          </button>
         </div>
 
         <div className="tool-col tool-result">
@@ -1167,10 +1232,16 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
               <p className="ab-hint">{t.abHint}</p>
 
               <div className="result-actions">
-                <a className="btn btn-primary" data-download="wav" data-jtbd-action="export" href={result.url} download={outputFileName(meta.name)}>
+                <a className="btn btn-primary" data-download="wav" data-jtbd-action="export" href={result.url} download={outputFileName(meta.name)} onClick={() => reportJob("download")}>
                   {t.downloadWav}
                 </a>
-                <button className="btn btn-ghost" onClick={resetForNew}>
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => {
+                    reportJob("another");
+                    resetForNew();
+                  }}
+                >
                   {t.chooseAnother}
                 </button>
               </div>
@@ -1228,47 +1299,29 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
           CSS :target keeps the queued card visible meanwhile. */}
       <div className="panel-foot">
         {!loaded && !busy ? (
-          <>
-            <div className="demo-line" data-shipsite-example>
-              <span>{t.demoAsk}</span>
-              <a
-                role="button"
-                href={`#bb-run-${EXAMPLE_LIST[0].key}`}
-                className="demo-btn"
-                data-example-action={EXAMPLE_LIST[0].key}
-                data-shipsite-example-credit={perWorkCredit(EXAMPLE_LIST[0].name)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  void runBundled(EXAMPLE_LIST[0]);
-                }}
-              >
-                {t.demoTry}
+          <div className="demo-line" data-shipsite-example>
+            <span>{t.demoAsk}</span>
+            <a
+              role="button"
+              href={`#bb-run-${EXAMPLE_LIST[0].key}`}
+              className="demo-btn"
+              data-example-action={EXAMPLE_LIST[0].key}
+              data-shipsite-example-credit={perWorkCredit(EXAMPLE_LIST[0].name)}
+              onClick={(e) => {
+                e.preventDefault();
+                void runBundled(EXAMPLE_LIST[0]);
+              }}
+            >
+              {t.demoTry}
+            </a>
+            <span className="demo-btn-credit">
+              {t.demoCreditShortBefore}{" "}
+              <a href={CREDIT_SOURCE_URL} target="_blank" rel="noopener noreferrer">
+                {t.demoArtist} (incompetech.com)
               </a>
-            </div>
-            <div className="sample-row" role="group" aria-label={t.samplesLabel}>
-              <span className="samples-label">{t.samplesLabel}</span>
-              {SAMPLE_LIBRARY.map((sample) => {
-                const example = EXAMPLE_LIST.find((entry) => entry.url === sample.file);
-                if (!example) return null;
-                return (
-                  <a
-                    key={sample.file}
-                    role="button"
-                    href={`#bb-run-${example.key}`}
-                    className="chip sample-chip"
-                    data-example-action={example.key}
-                    data-shipsite-example-credit={perWorkCredit(sample.name)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      void runBundled(example);
-                    }}
-                  >
-                    {formatMessage(t[sample.labelKey], {})}
-                  </a>
-                );
-              })}
-            </div>
-          </>
+              {t.demoCreditShortAfter}
+            </span>
+          </div>
         ) : null}
         {EXAMPLE_LIST.map((entry) => (
           <p key={entry.key} id={`bb-run-${entry.key}`} className="queued-card" role="status">
@@ -1276,18 +1329,53 @@ export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings
             <span>{formatMessage(t.exampleQueued, { name: workTitle(entry.name) })}</span>
           </p>
         ))}
-        <p className="credit-note" data-shipsite-example-credit>
-          {t.libraryCreditBefore}{" "}
-          {EXAMPLE_LIST.map((entry) => `"${workTitle(entry.name)}"`).join(", ")}{" "}by{" "}
-          <a href={CREDIT_SOURCE_URL} target="_blank" rel="noopener noreferrer">
-            {t.libraryCreditArtist} (incompetech.com)
-          </a>
-          {", "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
-            CC BY 4.0
-          </a>.
-        </p>
       </div>
+
+      {!loaded && !busy ? (
+        <section className="sample-band" aria-label={t.samplesLabel}>
+          <h2 className="sample-band-title">{t.samplesLabel}</h2>
+          <div className="sample-band-row">
+            {SAMPLE_LIBRARY.map((sample) => {
+              const example = EXAMPLE_LIST.find((entry) => entry.url === sample.file);
+              if (!example) return null;
+              return (
+                <div key={sample.file} className="sample-card" data-shipsite-example>
+                  <a
+                    role="button"
+                    href={`#bb-run-${example.key}`}
+                    className="sample-card-btn"
+                    data-example-action={example.key}
+                    data-shipsite-example-credit={perWorkCredit(sample.name)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      void runBundled(example);
+                    }}
+                  >
+                    <span className="sample-card-label">{formatMessage(t[sample.labelKey], {})}</span>
+                  </a>
+                  <span className="sample-card-credit">
+                    “{workTitle(sample.name)}” by{" "}
+                    <a href={CREDIT_SOURCE_URL} target="_blank" rel="noopener noreferrer">
+                      {t.demoArtist} (incompetech.com)
+                    </a>{" "}
+                    · CC BY 4.0
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="credit-note" data-shipsite-example-credit>
+            {t.libraryCreditBefore} {EXAMPLE_LIST.map((entry) => `"${workTitle(entry.name)}"`).join(", ")} by{" "}
+            <a href={CREDIT_SOURCE_URL} target="_blank" rel="noopener noreferrer">
+              {t.libraryCreditArtist} (incompetech.com)
+            </a>
+            {", "}
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+              CC BY 4.0
+            </a>.
+          </p>
+        </section>
+      ) : null}
 
       <audio
         ref={audioRef}

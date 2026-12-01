@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import rawSiteConfig from "@/lib/site-config.json";
+import Analytics, { type AnalyticsTags } from "@/components/site/Analytics";
 import "./globals.css";
 import "./tool-loop.css";
 // The Big Shoulders Display package's exports map is "./*" -> "./*.css", so the
@@ -20,5 +22,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // PageRenderer owns <html>/<head>/<body> (data-composition="native-authored");
   // a second <html> here hydrates as an error on every route.
-  return <>{children}</>;
+  const tags = (rawSiteConfig as { analyticsTags?: AnalyticsTags }).analyticsTags;
+  return (
+    <>
+      {tags ? <Analytics tags={tags} /> : null}
+      {children}
+    </>
+  );
 }

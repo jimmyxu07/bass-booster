@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy — Bass Booster",
-  "description": "Privacy Policy for Bass Booster: data practices, commitments, and how to reach the operator.",
+  "description": "Privacy Policy for Bass Booster: what the site keeps (almost nothing), what stays on your device, and how to reach the operator.",
   "h1": "Privacy Policy",
   "heroText": "This page states the privacy policy for Bass Booster. Practices change only after this page is updated.",
   "ctas": [],
@@ -8,22 +8,32 @@
     {
       "id": "your-audio",
       "title": "Your audio files",
-      "body": "When you open a song in the tool, it is decoded and processed entirely in your own browser. It is never uploaded to a server, never stored by the site, and no copy of it exists anywhere but on your device. Closing the page leaves nothing behind on the site's side."
+      "body": "When you open a song in the tool, it is decoded and processed entirely in your own browser. It is never uploaded to a server, never stored by the site, and no copy of it exists anywhere but on your device. Closing the page leaves nothing behind on the site's side. This holds on every plan: a paid subscription changes what the tool can export, never where your file goes."
+    },
+    {
+      "id": "account",
+      "title": "Your account and saved presets",
+      "body": "Signing in is optional and only needed to manage a paid plan. A signed-in session stores your Google account's email address and name, your plan status, and the presets you choose to save, so the same settings follow you to another device. You can remove a saved preset any time, and ask to have the account and everything in it deleted through the [contact form](/contact/)."
     },
     {
       "id": "data-collected",
       "title": "What the site collects",
-      "body": "The site uses no cookies for tracking and no advertising or analytics identifiers. The only records are aggregate, non-identifying counts — for example, how many times the tool was used — kept to understand whether the site is useful."
+      "body": "The site keeps aggregate, non-identifying usage counts — page views and how often the tool runs or a plan page is opened — so the owner can see whether the site is useful. These records carry no advertising identifiers and are never linked to your audio, which never reaches the site."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Paid plans are billed by a third-party payment processor. It handles the charge and keeps the payment records the law requires, receiving only what checkout needs: the plan, the amount and your email. The site itself stores your plan status, not your card details — those never pass through this site."
     },
     {
       "id": "third-parties",
       "title": "Third parties",
-      "body": "One processor is involved: the hosting provider that serves these pages, which keeps ordinary aggregate server logs. No audio, no account data and no identifiers are shared with anyone else, because none are collected."
+      "body": "Four processors are involved: the hosting provider that serves these pages (ordinary aggregate server logs), the analytics service that counts page views and tool use in aggregate, Google, whose sign-in confirms your identity if you choose to sign in, and the payment processor behind paid plans. None of them receives your audio, because your audio never leaves your device."
     },
     {
       "id": "your-rights",
       "title": "Your choices and rights",
-      "body": "Since your files stay on your device and the site collects no personal data, there is normally nothing to request or delete. If you believe data about you has reached the site in some other way, use the [contact form](/contact/) and it will be removed or answered."
+      "body": "Without an account there is normally nothing stored about you to request or delete. If you signed in, you can ask for a copy of what your account holds, correct it, or have it deleted: use the [contact form](/contact/) and the request is answered from that address."
     }
   ],
   "schema": {
@@ -35,7 +45,11 @@
   "faq": [
     {
       "question": "Does this site use cookies?",
-      "answer": "No tracking cookies, no advertising identifiers and no analytics identifiers are set. The only records kept are aggregate, non-identifying counts of how the site is used."
+      "answer": "No advertising or tracking cookies, and the analytics are cookieless aggregate counts. Two necessary cookies exist only when you use the features that need them: the sign-in session cookie that keeps you signed in, and the checkout's own session cookie during a plan purchase."
+    },
+    {
+      "question": "Is my song uploaded anywhere?",
+      "answer": "No. Boosting runs in your browser on your device; the file never leaves it, on the free tool and on paid plans alike."
     }
   ]
 }

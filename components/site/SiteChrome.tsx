@@ -9,7 +9,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 
 export type NavEntry = { label: string; href: string };
@@ -46,6 +46,7 @@ export function SiteHeader({
 }) {
   const fromRouter = usePathname();
   const pathname = normalize(currentPath ?? fromRouter ?? "/");
+  const [menuOpen, setMenuOpen] = useState(false);
   const isCurrent = (href: string) => {
     const target = normalize(href);
     return target === pathname || (target !== "/" && pathname.startsWith(target));
@@ -78,7 +79,31 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="header-actions">{actions}</div>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
       </div>
+      {menuOpen ? (
+        <nav id="mobile-nav" className="mobile-nav" aria-label="Main">
+          {(config.nav ?? []).map((entry) => (
+            <Link
+              key={entry.href}
+              href={entry.href}
+              className="nav-link"
+              aria-current={isCurrent(entry.href) ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {entry.label}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
     </header>
   );
 }

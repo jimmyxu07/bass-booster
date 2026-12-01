@@ -44,3 +44,24 @@ export function track(name: string, props?: Record<string, unknown>): void {
     // analytics never blocks the visitor
   }
 }
+
+/**
+ * One page_view per mount. An entrance is a visit from outside the site: no
+ * referrer, or a referrer on another host — and never a reload. Everything
+ * else is an internal navigation.
+ */
+export function trackPageView(): void {
+  if (typeof window === "undefined") return;
+  let entrance = false;
+  let reload = false;
+  try {
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    reload = nav ? nav.type === "reload" : false;
+    const ref = document.referrer;
+    const refHost = ref ? new URL(ref).host : "";
+    entrance = !refHost ? !reload : refHost !== window.location.host && !reload;
+  } catch {
+    entrance = false;
+  }
+  track("page_view", { entrance: entrance ? "entrance" : "internal", reload });
+}

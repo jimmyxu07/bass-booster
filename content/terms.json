@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service — Bass Booster",
-  "description": "Terms of Service for Bass Booster: data practices, commitments, and how to reach the operator.",
+  "description": "Terms of Service for Bass Booster: using the tool, paid plans and billing, your files, and how to reach the operator.",
   "h1": "Terms of Service",
   "heroText": "This page states the terms of service for Bass Booster. Practices change only after this page is updated.",
   "ctas": [],
@@ -8,7 +8,12 @@
     {
       "id": "using-the-tool",
       "title": "Using the tool",
-      "body": "Bass Booster is provided free of charge, as it is, for personal use. It processes an audio file in your browser and returns a modified copy of it. You choose the boost level; you listen to the preview and decide whether the result is what you want before you rely on it."
+      "body": "The boost tool is free for single songs and is provided as it is. It processes an audio file in your browser and returns a modified copy of it. You choose the boost level; you listen to the preview and decide whether the result is what you want before you rely on it."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and billing",
+      "body": "Pro and Studio are paid subscriptions sold on the [pricing page](/pricing/) and billed monthly or yearly through the checkout there. What each tier adds — batch boosting, MP3 320, FLAC and 24-bit WAV export, synced presets — is stated on that page before you pay. The free tier keeps exporting WAV with no watermark. You can cancel in Your Account, and a question about a charge goes through the [contact form](/contact/)."
     },
     {
       "id": "your-files",

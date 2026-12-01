@@ -45,7 +45,7 @@
         },
         {
           "title": "5. Export the boosted file",
-          "body": "Happy with it? Export. You choose whether to keep the MP3 or export as WAV, and the file saves straight back to your device with no watermark. The next sections cover that choice."
+          "body": "Happy with it? Export. The free tool saves a WAV straight back to your device with no watermark, and Pro and Studio add MP3 320 export. The next sections cover the formats."
         }
       ]
     },
@@ -56,16 +56,16 @@
     },
     {
       "id": "mp3-or-wav",
-      "title": "Keep MP3 or export WAV — which to choose",
-      "body": "At export time you pick one of two formats, and each makes sense in a different situation.",
+      "title": "Which format the boosted file comes in",
+      "body": "Every plan exports WAV with no watermark; Pro and Studio add MP3 320 export for when a smaller file matters.",
       "items": [
         {
-          "title": "Keep MP3",
-          "body": "MP3 is compressed, so the file stays small and easy to share, message, or load onto a phone or USB stick for the car. Since the source file was already MP3, keeping MP3 means you're not multiplying lossy compression on top of it. For everyday listening, this is the practical choice."
+          "title": "WAV — every plan",
+          "body": "WAV is uncompressed, so it captures the boosted audio with no further loss — but it takes up far more space. It is the export every plan gets, including free, and it plays on any standard device. Choose it when the track is a starting point for further editing, or when you want the cleanest possible copy of the boost."
         },
         {
-          "title": "Export WAV",
-          "body": "WAV is uncompressed, so it captures the boosted audio with no further loss — but it takes up far more space. Choose it if the track is a starting point for further editing, or if you simply want the cleanest possible copy of the boost and don't mind the larger file. Either way it plays on any standard device."
+          "title": "MP3 320 — Pro and Studio",
+          "body": "MP3 is compressed, so the file stays small and easy to share, message, or load onto a phone or USB stick for the car. Pro and Studio export MP3 320 straight from the same result, which is the practical pick for everyday listening when file size matters."
         }
       ]
     },

@@ -65,7 +65,7 @@
         },
         {
           "title": "Very large files",
-          "body": "There is no hard size limit: everything happens on your device, so the real limits are your machine's memory and patience. The tool warns you before it starts on an unusually large file, and only a file the browser cannot decode at all is refused."
+          "body": "Files up to 150 MB work on every plan. Everything happens on your device, so large songs still boost in seconds: the tool warns you before it starts on an unusually large file, and only a file the browser cannot decode at all is refused."
         }
       ]
     },
