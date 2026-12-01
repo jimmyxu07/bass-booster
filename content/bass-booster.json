@@ -27,7 +27,7 @@
       "items": [
         {
           "title": "Online tools (bass booster online)",
-          "body": "These run in your browser and work on a file you give them — an mp3 bass booster, for instance, takes your MP3 and returns a boosted version. Most upload your file to a server, process it there and hand it back, which means a waiting period, a file leaving your device, and sometimes a watermark or sign-up on top. A few, like the one on this site's home page, do everything locally in the browser instead: nothing is uploaded and nothing leaves your device. Audio quality depends on the tool — the important thing is whether it manages the boost carefully (more on that below)."
+          "body": "These run in your browser and work on a file you give them — an mp3 bass booster, for instance, takes your MP3 and returns a boosted version. Most ask you to upload your song and process it on their server first, which means a waiting period, and sometimes a watermark or sign-up on top. A few, like the one on this site's home page, do everything locally in the browser instead: nothing is uploaded and nothing leaves your device. Audio quality depends on the tool — the important thing is whether it manages the boost carefully (more on that below)."
         },
         {
           "title": "Mobile apps",
