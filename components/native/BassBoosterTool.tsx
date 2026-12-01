@@ -34,6 +34,7 @@ const SETTINGS_KEY = "bb.settings.v1";
 const PEAK_BARS = 96;
 const BAR_UNIT = 7; // viewBox width units per bar (5 wide + 2 gap)
 const LARGE_FILE_BYTES = 150 * 1024 * 1024;
+const KNOWN_AUDIO_EXTS = ["mp3", "wav", "flac", "ogg", "oga", "opus", "m4a", "aac", "webm", "weba"];
 
 type PanelState = "idle" | "working" | "success" | "error";
 type StageKey = "reading" | "decoding" | "boosting" | "finishing" | "demo";
@@ -317,6 +318,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         setProgress(0);
         setError({ body: t.errorJob });
         setDataState("error");
+        track("task_error", { capability: "bass-boost", reason: "boost_failed" });
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -384,20 +386,29 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         pendingBoostRef.current = false;
         setDataState("error");
         if (decodeError instanceof AudioDecodeError) {
+          // The core action failed for this file: the funnel's task_error
+          // carries a short site reason, never the error's text or the name.
+          track("task_error", {
+            capability: "bass-boost",
+            reason:
+              decodeError.reason === "empty"
+                ? "empty_file"
+                : KNOWN_AUDIO_EXTS.includes(decodeError.ext)
+                  ? "decode_failed"
+                  : "unsupported_format",
+          });
           setError({
             body:
               decodeError.reason === "empty"
                 ? t.errorEmpty
-                : decodeError.ext &&
-                    ["mp3", "wav", "flac", "ogg", "oga", "opus", "m4a", "aac", "webm", "weba"].includes(
-                      decodeError.ext,
-                    )
+                : decodeError.ext && KNOWN_AUDIO_EXTS.includes(decodeError.ext)
                   ? formatMessage(t.errorDecodeNamed, { fmt: formatLabelFor(file.name) })
                   : decodeError.ext
                     ? formatMessage(t.errorUnknownExt, { ext: decodeError.ext })
                     : t.errorDecodeGeneric,
           });
         } else {
+          track("task_error", { capability: "bass-boost", reason: "decode_failed" });
           setError({ body: t.errorDecodeGeneric });
         }
       }
@@ -485,6 +496,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       });
       await loadFile(file, true);
     } catch {
+      track("task_error", { capability: "bass-boost", reason: "demo_fetch_failed" });
       setError({ body: t.errorJob });
       setDataState("error");
     }
