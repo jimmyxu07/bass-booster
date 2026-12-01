@@ -89,5 +89,13 @@
       "question": "Are my files uploaded anywhere?",
       "answer": "No. All processing happens locally in your browser — the audio never leaves your device, and no upload step ever happens. You can verify it yourself: with the tool open, your network inspector shows no audio data being sent anywhere."
     }
+  ],
+  "moreOn": [
+    { "label": "Bass Booster", "href": "/" },
+    { "label": "Massive MP3 bass boost", "href": "/massively-bass-boost-mp3/" },
+    { "label": "What is a bass booster?", "href": "/bass-booster/" },
+    { "label": "About Bass Booster", "href": "/about/" },
+    { "label": "Privacy Policy", "href": "/privacy/" },
+    { "label": "Contact", "href": "/contact/" }
   ]
 }

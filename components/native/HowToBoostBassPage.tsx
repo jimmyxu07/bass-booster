@@ -121,15 +121,17 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 </div>
               </section>
             ) : null}
-            <section id="more-on-this-site">
-              <p className="hero-ctas">
-                <a className="quiet" href="/">Bass Booster</a>
-                <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
-                <a className="quiet" href="/privacy/">Privacy Policy</a>
-                <a className="quiet" href="/contact/">Contact</a>
-              </p>
-            </section>
+            {content.moreOn?.length ? (
+              <section id="more-on-this-site">
+                <p className="hero-ctas">
+                  {content.moreOn.map((link) => (
+                    <a key={link.href} className="quiet" href={link.href}>
+                      {link.label}
+                    </a>
+                  ))}
+                </p>
+              </section>
+            ) : null}
           </article>
         </div>
       </main>

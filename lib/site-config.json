@@ -160,6 +160,17 @@
       "navLabel": "Bass Booster Guide",
       "lastModified": "2026-12-01",
       "canonical": "/bass-booster/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Bass Booster – Independent, Private, In-Browser",
+      "description": "Who runs Bass Booster, why your audio never leaves your device, and how to reach us. Independent, free, no account, no watermark, no upload required.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-01",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -178,6 +189,10 @@
     {
       "label": "Bass Booster Guide",
       "href": "/bass-booster/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -1005,6 +1020,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     },
