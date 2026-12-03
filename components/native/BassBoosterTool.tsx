@@ -147,6 +147,31 @@ function BoostCurve({ intensityDb, cutoffHz }: { intensityDb: number; cutoffHz: 
   );
 }
 
+/** One finished job awaiting its tool_job report: set when the job ends
+ * (result, failure or stop), consumed by the visitor's first action after
+ * it — play, download, adjust, retry, another, or leave via pagehide. */
+type PendingJob = {
+  outcome: "ok" | "error" | "stopped";
+  reason?: string;
+  ms: number;
+  durS?: number;
+  fmt?: string;
+  boostDb?: number;
+  cutoffHz?: number;
+  guard?: number;
+};
+
+/** Lowercase extension of a file name ("mp3"), or undefined without one. */
+function extOf(name: string): string | undefined {
+  const at = name.lastIndexOf(".");
+  return at >= 0 && at + 1 < name.length ? name.slice(at + 1).toLowerCase() : undefined;
+}
+
+/** The same input again (a retry), not another file: name + size + mtime. */
+function sameInput(file: File, last: { name: string; size: number; lastModified: number } | null): boolean {
+  return !!last && file.name === last.name && file.size === last.size && file.lastModified === last.lastModified;
+}
+
 export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [dataState, setDataState] = useState<PanelState>("idle");
   // A press must answer on the page: the OS file dialog itself gives the page
@@ -190,6 +215,16 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const pendingBoostRef = useRef(false);
   const lastSrcRef = useRef<string | null>(null);
   const savedNoteTimerRef = useRef<number | null>(null);
+  // Current settings for handlers whose closures may be older than a
+  // settings change (loadFile records the job's settings from here).
+  const settingsRef = useRef({ intensity, cutoff, anticlip });
+  settingsRef.current = { intensity, cutoff, anticlip };
+  // The benchmark's tool_job: the finished job waiting to be reported, the
+  // moment it started, and what the last job ran with (retry vs adjust).
+  const pendingJobRef = useRef<PendingJob | null>(null);
+  const jobStartedAtRef = useRef(0);
+  const lastJobSettingsRef = useRef<{ intensity: number; cutoff: number; anticlip: boolean } | null>(null);
+  const lastJobFileRef = useRef<{ name: string; size: number; lastModified: number } | null>(null);
 
   const duration = loaded?.duration ?? 0;
 
@@ -247,6 +282,37 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /** tool_job, once per job: the visitor's first action after the result
+   * or the failure (leave comes from the pagehide listener). Never a file
+   * name or anything the visitor gave — a format, a duration, the job's
+   * own numbers. */
+  const reportJob = useCallback((next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
+    const job = pendingJobRef.current;
+    if (!job) return;
+    pendingJobRef.current = null;
+    const props: Record<string, unknown> = {
+      next,
+      outcome: job.outcome,
+      ms: Math.max(0, Math.round(job.ms)),
+      lane: "device",
+    };
+    if (job.reason) props.reason = job.reason;
+    if (typeof job.durS === "number" && Number.isFinite(job.durS)) props.dur_s = Math.round(job.durS * 10) / 10;
+    if (job.fmt) props.fmt = job.fmt;
+    if (typeof job.boostDb === "number") props.boost_db = job.boostDb;
+    if (typeof job.cutoffHz === "number") props.cutoff_hz = job.cutoffHz;
+    if (job.guard === 0 || job.guard === 1) props.guard = job.guard;
+    track("tool_job", props);
+  }, []);
+
+  // A leave with a job still unreported is the visitor's first action away:
+  // track() already sends through sendBeacon when it is available.
+  useEffect(() => {
+    const onHide = () => reportJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [reportJob]);
+
   // Playback position while playing.
   useEffect(() => {
     if (!playing) return;
@@ -264,7 +330,21 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     PRESETS.find((preset) => preset.intensity === intensity && preset.cutoff === cutoff)?.key ?? null;
 
   const doBoost = useCallback(
-    async (source: LoadedAudio, generation: number) => {
+    async (source: LoadedAudio, generation: number, fromChain = false) => {
+      if (!fromChain) jobStartedAtRef.current = Date.now();
+      // A job still unreported from before ends here: the visitor's first
+      // action was to render again — retry on the same input and settings,
+      // adjust when the settings moved.
+      if (pendingJobRef.current) {
+        const last = lastJobSettingsRef.current;
+        const same =
+          sameInput(source.file, lastJobFileRef.current) &&
+          last !== null &&
+          last.intensity === intensity &&
+          last.cutoff === cutoff &&
+          last.anticlip === anticlip;
+        reportJob(same ? "retry" : "adjust");
+      }
       setDataState("working");
       setStage("boosting");
       setProgress(8);
@@ -311,6 +391,21 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           cutoff,
           limited: boost.limited,
         });
+        lastJobSettingsRef.current = { intensity, cutoff, anticlip };
+        lastJobFileRef.current = {
+          name: source.file.name,
+          size: source.file.size,
+          lastModified: source.file.lastModified,
+        };
+        pendingJobRef.current = {
+          outcome: "ok",
+          ms: Date.now() - jobStartedAtRef.current,
+          durS: source.duration,
+          fmt: extOf(source.file.name),
+          boostDb: intensity,
+          cutoffHz: cutoff,
+          guard: anticlip ? 1 : 0,
+        };
       } catch {
         if (generationRef.current !== generation) return;
         stopEstimate();
@@ -319,6 +414,22 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         setError({ body: t.errorJob });
         setDataState("error");
         track("task_error", { capability: "bass-boost", reason: "boost_failed" });
+        lastJobSettingsRef.current = { intensity, cutoff, anticlip };
+        lastJobFileRef.current = {
+          name: source.file.name,
+          size: source.file.size,
+          lastModified: source.file.lastModified,
+        };
+        pendingJobRef.current = {
+          outcome: "error",
+          reason: "boost_failed",
+          ms: Date.now() - jobStartedAtRef.current,
+          durS: source.duration,
+          fmt: extOf(source.file.name),
+          boostDb: intensity,
+          cutoffHz: cutoff,
+          guard: anticlip ? 1 : 0,
+        };
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -334,7 +445,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       setProgress(0);
       if (pendingBoostRef.current) {
         pendingBoostRef.current = false;
-        void doBoost(source, generation);
+        void doBoost(source, generation, true);
       } else {
         setDataState("idle");
       }
@@ -345,6 +456,12 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const loadFile = useCallback(
     async (file: File, autoBoost: boolean) => {
       const generation = ++generationRef.current;
+      jobStartedAtRef.current = Date.now();
+      // New input while a previous job is unreported: the same file again
+      // is a retry, a different one is another.
+      if (pendingJobRef.current) {
+        reportJob(sameInput(file, lastJobFileRef.current) ? "retry" : "another");
+      }
       pendingBoostRef.current = autoBoost;
       setError(null);
       setLoaded(null);
@@ -385,18 +502,33 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         setProgress(0);
         pendingBoostRef.current = false;
         setDataState("error");
+        // The core action failed for this file: the funnel's task_error
+        // carries a short site reason, never the error's text or the name.
+        const reason =
+          decodeError instanceof AudioDecodeError
+            ? decodeError.reason === "empty"
+              ? "empty_file"
+              : KNOWN_AUDIO_EXTS.includes(decodeError.ext)
+                ? "decode_failed"
+                : "unsupported_format"
+            : "decode_failed";
+        lastJobSettingsRef.current = { ...settingsRef.current };
+        lastJobFileRef.current = {
+          name: file.name,
+          size: file.size,
+          lastModified: file.lastModified,
+        };
+        pendingJobRef.current = {
+          outcome: "error",
+          reason,
+          ms: Date.now() - jobStartedAtRef.current,
+          fmt: extOf(file.name),
+          boostDb: settingsRef.current.intensity,
+          cutoffHz: settingsRef.current.cutoff,
+          guard: settingsRef.current.anticlip ? 1 : 0,
+        };
+        track("task_error", { capability: "bass-boost", reason });
         if (decodeError instanceof AudioDecodeError) {
-          // The core action failed for this file: the funnel's task_error
-          // carries a short site reason, never the error's text or the name.
-          track("task_error", {
-            capability: "bass-boost",
-            reason:
-              decodeError.reason === "empty"
-                ? "empty_file"
-                : KNOWN_AUDIO_EXTS.includes(decodeError.ext)
-                  ? "decode_failed"
-                  : "unsupported_format",
-          });
           setError({
             body:
               decodeError.reason === "empty"
@@ -408,7 +540,6 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
                     : t.errorDecodeGeneric,
           });
         } else {
-          track("task_error", { capability: "bass-boost", reason: "decode_failed" });
           setError({ body: t.errorDecodeGeneric });
         }
       }
@@ -469,6 +600,26 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     generationRef.current += 1;
     pendingBoostRef.current = false;
     stopEstimate();
+    // The job the visitor stopped is its own outcome ("stopped"): the next
+    // action reports it, or pagehide does as a leave.
+    if (jobStartedAtRef.current) {
+      lastJobSettingsRef.current = { ...settingsRef.current };
+      if (loaded) {
+        lastJobFileRef.current = {
+          name: loaded.file.name,
+          size: loaded.file.size,
+          lastModified: loaded.file.lastModified,
+        };
+      }
+      pendingJobRef.current = {
+        outcome: "stopped",
+        ms: Date.now() - jobStartedAtRef.current,
+        ...(loaded ? { durS: loaded.duration, fmt: extOf(loaded.file.name) } : {}),
+        boostDb: settingsRef.current.intensity,
+        cutoffHz: settingsRef.current.cutoff,
+        guard: settingsRef.current.anticlip ? 1 : 0,
+      };
+    }
     setStage(null);
     setProgress(0);
     setDataState(loaded ? "idle" : "idle");
@@ -487,16 +638,29 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   };
 
   const loadDemo = async () => {
+    jobStartedAtRef.current = Date.now();
     try {
       const response = await fetch(DEMO_PATH);
       if (!response.ok) throw new Error("demo fetch failed");
       const blob = await response.blob();
+      // A fixed lastModified makes a repeat demo run compare as the same
+      // input (a retry), not a different one.
       const file = new File([blob], "Pamgaea (demo track).mp3", {
         type: blob.type || "audio/mpeg",
+        lastModified: 0,
       });
       await loadFile(file, true);
     } catch {
       track("task_error", { capability: "bass-boost", reason: "demo_fetch_failed" });
+      pendingJobRef.current = {
+        outcome: "error",
+        reason: "demo_fetch_failed",
+        ms: Date.now() - jobStartedAtRef.current,
+        fmt: "mp3",
+        boostDb: settingsRef.current.intensity,
+        cutoffHz: settingsRef.current.cutoff,
+        guard: settingsRef.current.anticlip ? 1 : 0,
+      };
       setError({ body: t.errorJob });
       setDataState("error");
     }
@@ -919,7 +1083,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               data-download="wav"
               href={afterUrl ?? "#"}
               download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
-              onClick={() => track("export", { capability: "bass-boost", format: "wav" })}
+              onClick={() => {
+                reportJob("download");
+                track("export", { capability: "bass-boost", format: "wav" });
+              }}
             >
               {t.downloadWav}
             </a>
@@ -970,7 +1137,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           src={afterUrl}
           preload="auto"
           className="visually-hidden"
-          onPlay={() => setPlaying(true)}
+          onPlay={() => {
+            reportJob("play");
+            setPlaying(true);
+          }}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
           onTimeUpdate={() => {
