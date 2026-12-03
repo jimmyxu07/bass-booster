@@ -11,6 +11,7 @@ import { TermsPage } from "./TermsPage";
 import { BassBoosterGuidePage } from "./BassBoosterGuidePage";
 import { HowToBoostBassPage } from "./HowToBoostBassPage";
 import { MassivelyBassBoostMp3Page } from "./MassivelyBassBoostMp3Page";
+import { BassBoostedPage } from "./BassBoostedPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,5 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/bass-booster/": BassBoosterGuidePage,
   "/how-to-boost-bass/": HowToBoostBassPage,
   "/massively-bass-boost-mp3/": MassivelyBassBoostMp3Page,
+  "/bass-boosted/": BassBoostedPage,
 };
 

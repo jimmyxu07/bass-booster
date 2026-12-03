@@ -160,6 +160,17 @@
       "navLabel": "Bass Booster Guide",
       "lastModified": "2026-12-01",
       "canonical": "/bass-booster/"
+    },
+    {
+      "path": "/bass-boosted/",
+      "contentKey": "bass-boosted",
+      "role": "guide",
+      "title": "Bass Boosted: Make Your Own Bass Boosted Song Online",
+      "description": "What bass boosted means and how to turn any MP3, WAV, FLAC or OGG into a bass boosted track in your browser — free, no upload, with real before/after proof.",
+      "index": true,
+      "navLabel": "Bass Boosted",
+      "lastModified": "2026-12-03",
+      "canonical": "/bass-boosted/"
     }
   ],
   "nav": [
@@ -178,6 +189,10 @@
     {
       "label": "Bass Booster Guide",
       "href": "/bass-booster/"
+    },
+    {
+      "label": "Bass Boosted",
+      "href": "/bass-boosted/"
     }
   ],
   "navGroups": [],
@@ -996,6 +1011,10 @@
         {
           "label": "Bass Booster Guide",
           "href": "/bass-booster/"
+        },
+        {
+          "label": "Bass Boosted",
+          "href": "/bass-boosted/"
         }
       ]
     },
@@ -1027,6 +1046,7 @@
   "attribution": false,
   "analyticsTags": {
     "clarity": "zl67q00t1z",
+    "cloudflare": "ee09ed9b1f8d47e9bb80adf5ca8a11ad",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bassbooster.online"
