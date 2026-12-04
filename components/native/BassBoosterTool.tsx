@@ -226,6 +226,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const displayRef = useRef<HTMLDivElement>(null);
   const generationRef = useRef(0);
+  // The in-flight demo download's abort controller: a newer job (another
+  // example, a cancel, the visitor's own file) aborts it at once, so the
+  // winning job gets the whole link instead of racing it chunk for chunk.
+  const demoAbortRef = useRef<AbortController | null>(null);
   const estimateTimerRef = useRef<number | null>(null);
   const pendingBoostRef = useRef(false);
   // Set when the demo track's own download failed, so the error state's
@@ -474,6 +478,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const loadFile = useCallback(
     async (file: File, autoBoost: boolean) => {
       const generation = ++generationRef.current;
+      // The visitor's own file takes the link at once: any in-flight demo
+      // download stops now, not at its next chunk.
+      demoAbortRef.current?.abort();
+      demoAbortRef.current = null;
       jobStartedAtRef.current = Date.now();
       // New input while a previous job is unreported: the same file again
       // is a retry, a different one is another.
@@ -627,6 +635,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
 
   const cancelJob = () => {
     generationRef.current += 1;
+    // Cancel takes the link back at once: an in-flight demo download stops
+    // now, not at its next chunk or its timeout.
+    demoAbortRef.current?.abort();
+    demoAbortRef.current = null;
     pendingBoostRef.current = false;
     stopEstimate();
     // The job the visitor stopped is its own outcome ("stopped"): the next
@@ -698,6 +710,12 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
 
   const loadDemo = async (demo: (typeof DEMOS)[number] = DEMOS[0]) => {
     const generation = ++generationRef.current;
+    // A newer job takes the link at once: the superseded demo download is
+    // aborted here, not at its next chunk, so on a slow connection the job
+    // the visitor asked for last gets the full bandwidth (three examples
+    // pressed in a row otherwise race one download against three).
+    demoAbortRef.current?.abort();
+    demoAbortRef.current = null;
     jobStartedAtRef.current = Date.now();
     demoFailedRef.current = false;
     // Busy BEFORE the fetch: the ~2 MB demo file takes seconds on a slow
@@ -715,6 +733,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     // the button greyed forever; the bar follows the downloaded bytes when the
     // response carries a length, the time estimate fills in when it does not.
     const controller = new AbortController();
+    demoAbortRef.current = controller;
     const timer = window.setTimeout(() => controller.abort(), DEMO_FETCH_TIMEOUT_MS);
     try {
       const response = await fetch(demo.path, { signal: controller.signal });
@@ -749,6 +768,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         blob = await response.blob();
       }
       window.clearTimeout(timer);
+      if (demoAbortRef.current === controller) demoAbortRef.current = null;
       if (generationRef.current !== generation) return;
       // A fixed lastModified makes a repeat demo run compare as the same
       // input (a retry), not a different one.
@@ -759,6 +779,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       await loadFile(file, true);
     } catch {
       window.clearTimeout(timer);
+      if (demoAbortRef.current === controller) demoAbortRef.current = null;
       stopEstimate();
       // A newer job owns the panel: leave its state alone.
       if (generationRef.current !== generation) return;
