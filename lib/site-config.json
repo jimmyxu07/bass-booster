@@ -45,6 +45,17 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "role": "pricing",
+      "title": "Pricing – Bass Booster Free vs Pro",
+      "description": "Bass Booster is free and unlimited in your browser: every preset, no watermark, no sign-up. See what the free tier includes and what the coming Pro tier will add.",
+      "index": true,
+      "navLabel": "Pricing",
+      "lastModified": "2026-12-04",
+      "canonical": "/pricing/"
+    },
+    {
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Bass Booster",
@@ -171,6 +182,17 @@
       "navLabel": "Bass Boosted",
       "lastModified": "2026-12-03",
       "canonical": "/bass-boosted/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Bass Booster – Independent, Private, In-Browser",
+      "description": "Bass Booster is an independent site run by its owner. Boost bass in MP3, WAV, FLAC and OGG files right in your browser, with no upload and no account.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-04",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -193,6 +215,14 @@
     {
       "label": "Bass Boosted",
       "href": "/bass-boosted/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],

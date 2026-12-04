@@ -191,6 +191,60 @@ function humanFallback() {
   });
 }
 
+// ---- Plans: the free / paid boundary --------------------------------------
+// GET /api/pay/plan answers every caller the plan facts: whether this visitor
+// is on a paid plan (not yet — the sign-in and checkout a purchase needs are
+// not set up on this Worker), their own limits, and every plan's limits so
+// the pricing page and any future checkout quote the same numbers. No prices:
+// nothing is on sale, so no product, price or checkout exists to quote.
+const PLAN_LIMITS = {
+  free: { max_file_mb: 100, max_duration_min: 90, batch_files: 1 },
+  pro: { max_file_mb: 500, max_duration_min: 180, batch_files: 10 },
+};
+
+function planAnswer() {
+  return {
+    paid: false,
+    plan: null,
+    limits: { ...PLAN_LIMITS.free },
+    used: {},
+    plans: {
+      free: { id: "free", name: "Free", status: "available", limits: { ...PLAN_LIMITS.free } },
+      pro: { id: "pro", name: "Pro", status: "coming_soon", limits: { ...PLAN_LIMITS.pro } },
+    },
+  };
+}
+
+// ---- Sign-in readiness -----------------------------------------------------
+// GET /api/auth/config answers exactly {"sign_in_ready":true|false} and
+// nothing else: true only when the Worker holds the owner's Google client id
+// AND secret. GET /api/auth/google/start agrees with it, and while no sign-in
+// flow exists on this Worker (the plan's first version has no accounts and no
+// client is saved), a script call gets 409 {"error":"google_auth_not_configured"}
+// and a browser navigation gets a 302 to a page of the site that says so — never
+// a raw error page (run_5e0891aa-f74, 2026-12-01). The start route hands no
+// visitor to any off-site sign-in provider: the backend reaches no service the
+// plan did not choose.
+function signInReady(env) {
+  return Boolean(
+    String(env.GOOGLE_CLIENT_ID ?? "").trim() && String(env.GOOGLE_CLIENT_SECRET ?? "").trim(),
+  );
+}
+
+function googleStartAnswer(request, env) {
+  // No sign-in flow is built on this Worker (the plan's first version has no
+  // accounts), so every caller gets the not-ready answer below: a browser
+  // never meets a raw error page, and the backend calls no provider at all.
+  if ((request.headers.get("accept") ?? "").includes("text/html")) {
+    const back = new URL("/?sign_in=google_auth_not_configured", request.url).toString();
+    return new Response(null, {
+      status: 302,
+      headers: { Location: back, "Cache-Control": "no-store" },
+    });
+  }
+  return json({ error: "google_auth_not_configured" }, 409);
+}
+
 export async function handleSiteApi(request, env, ctx) {
   const pathname = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
   if (request.method === "POST" && pathname === "/api/_site/events") {
@@ -198,6 +252,15 @@ export async function handleSiteApi(request, env, ctx) {
   }
   if (request.method === "POST" && pathname === "/api/_site/contact") {
     return storeContact(request, env, ctx);
+  }
+  if (request.method === "GET" && pathname === "/api/pay/plan") {
+    return json(planAnswer(), 200);
+  }
+  if (request.method === "GET" && pathname === "/api/auth/config") {
+    return json({ sign_in_ready: signInReady(env) }, 200);
+  }
+  if (request.method === "GET" && pathname === "/api/auth/google/start") {
+    return googleStartAnswer(request, env);
   }
   return humanFallback();
 }

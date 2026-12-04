@@ -79,6 +79,8 @@ const primary = {
   pauseAriaAfter: "Pause the boosted track",
   sideBefore: "Before",
   sideAfter: "After",
+  abNowBefore: "Now playing: the original",
+  abNowAfter: "Now playing: the boosted track",
   abGroupLabel: "Compare before and after",
   waveformAria: "Boosted waveform — click to jump",
   waveformBeforeAria: "Original waveform — click to jump",

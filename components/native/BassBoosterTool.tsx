@@ -54,7 +54,7 @@ type StageKey = "reading" | "decoding" | "boosting" | "finishing" | "demo";
 type ErrorInfo = { body: string };
 
 const PRESETS = [
-  { key: "gentle", intensity: 3, cutoff: 90 },
+  { key: "gentle", intensity: 6, cutoff: 90 },
   { key: "warm", intensity: 6, cutoff: 120 },
   { key: "strong", intensity: 10, cutoff: 150 },
   { key: "deep", intensity: 14, cutoff: 80 },
@@ -829,22 +829,39 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     savedNoteTimerRef.current = window.setTimeout(() => setSavedNote(false), 2600);
   };
 
-  // A/B switch keeps the play position.
+  // A/B switch really alternates the playback source: Before plays the
+  // original file, After the boosted render (both as WAV blob URLs), and
+  // the play position survives the swap. Setting src starts a new load,
+  // so the position and playing state may only be restored once the NEW
+  // resource has its metadata — the old readyState>=1 shortcut restored
+  // into the outgoing resource, whose load then aborted the playback the
+  // restore had just started, leaving the toggle silent: the waveform
+  // display changed while the sound did not follow (orq_r12ggq915r).
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !beforeUrl || !afterUrl) return;
     const wanted = abSide === "after" ? afterUrl : beforeUrl;
     if (lastSrcRef.current === wanted) return;
+    const first = lastSrcRef.current === null;
+    lastSrcRef.current = wanted;
+    if (first) return; // the element mounts with this src already
     const wasPlaying = !audio.paused;
     const at = audio.currentTime;
-    lastSrcRef.current = wanted;
+    audio.pause();
     audio.src = wanted;
-    const restore = () => {
-      audio.currentTime = at;
-      if (wasPlaying) void audio.play().catch(() => undefined);
-    };
-    if (audio.readyState >= 1) restore();
-    else audio.addEventListener("loadedmetadata", restore, { once: true });
+    audio.load();
+    audio.addEventListener(
+      "loadedmetadata",
+      () => {
+        try {
+          audio.currentTime = at;
+        } catch {
+          /* a different length: start from the top */
+        }
+        if (wasPlaying) void audio.play().catch(() => undefined);
+      },
+      { once: true },
+    );
   }, [abSide, beforeUrl, afterUrl]);
 
   const seekTo = useCallback(
@@ -914,6 +931,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       data-capability="bass-boost"
       data-operation="tool-spec"
       data-state={dataState}
+      data-ab-side={dataState === "success" ? abSide : undefined}
       aria-label={t.panelTitle}
     >
       <div className="panel-head">
@@ -1052,7 +1070,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               10 kHz
             </span>
             {showWave ? (
-              <div className="waves">
+              <div className="waves" data-ab-side={abSide}>
                 {dataState === "success" && (
                   <WaveBars peaks={originalPeaks} height={24} color="var(--original)" />
                 )}
@@ -1123,6 +1141,9 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               {t.sideAfter}
             </button>
           </div>
+          <span className="ab-now" role="status">
+            {abSide === "before" ? t.abNowBefore : t.abNowAfter}
+          </span>
         </div>
       )}
 
@@ -1176,6 +1197,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             <button
               key={preset.key}
               type="button"
+              data-preset={preset.key}
               className="chip"
               aria-pressed={activePreset === preset.key}
               onClick={() => {

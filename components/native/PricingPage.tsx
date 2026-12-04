@@ -1,0 +1,118 @@
+import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { renderInlineCopy } from "@/lib/md-inline";
+
+/** The pricing page: what the free tier includes today, what the planned Pro
+ * tier will add, one comparison table, and an FAQ. Nothing is on sale, so
+ * there is no buy control and no price anywhere — the page says so plainly
+ * (owner-accounts: while sign-in is not set up, plans render as coming soon
+ * with no buy control). */
+export function PricingPage({ route, content, config }: NativeRouteProps) {
+  const sections = content.sections ?? [];
+  const faq = content.faq ?? [];
+  const plans = sections.find((section) => section.id === "plans");
+  const compare = sections.find((section) => section.id === "compare");
+  const rest = sections.filter((section) => section.id !== "plans" && section.id !== "compare");
+  const table = compare?.table;
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
+            <h1>{content.h1}</h1>
+            {content.heroText ? <p>{renderInlineCopy(content.heroText, "hero")}</p> : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} className={cta.primary ? "primary" : "quiet"} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
+              </p>
+            ) : null}
+            {plans ? (
+              <section id="plans">
+                <h2>{plans.title}</h2>
+                {plans.body ? <p>{renderInlineCopy(plans.body, "plans-body")}</p> : null}
+                {plans.items?.length ? (
+                  <div className="plan-cards">
+                    {plans.items.map((item) => (
+                      <div className="plan-card" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </section>
+            ) : null}
+            {table ? (
+              <section id="compare">
+                <h2>{compare?.title}</h2>
+                {compare?.body ? <p>{renderInlineCopy(compare.body, "compare-body")}</p> : null}
+                <table className="compare-table">
+                  {table.caption ? <caption>{table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {table.columns.map((column) => (
+                        <th key={column} scope="col">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr key={row.cells[0]}>
+                        {row.cells.map((cell, index) =>
+                          index === 0 ? (
+                            <th key={index} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={index}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </section>
+            ) : null}
+            {rest.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? <span>{` ${item.body}`}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+            {faq.length ? (
+              <section id="faq">
+                <h2>Questions people ask</h2>
+                <ul>
+                  {faq.map((entry) => (
+                    <li key={entry.question}>
+                      <b>{entry.question}</b>
+                      <p>{renderInlineCopy(entry.answer, `faq-${entry.question.slice(0, 24)}`)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </article>
+        </div>
+      </main>
+      <SiteFooter config={config} updated={route.lastModified} />
+    </>
+  );
+}
