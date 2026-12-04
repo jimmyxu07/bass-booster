@@ -4,16 +4,16 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import { HomePage } from "./HomePage.tsx";
-import { ContactPage } from "./ContactPage.tsx";
-import { PrivacyPage } from "./PrivacyPage.tsx";
-import { TermsPage } from "./TermsPage.tsx";
-import { BassBoosterGuidePage } from "./BassBoosterGuidePage.tsx";
-import { HowToBoostBassPage } from "./HowToBoostBassPage.tsx";
-import { MassivelyBassBoostMp3Page } from "./MassivelyBassBoostMp3Page.tsx";
-import { BassBoostedPage } from "./BassBoostedPage.tsx";
-import { PricingPage } from "./PricingPage.tsx";
-import { AboutPage } from "./AboutPage.tsx";
+import { HomePage } from "./HomePage";
+import { ContactPage } from "./ContactPage";
+import { PrivacyPage } from "./PrivacyPage";
+import { TermsPage } from "./TermsPage";
+import { BassBoosterGuidePage } from "./BassBoosterGuidePage";
+import { HowToBoostBassPage } from "./HowToBoostBassPage";
+import { MassivelyBassBoostMp3Page } from "./MassivelyBassBoostMp3Page";
+import { BassBoostedPage } from "./BassBoostedPage";
+import { PricingPage } from "./PricingPage";
+import { AboutPage } from "./AboutPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
