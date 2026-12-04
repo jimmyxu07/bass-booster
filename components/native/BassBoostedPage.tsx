@@ -1,0 +1,154 @@
+import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { renderInlineCopy } from "@/lib/md-inline";
+
+type FaqEntry = { question: string; answer: string };
+
+/** The before/after evidence for this page's copy: a waveform pair and an
+ * A/B listen made by running this site's own tool on its credited demo
+ * sample (scripts/make-bass-boosted-evidence.mjs generates the four files
+ * from the tool's real WAV export — the "strong · car" preset, guard on).
+ * The figures are content, not the tool itself: the tool stays on the home
+ * page this page's CTA points at. */
+function BeforeAfterEvidence() {
+  return (
+    <div className="ab-evidence">
+      <figure className="section-figure">
+        <img
+          src="/images/bass-boosted-before.svg"
+          alt="Waveform of the original demo sample"
+          width={1200}
+          height={160}
+          loading="lazy"
+        />
+        <figcaption>Before — the original sample, whole track</figcaption>
+      </figure>
+      <figure className="section-figure">
+        <img
+          src="/images/bass-boosted-after.svg"
+          alt="Waveform of the same sample after a bass boost in this site's tool"
+          width={1200}
+          height={160}
+          loading="lazy"
+        />
+        <figcaption>
+          After — the same track boosted with the tool's “Strong · car” preset (10 dB at 150 Hz), anti-clipping guard
+          on
+        </figcaption>
+      </figure>
+      <div className="ab-track">
+        <b>Before</b>
+        <audio controls preload="none" src="/audio/bass-boosted-before.wav"></audio>
+      </div>
+      <div className="ab-track">
+        <b>After</b>
+        <audio controls preload="none" src="/audio/bass-boosted-after.wav"></audio>
+      </div>
+      <p className="ab-note">
+        A/B listen: a 20-second excerpt of the same passage, exactly as this tool produces it. Sample: “Pamgaea” by
+        Kevin MacLeod (<a href="https://incompetech.com/music/royalty-free/index.html">incompetech.com</a>), CC BY 4.0.
+      </p>
+    </div>
+  );
+}
+
+/** The bass-boosted guide, on the same reading column and section bones as
+ * /how-to-boost-bass/ and /massively-bass-boost-mp3/ — the copy agent's
+ * words render untouched. It answers the "bass boosted" search intent (make
+ * your own, not generic EQ theory), shows the site's own before/after as
+ * evidence, and hands the reader back to the tool and the neighbouring
+ * guides. The CTA into the tool renders as the primary button, like the
+ * sibling guides. */
+export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const sections = content.sections ?? [];
+  const faq = (content.faq ?? []) as FaqEntry[];
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
+            <h1>{content.h1}</h1>
+            {content.heroText ? (
+              <p>{renderInlineCopy(content.heroText, "hero")}</p>
+            ) : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) =>
+                  cta.primary ? (
+                    <a key={cta.href} className="primary" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ) : (
+                    <a key={cta.href} className="quiet" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ),
+                )}
+              </p>
+            ) : null}
+            {sections.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? (
+                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                ) : null}
+                {section.id === "before-and-after" ? <BeforeAfterEvidence /> : null}
+                {section.id === "clipping" ? (
+                  <figure className="section-figure guide-figure">
+                    <img
+                      src="/images/diagram-clipping-guard.svg"
+                      alt={t.figureClippingGuardAlt}
+                      width={1200}
+                      height={460}
+                      loading="lazy"
+                    />
+                    <figcaption>{t.figureClippingGuardCaption}</figcaption>
+                  </figure>
+                ) : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? (
+                          <span>{` ${item.body}`}</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+            {faq.length ? (
+              <section id="faq">
+                <h2>{t.faqHeading}</h2>
+                <div className="faq-list">
+                  {faq.map((item) => (
+                    <details className="faq-item" key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            <section id="more-on-this-site">
+              <p className="hero-ctas">
+                <a className="quiet" href="/">Bass Booster</a>
+                <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
+                <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
+                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/privacy/">Privacy Policy</a>
+                <a className="quiet" href="/contact/">Contact</a>
+              </p>
+            </section>
+          </article>
+        </div>
+      </main>
+      <SiteFooter config={config} updated={route.lastModified} />
+    </>
+  );
+}

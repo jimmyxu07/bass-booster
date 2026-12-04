@@ -1,44 +1,49 @@
+import type { NativeRouteProps } from "./registry.tsx";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { ACTIONS } from "./chrome-bits";
-import { ClosingCta, ctasOf, sectionsOf, type ContentShape } from "./blocks";
-import { InlineText } from "./inline";
-import type { Route, SiteConfig } from "@/lib/content";
+import { renderInlineCopy } from "@/lib/md-inline";
 
-type Props = { content: ContentShape; config: SiteConfig; route: Route };
-
-// About: a plain, honest reading page — who runs the site, how a result is
-// made, the limits, and how to reach the person behind it.
-export default function AboutPage({ content, config }: Props) {
-  const closing = ctasOf(content).find((c) => c.primary) ?? ctasOf(content)[0];
+/** /about/: a plain reading page — who the tool is for, how a result is
+ * made, what it does not do, and who runs it. No figure, no FAQ; the
+ * primary action leads back into the tool. */
+export function AboutPage({ route, content, config }: NativeRouteProps) {
+  const sections = content.sections ?? [];
   return (
     <>
-      <SiteHeader config={config} actions={ACTIONS} />
-      <main id="main">
-        <div className="container">
-          <header className="page-head">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
             <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lead">
-                <InlineText text={content.heroText} />
+            {content.heroText ? <p>{renderInlineCopy(content.heroText, "hero")}</p> : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} className={cta.primary ? "primary" : "quiet"} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
               </p>
             ) : null}
-          </header>
-          <div className="reading">
-            {sectionsOf(content).map((s) => (
-              <section id={s.id} key={s.id}>
-                {s.title ? <h2>{s.title}</h2> : null}
-                {s.body ? (
-                  <p>
-                    <InlineText text={s.body} />
-                  </p>
+            {sections.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? <span>{` ${item.body}`}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </section>
             ))}
-          </div>
-          {closing ? <ClosingCta label={closing.label} href={closing.href === "/" ? "/#tool" : closing.href} /> : null}
+          </article>
         </div>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

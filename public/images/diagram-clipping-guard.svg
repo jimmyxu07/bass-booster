@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img">
+  <!-- Self-authored diagram for Bass Booster: clipping vs the anti-clipping guard. -->
+  <rect width="1200" height="460" fill="#241d13"/>
+  <g font-family="ui-sans-serif, system-ui, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="56" font-size="24" fill="#a89a80">Why the prevent-clipping guard stays on</text>
+    <!-- Left: clipped -->
+    <g>
+      <rect x="50" y="96" width="520" height="290" rx="14" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+      <text x="310" y="140" font-size="21" font-weight="600" fill="#f2ead9">Guard off: peaks flat-cut</text>
+      <line x1="90" y1="180" x2="530" y2="180" stroke="#5a5140" stroke-width="1" stroke-dasharray="6 6"/>
+      <line x1="90" y1="300" x2="530" y2="300" stroke="#5a5140" stroke-width="1" stroke-dasharray="6 6"/>
+      <path d="M90 240 h30 c10 -50 20 -60 30 -60 L150 180 L150 180 h18 c10 20 20 34 30 34 h20 c10 -44 22 -56 32 -56 h6 v0 h12 c10 22 20 36 30 36 h24 c10 -52 22 -62 32 -62 h6 v0 h14 c10 24 20 38 30 38 h26 c10 -56 24 -66 34 -66 h10 v0 h18 c10 26 20 40 30 40 h10"
+            fill="none" stroke="#e5952c" stroke-width="4"/>
+      <path d="M90 240 h30 c10 50 20 60 30 60 h18 c10 -20 20 -34 30 -34 h20 c10 44 22 56 32 56 h18 c10 -22 20 -36 30 -36 h24 c10 52 22 62 32 62 h20 c10 -24 20 -38 30 -38 h26 c10 56 24 66 34 66 h28 c10 -26 20 -40 30 -40 h10"
+            fill="none" stroke="#e5952c" stroke-width="4"/>
+      <text x="310" y="358" font-size="17" fill="#a89a80">flat tops where the boost overshoots — the harsh crackle</text>
+    </g>
+    <!-- Right: guarded -->
+    <g>
+      <rect x="630" y="96" width="520" height="290" rx="14" fill="#38301f" stroke="#e5952c" stroke-width="2"/>
+      <text x="890" y="140" font-size="21" font-weight="600" fill="#f2ead9">Guard on: peaks pulled back</text>
+      <line x1="670" y1="180" x2="1110" y2="180" stroke="#5a5140" stroke-width="1" stroke-dasharray="6 6"/>
+      <line x1="670" y1="300" x2="1110" y2="300" stroke="#5a5140" stroke-width="1" stroke-dasharray="6 6"/>
+      <path d="M670 240 q20 -46 40 -50 q14 -2 26 10 q14 14 30 14 q18 0 30 -22 q12 -22 28 -20 q18 2 26 20 q10 20 28 20 q20 0 30 -28 q10 -26 28 -24 q20 2 28 24 q10 22 30 22 q22 0 30 -20 q8 -18 22 -16 q20 4 30 30"
+            fill="none" stroke="#e5952c" stroke-width="4"/>
+      <path d="M670 240 q20 46 40 50 q14 2 26 -10 q14 -14 30 -14 q18 0 30 22 q12 22 28 20 q18 -2 26 -20 q10 -20 28 -20 q20 0 30 28 q10 26 28 24 q20 -2 28 -24 q10 -22 30 -22 q22 0 30 20 q8 18 22 16 q20 -4 30 -30"
+            fill="none" stroke="#e5952c" stroke-width="4"/>
+      <text x="890" y="358" font-size="17" fill="#a89a80">smooth peaks inside the ceiling — the weight stays, the crackle goes</text>
+    </g>
+    <text x="600" y="428" font-size="17" fill="#7a6e58">Same +10 dB boost either way · dashed lines: the 0 dBFS ceiling · untick the guard only for quiet sources</text>
+  </g>
+</svg>

@@ -1,83 +1,138 @@
+import type { NativeRouteProps } from "./registry.tsx";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import TiersPanel from "@/components/site/TiersPanel";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { ACTIONS } from "./chrome-bits";
-import { FaqList, ItemsList, TableBlock, ctasOf, faqOf, findSection, type ContentShape } from "./blocks";
-import { InlineText } from "./inline";
-import type { Route, SiteConfig } from "@/lib/content";
+import { renderInlineCopy } from "@/lib/md-inline";
 
-type Props = { content: ContentShape; config: SiteConfig; route: Route };
-
-// Pricing: the buyer's page. Toggle, three tier cards with today's price as
-// the big figure, one comparison table, then the quiet upgrade note and the
-// questions buyers actually ask.
-export default function PricingPage({ content, config }: Props) {
-  const t = uiStringsFor(config.language);
-  const plans = findSection(content, "plans");
-  const upgrade = findSection(content, "upgrade");
-  const faq = faqOf(content);
-  const ctas = ctasOf(content);
-
+/** The pricing page: what the free tier includes today, what the planned Pro
+ * tier will add, one comparison table, and an FAQ. Nothing is on sale, so
+ * there is no buy control and no price anywhere — the page says so plainly
+ * (owner-accounts: while sign-in is not set up, plans render as coming soon
+ * with no buy control). */
+export function PricingPage({ route, content, config }: NativeRouteProps) {
+  const sections = content.sections ?? [];
+  const faq = content.faq ?? [];
+  const plans = sections.find((section) => section.id === "plans");
+  const compare = sections.find((section) => section.id === "compare");
+  const rest = sections.filter((section) => section.id !== "plans" && section.id !== "compare");
+  const table = compare?.table;
   return (
     <>
-      <SiteHeader config={config} actions={ACTIONS} />
-      <main id="main">
-        <div className="container">
-          <header className="page-head">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
             <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lead">
-                <InlineText text={content.heroText} />
+            {content.heroText ? <p>{renderInlineCopy(content.heroText, "hero")}</p> : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} className={cta.primary ? "primary" : "quiet"} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
               </p>
             ) : null}
-          </header>
-
-          <section className="section" id={plans?.id}>
-            <h2>{plans?.title}</h2>
-            {plans?.body ? (
-              <p className="prose">
-                <InlineText text={plans.body} />
-              </p>
+            {plans ? (
+              <section id="plans">
+                <h2>{plans.title}</h2>
+                {plans.body ? <p>{renderInlineCopy(plans.body, "plans-body")}</p> : null}
+                {plans.items?.length ? (
+                  <div className="plan-cards">
+                    {plans.items.map((item) => (
+                      <div className="plan-card" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{renderCopy(item.body)}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </section>
             ) : null}
-            <TiersPanel items={plans?.items ?? []} uiStrings={t} />
-            {plans?.table ? (
-              <div className="table-gap">
-                <TableBlock table={plans.table} />
-              </div>
+            {table ? (
+              <section id="compare">
+                <h2>{compare?.title}</h2>
+                {compare?.body ? <p>{renderInlineCopy(compare.body, "compare-body")}</p> : null}
+                <div className="table-scroll">
+                <table className="compare-table">
+                  {table.caption ? <caption>{table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {table.columns.map((column) => (
+                        <th key={column} scope="col">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row) => (
+                      <tr key={row.cells[0]}>
+                        {row.cells.map((cell, index) =>
+                          index === 0 ? (
+                            <th key={index} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={index}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                </div>
+              </section>
             ) : null}
-          </section>
-
-          {upgrade ? (
-            <section className="section" id={upgrade?.id}>
-              <h2>{upgrade.title}</h2>
-              {upgrade.body ? (
-                <p className="prose">
-                  <InlineText text={upgrade.body} />
-                </p>
-              ) : null}
-            </section>
-          ) : null}
-
-          <FaqList faq={faq} heading={t.faqListHeading} />
-
-          {ctas.length ? (
-            <section className="section closing">
-              {ctas.map((c) =>
-                c.primary ? (
-                  <a key={c.label} className="btn btn-primary" href={c.href}>
-                    {c.label}
-                  </a>
-                ) : (
-                  <a key={c.label} className="quiet" href={c.href}>
-                    {c.label}
-                  </a>
-                ),
-              )}
-            </section>
-          ) : null}
+            {rest.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? <span>{` ${item.body}`}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+            {faq.length ? (
+              <section id="faq">
+                <h2>Questions people ask</h2>
+                <ul>
+                  {faq.map((entry) => (
+                    <li key={entry.question}>
+                      <b>{entry.question}</b>
+                      <p>{renderInlineCopy(entry.answer, `faq-${entry.question.slice(0, 24)}`)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </article>
         </div>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

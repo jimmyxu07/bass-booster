@@ -1,112 +1,81 @@
 {
-  "title": "Pricing – Free & Pro Bass Booster Plans",
-  "description": "Bass Booster is free for single songs: presets, WAV download, no account. Pro at $5/month or $39/year adds batch boosting, MP3 320 export and synced presets; Studio at $12/month or $89/year adds FLAC and 24-bit WAV export.",
-  "h1": "Bass Booster pricing",
-  "heroText": "Boost bass in one song for free, with no account. Pro is for whole playlists: batch boosting, MP3 320 export and synced presets. Studio adds FLAC and 24-bit WAV export.",
+  "title": "Pricing – Bass Booster Free, Pro and Studio",
+  "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes and what planned Pro and Studio tiers add.",
+  "h1": "Pricing",
+  "heroText": "Every boost on this site runs free, right in your browser. A paid ladder is planned — Pro for capacity, Studio for everything synced. Here is exactly what each tier will change, and what it will never change.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Boost a song now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Three plans: a free tier for the everyday job, plus two paid tiers, Pro and Studio, for heavier work.",
+      "title": "Three tiers",
+      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. Pro and Studio add capacity and convenience; they never take the free tool away.",
       "items": [
         {
-          "title": "Free — for one song at a time",
-          "body": "Single-file bass boost, the five presets, anti-clipping protection, before/after preview and WAV download. No account, no sign-up."
+          "title": "Free — available now",
+          "body": "All five presets. Boosts with no daily cap. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
         },
         {
-          "title": "Pro — for playlists and bigger jobs",
-          "body": "Batch-boost a whole folder, more headroom per job, MP3 320 export and presets synced to your account."
+          "title": "Pro — coming soon",
+          "body": "Planned: batch runs of up to 10 files in one go, cloud processing for files past your browser's memory (about 500 MB), and MP3 export out alongside WAV. The price is announced when Pro opens. The free tier stays exactly as it is today."
         },
         {
-          "title": "Studio — for clean masters",
-          "body": "Everything in Pro, plus FLAC and 24-bit WAV export so a boosted track keeps its full detail."
+          "title": "Studio — coming soon",
+          "body": "Planned: everything Pro has, plus batch runs of up to 25 files, FLAC export out, and preset sync — your intensity and frequency settings follow you between devices once sign-in is connected. The price is announced when Studio opens."
         }
-      ],
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Free, Pro and Studio, side by side",
+      "body": "These are the same numbers the site's plans endpoint serves (GET /api/pay/plan), so this page and any future upgrade flow quote the same limits.",
       "table": {
-        "caption": "What differs between Free, Pro and Studio",
-        "columns": [
-          "",
-          "Free",
-          "Pro",
-          "Studio"
-        ],
+        "caption": "What each tier includes",
+        "columns": ["", "Free (today)", "Pro (coming soon)", "Studio (coming soon)"],
         "rows": [
-          {
-            "cells": [
-              "Export formats",
-              "WAV",
-              "WAV, MP3 320",
-              "WAV, MP3 320, FLAC, 24-bit WAV"
-            ]
-          },
-          {
-            "cells": [
-              "Files per job",
-              "1",
-              "Batch",
-              "Batch"
-            ]
-          },
-          {
-            "cells": [
-              "Synced presets",
-              "No",
-              "Yes",
-              "Yes"
-            ]
-          },
-          {
-            "cells": [
-              "Account needed",
-              "No",
-              "Yes",
-              "Yes"
-            ]
-          }
+          { "cells": ["Boost jobs", "No daily cap", "No daily cap", "No daily cap"] },
+          { "cells": ["Batch", "One file at a time", "Up to 10 files per run", "Up to 25 files per run"] },
+          { "cells": ["File size", "Up to ~100 MB (browser memory)", "Planned: ~500 MB via cloud", "Planned: ~500 MB via cloud"] },
+          { "cells": ["Processing", "In this browser tab, on your device", "Planned: in the cloud", "Planned: in the cloud"] },
+          { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus MP3 out", "Same, plus MP3 and FLAC out"] },
+          { "cells": ["Preset sync", "—", "—", "Planned: synced across devices (with sign-in)"] },
+          { "cells": ["Price", "$0 — for good", "Announced when Pro opens", "Announced when Studio opens"] }
         ]
       }
     },
     {
-      "id": "upgrade",
-      "title": "When the paid tiers appear",
-      "body": "You meet Pro and Studio inside the tool, at the moment a batch, an MP3 export or a FLAC render asks for them. The free result you are on never changes: no watermark, no export wall."
+      "id": "when",
+      "title": "When Pro and Studio open",
+      "body": "Neither tier is on sale yet: the sign-in and payment rails they need are not connected, so there is nothing to buy today — no upgrade button, no trial, no card form anywhere on the site. When they open, this page and the tool will say so together, and the free tool stays free."
+    },
+    {
+      "id": "why",
+      "title": "Why the boost is free",
+      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. The paid tiers pay for cloud time and sync: real processing power for files your browser cannot hold, and settings that follow you between devices, which is the only thing worth paying for here."
     }
   ],
   "faq": [
     {
-      "question": "How do I cancel Pro or Studio?",
-      "answer": "Open your account page and cancel there. The plan stays active until the end of the period you paid for, and you drop back to the free tool with nothing to reinstall."
+      "question": "Is Bass Booster really free?",
+      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up. The tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "If a payment went out and the plan did not work for you, write to us through the contact form within 14 days of the charge and we will refund it."
+      "question": "What will Pro and Studio add?",
+      "answer": "Capacity and convenience, never taken-away features: bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices. The exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
     },
     {
-      "question": "How do I pay?",
-      "answer": "Checkout runs on Stripe: pay by card after signing in with Google. Yearly billing costs less than paying month to month: $39 a year against $60 for twelve months of Pro, and $89 against $144 for Studio."
-    },
-    {
-      "question": "Do free results expire or disappear?",
-      "answer": "No. A boosted result is a file you download and keep, made on your own device. Ending or never starting a paid plan changes nothing about results you already made."
+      "question": "When do the paid tiers open, and what will they cost?",
+      "answer": "When the sign-in and payment rails are connected. Prices will be announced on this page the day the tiers open — there is no early-bird list and no card form today."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Pricing – Bass Booster"
   }
 }

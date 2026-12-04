@@ -1,48 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img">
-  <title>The low-frequency range: sub-bass, bass and the mids above, with the cutoff slider's span</title>
-  <rect width="900" height="420" rx="18" fill="#1d1812"/>
-  <text x="64" y="60" fill="#f2e8d5" font-family="system-ui, 'Segoe UI', sans-serif" font-size="27" font-weight="700">Where bass lives</text>
-  <g>
-    <rect x="90" y="170" width="196" height="80" fill="#5a472a"/>
-    <rect x="286" y="170" width="130" height="80" fill="#f4a83b"/>
-    <rect x="416" y="170" width="70" height="80" fill="#4a4030"/>
-    <rect x="486" y="170" width="141" height="80" fill="#3a3226"/>
-    <rect x="627" y="170" width="233" height="80" fill="#2f2a1e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img">
+  <!-- Self-authored chart: frequency bands and the tool's bass range (40–320 Hz). -->
+  <rect width="1200" height="560" fill="#241d13"/>
+  <g font-family="ui-sans-serif, system-ui, Arial, sans-serif">
+    <text x="90" y="70" font-size="24" font-weight="600" fill="#f2ead9">Where the bass sits</text>
+    <!-- log-ish band layout 20Hz..20kHz mapped manually -->
+    <g stroke="#5a5140" stroke-width="2">
+      <line x1="90" y1="330" x2="1140" y2="330"/>
+    </g>
+    <!-- sub-bass 20-60 -->
+    <rect x="90" y="150" width="230" height="120" rx="10" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+    <text x="205" y="200" font-size="21" font-weight="600" fill="#f2ead9" text-anchor="middle">Sub-bass</text>
+    <text x="205" y="232" font-size="17" fill="#a89a80" text-anchor="middle">20–60 Hz</text>
+    <!-- bass 60-250 -->
+    <rect x="330" y="150" width="300" height="120" rx="10" fill="#38301f" stroke="#e5952c" stroke-width="3"/>
+    <text x="480" y="200" font-size="21" font-weight="600" fill="#e5952c" text-anchor="middle">Bass</text>
+    <text x="480" y="232" font-size="17" fill="#a89a80" text-anchor="middle">60–250 Hz</text>
+    <!-- low mids 250-500 -->
+    <rect x="640" y="150" width="210" height="120" rx="10" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+    <text x="745" y="200" font-size="21" font-weight="600" fill="#f2ead9" text-anchor="middle">Low mids</text>
+    <text x="745" y="232" font-size="17" fill="#a89a80" text-anchor="middle">250–500 Hz</text>
+    <!-- mids -->
+    <rect x="860" y="150" width="170" height="120" rx="10" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+    <text x="945" y="200" font-size="21" font-weight="600" fill="#f2ead9" text-anchor="middle">Mids</text>
+    <text x="945" y="232" font-size="17" fill="#a89a80" text-anchor="middle">500 Hz–4 kHz</text>
+    <!-- treble -->
+    <rect x="1040" y="150" width="100" height="120" rx="10" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+    <text x="1090" y="200" font-size="21" font-weight="600" fill="#f2ead9" text-anchor="middle">Air</text>
+    <text x="1090" y="232" font-size="17" fill="#a89a80" text-anchor="middle">4 kHz+</text>
+    <!-- tool range bracket under bass band, 40-320 -->
+    <path d="M130 400 v14 H 620 v-14" fill="none" stroke="#e5952c" stroke-width="4"/>
+    <text x="375" y="442" font-size="19" font-weight="600" fill="#e5952c" text-anchor="middle">the tool's bass frequency slider: 40–320 Hz</text>
+    <!-- axis -->
+    <text x="90" y="500" font-size="18" fill="#a89a80" text-anchor="middle">20 Hz</text>
+    <text x="480" y="500" font-size="18" fill="#a89a80" text-anchor="middle">100 Hz</text>
+    <text x="1140" y="500" font-size="18" fill="#a89a80" text-anchor="middle">20 kHz</text>
+    <text x="90" y="535" font-size="17" fill="#7a6e58">Headphones shake in the sub-bass; the body and warmth of a track you hum along to live in the Bass band.</text>
   </g>
-  <g font-family="system-ui, 'Segoe UI', sans-serif" text-anchor="middle">
-    <text x="188" y="203" fill="#f2e8d5" font-size="17" font-weight="700">Sub-bass</text>
-    <text x="188" y="228" fill="#d8cbae" font-size="15">20–60 Hz</text>
-    <text x="351" y="203" fill="#201808" font-size="17" font-weight="700">Bass</text>
-    <text x="351" y="228" fill="#201808" font-size="15">60–250 Hz</text>
-    <text x="451" y="203" fill="#b3a488" font-size="14" font-weight="700">Low mids</text>
-    <text x="451" y="226" fill="#8a7b5f" font-size="12">250–500</text>
-    <text x="556" y="203" fill="#b3a488" font-size="15" font-weight="700">Mids</text>
-    <text x="556" y="226" fill="#8a7b5f" font-size="12">0.5–2k</text>
-    <text x="743" y="203" fill="#b3a488" font-size="15" font-weight="700">Treble</text>
-    <text x="743" y="226" fill="#8a7b5f" font-size="12">2–20 kHz</text>
-  </g>
-  <line x1="90" y1="250" x2="860" y2="250" stroke="#5a5140" stroke-width="1.5"/>
-  <g stroke="#5a5140" stroke-width="1.5">
-    <line x1="90" y1="250" x2="90" y2="258"/>
-    <line x1="286" y1="250" x2="286" y2="258"/>
-    <line x1="416" y1="250" x2="416" y2="258"/>
-    <line x1="486" y1="250" x2="486" y2="258"/>
-    <line x1="557" y1="250" x2="557" y2="258"/>
-    <line x1="790" y1="250" x2="790" y2="258"/>
-    <line x1="860" y1="250" x2="860" y2="258"/>
-  </g>
-  <g fill="#8a7b5f" font-family="system-ui, 'Segoe UI', sans-serif" font-size="16" text-anchor="middle">
-    <text x="90" y="280">20</text>
-    <text x="286" y="280">60</text>
-    <text x="416" y="280">250</text>
-    <text x="486" y="280">500</text>
-    <text x="557" y="280">1k</text>
-    <text x="790" y="280">10k</text>
-    <text x="856" y="280" text-anchor="end">20k Hz</text>
-  </g>
-  <rect x="230" y="326" width="186" height="10" rx="5" fill="#f4a83b" opacity="0.55"/>
-  <circle cx="333" cy="331" r="11" fill="#f4a83b" stroke="#201808" stroke-width="2.5"/>
-  <line x1="333" y1="150" x2="333" y2="316" stroke="#b3a488" stroke-width="1.5" stroke-dasharray="6 6"/>
-  <text x="333" y="140" text-anchor="middle" fill="#f4a83b" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" font-weight="700">cutoff · 120 Hz</text>
-  <text x="323" y="368" text-anchor="middle" fill="#b3a488" font-family="system-ui, 'Segoe UI', sans-serif" font-size="16">the frequency slider sets the cutoff here — 40 to 250 Hz</text>
 </svg>

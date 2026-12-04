@@ -1,57 +1,50 @@
+import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { ACTIONS } from "./chrome-bits";
-import { sectionsOf, type ContentShape } from "./blocks";
-import { InlineText } from "./inline";
-import type { Route, SiteConfig } from "@/lib/content";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { renderInlineCopy } from "@/lib/md-inline";
 
-type Props = { content: ContentShape; config: SiteConfig; route: Route };
-
-function fmtDate(iso: string): string {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-// Terms of service: a calm legal reading page — headline, the promise line,
-// the sections, the date the terms were last changed.
-export default function TermsPage({ content, config }: Props) {
-  const modified = content.schema?.dateModified;
+/** The terms of use: the plainest reading page the site has — one centred
+ * column, the sections in the copy's order, nothing else. The inline
+ * [contact form] link in the copy carries questions to the form. */
+export function TermsPage({ route, content, config }: NativeRouteProps) {
+  const sections = content.sections ?? [];
   return (
     <>
-      <SiteHeader config={config} actions={ACTIONS} />
-      <main id="main">
-        <div className="container">
-          <header className="page-head">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
             <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lead">
-                <InlineText text={content.heroText} />
+            {content.heroText ? <p>{renderInlineCopy(content.heroText, "hero")}</p> : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} className="quiet" href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
               </p>
             ) : null}
-            {modified ? (
-              <p className="table-note">
-                Updated <time dateTime={modified}>{fmtDate(modified)}</time>.
-              </p>
-            ) : null}
-          </header>
-          <div className="reading">
-            {sectionsOf(content).map((s) => (
-              <section id={s.id} key={s.id}>
-                {s.title ? <h2>{s.title}</h2> : null}
-                {s.body ? (
-                  <p>
-                    <InlineText text={s.body} />
-                  </p>
+            {sections.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? <span>{` ${item.body}`}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </section>
             ))}
-          </div>
+          </article>
         </div>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

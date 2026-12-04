@@ -1,1323 +1,1403 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import {
-  AudioDecodeError,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type DragEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import {
   audioContext,
+  AudioDecodeError,
   computePeaks,
   decodeAudioFile,
   encodeWav,
-  extensionOf,
   formatBytes,
   formatLabelFor,
   formatTime,
   outputFileName,
   renderBoost,
-  type BoostSettings,
+  shelfResponseDb,
+  type LoadedAudio,
 } from "@/lib/bass-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/telemetry";
+// The selling funnel's one delegate (paywall_shown / cta_click for the
+// marked upgrade note): a no-op on the server, installed once per load.
+import { installShipsiteFunnel } from "@/lib/telemetry";
+installShipsiteFunnel(track);
 
-// The bass-boost tool. Everything runs on the visitor's device: the file is
-// decoded, boosted and re-encoded in this browser tab. No network call carries
-// the audio. The whole loop — choose a file, press "Boost bass", compare
-// before/after, download the WAV — is laid out as one screen on desktop:
-// inputs and settings in the left column, the result in the right column.
-// The demo track and every sample in the library are one click end to end:
-// pressing one loads the track AND runs the boost, so a visitor with no file
-// handy still sees a full result (QA real-use + measure-boost-quality path).
+const DEMO_PATH = "/audio/demo-pamgaea.mp3";
+// A stalled or very slow demo download must never leave the button greyed:
+// the fetch gets ~18 s, then the tool lands in its visible error state with
+// a working Try again (which re-runs the demo itself).
+const DEMO_FETCH_TIMEOUT_MS = 18000;
+const DEMO_CREDIT_HREF = "https://incompetech.com/music/royalty-free/index.html";
+// The sample strip: real, bass-forward tracks from one licensed library
+// (Kevin MacLeod, incompetech.com, CC BY 4.0 — credited at the chips and in
+// .tool-extras). The first entry keeps the plain "#try-demo" hash: older
+// links, saved proofs and the platform's real-use probe press that one.
+const DEMOS = [
+  { key: "pamgaea", path: DEMO_PATH, hash: "#try-demo", title: "Pamgaea" },
+  { key: "electrodoodle", path: "/audio/demo-electrodoodle.mp3", hash: "#try-demo-electrodoodle", title: "Electrodoodle" },
+  { key: "crypto", path: "/audio/demo-crypto.mp3", hash: "#try-demo-crypto", title: "Crypto" },
+] as const;
+const SETTINGS_KEY = "bb.settings.v1";
+const PEAK_BARS = 96;
+const BAR_UNIT = 7; // viewBox width units per bar (5 wide + 2 gap)
+const LARGE_FILE_BYTES = 150 * 1024 * 1024;
+const KNOWN_AUDIO_EXTS = ["mp3", "wav", "flac", "ogg", "oga", "opus", "m4a", "aac", "webm", "weba"];
 
-type Phase = "idle" | "loading" | "working" | "success" | "error";
-// What a fresh visitor starts from (and what Reset saved settings returns to).
-const DEFAULT_SETTINGS: BoostSettings = { intensityDb: 6, cutoffHz: 150, anticlip: true };
+type PanelState = "idle" | "working" | "success" | "error";
+type StageKey = "reading" | "decoding" | "boosting" | "finishing" | "demo";
+type ErrorInfo = { body: string };
 
-type ErrorKind = "ext" | "decode" | "job" | "file" | null;
+const PRESETS = [
+  { key: "gentle", intensity: 6, cutoff: 90 },
+  { key: "warm", intensity: 6, cutoff: 120 },
+  { key: "strong", intensity: 10, cutoff: 150 },
+  { key: "deep", intensity: 14, cutoff: 80 },
+  { key: "extreme", intensity: 18, cutoff: 120 },
+] as const;
 
-// The visitor's loaded source: the decoded buffer plus the file facts the
-// fileinfo line and the before-waveform show while they adjust settings.
-type Source = {
-  buffer: AudioBuffer;
-  file: File;
-  bytes: number;
-  label: string;
-  durationSec: number;
-};
+type PresetKey = (typeof PRESETS)[number]["key"];
 
-// A finished boost: the WAV download, both waveforms' peaks and the numbers
-// the result line reports (the settings actually applied, the headroom the
-// anti-clipping guard gave back, and the seconds the processing took).
-type Outcome = {
-  buffer: AudioBuffer;
-  peaks: number[];
-  url: string;
-  bytes: number;
-  limited: boolean;
-  limitReductionDb: number;
-  applied: BoostSettings;
-  seconds: number;
-};
+const DEFAULT_SETTINGS = { intensity: 6, cutoff: 120, anticlip: true };
 
-// Ready inputs from the sample library (P18): real, bass-rich music under
-// CC BY 4.0 by Kevin MacLeod (incompetech.com), credited in the panel foot.
-type SampleTrack = { file: string; name: string; labelKey: keyof UiStrings };
-
-const DEMO_TRACK = {
-  url: "/audio/demo-pamgaea.mp3",
-  name: "Pamgaea (demo track).mp3",
-};
-
-const SAMPLE_LIBRARY: SampleTrack[] = [
-  { file: "/audio/sample-impact-lento.mp3", name: "Impact Lento (sample).mp3", labelKey: "sampleCinematic" },
-  { file: "/audio/sample-electrodoodle.mp3", name: "Electrodoodle (sample).mp3", labelKey: "sampleElectro" },
-  { file: "/audio/sample-digital-lemonade.mp3", name: "Digital Lemonade (sample).mp3", labelKey: "sampleFunk" },
-  { file: "/audio/sample-george-street.mp3", name: "George Street Shuffle (sample).mp3", labelKey: "sampleJazz" },
-];
-
-// Every ready input as the runner sees it, with the #bb-run-… fragment key
-// that queues a click arriving before hydration. The work's own title feeds
-// the per-work credit (P18: title, creator, linked source page).
-const CREDIT_SOURCE_URL = "https://incompetech.com/music/royalty-free/music.html";
-const workTitle = (name: string) => name.replace(/ \((?:demo track|sample)\)\.mp3$/, "");
-const queuedKey = (file: string) => file.replace(/^\/audio\//, "").replace(/\.mp3$/, "");
-// The per-work credit each example carries (P18: title, creator, linked
-// source page, licence).
-const perWorkCredit = (name: string) =>
-  `"${workTitle(name)}" by Kevin MacLeod (incompetech.com), licensed CC BY 4.0. Source: ${CREDIT_SOURCE_URL}`;
-// Every token a URL may name an example by: the fragment key, the legacy
-// file-path value the old form submitted, or the legacy __demo__ marker.
-const exampleByToken = (token: string) =>
-  EXAMPLE_LIST.find(
-    (entry) => entry.key === token || entry.url === token || (token === "__demo__" && entry.source === "demo"),
-  );
-type ExampleEntry = { key: string; url: string; name: string; label: string; source: "demo" | "sample" };
-const EXAMPLE_LIST: ExampleEntry[] = [
-  { key: "demo", url: DEMO_TRACK.url, name: DEMO_TRACK.name, label: "MP3", source: "demo" },
-  ...SAMPLE_LIBRARY.map(
-    (sample): ExampleEntry => ({ key: queuedKey(sample.file), url: sample.file, name: sample.name, label: "MP3", source: "sample" }),
-  ),
-];
-
-// The queued example outlives the component instance that accepted the
-// click: a hydration pass can remount the tool (or a slow load can restart
-// the document) right after the fragment was consumed, so the token is
-// stashed in sessionStorage until a run is provably live on a mounted
-// instance. TTL-bounded so a stash never auto-starts a run minutes later.
-type PendingExample = { token: string; at: number };
-const PENDING_EXAMPLE_KEY = "bass-booster/pending-example";
-const PENDING_EXAMPLE_TTL_MS = 60000;
-const stashPendingExample = (token: string) => {
+function readSavedSettings(): typeof DEFAULT_SETTINGS | null {
   try {
-    window.sessionStorage.setItem(PENDING_EXAMPLE_KEY, JSON.stringify({ token, at: Date.now() } satisfies PendingExample));
-  } catch {
-    /* private mode: the stash is best-effort */
-  }
-};
-const readPendingExample = (): string | null => {
-  try {
-    const raw = window.sessionStorage.getItem(PENDING_EXAMPLE_KEY);
+    const raw = window.localStorage.getItem(SETTINGS_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as PendingExample;
-    if (!parsed || typeof parsed.token !== "string") return null;
-    const at = typeof parsed.at === "number" ? parsed.at : 0;
-    if (Date.now() - at > PENDING_EXAMPLE_TTL_MS) {
-      window.sessionStorage.removeItem(PENDING_EXAMPLE_KEY);
+    const saved = JSON.parse(raw) as Partial<typeof DEFAULT_SETTINGS>;
+    if (
+      typeof saved.intensity !== "number" ||
+      typeof saved.cutoff !== "number" ||
+      typeof saved.anticlip !== "boolean"
+    ) {
       return null;
     }
-    return parsed.token;
+    return {
+      intensity: Math.min(24, Math.max(0, Math.round(saved.intensity))),
+      cutoff: Math.min(250, Math.max(40, Math.round(saved.cutoff))),
+      anticlip: saved.anticlip,
+    };
   } catch {
     return null;
   }
-};
-const clearPendingExample = () => {
-  try {
-    window.sessionStorage.removeItem(PENDING_EXAMPLE_KEY);
-  } catch {
-    /* nothing to clear */
-  }
-  document.querySelectorAll(".queued-card.is-queued").forEach((card) => card.classList.remove("is-queued"));
-};
+}
 
-const SETTINGS_KEY = "bass-booster/settings-v2";
-const ACCEPTED = new Set(["mp3", "wav", "flac", "ogg", "oga", "opus", "m4a"]);
-
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-
-function BoostCurve({ cutoffHz, gainDb }: { cutoffHz: number; gainDb: number }) {
-  // A first-order shelf drawn from the slider values: full gain below the
-  // cutoff, falling to 0 an octave-and-change above it. A visualization of
-  // what the sliders set, not a measurement.
-  const points: string[] = [];
-  for (let i = 0; i <= 40; i++) {
-    const freq = 20 * Math.pow(1000, i / 40);
-    const db = gainDb / Math.sqrt(1 + Math.pow(freq / cutoffHz, 2));
-    const x = (i / 40) * 100;
-    const y = 30 - ((db + 2) / 22) * 26;
-    points.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${clamp(y, 2, 28).toFixed(1)}`);
-  }
+function WaveBars({
+  peaks,
+  height,
+  color,
+}: {
+  peaks: number[] | null;
+  height: number;
+  color: string;
+}) {
   return (
     <svg
-      className="curve"
-      viewBox="0 0 100 30"
+      className="wave"
+      viewBox={`0 0 ${PEAK_BARS * BAR_UNIT} 64`}
       preserveAspectRatio="none"
-      role="img"
-      aria-label={`Bass shelf: +${gainDb} dB at ${cutoffHz} Hz`}
+      aria-hidden="true"
+      style={{ height }}
+      focusable="false"
     >
-      <path d={points.join(" ")} fill="none" stroke="currentColor" strokeWidth="1.8" />
+      {(peaks ?? []).map((peak, index) => {
+        const barHeight = Math.max(2.5, Math.min(60, peak * 60));
+        return (
+          <rect
+            key={index}
+            x={index * BAR_UNIT + 1}
+            y={(64 - barHeight) / 2}
+            width={BAR_UNIT - 2}
+            height={barHeight}
+            rx={1.5}
+            fill={color}
+          />
+        );
+      })}
     </svg>
   );
 }
 
-function WaveBars({ peaks, tone }: { peaks: number[] | null; tone: "before" | "after" }) {
-  const bars = peaks && peaks.length ? peaks.slice(0, 120) : [];
+function BoostCurve({ intensityDb, cutoffHz }: { intensityDb: number; cutoffHz: number }) {
+  const response = useMemo(
+    () => shelfResponseDb(cutoffHz, intensityDb),
+    [cutoffHz, intensityDb],
+  );
+  const top = Math.max(intensityDb + 4, 10);
+  const bottom = -6;
+  const d = useMemo(() => {
+    const points = response.db.map((db, index) => {
+      const x = (index / (response.db.length - 1)) * PEAK_BARS * BAR_UNIT;
+      const y = 63 - ((db - bottom) / (top - bottom)) * 58;
+      return `${x.toFixed(1)},${Math.max(2, Math.min(62, y)).toFixed(1)}`;
+    });
+    return `M${points.join("L")}`;
+  }, [response, top, bottom]);
+  const baseY = Math.max(2, Math.min(62, 63 - ((0 - bottom) / (top - bottom)) * 58));
   return (
-    <div className={`wavebars ${tone}`} aria-hidden="true">
-      {bars.map((p, i) => (
-        <span key={i} style={{ height: `${Math.max(8, Math.round(p * 100))}%` }} />
-      ))}
-    </div>
+    <svg
+      className="curve"
+      viewBox={`0 0 ${PEAK_BARS * BAR_UNIT} 64`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <line
+        x1={0}
+        x2={PEAK_BARS * BAR_UNIT}
+        y1={baseY}
+        y2={baseY}
+        className="curve-base"
+        strokeDasharray="4 6"
+      />
+      <path d={d} className="curve-boost" />
+    </svg>
   );
 }
 
-function WaveCanvas({ peaks, progress, tone }: { peaks: number[]; progress: number; tone: "before" | "after" }) {
-  const ref = useRef<HTMLCanvasElement | null>(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const draw = () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (!w || !h) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      const n = Math.max(1, peaks.length);
-      const barW = Math.max(1.5, w / n - 1);
-      for (let i = 0; i < n; i++) {
-        const p = peaks[i] || 0;
-        const bh = Math.max(2, p * (h - 4));
-        const x = (i * w) / n;
-        const played = i / n <= progress;
-        ctx.fillStyle = played
-          ? tone === "after"
-            ? "#ffb347"
-            : "#9a8f7d"
-          : "rgba(244,239,230,0.26)";
-        ctx.fillRect(x, (h - bh) / 2, barW, bh);
-      }
-      const px = Math.min(w - 1.5, progress * w);
-      ctx.fillStyle = tone === "after" ? "#ffb347" : "#9a8f7d";
-      ctx.fillRect(px, 0, 1.5, h);
-    };
-    draw();
-    window.addEventListener("resize", draw);
-    return () => window.removeEventListener("resize", draw);
-  }, [peaks, progress, tone]);
-  return <canvas ref={ref} className="wave-canvas" aria-hidden="true" />;
+/** One finished job awaiting its tool_job report: set when the job ends
+ * (result, failure or stop), consumed by the visitor's first action after
+ * it — play, download, adjust, retry, another, or leave via pagehide. */
+type PendingJob = {
+  outcome: "ok" | "error" | "stopped";
+  reason?: string;
+  ms: number;
+  durS?: number;
+  fmt?: string;
+  boostDb?: number;
+  cutoffHz?: number;
+  guard?: number;
+};
+
+/** Lowercase extension of a file name ("mp3"), or undefined without one. */
+function extOf(name: string): string | undefined {
+  const at = name.lastIndexOf(".");
+  return at >= 0 && at + 1 < name.length ? name.slice(at + 1).toLowerCase() : undefined;
 }
 
-export default function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [settings, setSettings] = useState<BoostSettings>(DEFAULT_SETTINGS);
-  const [loaded, setLoaded] = useState<Source | null>(null);
-  const [loadedPeaks, setLoadedPeaks] = useState<number[] | null>(null);
-  const [result, setResult] = useState<Outcome | null>(null);
-  const [meta, setMeta] = useState<{ name: string; bytes: number; duration: number; formatLabel: string } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [errorKind, setErrorKind] = useState<ErrorKind>(null);
-  const [stage, setStage] = useState("");
-  const [progress, setProgress] = useState(0);
-  const [pendingName, setPendingName] = useState<string | null>(null);
-  const [pendingBytes, setPendingBytes] = useState<number | null>(null);
-  const [sizeWarned, setSizeWarned] = useState(false);
+/** The same input again (a retry), not another file: name + size + mtime. */
+function sameInput(file: File, last: { name: string; size: number; lastModified: number } | null): boolean {
+  return !!last && file.name === last.name && file.size === last.size && file.lastModified === last.lastModified;
+}
+
+export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
+  const [dataState, setDataState] = useState<PanelState>("idle");
+  const [shareCopied, setShareCopied] = useState(false);
+  const shareCopiedTimerRef = useRef<number | null>(null);
+  // A press must answer on the page: the OS file dialog itself gives the page
+  // nothing to show, so the primary's label changes and a status line appears
+  // until a file is chosen or the dialog is cancelled.
   const [picking, setPicking] = useState(false);
-  const [savedCleared, setSavedCleared] = useState(false);
-  const [restoredSaved, setRestoredSaved] = useState(false);
-  const [stale, setStale] = useState(false);
-  const [abSide, setAbSide] = useState<"before" | "after">("before");
+  const pickingTimerRef = useRef<number>(0);
+  const [loaded, setLoaded] = useState<LoadedAudio | null>(null);
+  const [intensity, setIntensity] = useState(DEFAULT_SETTINGS.intensity);
+  const [cutoff, setCutoff] = useState(DEFAULT_SETTINGS.cutoff);
+  const [anticlip, setAnticlip] = useState(DEFAULT_SETTINGS.anticlip);
+  const [error, setError] = useState<ErrorInfo | null>(null);
+  const [stage, setStage] = useState<StageKey | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [sizeWarn, setSizeWarn] = useState(false);
+  const [originalPeaks, setOriginalPeaks] = useState<number[] | null>(null);
+  const [boostedPeaks, setBoostedPeaks] = useState<number[] | null>(null);
+  const [resultBytes, setResultBytes] = useState(0);
+  const [limitedNote, setLimitedNote] = useState<string | null>(null);
+  // What the played result was actually rendered with, recorded by doBoost —
+  // never the live sliders: the meta line and the stale note read this, so
+  // the line always describes the audio the visitor hears right now.
+  const [renderedSettings, setRenderedSettings] = useState<{
+    intensity: number;
+    cutoff: number;
+    anticlip: boolean;
+  } | null>(null);
+  const [beforeUrl, setBeforeUrl] = useState<string | null>(null);
+  const [afterUrl, setAfterUrl] = useState<string | null>(null);
+  const [abSide, setAbSide] = useState<"before" | "after">("after");
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [upsellOpen, setUpsellOpen] = useState(false);
+  const [savedNote, setSavedNote] = useState(false);
 
-  const busyRef = useRef(false);
-  const tokenRef = useRef(0);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const resultRef = useRef<Outcome | null>(null);
-  const settingsRef = useRef(settings);
-  const beforeUrlRef = useRef<string | null>(null);
-  const keepPosRef = useRef(0);
-  const pendingSeekRef = useRef(0);
-  const seekDraggingRef = useRef(false);
-  const wantBoostRef = useRef(false);
-  // The in-tool upgrade prompt: which result it has already appeared for, so
-  // a re-render never shows or reports it twice for the same boost.
-  const upsellShownForRef = useRef<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const displayRef = useRef<HTMLDivElement>(null);
+  const generationRef = useRef(0);
+  // The in-flight demo download's abort controller: a newer job (another
+  // example, a cancel, the visitor's own file) aborts it at once, so the
+  // winning job gets the whole link instead of racing it chunk for chunk.
+  const demoAbortRef = useRef<AbortController | null>(null);
+  const estimateTimerRef = useRef<number | null>(null);
+  const pendingBoostRef = useRef(false);
+  // Set when the demo track's own download failed, so the error state's
+  // "Try again" re-runs the demo instead of handing back the drop zone.
+  const demoFailedRef = useRef(false);
+  const lastSrcRef = useRef<string | null>(null);
+  const savedNoteTimerRef = useRef<number | null>(null);
+  // Current settings for handlers whose closures may be older than a
+  // settings change (loadFile records the job's settings from here).
+  const settingsRef = useRef({ intensity, cutoff, anticlip });
+  settingsRef.current = { intensity, cutoff, anticlip };
+  // The benchmark's tool_job: the finished job waiting to be reported, the
+  // moment it started, and what the last job ran with (retry vs adjust).
+  const pendingJobRef = useRef<PendingJob | null>(null);
+  const jobStartedAtRef = useRef(0);
+  const lastJobSettingsRef = useRef<{ intensity: number; cutoff: number; anticlip: boolean } | null>(null);
+  const lastJobFileRef = useRef<{ name: string; size: number; lastModified: number } | null>(null);
 
-  settingsRef.current = settings;
+  const duration = loaded?.duration ?? 0;
 
-  const busy = phase === "loading" || phase === "working";
+  const stopEstimate = useCallback(() => {
+    if (estimateTimerRef.current !== null) {
+      window.clearInterval(estimateTimerRef.current);
+      estimateTimerRef.current = null;
+    }
+  }, []);
 
-  // Saved settings come back after a reload. (Settings, not the file: the
-  // visitor always picks their own audio.)
+  const startEstimate = useCallback(
+    (seconds: number, generation: number) => {
+      stopEstimate();
+      const total = Math.max(900, seconds * 1000);
+      const startedAt = performance.now();
+      estimateTimerRef.current = window.setInterval(() => {
+        if (generationRef.current !== generation) {
+          stopEstimate();
+          return;
+        }
+        const ratio = Math.min(0.9, (performance.now() - startedAt) / total);
+        setProgress(8 + ratio * 84);
+      }, 120);
+    },
+    [stopEstimate],
+  );
+
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(SETTINGS_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw) as Partial<BoostSettings>;
-      setSettings({
-        intensityDb: clamp(Math.round(Number(saved.intensityDb ?? DEFAULT_SETTINGS.intensityDb)), 0, 24),
-        cutoffHz: clamp(Math.round(Number(saved.cutoffHz ?? DEFAULT_SETTINGS.cutoffHz)), 40, 320),
-        anticlip: typeof saved.anticlip === "boolean" ? saved.anticlip : true,
-      });
-      setRestoredSaved(true);
-    } catch {
-      /* ignore a malformed entry */
+    const saved = readSavedSettings();
+    if (saved) {
+      setIntensity(saved.intensity);
+      setCutoff(saved.cutoff);
+      setAnticlip(saved.anticlip);
     }
   }, []);
 
   useEffect(() => {
     try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    } catch {
-      /* private mode: settings just do not persist */
-    }
-  }, [settings]);
-
-  // The result's meta moves out of date the moment the visitor touches a
-  // slider — say so instead of letting them re-download an older render.
-  useEffect(() => {
-    const r = resultRef.current;
-    setStale(
-      Boolean(
-        r &&
-          (r.applied.intensityDb !== settings.intensityDb ||
-            r.applied.cutoffHz !== settings.cutoffHz ||
-            r.applied.anticlip !== settings.anticlip),
-      ),
-    );
-  }, [settings]);
-
-  // One <audio> element plays both sides of the comparison. Switching sides
-  // swaps the source and restores the position once the new file's metadata
-  // is known, so A/B stays at the same place in the song.
-  useEffect(() => {
-    const a = audioRef.current;
-    if (!a) return;
-    const want = result && abSide === "after" ? result.url : beforeUrlRef.current;
-    if (!want) {
-      try {
-        a.pause();
-      } catch {
-        /* already stopped */
-      }
-      if (a.getAttribute("src")) a.removeAttribute("src");
-      return;
-    }
-    if (a.src !== want) {
-      try {
-        a.pause();
-      } catch {
-        /* already stopped */
-      }
-      pendingSeekRef.current = keepPosRef.current;
-      a.src = want;
-    }
-  }, [result, abSide, loaded]);
-
-  // The in-tool upgrade prompt (freemium conversion): when a boost finishes,
-  // point once at the paid tiers on /pricing/. The free result itself is
-  // complete exactly as before — this is a quiet line, never a gate.
-  useEffect(() => {
-    if (!result || !meta) return;
-    if (upsellShownForRef.current === result.url) return;
-    upsellShownForRef.current = result.url;
-    setUpsellOpen(true);
-    // The moment the prompt appears, with the moment and the paid thing it
-    // points at, through the site's own analytics plumbing.
-    track("paywall_shown", { where: "result", reason: "export" });
-  }, [result, meta]);
-
-  const setOutcome = (next: Outcome | null) => {
-    if (resultRef.current && resultRef.current.url !== next?.url) {
-      try {
-        URL.revokeObjectURL(resultRef.current.url);
-      } catch {
-        /* nothing to revoke */
-      }
-    }
-    resultRef.current = next;
-    setResult(next);
-  };
-
-  const setSource = (next: Source | null) => {
-    if (beforeUrlRef.current) {
-      try {
-        URL.revokeObjectURL(beforeUrlRef.current);
-      } catch {
-        /* nothing to revoke */
-      }
-      beforeUrlRef.current = null;
-    }
-    if (next) {
-      try {
-        beforeUrlRef.current = URL.createObjectURL(next.file);
-      } catch {
-        /* keep playing from the old source if the URL fails */
-      }
-    }
-    setLoaded(next);
-  };
-
-  const fail = (kind: Exclude<ErrorKind, null>, message: string, reason: string) => {
-    tokenRef.current++;
-    busyRef.current = false;
-    wantBoostRef.current = false;
-    setError(message);
-    setErrorKind(kind);
-    setPhase("error");
-    setProgress(0);
-    setStage("");
-    track("task_error", { reason });
-  };
-
-  const applySettings = (next: BoostSettings) => {
-    setSettings(next);
-  };
-
-  const applyPreset = (db: number, hz: number) => {
-    setSettings({ intensityDb: db, cutoffHz: hz, anticlip: settingsRef.current.anticlip });
-  };
-
-  const resetSaved = () => {
-    try {
-      localStorage.removeItem(SETTINGS_KEY);
-    } catch {
-      /* nothing stored */
-    }
-    setSettings(DEFAULT_SETTINGS);
-    setRestoredSaved(false);
-    setSavedCleared(true);
-    setStale(false);
-  };
-
-  const openPicker = () => {
-    setPicking(true);
-    fileInputRef.current?.click();
-  };
-
-  const clearError = () => {
-    setError(null);
-    setErrorKind(null);
-    setPicking(false);
-    setPhase("idle");
-  };
-
-  const resetForNew = () => {
-    if (busyRef.current) return;
-    tokenRef.current++;
-    busyRef.current = false;
-    setOutcome(null);
-    setSource(null);
-    setLoadedPeaks(null);
-    setMeta(null);
-    setError(null);
-    setErrorKind(null);
-    setPendingName(null);
-    setPendingBytes(null);
-    setPhase("idle");
-    setStage("");
-    setProgress(0);
-    setStale(false);
-    setAbSide("before");
-    setPlaying(false);
-    setPosition(0);
-    setPicking(false);
-    keepPosRef.current = 0;
-    pendingSeekRef.current = 0;
-    wantBoostRef.current = false;
-  };
-
-  const cancelJob = () => {
-    tokenRef.current++;
-    busyRef.current = false;
-    wantBoostRef.current = false;
-    setPhase(loaded ? "idle" : "idle");
-    setProgress(0);
-    setStage("");
-    setPicking(false);
-  };
-
-  // A visitor file loads in two steps: decode now (fileinfo + before-waveform
-  // appear, the primary button unlocks), boost when they press it.
-  const loadFile = async (file: File) => {
-    if (busyRef.current) return;
-    const ext = extensionOf(file.name);
-    if (!ACCEPTED.has(ext)) {
-      fail("ext", formatMessage(t.errorUnknownExt, { ext: `.${ext}` }), "unsupported_format");
-      return;
-    }
-    if (file.size === 0) {
-      fail("file", t.errorEmpty, "empty_file");
-      return;
-    }
-    const token = ++tokenRef.current;
-    busyRef.current = true;
-    setError(null);
-    setErrorKind(null);
-    setPicking(false);
-    setStale(false);
-    setPendingName(file.name);
-    setPendingBytes(file.size);
-    if (file.size > 600 * 1024 * 1024) setSizeWarned(true);
-    setPhase("loading");
-    setStage(t.stageReading);
-    setProgress(8);
-    try {
-      const buffer = await decodeAudioFile(file, audioContext(), (s) =>
-        setStage(s === "decoding" ? t.stageDecoding : t.stageReading),
+      window.localStorage.setItem(
+        SETTINGS_KEY,
+        JSON.stringify({ intensity, cutoff, anticlip }),
       );
-      if (token !== tokenRef.current) return;
-      const label = formatLabelFor(ext);
-      const peaks = computePeaks(buffer, 120);
-      setSource({ buffer, file, bytes: file.size, label, durationSec: buffer.duration });
-      setLoadedPeaks(peaks);
-      setMeta({ name: file.name, bytes: file.size, duration: buffer.duration, formatLabel: label });
-      setOutcome(null);
-      setAbSide("before");
-      setPosition(0);
-      setPlaying(false);
-      keepPosRef.current = 0;
-      pendingSeekRef.current = 0;
-      track("task_start", { source: "file" });
-      if (wantBoostRef.current) {
-        // The visitor pressed the primary while this file was still decoding:
-        // the boost starts the moment the decode lands.
-        wantBoostRef.current = false;
-        const boostToken = ++tokenRef.current;
-        busyRef.current = true;
-        setPhase("working");
-        setProgress(40);
-        void finishBoost(buffer, boostToken);
-        return;
-      }
-      setPhase("idle");
-      setProgress(0);
-      setStage("");
-      setPendingName(null);
-      setPendingBytes(null);
-    } catch (err) {
-      if (token !== tokenRef.current) return;
-      if (err instanceof AudioDecodeError) {
-        if (err.reason === "empty") fail("file", t.errorEmpty, "empty_file");
-        else fail("decode", formatMessage(t.errorDecodeNamed, { fmt: `.${err.ext}` }), "decode_failed");
-      } else {
-        fail("decode", t.errorDecodeGeneric, "decode_failed");
-      }
-    } finally {
-      if (token === tokenRef.current) busyRef.current = false;
-    }
-  };
-
-  // Finish a boost for the source already on screen. The busy state and the
-  // stage are set synchronously, before the first await, so the button and
-  // the progress bar respond on the same tick as the click.
-  const finishBoost = async (buffer: AudioBuffer, token: number) => {
-    const boostSettings = { ...settingsRef.current };
-    setStage(formatMessage(t.stageBoostingDetail, { db: boostSettings.intensityDb, hz: boostSettings.cutoffHz }));
-    setProgress(45);
-    const started = performance.now();
-    try {
-      const res = await renderBoost(buffer, settingsRef.current);
-      if (token !== tokenRef.current) return;
-      const blob = encodeWav(res.buffer);
-      if (token !== tokenRef.current) return;
-      const url = URL.createObjectURL(blob);
-      const seconds = Math.max(0.1, (performance.now() - started) / 1000);
-      setOutcome({
-        buffer: res.buffer,
-        peaks: computePeaks(res.buffer, 120),
-        url,
-        bytes: blob.size,
-        limited: res.limited,
-        limitReductionDb: res.limitReductionDb,
-        applied: boostSettings,
-        seconds,
-      });
-      setStale(false);
-      setAbSide("after");
-      setPosition(0);
-      setPlaying(false);
-      keepPosRef.current = 0;
-      pendingSeekRef.current = 0;
-      setPhase("success");
-      setProgress(100);
-      setPendingName(null);
-      setPendingBytes(null);
-      track("task_complete", { seconds: Math.round(seconds * 10) / 10 });
     } catch {
-      if (token !== tokenRef.current) return;
-      fail("job", t.errorJob, "boost_failed");
-    } finally {
-      if (token === tokenRef.current) busyRef.current = false;
+      /* private browsing: settings just do not persist */
     }
-  };
+  }, [intensity, cutoff, anticlip]);
 
-  const boost = () => {
-    const src = loaded;
-    if (!src || busyRef.current) return;
-    const token = ++tokenRef.current;
-    busyRef.current = true;
-    setError(null);
-    setStale(false);
-    setPhase("working");
-    setProgress(40);
-    void finishBoost(src.buffer, token);
-  };
-
-  // One click, whole run: fetch the ready input, decode it, boost it. The
-  // busy state, stage and progress bar are all set before the first await —
-  // a visitor with no file handy still lands on a full result.
-  const runBundled = async (opts: { url: string; name: string; label: string; source: "demo" | "sample" }) => {
-    if (busyRef.current) return;
-    const token = ++tokenRef.current;
-    busyRef.current = true;
-    setError(null);
-    setErrorKind(null);
-    setStale(false);
-    setPendingName(opts.name);
-    setPendingBytes(null);
-    setPhase("working");
-    setStage(t.stageDemo);
-    setProgress(5);
-    let fetched = false;
-    try {
-      const res = await fetch(opts.url);
-      fetched = true;
-      if (!res.ok) throw new Error(`sample fetch ${res.status}`);
-      const blob = await res.blob();
-      const file = new File([blob], opts.name, { type: "audio/mpeg" });
-      if (token !== tokenRef.current) return;
-      setPendingBytes(file.size);
-      setStage(t.stageDecoding);
-      setProgress(25);
-      const buffer = await decodeAudioFile(file, audioContext(), (s) =>
-        setStage(s === "decoding" ? t.stageDecoding : t.stageReading),
-      );
-      if (token !== tokenRef.current) return;
-      // The decode landed on a live instance, well past every mount flush:
-      // the queued example no longer needs its sessionStorage stash.
-      clearPendingExample();
-      const peaks = computePeaks(buffer, 120);
-      setSource({ buffer, file, bytes: file.size, label: opts.label, durationSec: buffer.duration });
-      setLoadedPeaks(peaks);
-      setMeta({ name: opts.name, bytes: file.size, duration: buffer.duration, formatLabel: opts.label });
-      track("task_start", { source: opts.source });
-      await finishBoost(buffer, token);
-    } catch (err) {
-      if (token !== tokenRef.current) return;
-      if (!fetched) {
-        fail("file", t.errorDemoLoad, "demo_fetch_failed");
-        return;
-      }
-      if (err instanceof AudioDecodeError) {
-        fail("decode", err.name ? formatMessage(t.errorDecodeNamed, { fmt: err.name }) : t.errorDecodeGeneric, "decode_failed");
-      } else {
-        fail("job", t.errorJob, "boost_failed");
-      }
-    } finally {
-      if (token === tokenRef.current) busyRef.current = false;
-    }
-  };
-
-  // A click that landed before hydration (a fast visitor, or an automated
-  // pass) would be lost: the example anchors carry a #bb-run-… fragment, so
-  // such a click queues on THIS document — no reload, nothing torn down —
-  // and the ready tool consumes it exactly once here. A legacy ?example=…
-  // link is consumed the same way, and a fragment arriving later (a shared
-  // link opened after a result is showing) starts the example too.
   useEffect(() => {
-    const queuedKey = (): string | null => {
-      const hash = window.location.hash;
-      if (hash.startsWith("#bb-run-")) return decodeURIComponent(hash.slice("#bb-run-".length));
-      return new URLSearchParams(window.location.search).get("example");
+    return () => {
+      stopEstimate();
+      if (savedNoteTimerRef.current !== null) window.clearTimeout(savedNoteTimerRef.current);
+      if (beforeUrl) URL.revokeObjectURL(beforeUrl);
+      if (afterUrl) URL.revokeObjectURL(afterUrl);
     };
-    const consume = () => {
-      if (window.location.hash.startsWith("#bb-run-")) {
-        // Consumed once: strip it, so a reload or a shared link never re-runs it.
-        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
-        return;
-      }
-      const params = new URLSearchParams(window.location.search);
-      if (params.has("example")) {
-        params.delete("example");
-        const rest = params.toString();
-        window.history.replaceState(
-          null,
-          "",
-          `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`,
-        );
-      }
-    };
-    const startQueued = () => {
-      // Fragment first (the no-script fallback), then the sessionStorage
-      // stash the pre-hydration capture script wrote: a fragment navigation
-      // on a still-loading document can restart the load and lose the
-      // fragment, but the stash survives it.
-      const queued = queuedKey() ?? readPendingExample();
-      if (queued) stashPendingExample(queued);
-      consume();
-      if (!queued || busyRef.current) return;
-      const example = exampleByToken(queued);
-      if (example) void runBundled(example);
-    };
-    startQueued();
-    const onHashChange = () => {
-      if (window.location.hash.startsWith("#bb-run-")) startQueued();
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files && e.target.files[0];
-    if (file) void loadFile(file);
-    // input.files keeps the chosen File (the recorded upload check reads it);
-    // the input is cleared on click before the picker opens instead.
+  /** tool_job, once per job: the visitor's first action after the result
+   * or the failure (leave comes from the pagehide listener). Never a file
+   * name or anything the visitor gave — a format, a duration, the job's
+   * own numbers. */
+  const reportJob = useCallback((next: "play" | "download" | "adjust" | "retry" | "another" | "leave") => {
+    const job = pendingJobRef.current;
+    if (!job) return;
+    pendingJobRef.current = null;
+    const props: Record<string, unknown> = {
+      next,
+      outcome: job.outcome,
+      ms: Math.max(0, Math.round(job.ms)),
+      lane: "device",
+    };
+    if (job.reason) props.reason = job.reason;
+    if (typeof job.durS === "number" && Number.isFinite(job.durS)) props.dur_s = Math.round(job.durS * 10) / 10;
+    if (job.fmt) props.fmt = job.fmt;
+    if (typeof job.boostDb === "number") props.boost_db = job.boostDb;
+    if (typeof job.cutoffHz === "number") props.cutoff_hz = job.cutoffHz;
+    if (job.guard === 0 || job.guard === 1) props.guard = job.guard;
+    track("tool_job", props);
+  }, []);
+
+  // A leave with a job still unreported is the visitor's first action away:
+  // track() already sends through sendBeacon when it is available.
+  useEffect(() => {
+    const onHide = () => reportJob("leave");
+    window.addEventListener("pagehide", onHide);
+    return () => window.removeEventListener("pagehide", onHide);
+  }, [reportJob]);
+
+  // Playback position while playing.
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const tick = () => {
+      const audio = audioRef.current;
+      if (audio) setPosition(audio.currentTime);
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, [playing]);
+
+  const activePreset: PresetKey | null =
+    PRESETS.find((preset) => preset.intensity === intensity && preset.cutoff === cutoff)?.key ?? null;
+
+  const doBoost = useCallback(
+    async (source: LoadedAudio, generation: number, fromChain = false) => {
+      if (!fromChain) jobStartedAtRef.current = Date.now();
+      // A job still unreported from before ends here: the visitor's first
+      // action was to render again — retry on the same input and settings,
+      // adjust when the settings moved.
+      if (pendingJobRef.current) {
+        const last = lastJobSettingsRef.current;
+        const same =
+          sameInput(source.file, lastJobFileRef.current) &&
+          last !== null &&
+          last.intensity === intensity &&
+          last.cutoff === cutoff &&
+          last.anticlip === anticlip;
+        reportJob(same ? "retry" : "adjust");
+      }
+      setDataState("working");
+      setStage("boosting");
+      setProgress(8);
+      setError(null);
+      track("task_start", { capability: "bass-boost" });
+      startEstimate(Math.min(12, Math.max(1.2, source.duration * 0.06)), generation);
+      try {
+        const boost = await renderBoost(source.buffer, { intensityDb: intensity, cutoffHz: cutoff, anticlip });
+        if (generationRef.current !== generation) return;
+        setStage("finishing");
+        setProgress(94);
+        const afterBlob = encodeWav(boost.buffer);
+        const beforeBlob = encodeWav(source.buffer);
+        const nextBefore = URL.createObjectURL(beforeBlob);
+        const nextAfter = URL.createObjectURL(afterBlob);
+        setBeforeUrl((current) => {
+          if (current) URL.revokeObjectURL(current);
+          return nextBefore;
+        });
+        setAfterUrl((current) => {
+          if (current) URL.revokeObjectURL(current);
+          return nextAfter;
+        });
+        lastSrcRef.current = null;
+        setBoostedPeaks(computePeaks(boost.buffer, PEAK_BARS));
+        setOriginalPeaks((current) => current ?? computePeaks(source.buffer, PEAK_BARS));
+        setResultBytes(afterBlob.size);
+        setRenderedSettings({ intensity, cutoff, anticlip });
+        setLimitedNote(
+          boost.limited
+            ? formatMessage(t.guardNote, { db: boost.limitReductionDb.toFixed(1) })
+            : null,
+        );
+        setAbSide("after");
+        setPosition(0);
+        setPlaying(false);
+        stopEstimate();
+        setProgress(100);
+        setStage(null);
+        setDataState("success");
+        track("task_complete", {
+          capability: "bass-boost",
+          intensity,
+          cutoff,
+          limited: boost.limited,
+        });
+        lastJobSettingsRef.current = { intensity, cutoff, anticlip };
+        lastJobFileRef.current = {
+          name: source.file.name,
+          size: source.file.size,
+          lastModified: source.file.lastModified,
+        };
+        pendingJobRef.current = {
+          outcome: "ok",
+          ms: Date.now() - jobStartedAtRef.current,
+          durS: source.duration,
+          fmt: extOf(source.file.name),
+          boostDb: intensity,
+          cutoffHz: cutoff,
+          guard: anticlip ? 1 : 0,
+        };
+      } catch {
+        if (generationRef.current !== generation) return;
+        stopEstimate();
+        setStage(null);
+        setProgress(0);
+        setError({ body: t.errorJob });
+        setDataState("error");
+        track("task_error", { capability: "bass-boost", reason: "boost_failed" });
+        lastJobSettingsRef.current = { intensity, cutoff, anticlip };
+        lastJobFileRef.current = {
+          name: source.file.name,
+          size: source.file.size,
+          lastModified: source.file.lastModified,
+        };
+        pendingJobRef.current = {
+          outcome: "error",
+          reason: "boost_failed",
+          ms: Date.now() - jobStartedAtRef.current,
+          durS: source.duration,
+          fmt: extOf(source.file.name),
+          boostDb: intensity,
+          cutoffHz: cutoff,
+          guard: anticlip ? 1 : 0,
+        };
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [intensity, cutoff, anticlip, startEstimate, stopEstimate],
+  );
+
+  const finishDecode = useCallback(
+    (source: LoadedAudio, generation: number) => {
+      setLoaded(source);
+      setOriginalPeaks(computePeaks(source.buffer, PEAK_BARS));
+      setSizeWarn(source.bytes > LARGE_FILE_BYTES);
+      setStage(null);
+      setProgress(0);
+      if (pendingBoostRef.current) {
+        pendingBoostRef.current = false;
+        void doBoost(source, generation, true);
+      } else {
+        setDataState("idle");
+      }
+    },
+    [doBoost],
+  );
+
+  const loadFile = useCallback(
+    async (file: File, autoBoost: boolean) => {
+      const generation = ++generationRef.current;
+      // The visitor's own file takes the link at once: any in-flight demo
+      // download stops now, not at its next chunk.
+      demoAbortRef.current?.abort();
+      demoAbortRef.current = null;
+      jobStartedAtRef.current = Date.now();
+      // New input while a previous job is unreported: the same file again
+      // is a retry, a different one is another.
+      if (pendingJobRef.current) {
+        reportJob(sameInput(file, lastJobFileRef.current) ? "retry" : "another");
+      }
+      pendingBoostRef.current = autoBoost;
+      // A real file takes over the panel: an earlier demo-download failure is
+      // history — a later file error's "Try again" must re-run the file job,
+      // never the demo.
+      demoFailedRef.current = false;
+      setError(null);
+      setLoaded(null);
+      setBoostedPeaks(null);
+      setOriginalPeaks(null);
+      setRenderedSettings(null);
+      setBeforeUrl((current) => {
+        if (current) URL.revokeObjectURL(current);
+        return null;
+      });
+      setAfterUrl((current) => {
+        if (current) URL.revokeObjectURL(current);
+        return null;
+      });
+      setPlaying(false);
+      setPosition(0);
+      setDataState("working");
+      setStage(autoBoost ? "demo" : "decoding");
+      setProgress(5);
+      startEstimate(Math.max(1.5, file.size / (12 * 1024 * 1024)), generation);
+      try {
+        const buffer = await decodeAudioFile(file, audioContext());
+        if (generationRef.current !== generation) return;
+        stopEstimate();
+        setProgress(100);
+        const source: LoadedAudio = {
+          file,
+          formatLabel: formatLabelFor(file.name),
+          bytes: file.size,
+          duration: buffer.duration,
+          buffer,
+        };
+        finishDecode(source, generation);
+      } catch (decodeError) {
+        if (generationRef.current !== generation) return;
+        stopEstimate();
+        setStage(null);
+        setProgress(0);
+        pendingBoostRef.current = false;
+        setDataState("error");
+        // The core action failed for this file: the funnel's task_error
+        // carries a short site reason, never the error's text or the name.
+        const reason =
+          decodeError instanceof AudioDecodeError
+            ? decodeError.reason === "empty"
+              ? "empty_file"
+              : KNOWN_AUDIO_EXTS.includes(decodeError.ext)
+                ? "decode_failed"
+                : "unsupported_format"
+            : "decode_failed";
+        lastJobSettingsRef.current = { ...settingsRef.current };
+        lastJobFileRef.current = {
+          name: file.name,
+          size: file.size,
+          lastModified: file.lastModified,
+        };
+        pendingJobRef.current = {
+          outcome: "error",
+          reason,
+          ms: Date.now() - jobStartedAtRef.current,
+          fmt: extOf(file.name),
+          boostDb: settingsRef.current.intensity,
+          cutoffHz: settingsRef.current.cutoff,
+          guard: settingsRef.current.anticlip ? 1 : 0,
+        };
+        track("task_error", { capability: "bass-boost", reason });
+        if (decodeError instanceof AudioDecodeError) {
+          setError({
+            body:
+              decodeError.reason === "empty"
+                ? t.errorEmpty
+                : decodeError.ext && KNOWN_AUDIO_EXTS.includes(decodeError.ext)
+                  ? formatMessage(t.errorDecodeNamed, { fmt: formatLabelFor(file.name) })
+                  : decodeError.ext
+                    ? formatMessage(t.errorUnknownExt, { ext: decodeError.ext })
+                    : t.errorDecodeGeneric,
+          });
+        } else {
+          setError({ body: t.errorDecodeGeneric });
+        }
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [finishDecode, startEstimate, stopEstimate],
+  );
+
+  const onInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) void loadFile(file, false);
+  };
+
+  // Clear the picked name before the picker opens, so choosing the same file
+  // again still fires a change event (the picker fires nothing on a no-op).
+  const onInputActivate = () => {
+    // Clear the picked name before the picker opens, so choosing the same file
+    // again still fires a change event (the picker fires nothing on a no-op).
+    if (fileInputRef.current) fileInputRef.current.value = "";
+    // The drop-zone label reaches the picker through this input's own click:
+    // arm the same picking state here, or a press on "Add an audio file" gives
+    // no visible answer (the hint and the button's "pick in the dialog" state
+    // only render while picking is true).
+    openPicker();
+  };
+
+  const onDrop = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setDragging(false);
+    const file = event.dataTransfer.files?.[0];
+    if (file) void loadFile(file, false);
+  };
+
+  const pickerDone = () => {
+    window.clearTimeout(pickingTimerRef.current);
+    setPicking(false);
+  };
+  const openPicker = () => {
+    const input = fileInputRef.current;
+    setPicking(true);
+    window.clearTimeout(pickingTimerRef.current);
+    pickingTimerRef.current = window.setTimeout(pickerDone, 45000);
+    input?.removeEventListener("change", pickerDone);
+    input?.removeEventListener("cancel", pickerDone);
+    input?.addEventListener("change", pickerDone, { once: true });
+    input?.addEventListener("cancel", pickerDone, { once: true });
   };
 
   const onPrimary = () => {
-    if (busyRef.current) {
-      // A file is still decoding: hold the press and run the boost the moment
-      // the decode lands, instead of refusing it.
-      if (phase === "loading") wantBoostRef.current = true;
+    if (dataState === "working") {
+      if (stage === "decoding" || stage === "demo" || stage === "reading") {
+        pendingBoostRef.current = true;
+      }
       return;
     }
-    // An example queued before hydration is already on its way: its result
-    // lands on its own, so this press neither refuses nor double-runs.
-    if (new URLSearchParams(window.location.search).has("example")) return;
-    if (window.location.hash.startsWith("#bb-run-")) return; // a queued example is in flight
-    const pendingToken = readPendingExample();
-    if (pendingToken && exampleByToken(pendingToken)) return; // a queued example is starting on this document
-    if (loaded) {
-      boost();
+    if (!loaded) {
+      openPicker();
+      fileInputRef.current?.click();
       return;
     }
-    fail("file", t.errorNoFile, "empty_file");
+    void doBoost(loaded, ++generationRef.current);
   };
 
-  // Playback: one control toggles play/pause and names its state in text.
-  const togglePlay = () => {
-    const a = audioRef.current;
-    if (!a || !a.src) return;
-    if (a.paused) void a.play().catch(() => setPlaying(false));
-    else a.pause();
+  const cancelJob = () => {
+    generationRef.current += 1;
+    // Cancel takes the link back at once: an in-flight demo download stops
+    // now, not at its next chunk or its timeout.
+    demoAbortRef.current?.abort();
+    demoAbortRef.current = null;
+    pendingBoostRef.current = false;
+    stopEstimate();
+    // The job the visitor stopped is its own outcome ("stopped"): the next
+    // action reports it, or pagehide does as a leave.
+    if (jobStartedAtRef.current) {
+      lastJobSettingsRef.current = { ...settingsRef.current };
+      if (loaded) {
+        lastJobFileRef.current = {
+          name: loaded.file.name,
+          size: loaded.file.size,
+          lastModified: loaded.file.lastModified,
+        };
+      }
+      pendingJobRef.current = {
+        outcome: "stopped",
+        ms: Date.now() - jobStartedAtRef.current,
+        ...(loaded ? { durS: loaded.duration, fmt: extOf(loaded.file.name) } : {}),
+        boostDb: settingsRef.current.intensity,
+        cutoffHz: settingsRef.current.cutoff,
+        guard: settingsRef.current.anticlip ? 1 : 0,
+      };
+    }
+    setStage(null);
+    setProgress(0);
+    setDataState(loaded ? "idle" : "idle");
   };
 
-  const seekTo = (time: number) => {
-    const a = audioRef.current;
-    const duration = meta?.duration ?? 0;
-    const target = duration > 0 ? clamp(time, 0, duration) : Math.max(0, time);
-    if (a) {
+  // S5's share card: a copy of the tool's link the visitor can hand to
+  // someone else, with the made-with backlink. Native share where it exists,
+  // clipboard copy (with a visible confirmation) everywhere else.
+  const shareResult = async () => {
+    const url = `${window.location.origin}/`;
+    let shared = false;
+    if (typeof navigator.share === "function") {
       try {
-        a.currentTime = target;
+        await navigator.share({ title: document.title, text: t.shareText, url });
+        shared = true;
       } catch {
-        /* seek before metadata: the value applies once it loads */
+        /* dismissed or unsupported target — fall through to the copy */
       }
     }
-    keepPosRef.current = target;
-    setPosition(target);
+    if (!shared) {
+      try {
+        await navigator.clipboard.writeText(`${t.shareText} ${url}`);
+        setShareCopied(true);
+        if (shareCopiedTimerRef.current !== null) window.clearTimeout(shareCopiedTimerRef.current);
+        shareCopiedTimerRef.current = window.setTimeout(() => setShareCopied(false), 2400);
+      } catch {
+        /* clipboard unavailable — the card stays, nothing breaks */
+      }
+    }
   };
 
-  const onDisplayClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const fraction = (e.clientX - rect.left) / Math.max(1, rect.width);
-    seekTo(fraction * (meta?.duration ?? 0));
+  const tryAgain = () => {
+    if (loaded) {
+      void doBoost(loaded, ++generationRef.current);
+    } else if (demoFailedRef.current) {
+      // The demo's download itself failed: Try again re-runs the demo.
+      demoFailedRef.current = false;
+      void loadDemo();
+    } else {
+      // A refused file leaves the panel in its error state: Try again clears
+      // the banner and hands the empty drop zone back to the visitor.
+      setError(null);
+      setDataState("idle");
+      fileInputRef.current?.focus();
+    }
   };
 
-  // Pointer drag scrubs the same scrubber: the pointer is captured so move
-  // events keep arriving outside the strip, and the knob and the time readout
-  // move on every pointermove — the readout never waits for a timeupdate.
-  const seekFromClientX = (clientX: number, target: HTMLDivElement) => {
-    const rect = target.getBoundingClientRect();
-    const fraction = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
-    seekTo(fraction * (meta?.duration ?? 0));
-  };
-
-  const onDisplayPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!meta || !(meta.duration > 0)) return;
-    seekDraggingRef.current = true;
+  const loadDemo = async (demo: (typeof DEMOS)[number] = DEMOS[0]) => {
+    const generation = ++generationRef.current;
+    // A newer job takes the link at once: the superseded demo download is
+    // aborted here, not at its next chunk, so on a slow connection the job
+    // the visitor asked for last gets the full bandwidth (three examples
+    // pressed in a row otherwise race one download against three).
+    demoAbortRef.current?.abort();
+    demoAbortRef.current = null;
+    jobStartedAtRef.current = Date.now();
+    demoFailedRef.current = false;
+    // Busy BEFORE the fetch: the ~2 MB demo file takes seconds on a slow
+    // link, so a press must answer with the working panel — stage word,
+    // progress bar, busy button — before the request starts, never after it
+    // resolves. loadFile re-enters the same working state once the bytes land.
+    pendingBoostRef.current = true;
+    setError(null);
+    setPlaying(false);
+    setPosition(0);
+    setDataState("working");
+    setStage("demo");
+    setProgress(4);
+    // A timeout lands the stall in the visible error state instead of leaving
+    // the button greyed forever; the bar follows the downloaded bytes when the
+    // response carries a length, the time estimate fills in when it does not.
+    const controller = new AbortController();
+    demoAbortRef.current = controller;
+    const timer = window.setTimeout(() => controller.abort(), DEMO_FETCH_TIMEOUT_MS);
     try {
-      e.currentTarget.setPointerCapture(e.pointerId);
+      const response = await fetch(demo.path, { signal: controller.signal });
+      if (!response.ok) throw new Error("demo fetch failed");
+      const total = Number(response.headers.get("Content-Length") ?? 0);
+      let blob: Blob;
+      if (response.body && total > 0) {
+        const reader = response.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let received = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (generationRef.current !== generation) {
+            // A newer job took the panel (their own file dropped in, a
+            // cancel): drop the download quietly, leave that job's state.
+            void reader.cancel().catch(() => {});
+            window.clearTimeout(timer);
+            return;
+          }
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            received += value.byteLength;
+            setProgress(Math.min(92, 4 + Math.round((received / total) * 88)));
+          }
+        }
+        blob = new Blob(chunks as unknown as BlobPart[], {
+          type: response.headers.get("Content-Type") ?? "audio/mpeg",
+        });
+      } else {
+        startEstimate(3, generation);
+        blob = await response.blob();
+      }
+      window.clearTimeout(timer);
+      if (demoAbortRef.current === controller) demoAbortRef.current = null;
+      if (generationRef.current !== generation) return;
+      // A fixed lastModified makes a repeat demo run compare as the same
+      // input (a retry), not a different one.
+      const file = new File([blob], `${demo.title} (demo track).mp3`, {
+        type: blob.type || "audio/mpeg",
+        lastModified: 0,
+      });
+      await loadFile(file, true);
     } catch {
-      /* capture is best-effort */
+      window.clearTimeout(timer);
+      if (demoAbortRef.current === controller) demoAbortRef.current = null;
+      stopEstimate();
+      // A newer job owns the panel: leave its state alone.
+      if (generationRef.current !== generation) return;
+      track("task_error", { capability: "bass-boost", reason: "demo_fetch_failed" });
+      pendingJobRef.current = {
+        outcome: "error",
+        reason: "demo_fetch_failed",
+        ms: Date.now() - jobStartedAtRef.current,
+        fmt: "mp3",
+        boostDb: settingsRef.current.intensity,
+        cutoffHz: settingsRef.current.cutoff,
+        guard: settingsRef.current.anticlip ? 1 : 0,
+      };
+      // The demo download itself failed: Try again re-runs the demo.
+      demoFailedRef.current = true;
+      setError({ body: t.errorDemo });
+      setDataState("error");
     }
-    seekFromClientX(e.clientX, e.currentTarget);
   };
 
-  const onDisplayPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!seekDraggingRef.current) return;
-    seekFromClientX(e.clientX, e.currentTarget);
-  };
+  // The real-use probe (and an eager visitor) can press the example in the
+  // instant between first paint and hydration, before React attaches this
+  // handler — the click then lands nowhere and the tool sits greyed out. The
+  // example is a real link, so the browser itself records such a press as the
+  // "#try-demo" hash with no script at all; replay the recorded press once
+  // the handlers exist and take the hash back off the URL.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash.startsWith("#try-demo")) return;
+    const demo = DEMOS.find((entry) => entry.hash === hash) ?? DEMOS[0];
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    void loadDemo(demo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const onDisplayPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!seekDraggingRef.current) return;
-    seekDraggingRef.current = false;
+  const resetSaved = () => {
     try {
-      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+      window.localStorage.removeItem(SETTINGS_KEY);
     } catch {
-      /* already released */
+      /* ignore */
+    }
+    setIntensity(DEFAULT_SETTINGS.intensity);
+    setCutoff(DEFAULT_SETTINGS.cutoff);
+    setAnticlip(DEFAULT_SETTINGS.anticlip);
+    setSavedNote(true);
+    if (savedNoteTimerRef.current !== null) window.clearTimeout(savedNoteTimerRef.current);
+    savedNoteTimerRef.current = window.setTimeout(() => setSavedNote(false), 2600);
+  };
+
+  // A/B switch really alternates the playback source: Before plays the
+  // original file, After the boosted render (both as WAV blob URLs), and
+  // the play position survives the swap. Setting src starts a new load,
+  // so the position and playing state may only be restored once the NEW
+  // resource has its metadata — the old readyState>=1 shortcut restored
+  // into the outgoing resource, whose load then aborted the playback the
+  // restore had just started, leaving the toggle silent: the waveform
+  // display changed while the sound did not follow (orq_r12ggq915r).
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !beforeUrl || !afterUrl) return;
+    const wanted = abSide === "after" ? afterUrl : beforeUrl;
+    if (lastSrcRef.current === wanted) return;
+    const first = lastSrcRef.current === null;
+    lastSrcRef.current = wanted;
+    if (first) return; // the element mounts with this src already
+    const wasPlaying = !audio.paused;
+    const at = audio.currentTime;
+    audio.pause();
+    audio.src = wanted;
+    audio.load();
+    audio.addEventListener(
+      "loadedmetadata",
+      () => {
+        try {
+          audio.currentTime = at;
+        } catch {
+          /* a different length: start from the top */
+        }
+        if (wasPlaying) void audio.play().catch(() => undefined);
+      },
+      { once: true },
+    );
+  }, [abSide, beforeUrl, afterUrl]);
+
+  const seekTo = useCallback(
+    (seconds: number) => {
+      const audio = audioRef.current;
+      if (!audio || duration <= 0) return;
+      const clamped = Math.min(duration, Math.max(0, seconds));
+      audio.currentTime = clamped;
+      setPosition(clamped);
+    },
+    [duration],
+  );
+
+  const seekFromEvent = (event: MouseEvent<HTMLDivElement>) => {
+    if (dataState !== "success" || !displayRef.current || duration <= 0) return;
+    const rect = displayRef.current.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    seekTo(ratio * duration);
+  };
+
+  const onSeekKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (dataState !== "success") return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      seekTo((audioRef.current?.currentTime ?? 0) + 5);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      seekTo((audioRef.current?.currentTime ?? 0) - 5);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      seekTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      seekTo(duration);
     }
   };
 
-  const onDisplayKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      seekTo(position + 5);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      seekTo(position - 5);
-    }
+  const togglePlay = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) void audio.play().catch(() => undefined);
+    else audio.pause();
   };
 
-  const copyShareLink = () => {
-    try {
-      void navigator.clipboard
-        .writeText(`${window.location.origin}/`)
-        .then(() => {
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 2500);
-        })
-        .catch(() => setCopied(false));
-    } catch {
-      /* clipboard unavailable */
-    }
-  };
+  const stageText =
+    stage === null
+      ? ""
+      : stage === "reading"
+        ? t.stageReading
+        : stage === "decoding"
+          ? t.stageDecoding
+          : stage === "boosting"
+            ? t.stageBoosting
+            : stage === "finishing"
+              ? t.stageFinishing
+              : t.stageDemo;
 
-  const presets: Array<{ label: string; db: number; hz: number }> = [
-    { label: t.presetGentle, db: 3, hz: 90 },
-    { label: t.presetWarm, db: 6, hz: 120 },
-    { label: t.presetStrong, db: 10, hz: 150 },
-    { label: t.presetDeep, db: 14, hz: 80 },
-    { label: t.presetExtreme, db: 18, hz: 120 },
-  ];
-  const activePreset = presets.find((p) => p.db === settings.intensityDb && p.hz === settings.cutoffHz);
-
-  const progressPct = Math.round(clamp(progress, 0, 100));
-  const secondsLabel = result ? (result.seconds < 10 ? result.seconds.toFixed(1) : String(Math.round(result.seconds))) : "";
+  const ready = loaded !== null && dataState !== "working";
+  const busy = dataState === "working";
+  const showWave = loaded !== null && dataState !== "working";
 
   return (
+    <>
     <section
-      className="tool-card"
+      className="panel"
       data-tool="bass-boost"
       data-capability="bass-boost"
       data-operation="tool-spec"
-      data-state={phase}
+      data-state={dataState}
+      data-ab-side={dataState === "success" ? abSide : undefined}
       aria-label={t.panelTitle}
     >
-      <div className="tool-head">
-        <h2 className="tool-title">{t.panelTitle}</h2>
-        <p className="tool-formats">{t.formatsLine}</p>
+      <div className="panel-head">
+        <h2>{t.panelTitle}</h2>
+        <span className="fmt">{t.formatsLine}</span>
       </div>
 
-      {error ? (
-        <div className="error-box" role="alert" data-tool-error>
-          <p className="error-message">{error}</p>
-          {errorKind === "ext" ? <p className="error-formats">{t.errorFormatsLine}</p> : null}
-          <button className="btn btn-ghost btn-sm" onClick={clearError}>
-            {t.tryAgain}
+      <input
+        ref={fileInputRef}
+        id="source"
+        data-tool-input="source"
+        className="file-input visually-hidden"
+        type="file"
+        accept="audio/*,.mp3,.wav,.flac,.ogg,.oga,.opus,.m4a"
+        aria-label={t.fileInputAria}
+        onClick={onInputActivate}
+        onChange={onInputChange}
+      />
+
+      {picking && (
+        <p className="pick-hint" role="status">
+          {t.pickingHint}
+        </p>
+      )}
+
+      {error && (
+        <div className="error" role="alert" data-tool-error>
+          <b>{error.body}</b>
+          <span>{t.errorFormatsLine}</span>
+          <span>
+            <button type="button" className="quiet" onClick={tryAgain}>
+              {t.tryAgain}
+            </button>
+          </span>
+        </div>
+      )}
+
+      {!loaded && dataState !== "working" && (
+        <div className="zone">
+          <label
+            className={`drop${dragging ? " dragover" : ""}`}
+            htmlFor="source"
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+          >
+            <span className="choose">{t.chooseFile}</span>{" "}
+            <p>{t.dropHint}</p>
+          </label>
+        </div>
+      )}
+
+      {loaded && dataState !== "success" && dataState !== "working" && (
+        <div className="fileinfo">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" className="fileicon">
+            <rect x="2" y="8" width="3" height="4" rx="1" />
+            <rect x="7" y="4" width="3" height="12" rx="1" />
+            <rect x="12" y="6" width="3" height="8" rx="1" />
+            <rect x="17" y="9" width="3" height="4" rx="1" />
+          </svg>
+          <span className="fname">{loaded.file.name}</span>
+          <span className="fmeta">
+            {formatMessage(t.fileMetaLine, {
+              duration: formatTime(loaded.duration),
+              size: formatBytes(loaded.bytes),
+              format: loaded.formatLabel,
+            })}
+          </span>
+          <button
+            type="button"
+            className="btn-ghost change-file"
+            onClick={() => { openPicker(); fileInputRef.current?.click(); }}
+          >
+            {t.changeFile}
           </button>
         </div>
-      ) : null}
+      )}
 
-      <div className="tool-grid">
-        <div className="tool-col tool-inputs">
-          {phase === "loading" ? (
-            <div className="loadcard" role="status" data-load-panel>
-              <span className="spinner" aria-hidden="true" />
-              <div className="loadcard-row">
-                <span className="loadcard-name">{pendingName ?? t.stageReading}</span>
-                {pendingBytes ? <span className="loadcard-bytes">{formatBytes(pendingBytes)}</span> : null}
-              </div>
-              <p className="stage-status">{stage}</p>
-              <div className="jobbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPct}>
-                <div className="jobbar-fill" style={{ width: `${progressPct}%` }} />
-              </div>
-            </div>
-          ) : loaded && meta ? (
-            <div className="fileinfo file-chip">
-              <div className="wave-bars-holder load-wave">
-                <WaveBars peaks={loadedPeaks} tone="before" />
-              </div>
-              <div className="file-body">
-                <span className="file-name">{meta.name}</span>
-                <span className="file-meta">
-                  {formatMessage(t.fileMetaLine, {
-                    duration: formatTime(meta.duration),
-                    size: formatBytes(meta.bytes),
-                    format: meta.formatLabel,
-                  })}
-                </span>
-              </div>
-              <button className="btn btn-ghost btn-sm" onClick={openPicker}>
-                {t.changeFile}
-              </button>
-            </div>
-          ) : (
+      {sizeWarn && loaded && dataState !== "working" && (
+        <p className="size-warn" role="status">
+          {formatMessage(t.sizeWarn, { size: formatBytes(loaded.bytes) })}
+        </p>
+      )}
+
+      <div
+        className="display"
+        ref={displayRef}
+        onClick={seekFromEvent}
+        role={dataState === "success" ? "slider" : undefined}
+        tabIndex={dataState === "success" ? 0 : undefined}
+        aria-label={dataState === "success" ? t.waveformAria : undefined}
+        aria-valuemin={dataState === "success" ? 0 : undefined}
+        aria-valuemax={dataState === "success" ? Math.round(duration) : undefined}
+        aria-valuenow={dataState === "success" ? Math.round(position) : undefined}
+        aria-valuetext={
+          dataState === "success"
+            ? `${formatTime(position)} / ${formatTime(duration)}`
+            : undefined
+        }
+        onKeyDown={onSeekKey}
+      >
+        {dataState === "working" ? (
+          <div className="working">
+            <p className="stage" aria-live="polite">
+              {stageText}
+            </p>
             <div
-              className={`zone${dragging ? " dragover" : ""}`}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setDragging(true);
-              }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setDragging(false);
-                const file = e.dataTransfer.files && e.dataTransfer.files[0];
-                if (file) void loadFile(file);
-              }}
+              className="bar"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress)}
+              aria-label={stageText}
             >
-              <label className="drop" htmlFor="bb-source">
-                <svg className="drop-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+              <i style={{ width: `${Math.round(progress)}%` }} />
+            </div>
+            <p className="estimate">
+              <span>{t.workingHint}</span>
+              <button type="button" className="quiet" onClick={cancelJob}>
+                {t.cancel}
+              </button>
+            </p>
+          </div>
+        ) : (
+          <>
+            <span className="tick" style={{ left: "23.3%" }}>
+              100 Hz
+            </span>
+            <span className="tick" style={{ left: "56.6%" }}>
+              1 kHz
+            </span>
+            <span className="tick" style={{ left: "90%" }}>
+              10 kHz
+            </span>
+            {showWave ? (
+              <div className="waves" data-ab-side={abSide}>
+                {dataState === "success" && (
+                  <WaveBars peaks={originalPeaks} height={24} color="var(--original)" />
+                )}
+                <div className="after-wrap">
+                  <WaveBars
+                    peaks={dataState === "success" ? boostedPeaks : originalPeaks}
+                    height={dataState === "success" ? 54 : 64}
+                    color={dataState === "success" ? "var(--accent)" : "var(--original)"}
                   />
-                </svg>
-                <span className="drop-title">{t.dropTitle}</span>
-                <span className="btn btn-ghost btn-choose">{t.chooseFile}</span>
-                <span className="drop-hint">{t.dropHint}</span>
-                <span className="drop-fmt">{t.formatsLine}</span>
-              </label>
-              <input
-                ref={fileInputRef}
-                className="file-input"
-                id="bb-source"
-                type="file"
-                accept=".mp3,.wav,.flac,.ogg,.oga,.opus,.m4a,audio/*"
-                data-tool-input="source"
-                aria-label={t.fileInputAria}
-                onClick={(e) => {
-                  // Clear before the picker opens, so choosing the same file
-                  // again still fires change. Between picks input.files keeps
-                  // the chosen File (the recorded upload check reads it).
-                  e.currentTarget.value = "";
-                  setPicking(true);
-                }}
-                onChange={onInputChange}
-              />
-            </div>
-          )}
+                  <BoostCurve intensityDb={intensity} cutoffHz={cutoff} />
+                </div>
+                {dataState === "success" && duration > 0 && (
+                  <span
+                    className="playhead"
+                    style={{ left: `${(position / duration) * 100}%` }}
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            ) : (
+              <div className="curve-wrap">
+                <BoostCurve intensityDb={intensity} cutoffHz={cutoff} />
+              </div>
+            )}
+          </>
+        )}
+      </div>
 
-          {picking ? (
-            <p className="status-line" role="status">
-              {t.pickInDialog}
-            </p>
-          ) : null}
-          {sizeWarned && loaded ? (
-            <p className="status-line" role="status">
-              {formatMessage(t.sizeWarn, { size: formatBytes(loaded.bytes) })}
-            </p>
-          ) : null}
-          {savedCleared ? (
-            <p className="status-line" role="status">
-              {t.savedCleared}
-            </p>
-          ) : null}
-
-          <div className="tool-actions">
+      {dataState === "success" && loaded && (
+        <div className="playrow">
+          <button
+            type="button"
+            className="playbtn"
+            onClick={togglePlay}
+            aria-pressed={playing}
+            aria-label={playing ? (abSide === "before" ? t.pauseAriaBefore : t.pauseAriaAfter) : abSide === "before" ? t.playAriaBefore : t.playAriaAfter}
+          >
+            {playing ? (
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <rect x="4" y="3" width="4" height="14" rx="1" />
+                <rect x="12" y="3" width="4" height="14" rx="1" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M5 3.8v12.4c0 .9 1 1.4 1.7.9l9.1-6.2c.7-.5.7-1.5 0-2L6.7 2.9C6 2.4 5 2.9 5 3.8Z" />
+              </svg>
+            )}
+            <span>{playing ? t.pause : t.play}</span>
+          </button>
+          <span className="time">
+            <span>{formatTime(position)}</span> / <span>{formatTime(duration)}</span>
+          </span>
+          <div className="ab" role="group" aria-label={t.abGroupLabel}>
             <button
-              className={`btn btn-primary tool-primary primary${!loaded && !busy ? " is-idle" : ""}`}
-              data-tool-primary="true"
-              data-jtbd-action="boost"
-              aria-disabled={busy ? "true" : undefined}
-              onClick={onPrimary}
+              type="button"
+              data-ab-toggle="before"
+              aria-pressed={abSide === "before"}
+              onClick={() => setAbSide("before")}
             >
-              {busy ? (
-                <>
-                  <span className="spinner" aria-hidden="true" />
-                  {phase === "loading" ? t.stageReading : t.boostWorking}
-                </>
-              ) : loaded ? (
-                result ? (
-                  t.boostAgain
-                ) : (
-                  t.boostReady
-                )
-              ) : (
-                t.boostNotReady
-              )}
+              {t.sideBefore}
             </button>
-            <p className="tool-note">{loaded ? t.readyHint : t.hintNotReady}</p>
+            <button
+              type="button"
+              data-ab-toggle="after"
+              aria-pressed={abSide === "after"}
+              onClick={() => setAbSide("after")}
+            >
+              {t.sideAfter}
+            </button>
           </div>
-
-          <div className="chips" role="group" aria-label={t.presetsLabel}>
-            {presets.map((p) => (
-              <button
-                key={p.label}
-                type="button"
-                className={`chip${activePreset === p ? " on" : ""}`}
-                aria-pressed={activePreset === p}
-                aria-label={`${p.label}: +${p.db} dB at ${p.hz} Hz`}
-                onClick={() => applyPreset(p.db, p.hz)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="fields">
-            <div className="field">
-              <div className="field-head">
-                <label htmlFor="bb-intensity">{t.intensityLabel}</label>
-                <output htmlFor="bb-intensity" className="field-value">
-                  {formatMessage(t.intensityDbValue, { db: settings.intensityDb })}
-                </output>
-              </div>
-              <input
-                id="bb-intensity"
-                data-tool-input="intensity"
-                type="range"
-                min={0}
-                max={24}
-                step={1}
-                value={settings.intensityDb}
-                aria-valuetext={formatMessage(t.intensityDbValue, { db: settings.intensityDb })}
-                onChange={(e) => applySettings({ ...settings, intensityDb: Number(e.target.value) })}
-              />
-              <p className="field-hint">{t.intensityHint}</p>
-            </div>
-            <div className="field">
-              <div className="field-head">
-                <label htmlFor="bb-cutoff">{t.cutoffLabel}</label>
-                <output htmlFor="bb-cutoff" className="field-value">
-                  {settings.cutoffHz} Hz
-                </output>
-              </div>
-              <input
-                id="bb-cutoff"
-                data-tool-input="frequency"
-                type="range"
-                min={40}
-                max={320}
-                step={10}
-                value={settings.cutoffHz}
-                aria-valuetext={`${settings.cutoffHz} Hz`}
-                onChange={(e) => applySettings({ ...settings, cutoffHz: Number(e.target.value) })}
-              />
-              <p className="field-hint">{t.cutoffHint}</p>
-            </div>
-          </div>
-
-          {/* Kept closed even when settings were restored: an open panel pushes
-              the download controls below the 900px fold (finding
-              route-1:tool-loop-needs-scroll). The restored values already show
-              in the sliders. */}
-          <details className="tool-extras">
-            <summary>{t.moreOptions}</summary>
-            <div className="extras-body">
-              <BoostCurve cutoffHz={settings.cutoffHz} gainDb={settings.intensityDb} />
-              <div className="field-inline">
-                <label htmlFor="bb-anticlip">{t.anticlipLabel}</label>
-                <select
-                  id="bb-anticlip"
-                  data-tool-input="anticlip"
-                  value={settings.anticlip ? "on" : "off"}
-                  onChange={(e) => applySettings({ ...settings, anticlip: e.target.value === "on" })}
-                >
-                  <option value="on">{t.anticlipOn}</option>
-                  <option value="off">{t.anticlipOff}</option>
-                </select>
-              </div>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={resetSaved}>
-                {t.resetSavedLabel}
-              </button>
-            </div>
-          </details>
+          <span className="ab-now" role="status">
+            {abSide === "before" ? t.abNowBefore : t.abNowAfter}
+          </span>
         </div>
+      )}
 
-        <div className="tool-col tool-result">
-          {phase === "working" ? (
-            <div className="working" role="status" data-working-panel>
-              <p className="stage" data-stage-status>
-                {stage}
-                {pendingName ? <span className="stage-file">{pendingName}</span> : null}
-              </p>
-              <div className="jobbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPct}>
-                <div className="jobbar-fill" style={{ width: `${progressPct}%` }} />
-              </div>
-              <div className="estimate">
-                <span>{t.workingHint}</span>
-                <button className="quiet" onClick={cancelJob}>
-                  {t.cancel}
-                </button>
-              </div>
-            </div>
-          ) : result && meta ? (
-            <>
-              <p className="meta meta-line" data-tool-output>
-                <span data-tool-status>
-                  {formatMessage(t.resultMetaLine, { db: result.applied.intensityDb, hz: result.applied.cutoffHz })}
-                </span>
-                <span>
-                  {formatTime(meta.duration)} · {formatBytes(result.bytes)} · WAV · +
-                  {result.applied.intensityDb} dB
-                </span>
-                <span className="device-note">{formatMessage(t.deviceTime, { s: secondsLabel })}</span>
-                {result.limited ? (
-                  <span className="limited-note">{formatMessage(t.guardNote, { db: result.limitReductionDb.toFixed(1) })}</span>
-                ) : null}
-                {stale ? (
-                  <span className="stale-note" data-stale-note>
-                    {t.settingsChanged}
-                  </span>
-                ) : null}
-              </p>
+      {dataState === "success" && loaded && (
+        <p className="hint" data-ab-hint>
+          {t.abHint}
+        </p>
+      )}
 
-              <div className="wave-stack">
-                <div className="wave-block">
-                  <span className="wave-label">{t.waveBeforeLabel}</span>
-                  <div className="wave-bars-holder">
-                    <WaveBars peaks={loadedPeaks} tone="before" />
-                  </div>
-                </div>
-                <div className="wave-block">
-                  <span className="wave-label">{t.waveAfterLabel}</span>
-                  <div
-                    className="display"
-                    role="slider"
-                    tabIndex={0}
-                    aria-label={t.seekAria}
-                    aria-orientation="horizontal"
-                    aria-valuemin={0}
-                    aria-valuemax={Math.max(1, Math.round(meta.duration))}
-                    aria-valuenow={Math.round(position)}
-                    aria-valuetext={`${formatTime(position)} / ${formatTime(meta.duration)}`}
-                    onClick={onDisplayClick}
-                    onPointerDown={onDisplayPointerDown}
-                    onPointerMove={onDisplayPointerMove}
-                    onPointerUp={onDisplayPointerEnd}
-                    onPointerCancel={onDisplayPointerEnd}
-                    onKeyDown={onDisplayKey}
-                  >
-                    <WaveCanvas peaks={result.peaks} progress={meta.duration > 0 ? position / meta.duration : 0} tone="after" />
-                  </div>
-                </div>
-              </div>
+      {dataState === "success" && (
+        <div className="meta" data-tool-output>
+          <span>
+            {formatMessage(t.metaLine, {
+              db: renderedSettings?.intensity ?? intensity,
+              hz: renderedSettings?.cutoff ?? cutoff,
+              size: formatBytes(resultBytes),
+            })}
+          </span>
+          {limitedNote && <span className="limited-note">{limitedNote}</span>}
+          {renderedSettings &&
+            (renderedSettings.intensity !== intensity ||
+              renderedSettings.cutoff !== cutoff ||
+              renderedSettings.anticlip !== anticlip) && (
+              <span className="stale-note" data-stale-note>
+                {t.settingsChanged}
+              </span>
+            )}
+        </div>
+      )}
 
-              <div className="player">
-                <button className="playbtn" onClick={togglePlay}>
-                  {playing ? (
-                    <svg viewBox="0 0 16 16" aria-hidden="true" className="playbtn-icon">
-                      <rect x="3" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" />
-                      <rect x="9.4" y="2.5" width="3.6" height="11" rx="1" fill="currentColor" />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 16 16" aria-hidden="true" className="playbtn-icon">
-                      <path d="M4 2.8v10.4a.8.8 0 0 0 1.22.68l8.1-5.2a.8.8 0 0 0 0-1.36l-8.1-5.2A.8.8 0 0 0 4 2.8Z" fill="currentColor" />
-                    </svg>
-                  )}
-                  <span className="playbtn-label">{playing ? t.pauseLabel : t.playLabel}</span>
-                </button>
-                <span className="time">
-                  {formatTime(position)} / {formatTime(meta.duration)}
-                </span>
-                <span className="nowplaying" role="status" data-now-playing>
-                  {playing ? (abSide === "after" ? t.playingAfter : t.playingBefore) : ""}
-                  {playing ? (
-                    <span className="eqbars" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                  ) : null}
-                </span>
-              </div>
+      {dataState === "success" && (
+        <div className="share-card" data-share-card>
+          <p className="share-lead">{t.shareLead}</p>
+          <div className="share-row">
+            <button type="button" className="btn-ghost share-btn" onClick={() => void shareResult()}>
+              {shareCopied ? t.shareCopied : t.shareAction}
+            </button>
+            <span className="made-with">
+              {t.madeWith}{" "}
+              <a href="/" aria-label={t.madeWithAria}>
+                Bass Booster
+              </a>
+            </span>
+            {/* The planned upgrade note: one quiet line beside the result's
+                share row, never a buy button — nothing is on sale until the
+                sign-in and payment rails open (the release hold stands). */}
+            <span
+              className="upgrade-note"
+              data-shipsite-paywall
+              data-shipsite-moment="result"
+              data-shipsite-offer="pro"
+            >
+              {t.upgradeAsk}{" "}
+              <a href="/pricing/" className="quiet" data-shipsite-cta>
+                {t.upgradeSee}
+              </a>
+            </span>
+          </div>
+        </div>
+      )}
 
-              <div className="ab-toggle" role="group" aria-label={t.abGroupLabel} data-ab-toggle="true">
-                <button
-                  className={`ab-btn${abSide === "before" ? " on" : ""}`}
-                  aria-pressed={abSide === "before"}
-                  data-ab-toggle="before"
-                  onClick={() => setAbSide("before")}
-                >
-                  {t.sideBefore}
-                </button>
-                <button
-                  className={`ab-btn${abSide === "after" ? " on" : ""}`}
-                  aria-pressed={abSide === "after"}
-                  data-ab-toggle="after"
-                  onClick={() => setAbSide("after")}
-                >
-                  {t.sideAfter}
-                </button>
-              </div>
-              <p className="ab-hint">{t.abHint}</p>
-
-              <div className="result-actions">
-                <a className="btn btn-primary" data-download="wav" data-jtbd-action="export" href={result.url} download={outputFileName(meta.name)}>
-                  {t.downloadWav}
-                </a>
-                <button className="btn btn-ghost" onClick={resetForNew}>
-                  {t.chooseAnother}
-                </button>
-              </div>
-
-              {upsellOpen ? (
-                <div className="upsell" data-upsell="result">
-                  <p className="upsell-line">{t.upsellBody}</p>
-                  <a className="upsell-link" href="/pricing/">
-                    {t.upsellCta}
-                  </a>
-                  <button type="button" className="upsell-dismiss" aria-label={t.upsellDismissAria} onClick={() => setUpsellOpen(false)}>
-                    ×
-                  </button>
-                </div>
-              ) : null}
-
-              <div className="share-card">
-                <span className="share-made">{t.shareMade}</span>
-                <button className="btn btn-ghost btn-sm" onClick={copyShareLink}>
-                  {copied ? t.shareCopied : t.shareCopy}
-                </button>
-              </div>
-            </>
-          ) : loaded && meta && loadedPeaks ? (
-            <div className="ready-panel">
-              <div className="wave-block">
-                <span className="wave-label">{t.waveBeforeLabel}</span>
-                <div className="wave-bars-holder">
-                  <WaveBars peaks={loadedPeaks} tone="before" />
-                </div>
-              </div>
-              <p className="tool-note">{t.readyFileHint}</p>
-            </div>
-          ) : (
-            <div className="result-empty">
-              <p className="empty-title">{t.resultPlaceholderTitle}</p>
-              <p className="empty-hint">{t.resultPlaceholderBody}</p>
-            </div>
-          )}
+      <div className="controls">
+        <div className="presets" role="group" aria-label={t.presetsLabel}>
+          {PRESETS.map((preset) => (
+            <button
+              key={preset.key}
+              type="button"
+              data-preset={preset.key}
+              className="chip"
+              aria-pressed={activePreset === preset.key}
+              onClick={() => {
+                setIntensity(preset.intensity);
+                setCutoff(preset.cutoff);
+              }}
+            >
+              {t[({ gentle: "presetGentle", warm: "presetWarm", strong: "presetStrong", deep: "presetDeep", extreme: "presetExtreme" } as const)[preset.key]]}
+            </button>
+          ))}
+        </div>
+        <div className="ctl">
+          <div className="row">
+            <label htmlFor="intensity">{t.intensityLabel}</label>
+            <output htmlFor="intensity">+{intensity} dB</output>
+          </div>
+          <input
+            id="intensity"
+            data-tool-input="intensity"
+            type="range"
+            min={2}
+            max={18}
+            step={1}
+            value={intensity}
+            onChange={(event) => setIntensity(Number(event.target.value))}
+          />
+        </div>
+        <div className="ctl">
+          <div className="row">
+            <label htmlFor="cutoff">{t.cutoffLabel}</label>
+            <output htmlFor="cutoff">{cutoff} Hz</output>
+          </div>
+          <input
+            id="cutoff"
+            data-tool-input="cutoff"
+            type="range"
+            min={40}
+            max={250}
+            step={5}
+            value={cutoff}
+            onChange={(event) => setCutoff(Number(event.target.value))}
+          />
+        </div>
+        <div className="checkline">
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={anticlip}
+              onChange={(event) => setAnticlip(event.target.checked)}
+            />
+            <span>
+              {t.anticlipLabel} <small>{t.anticlipHint}</small>
+            </span>
+          </label>
+          {!anticlip && <span className="guard-off">{t.guardOffWarn}</span>}
         </div>
       </div>
 
-      {/* Ready inputs stay reachable before hydration: an example is an
-          anchor whose href is a #bb-run-… fragment, so a click that lands
-          before any script has run (the automated real-use pass clicks the
-          instant the button exists) queues on THIS document as a target —
-          no reload, nothing lost — and the ready tool consumes it on mount.
-          Once hydrated, onClick runs the example directly instead. The
-          credit sits outside the conditional: it names every work, title in
-          quotes per the licence, in every state — empty, busy and loaded.
-          No capture script is embedded here (authored JSX may never carry
-          one): the queued click is recovered on mount from the document's
-          #bb-run-… hash — a restarted load still carries the fragment in
-          its URL — with the sessionStorage stash as the second chance, and
-          CSS :target keeps the queued card visible meanwhile. */}
-      <div className="panel-foot">
-        {!loaded && !busy ? (
+      <div className="capability-actions primaryrow">
+        {dataState === "success" ? (
+          <div className="actions-row">
+            <button type="button" className="secondary" onClick={() => loaded && doBoost(loaded, ++generationRef.current)}>
+              {t.boostReady}
+            </button>
+            {/* The download is a real anchor: href is the blob, download is the
+                filename. A hidden delegate anchor reads as a second download
+                control to the platform's real-use probe and cannot be clicked
+                (1x1 clipped element, hit-target check never passes). */}
+            <a
+              className="primary"
+              data-download="wav"
+              href={afterUrl ?? "#"}
+              download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
+              onClick={() => {
+                reportJob("download");
+                track("export", { capability: "bass-boost", format: "wav" });
+              }}
+            >
+              {t.downloadWav}
+            </a>
+            <button type="button" className="btn-ghost" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
+              {t.chooseAnother}
+            </button>
+          </div>
+        ) : (
           <>
-            <div className="demo-line" data-shipsite-example>
-              <span>{t.demoAsk}</span>
-              <a
-                role="button"
-                href={`#bb-run-${EXAMPLE_LIST[0].key}`}
-                className="demo-btn"
-                data-example-action={EXAMPLE_LIST[0].key}
-                data-shipsite-example-credit={perWorkCredit(EXAMPLE_LIST[0].name)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  void runBundled(EXAMPLE_LIST[0]);
-                }}
-              >
-                {t.demoTry}
-              </a>
-            </div>
-            <div className="sample-row" role="group" aria-label={t.samplesLabel}>
-              <span className="samples-label">{t.samplesLabel}</span>
-              {SAMPLE_LIBRARY.map((sample) => {
-                const example = EXAMPLE_LIST.find((entry) => entry.url === sample.file);
-                if (!example) return null;
-                return (
-                  <a
-                    key={sample.file}
-                    role="button"
-                    href={`#bb-run-${example.key}`}
-                    className="chip sample-chip"
-                    data-example-action={example.key}
-                    data-shipsite-example-credit={perWorkCredit(sample.name)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      void runBundled(example);
-                    }}
-                  >
-                    {formatMessage(t[sample.labelKey], {})}
-                  </a>
-                );
-              })}
-            </div>
+            <button
+              type="button"
+              className={!ready && !busy ? "primary is-notready" : "primary"}
+              data-jtbd-action="boost"
+              // Idle/working: aria-disabled, a press still answers by pointing at
+              // the input. Error state (file picked but undecodable): clickable —
+              // the press re-points at the input instead of refusing.
+              aria-disabled={busy || (!ready && dataState !== "error") || undefined}
+              aria-busy={busy || undefined}
+              onClick={onPrimary}
+            >
+              {busy ? stageText || t.boostWorking : picking && !ready ? t.pickInDialog : ready ? t.boostReady : t.boostNotReady}
+            </button>
+            <p className="hint">
+              {t.readyHint}
+            </p>
           </>
-        ) : null}
-        {EXAMPLE_LIST.map((entry) => (
-          <p key={entry.key} id={`bb-run-${entry.key}`} className="queued-card" role="status">
-            <span className="spinner" aria-hidden="true" />
-            <span>{formatMessage(t.exampleQueued, { name: workTitle(entry.name) })}</span>
-          </p>
-        ))}
-        <p className="credit-note" data-shipsite-example-credit>
-          {t.libraryCreditBefore}{" "}
-          {EXAMPLE_LIST.map((entry) => `"${workTitle(entry.name)}"`).join(", ")}{" "}by{" "}
-          <a href={CREDIT_SOURCE_URL} target="_blank" rel="noopener noreferrer">
-            {t.libraryCreditArtist} (incompetech.com)
-          </a>
-          {", "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
-            CC BY 4.0
-          </a>.
+        )}
+      </div>
+
+      <div className="panel-foot">
+        <p className="demo-line">
+          {t.demoAsk}{" "}
+          {/* A real link, not a script-backed button: a press that lands before
+              React hydrates still works — the browser records it as the
+              "#try-demo" hash, and the mount effect replays it. */}
+          <a
+            href="#try-demo"
+            className="quiet"
+            data-shipsite-example
+            onClick={(event) => {
+              event.preventDefault();
+              void loadDemo();
+            }}
+          >
+            {t.demoTry}
+          </a>{" "}
+          {/* full attribution at the example itself: quoted title, creator,
+              source link — the fuller credit sits in .tool-extras below */}
+          <span className="credit-note" data-shipsite-example-credit>
+            {t.demoCreditShortBefore} <a href={DEMO_CREDIT_HREF} rel="noreferrer">{t.demoArtist}</a>
+            {t.demoCreditShortAfter}
+          </span>
+        </p>
+        <p className="demo-line demo-more">
+          {t.demoMore}{" "}
+          {DEMOS.slice(1).map((entry) => (
+            <a
+              key={entry.key}
+              href={entry.hash}
+              className="quiet demo-chip"
+              data-shipsite-example
+              data-demo={entry.key}
+              aria-label={formatMessage(t.demoMoreAria, { title: entry.title })}
+              onClick={(event) => {
+                event.preventDefault();
+                void loadDemo(entry);
+              }}
+            >
+              “{entry.title}”
+            </a>
+          ))}
         </p>
       </div>
 
-      <audio
-        ref={audioRef}
-        onLoadedMetadata={() => {
-          const a = audioRef.current;
-          if (a && pendingSeekRef.current > 0) {
-            try {
-              a.currentTime = pendingSeekRef.current;
-            } catch {
-              /* seek lands once the browser can */
-            }
-            pendingSeekRef.current = 0;
-            setPosition(a.currentTime);
-          }
-        }}
-        onTimeUpdate={() => {
-          const a = audioRef.current;
-          if (a) {
-            keepPosRef.current = a.currentTime;
-            setPosition(a.currentTime);
-          }
-        }}
-        onPlay={() => setPlaying(true)}
-        onPause={() => {
-          setPlaying(false);
-          const a = audioRef.current;
-          if (a) keepPosRef.current = a.currentTime;
-        }}
-        onEnded={() => setPlaying(false)}
-      />
+      {afterUrl && beforeUrl && (
+        <audio
+          ref={audioRef}
+          src={afterUrl}
+          preload="auto"
+          className="visually-hidden"
+          onPlay={() => {
+            reportJob("play");
+            setPlaying(true);
+          }}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onTimeUpdate={() => {
+            if (!playing) setPosition(audioRef.current?.currentTime ?? 0);
+          }}
+        />
+      )}
     </section>
+
+      <div className="tool-extras">
+        <p className="demo-credit" id="demo-credit">
+          {t.demoCreditBefore} <a href={DEMO_CREDIT_HREF} rel="noreferrer">{t.demoArtist}</a>{" "}
+          {t.demoCreditAfter}
+        </p>
+        <button type="button" className="quiet" onClick={resetSaved}>
+          {t.resetSaved}
+        </button>
+        <span className="visually-hidden" aria-live="polite">
+          {savedNote ? t.savedCleared : ""}
+        </span>
+      </div>
+    </>
   );
 }

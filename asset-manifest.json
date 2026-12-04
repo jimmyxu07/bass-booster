@@ -5,20 +5,7 @@
     "/images/section-formats.png",
     "/images/section-local.png",
     "/images/section-workflow.png",
-    "/images/vision-manifest.json",
-    "/images/entities/fmt-mp3.svg",
-    "/images/entities/fmt-wav.svg",
-    "/images/entities/fmt-flac.svg",
-    "/images/entities/fmt-ogg.svg",
-    "/images/entities/plan-files.svg",
-    "/images/entities/plan-size.svg",
-    "/images/entities/plan-speed.svg",
-    "/images/entities/plan-account.svg",
-    "/images/entities/opt-upload.svg",
-    "/images/entities/opt-install.svg",
-    "/images/entities/opt-phone.svg",
-    "/images/entities/opt-size.svg",
-    "/images/entities/opt-cost.svg"
+    "/images/vision-manifest.json"
   ],
   "missing": []
 }
