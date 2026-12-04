@@ -132,29 +132,84 @@ async function runToolControls(page, tag) {
   const afterKey = await audioState(page);
   note(`${tag} seek keyboard`, afterKey && afterClick ? afterKey.t >= afterClick.t : false,
     `t=${afterClick?.t?.toFixed(1)} -> ${afterKey?.t?.toFixed(1)}s`);
-  // A/B switch keeps position and flips state. The tool restores the position
-  // when the other buffer's metadata has loaded, so wait for that restore to
-  // land before reading the position.
-  const before2 = await audioState(page);
+  // A/B switch keeps position and flips state — and really alternates the
+  // two sources: Before must play the original file's blob, After the
+  // boosted render's blob, and playback must continue through the swap
+  // (orq_r12ggq915r: the display changed while the sound did not follow).
+  // The tool restores the position when the other buffer's metadata has
+  // loaded, so wait for that restore to land before reading the position.
+  const fullState = (page) =>
+    page.evaluate(() => {
+      const tool = document.querySelector('[data-tool="bass-boost"]');
+      const a = document.querySelector('[data-tool="bass-boost"] audio');
+      const side = (name) => tool?.querySelector(`[data-ab-toggle="${name}"]`)?.getAttribute("aria-pressed") ?? null;
+      return a && tool
+        ? {
+            src: a.currentSrc,
+            t: a.currentTime,
+            paused: a.paused,
+            beforePressed: side("before"),
+            afterPressed: side("after"),
+            dataSide: tool.getAttribute("data-ab-side"),
+          }
+        : null;
+    });
+  const startState = await fullState(page);
+  await page.locator(`${PANEL} .playbtn`).click();
+  await page.waitForTimeout(600);
+  const playState = await fullState(page);
+  note(`${tag} plays before A/B`, !!playState && !playState.paused, `paused=${playState?.paused} t=${playState?.t?.toFixed(1)}`);
   await page.locator(`${PANEL} [data-ab-toggle="before"]`).click();
+  await page
+    .waitForFunction(
+      (prev) => {
+        const a = document.querySelector('[data-tool="bass-boost"] audio');
+        return !!a && !!a.currentSrc && a.currentSrc !== prev;
+      },
+      startState?.src ?? "",
+      { timeout: 5000 },
+    )
+    .catch(() => {});
   await page
     .waitForFunction(
       (t) => {
         const a = document.querySelector('[data-tool="bass-boost"] audio');
         return !!a && Math.abs(a.currentTime - t) < 1.5;
       },
-      before2?.t ?? 0,
+      startState?.t ?? 0,
       { timeout: 5000 },
     )
     .catch(() => {});
-  const beforePressed = await page.locator(`${PANEL} [data-ab-toggle="before"]`).getAttribute("aria-pressed");
-  const afterPressed = await page.locator(`${PANEL} [data-ab-toggle="after"]`).getAttribute("aria-pressed");
-  const kept = await audioState(page);
-  note(`${tag} A/B switch`, beforePressed === "true" && afterPressed === "false" && kept && before2 && Math.abs(kept.t - before2.t) < 1.5,
-    `before=${beforePressed} after=${afterPressed} t kept at ${kept?.t?.toFixed(1)}s`);
+  const beforeSide = await fullState(page);
+  const kept = beforeSide && startState ? Math.abs(beforeSide.t - startState.t) < 1.5 : false;
+  note(
+    `${tag} A/B switch`,
+    !!beforeSide &&
+      !!startState &&
+      beforeSide.src !== startState.src &&
+      beforeSide.beforePressed === "true" &&
+      beforeSide.afterPressed === "false" &&
+      beforeSide.paused === false &&
+      kept,
+    `source changed=${beforeSide?.src !== startState?.src} before=${beforeSide?.beforePressed} after=${beforeSide?.afterPressed} still playing=${beforeSide ? !beforeSide.paused : null} t ${startState?.t?.toFixed(1)}->${beforeSide?.t?.toFixed(1)}`,
+  );
   await page.locator(`${PANEL} [data-ab-toggle="after"]`).click();
-  const backPressed = await page.locator(`${PANEL} [data-ab-toggle="after"]`).getAttribute("aria-pressed");
-  note(`${tag} A/B back`, backPressed === "true", `after pressed=${backPressed}`);
+  await page
+    .waitForFunction(
+      (prev) => {
+        const a = document.querySelector('[data-tool="bass-boost"] audio');
+        return !!a && a.currentSrc === prev;
+      },
+      startState?.src ?? "",
+      { timeout: 5000 },
+    )
+    .catch(() => {});
+  const backState = await fullState(page);
+  note(
+    `${tag} A/B back`,
+    !!backState && backState.afterPressed === "true" && backState.src === startState?.src,
+    `after=${backState?.afterPressed} source back=${backState?.src === startState?.src}`,
+  );
 }
 
 async function checkOverflow(browser, width, height, tag) {
@@ -190,7 +245,7 @@ async function desktop(browser) {
       seconds: Math.round(seconds), detail: "song boosted locally, WAV result offered" });
   } else {
     seconds = await boostVia(page, async () => {
-      await page.locator(".panel-foot .demo-line a", { hasText: /demo track/i }).first().click();
+      await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
     }, { auto: true });
   }
 
@@ -221,7 +276,7 @@ async function desktop(browser) {
   note("settings clearable", cleared === "6", `intensity after reset = ${cleared}`);
 
   // --- download the real result ---
-  await page.locator(".panel-foot .demo-line a", { hasText: /demo track/i }).first().click();
+  await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
   await waitSuccess(page, 240000);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -300,7 +355,7 @@ async function phone(browser) {
   const drop = await page.getByText("or drop it here").first().boundingBox();
   note("phone first action in upper half", !!drop && drop.y < 422, `drop zone y=${drop?.y}`);
   // core job on the phone, via the site's demo track (short cut of the real input)
-  await page.locator(".panel-foot .demo-line a", { hasText: /demo track/i }).first().click();
+  await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
   await waitSuccess(page, 240000);
   const meta = await page.locator(`${PANEL} .meta[data-tool-output]`).innerText();
   note("phone result", /\bdB\b/.test(meta), meta.slice(0, 60));
@@ -317,7 +372,7 @@ async function webkitRun(engine) {
   const page = await ctx.newPage();
   wire(page);
   await page.goto(`${URL_}/`, { waitUntil: "load" });
-  await page.locator(".panel-foot .demo-line a", { hasText: /demo track/i }).first().click();
+  await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
   await waitSuccess(page, 240000);
   const meta = await page.locator(`${PANEL} .meta[data-tool-output]`).innerText();
   note("webkit core job", /\bdB\b/.test(meta), meta.slice(0, 60));

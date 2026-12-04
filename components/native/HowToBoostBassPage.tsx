@@ -1,78 +1,91 @@
+import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { ACTIONS } from "./chrome-bits";
-import {
-  ClosingCta,
-  FaqList,
-  ItemsList,
-  PicFigure,
-  StepsList,
-  ctasOf,
-  faqOf,
-  sectionsOf,
-  type ContentShape,
-  type SecView,
-} from "./blocks";
-import { InlineText } from "./inline";
-import type { Route, SiteConfig } from "@/lib/content";
+import { renderInlineCopy } from "@/lib/md-inline";
 
-type Props = { content: ContentShape; config: SiteConfig; route: Route };
+type FaqEntry = { question: string; answer: string };
 
-// How-to guide: answer first, then the steps on the real tool, the scene
-// settings, and how the guard keeps loud passages clean. Ends back at the tool.
-export default function HowToBoostBassPage({ content, config }: Props) {
+/** The how-to guide, on the legal pages' reading column — the same ink,
+ * type and section bones as /privacy/ and /terms/; the copy agent's words
+ * render untouched. It answers what the tool page's first screen can't
+ * (the steps, the scene presets, the anti-clipping check), then hands the
+ * reader to the tool and to the neighbouring pages. */
+export function HowToBoostBassPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const faq = faqOf(content);
-  const closing = ctasOf(content).find((c) => c.primary) ?? ctasOf(content)[0];
-
+  const sections = content.sections ?? [];
+  const faq = (content.faq ?? []) as FaqEntry[];
   return (
     <>
-      <SiteHeader config={config} actions={ACTIONS} />
-      <main id="main">
-        <div className="container">
-          <header className="page-head">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
             <h1>{content.h1}</h1>
             {content.heroText ? (
-              <p className="lead">
-                <InlineText text={content.heroText} />
+              <p>{renderInlineCopy(content.heroText, "hero")}</p>
+            ) : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) =>
+                  cta.primary ? (
+                    <a key={cta.href} className="primary" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ) : (
+                    <a key={cta.href} className="quiet" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ),
+                )}
               </p>
             ) : null}
-          </header>
-
-          {sectionsOf(content).map((s: SecView) => {
-            const withFigure = s.id === "clipping";
-            const body = s.body ? (
-              <p className="prose">
-                <InlineText text={s.body} />
-              </p>
-            ) : null;
-            return (
-              <section className={"section" + (s.id === "scene-tuning" ? " section-alt" : "")} id={s.id} key={s.id}>
-                {s.title ? <h2>{s.title}</h2> : null}
-                {withFigure ? (
-                  <div className="split">
-                    <div>
-                      {body}
-                      {s.items ? <ItemsList items={s.items} two /> : null}
-                    </div>
-                    <PicFigure src="/images/diagram-bass-eq-curve.svg" alt={t.figEqCurveAlt} caption={t.figEqCurveCaption} />
-                  </div>
-                ) : (
-                  <>
-                    {body}
-                    {s.steps ? <StepsList steps={s.steps} /> : null}
-                    {s.items ? <ItemsList items={s.items} /> : null}
-                  </>
-                )}
+            {sections.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? (
+                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                ) : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? (
+                          <span>{` ${item.body}`}</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </section>
-            );
-          })}
-
-          <FaqList faq={faq} heading={t.faqListHeading} />
-          {closing ? <ClosingCta label={closing.label} href="/#tool" /> : null}
+            ))}
+            {faq.length ? (
+              <section id="faq">
+                <h2>{t.faqHeading}</h2>
+                <div className="faq-list">
+                  {faq.map((item) => (
+                    <details className="faq-item" key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            <section id="more-on-this-site">
+              <p className="hero-ctas">
+                <a className="quiet" href="/">Bass Booster</a>
+                <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
+                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
+                <a className="quiet" href="/privacy/">Privacy Policy</a>
+                <a className="quiet" href="/contact/">Contact</a>
+              </p>
+            </section>
+          </article>
         </div>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

@@ -1,9 +1,15 @@
 {
-  "title": "Privacy Policy — Bass Booster",
-  "description": "Privacy Policy for Bass Booster: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy – Bass Booster",
+  "description": "How Bass Booster handles your data: your audio is processed on your own device and never uploaded, with no tracking cookies.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Bass Booster. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "This tool is built so there is very little to say: your audio never leaves your device, and the site runs no tracking.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "your-audio",
@@ -26,16 +32,15 @@
       "body": "Since your files stay on your device and the site collects no personal data, there is normally nothing to request or delete. If you believe data about you has reached the site in some other way, use the [contact form](/contact/) and it will be removed or answered."
     }
   ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-01"
-  },
   "faq": [
     {
       "question": "Does this site use cookies?",
       "answer": "No tracking cookies, no advertising identifiers and no analytics identifiers are set. The only records kept are aggregate, non-identifying counts of how the site is used."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Bass Booster"
+  }
 }

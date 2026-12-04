@@ -7,7 +7,7 @@ export type BoostSettings = {
   intensityDb: number;
   /** Shelf corner frequency in Hz (40–250). */
   cutoffHz: number;
-  /** Peak guard: scale the boosted signal so it never exceeds 0 dBFS. */
+  /** Peak guard: limit the boosted signal's peaks so it stays under 0 dBFS. */
   anticlip: boolean;
 };
 
@@ -21,7 +21,7 @@ export type LoadedAudio = {
 
 export type BoostResult = {
   buffer: AudioBuffer;
-  /** True when the guard reduced the level to keep the peak at 0 dBFS. */
+  /** True when the guard pulled the peaks back to keep them under 0 dBFS. */
   limited: boolean;
   /** How many dB the guard took off the top (0 when it did not engage). */
   limitReductionDb: number;
@@ -82,17 +82,9 @@ function decodeInContext(ctx: BaseAudioContext, bytes: ArrayBuffer): Promise<Aud
 /** Decode a visitor's file. Throws AudioDecodeError with a reason the panel
  * can name in place: "empty" for a 0-byte file, "decode" for anything the
  * browser's decoder refuses. */
-export async function decodeAudioFile(
-  file: File,
-  ctx: BaseAudioContext,
-  onStage?: (stage: "reading" | "decoding") => void,
-): Promise<AudioBuffer> {
+export async function decodeAudioFile(file: File, ctx: BaseAudioContext): Promise<AudioBuffer> {
   if (file.size === 0) throw new AudioDecodeError("empty", extensionOf(file.name));
-  // The wait is honest: each phase is reported as it starts, so the panel's
-  // status line names the work that is running right now.
-  onStage?.("reading");
   const bytes = await file.arrayBuffer();
-  onStage?.("decoding");
   try {
     return await decodeInContext(ctx, bytes);
   } catch {
@@ -125,11 +117,48 @@ export function computePeaks(buffer: AudioBuffer, buckets: number): number[] {
 }
 
 /** Render the boost: a low-shelf filter at the chosen frequency and gain,
- * then — when the guard is on — a whole-signal peak scale that keeps the
- * loudest sample just under 0 dBFS. This is the exact behaviour the copy
- * describes: the guard lowers the overall level instead of letting the
- * boosted bass distort. */
+ * then — when the guard is on and the boosted signal would clip — a limiter
+ * that pulls only the overshooting peaks back under 0 dBFS. The boost itself
+ * keeps its full weight: scaling the whole signal back down instead would
+ * cancel the very bass the visitor asked to hear. limitReductionDb reports
+ * how far the loudest peak was pulled down. */
 export async function renderBoost(original: AudioBuffer, settings: BoostSettings): Promise<BoostResult> {
+  const ceiling = 0.98;
+  const boosted = await renderShelf(original, settings.cutoffHz, settings.intensityDb, false);
+  const peak = peakOf(boosted);
+  if (!settings.anticlip || peak <= ceiling || peak === 0) {
+    return { buffer: boosted, limited: false, limitReductionDb: 0 };
+  }
+
+  const limited = await renderShelf(original, settings.cutoffHz, settings.intensityDb, true);
+  let out = limited;
+  let limitedPeak = peakOf(limited);
+  if (limitedPeak > ceiling) {
+    // The limiter's attack can let a fast transient through: shave the rest.
+    const scale = ceiling / limitedPeak;
+    out = new AudioBuffer({
+      length: limited.length,
+      numberOfChannels: limited.numberOfChannels,
+      sampleRate: limited.sampleRate,
+    });
+    for (let ch = 0; ch < limited.numberOfChannels; ch++) {
+      const from = limited.getChannelData(ch);
+      const to = out.getChannelData(ch);
+      for (let i = 0; i < from.length; i++) to[i] = from[i] * scale;
+    }
+    limitedPeak = ceiling;
+  }
+  return { buffer: out, limited: true, limitReductionDb: 20 * Math.log10(peak / limitedPeak) };
+}
+
+/** The low-shelf stage alone, optionally followed by a transparent limiter
+ * (untouched below its threshold; only peaks near 0 dBFS are pulled down). */
+async function renderShelf(
+  original: AudioBuffer,
+  cutoffHz: number,
+  intensityDb: number,
+  limiter: boolean,
+): Promise<AudioBuffer> {
   const offline = new OfflineAudioContext({
     numberOfChannels: original.numberOfChannels,
     length: original.length,
@@ -139,34 +168,36 @@ export async function renderBoost(original: AudioBuffer, settings: BoostSettings
   source.buffer = original;
   const shelf = offline.createBiquadFilter();
   shelf.type = "lowshelf";
-  shelf.frequency.value = settings.cutoffHz;
-  shelf.gain.value = settings.intensityDb;
+  shelf.frequency.value = cutoffHz;
+  shelf.gain.value = intensityDb;
   source.connect(shelf);
-  shelf.connect(offline.destination);
+  let tail: AudioNode = shelf;
+  if (limiter) {
+    const guard = offline.createDynamicsCompressor();
+    guard.threshold.value = -0.6; // dBFS: a hair under the 0.98 ceiling
+    guard.knee.value = 3; // soft entry, no hard edge on the waveform
+    guard.ratio.value = 20;
+    guard.attack.value = 0.002;
+    guard.release.value = 0.12;
+    shelf.connect(guard);
+    tail = guard;
+  }
+  tail.connect(offline.destination);
   source.start(0);
-  const rendered = await offline.startRendering();
+  return offline.startRendering();
+}
 
-  const ceiling = 0.98;
+/** Loudest sample of a buffer (every 4th sample, as the waveform peak scan). */
+function peakOf(buffer: AudioBuffer): number {
   let peak = 0;
-  for (let ch = 0; ch < rendered.numberOfChannels; ch++) {
-    const data = rendered.getChannelData(ch);
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const data = buffer.getChannelData(ch);
     for (let i = 0; i < data.length; i += 4) {
       const v = Math.abs(data[i]);
       if (v > peak) peak = v;
     }
   }
-  if (!settings.anticlip || peak <= ceiling || peak === 0) {
-    return { buffer: rendered, limited: false, limitReductionDb: 0 };
-  }
-
-  const scale = ceiling / peak;
-  const out = offline.createBuffer(rendered.numberOfChannels, rendered.length, rendered.sampleRate);
-  for (let ch = 0; ch < rendered.numberOfChannels; ch++) {
-    const from = rendered.getChannelData(ch);
-    const to = out.getChannelData(ch);
-    for (let i = 0; i < from.length; i++) to[i] = from[i] * scale;
-  }
-  return { buffer: out, limited: true, limitReductionDb: 20 * Math.log10(1 / scale) };
+  return peak;
 }
 
 /** Encode an AudioBuffer as 16-bit PCM WAV (RIFF). */
