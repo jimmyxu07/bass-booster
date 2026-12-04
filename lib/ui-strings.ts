@@ -22,6 +22,7 @@ const primary = {
   navAria: "Main",
   menuLabel: "Menu",
   footerCopyright: "© 2026 Bass Booster",
+  madeWithShipsite: "Made with ShipSite.ai",
   footerUpdated: "Updated",
   faqContactLead: "Still stuck?",
   faqContactLink: "Write to us",

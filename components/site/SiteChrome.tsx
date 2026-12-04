@@ -139,7 +139,9 @@ export function SiteFooter({ config, updated }: { config: SiteConfig; updated?: 
         </div>
         <div className="wrap footer-note">
           <p>{config.footerNote}</p>
-          <p className="fine">{t.footerCopyright}</p>
+          <p className="fine">
+            {t.footerCopyright} · <a href="https://shipsite.ai" rel="noreferrer">{t.madeWithShipsite}</a>
+          </p>
           {updated ? (
             <p className="fine updated-line">
               {t.footerUpdated}{" "}

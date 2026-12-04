@@ -234,6 +234,14 @@
 .footer-note .fine {
   flex: none;
 }
+.footer-note .fine a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-note .fine a:hover {
+  color: var(--accent);
+}
 
 /* ---------- hero ---------- */
 
@@ -1937,6 +1945,13 @@ main li a {
   .compare-table th,
   .compare-table td {
     padding: 6px 7px;
+  }
+  /* The label column has an empty thead cell and short two-word row labels,
+     so auto layout squeezes it to min-content once the tier columns need
+     width — at 390px "Track length" wrapped word-per-line. Floor it wide
+     enough for its longest label on one line; the tier columns still wrap. */
+  .compare-table th:first-child {
+    min-width: 108px;
   }
 }
 
