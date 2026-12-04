@@ -190,7 +190,7 @@ async function desktop(browser) {
       seconds: Math.round(seconds), detail: "song boosted locally, WAV result offered" });
   } else {
     seconds = await boostVia(page, async () => {
-      await page.locator(".panel-foot .demo-line button", { hasText: /demo track/i }).first().click();
+      await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
     }, { auto: true });
   }
 
@@ -221,7 +221,7 @@ async function desktop(browser) {
   note("settings clearable", cleared === "6", `intensity after reset = ${cleared}`);
 
   // --- download the real result ---
-  await page.locator(".panel-foot .demo-line button", { hasText: /demo track/i }).first().click();
+  await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
   await waitSuccess(page, 240000);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -300,7 +300,7 @@ async function phone(browser) {
   const drop = await page.getByText("or drop it here").first().boundingBox();
   note("phone first action in upper half", !!drop && drop.y < 422, `drop zone y=${drop?.y}`);
   // core job on the phone, via the site's demo track (short cut of the real input)
-  await page.locator(".panel-foot .demo-line button", { hasText: /demo track/i }).first().click();
+  await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
   await waitSuccess(page, 240000);
   const meta = await page.locator(`${PANEL} .meta[data-tool-output]`).innerText();
   note("phone result", /\bdB\b/.test(meta), meta.slice(0, 60));
@@ -317,7 +317,7 @@ async function webkitRun(engine) {
   const page = await ctx.newPage();
   wire(page);
   await page.goto(`${URL_}/`, { waitUntil: "load" });
-  await page.locator(".panel-foot .demo-line button", { hasText: /demo track/i }).first().click();
+  await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
   await waitSuccess(page, 240000);
   const meta = await page.locator(`${PANEL} .meta[data-tool-output]`).innerText();
   note("webkit core job", /\bdB\b/.test(meta), meta.slice(0, 60));

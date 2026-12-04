@@ -19,11 +19,19 @@ const page = await browser.newPage();
 await page.goto(`${URL_}/`, { waitUntil: "networkidle" });
 
 // Reference stats for the un-boosted source, computed in the page from the
-// same-origin demo asset with a one-pole low-pass at 150 Hz.
+// same-origin demo asset with a one-pole low-pass at 150 Hz. The decode tries
+// the page's AudioContext first and falls back to an OfflineAudioContext:
+// a fresh headless context can refuse the decode while the tool's own
+// (hydrated, gesture-following) context accepts the same bytes.
 const orig = await page.evaluate(async () => {
   const res = await fetch("/audio/demo-pamgaea.mp3");
-  const ctx = new AudioContext();
-  const audio = await ctx.decodeAudioData(await res.arrayBuffer());
+  const bytes = await res.arrayBuffer();
+  let audio;
+  try {
+    audio = await new AudioContext().decodeAudioData(bytes.slice(0));
+  } catch (error) {
+    audio = await new OfflineAudioContext(2, 44100, 44100).decodeAudioData(bytes.slice(0));
+  }
   const sr = audio.sampleRate;
   const L = audio.getChannelData(0);
   const R = audio.numberOfChannels > 1 ? audio.getChannelData(1) : L;
@@ -40,7 +48,7 @@ const orig = await page.evaluate(async () => {
 });
 
 // Run the tool the way a visitor does: demo track in, boost, download WAV.
-await page.getByRole("button", { name: "Try the demo track" }).click();
+await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']").click();
 await page.waitForSelector('[data-tool="bass-boost"][data-state="success"]', { timeout: 240000 });
 const [download] = await Promise.all([
   page.waitForEvent("download"),

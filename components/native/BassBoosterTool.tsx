@@ -29,7 +29,20 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/telemetry";
 
 const DEMO_PATH = "/audio/demo-pamgaea.mp3";
+// A stalled or very slow demo download must never leave the button greyed:
+// the fetch gets ~18 s, then the tool lands in its visible error state with
+// a working Try again (which re-runs the demo itself).
+const DEMO_FETCH_TIMEOUT_MS = 18000;
 const DEMO_CREDIT_HREF = "https://incompetech.com/music/royalty-free/index.html";
+// The sample strip: real, bass-forward tracks from one licensed library
+// (Kevin MacLeod, incompetech.com, CC BY 4.0 — credited at the chips and in
+// .tool-extras). The first entry keeps the plain "#try-demo" hash: older
+// links, saved proofs and the platform's real-use probe press that one.
+const DEMOS = [
+  { key: "pamgaea", path: DEMO_PATH, hash: "#try-demo", title: "Pamgaea" },
+  { key: "electrodoodle", path: "/audio/demo-electrodoodle.mp3", hash: "#try-demo-electrodoodle", title: "Electrodoodle" },
+  { key: "crypto", path: "/audio/demo-crypto.mp3", hash: "#try-demo-crypto", title: "Crypto" },
+] as const;
 const SETTINGS_KEY = "bb.settings.v1";
 const PEAK_BARS = 96;
 const BAR_UNIT = 7; // viewBox width units per bar (5 wide + 2 gap)
@@ -174,6 +187,8 @@ function sameInput(file: File, last: { name: string; size: number; lastModified:
 
 export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [dataState, setDataState] = useState<PanelState>("idle");
+  const [shareCopied, setShareCopied] = useState(false);
+  const shareCopiedTimerRef = useRef<number | null>(null);
   // A press must answer on the page: the OS file dialog itself gives the page
   // nothing to show, so the primary's label changes and a status line appears
   // until a file is chosen or the dialog is cancelled.
@@ -213,6 +228,9 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const generationRef = useRef(0);
   const estimateTimerRef = useRef<number | null>(null);
   const pendingBoostRef = useRef(false);
+  // Set when the demo track's own download failed, so the error state's
+  // "Try again" re-runs the demo instead of handing back the drop zone.
+  const demoFailedRef = useRef(false);
   const lastSrcRef = useRef<string | null>(null);
   const savedNoteTimerRef = useRef<number | null>(null);
   // Current settings for handlers whose closures may be older than a
@@ -463,6 +481,10 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         reportJob(sameInput(file, lastJobFileRef.current) ? "retry" : "another");
       }
       pendingBoostRef.current = autoBoost;
+      // A real file takes over the panel: an earlier demo-download failure is
+      // history — a later file error's "Try again" must re-run the file job,
+      // never the demo.
+      demoFailedRef.current = false;
       setError(null);
       setLoaded(null);
       setBoostedPeaks(null);
@@ -632,9 +654,39 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     setDataState(loaded ? "idle" : "idle");
   };
 
+  // S5's share card: a copy of the tool's link the visitor can hand to
+  // someone else, with the made-with backlink. Native share where it exists,
+  // clipboard copy (with a visible confirmation) everywhere else.
+  const shareResult = async () => {
+    const url = `${window.location.origin}/`;
+    let shared = false;
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: document.title, text: t.shareText, url });
+        shared = true;
+      } catch {
+        /* dismissed or unsupported target — fall through to the copy */
+      }
+    }
+    if (!shared) {
+      try {
+        await navigator.clipboard.writeText(`${t.shareText} ${url}`);
+        setShareCopied(true);
+        if (shareCopiedTimerRef.current !== null) window.clearTimeout(shareCopiedTimerRef.current);
+        shareCopiedTimerRef.current = window.setTimeout(() => setShareCopied(false), 2400);
+      } catch {
+        /* clipboard unavailable — the card stays, nothing breaks */
+      }
+    }
+  };
+
   const tryAgain = () => {
     if (loaded) {
       void doBoost(loaded, ++generationRef.current);
+    } else if (demoFailedRef.current) {
+      // The demo's download itself failed: Try again re-runs the demo.
+      demoFailedRef.current = false;
+      void loadDemo();
     } else {
       // A refused file leaves the panel in its error state: Try again clears
       // the banner and hands the empty drop zone back to the visitor.
@@ -644,20 +696,72 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     }
   };
 
-  const loadDemo = async () => {
+  const loadDemo = async (demo: (typeof DEMOS)[number] = DEMOS[0]) => {
+    const generation = ++generationRef.current;
     jobStartedAtRef.current = Date.now();
+    demoFailedRef.current = false;
+    // Busy BEFORE the fetch: the ~2 MB demo file takes seconds on a slow
+    // link, so a press must answer with the working panel — stage word,
+    // progress bar, busy button — before the request starts, never after it
+    // resolves. loadFile re-enters the same working state once the bytes land.
+    pendingBoostRef.current = true;
+    setError(null);
+    setPlaying(false);
+    setPosition(0);
+    setDataState("working");
+    setStage("demo");
+    setProgress(4);
+    // A timeout lands the stall in the visible error state instead of leaving
+    // the button greyed forever; the bar follows the downloaded bytes when the
+    // response carries a length, the time estimate fills in when it does not.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), DEMO_FETCH_TIMEOUT_MS);
     try {
-      const response = await fetch(DEMO_PATH);
+      const response = await fetch(demo.path, { signal: controller.signal });
       if (!response.ok) throw new Error("demo fetch failed");
-      const blob = await response.blob();
+      const total = Number(response.headers.get("Content-Length") ?? 0);
+      let blob: Blob;
+      if (response.body && total > 0) {
+        const reader = response.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let received = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (generationRef.current !== generation) {
+            // A newer job took the panel (their own file dropped in, a
+            // cancel): drop the download quietly, leave that job's state.
+            void reader.cancel().catch(() => {});
+            window.clearTimeout(timer);
+            return;
+          }
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            received += value.byteLength;
+            setProgress(Math.min(92, 4 + Math.round((received / total) * 88)));
+          }
+        }
+        blob = new Blob(chunks as unknown as BlobPart[], {
+          type: response.headers.get("Content-Type") ?? "audio/mpeg",
+        });
+      } else {
+        startEstimate(3, generation);
+        blob = await response.blob();
+      }
+      window.clearTimeout(timer);
+      if (generationRef.current !== generation) return;
       // A fixed lastModified makes a repeat demo run compare as the same
       // input (a retry), not a different one.
-      const file = new File([blob], "Pamgaea (demo track).mp3", {
+      const file = new File([blob], `${demo.title} (demo track).mp3`, {
         type: blob.type || "audio/mpeg",
         lastModified: 0,
       });
       await loadFile(file, true);
     } catch {
+      window.clearTimeout(timer);
+      stopEstimate();
+      // A newer job owns the panel: leave its state alone.
+      if (generationRef.current !== generation) return;
       track("task_error", { capability: "bass-boost", reason: "demo_fetch_failed" });
       pendingJobRef.current = {
         outcome: "error",
@@ -668,7 +772,9 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         cutoffHz: settingsRef.current.cutoff,
         guard: settingsRef.current.anticlip ? 1 : 0,
       };
-      setError({ body: t.errorJob });
+      // The demo download itself failed: Try again re-runs the demo.
+      demoFailedRef.current = true;
+      setError({ body: t.errorDemo });
       setDataState("error");
     }
   };
@@ -680,9 +786,11 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   // "#try-demo" hash with no script at all; replay the recorded press once
   // the handlers exist and take the hash back off the URL.
   useEffect(() => {
-    if (window.location.hash !== "#try-demo") return;
+    const hash = window.location.hash;
+    if (!hash.startsWith("#try-demo")) return;
+    const demo = DEMOS.find((entry) => entry.hash === hash) ?? DEMOS[0];
     history.replaceState(null, "", window.location.pathname + window.location.search);
-    void loadDemo();
+    void loadDemo(demo);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1024,6 +1132,23 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         </div>
       )}
 
+      {dataState === "success" && (
+        <div className="share-card" data-share-card>
+          <p className="share-lead">{t.shareLead}</p>
+          <div className="share-row">
+            <button type="button" className="btn-ghost share-btn" onClick={() => void shareResult()}>
+              {shareCopied ? t.shareCopied : t.shareAction}
+            </button>
+            <span className="made-with">
+              {t.madeWith}{" "}
+              <a href="/" aria-label={t.madeWithAria}>
+                Bass Booster
+              </a>
+            </span>
+          </div>
+        </div>
+      )}
+
       <div className="controls">
         <div className="presets" role="group" aria-label={t.presetsLabel}>
           {PRESETS.map((preset) => (
@@ -1159,6 +1284,26 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             {t.demoCreditShortBefore} <a href={DEMO_CREDIT_HREF} rel="noreferrer">{t.demoArtist}</a>
             {t.demoCreditShortAfter}
           </span>
+        </p>
+        <p className="demo-line demo-more">
+          {t.demoMore}{" "}
+          {DEMOS.slice(1).map((entry) => (
+            <a
+              key={entry.key}
+              href={entry.hash}
+              className="quiet demo-chip"
+              data-shipsite-example
+              data-demo={entry.key}
+              aria-label={formatMessage(t.demoMoreAria, { title: entry.title })}
+              onClick={(event) => {
+                event.preventDefault();
+                void loadDemo(entry);
+              }}
+            >
+              “{entry.title}”
+            </a>
+          ))}{" "}
+          <span className="credit-note">{t.demoMoreCredit}</span>
         </p>
       </div>
 

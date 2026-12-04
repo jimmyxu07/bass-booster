@@ -851,6 +851,29 @@ a.primary {
   background: var(--notready-fill);
   color: var(--notready-text);
 }
+/* Busy work (file load, decode, demo download): a spinner beside the stage
+   word on the primary, so a wait in progress is never silent. */
+.primary[aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: btn-spin 0.9s linear infinite;
+}
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary[aria-busy="true"]::before {
+    animation: none;
+    border-bottom-color: transparent;
+  }
+}
 
 .secondary {
   appearance: none;
@@ -1771,3 +1794,90 @@ main li a {
     column-gap: 0;
   }
 }
+
+/* ---- result share card (plan S5: share copy card under the result, with a
+   made-with Bass Booster backlink) ---- */
+.share-card {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.share-card .share-lead {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.share-card .share-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.share-card .share-btn {
+  cursor: pointer;
+}
+.share-card .made-with {
+  color: var(--text-muted);
+  font-size: 0.92em;
+}
+
+/* ---- second sample-strip line ---- */
+.panel-foot .demo-more {
+  margin: 4px 0 0;
+  font-size: 0.92em;
+}
+.panel-foot .demo-chip {
+  margin-right: 10px;
+}
+
+/* ---- phone fold (parity I6 / frozen D11): at phone width the input, the
+   primary button and the example chips complete in the first screen; the
+   fine-tuning controls and the idle visualisation wrap below. ---- */
+@media (max-width: 720px) {
+  .panel {
+    display: flex;
+    flex-direction: column;
+  }
+  .panel > * {
+    order: 6;
+  }
+  .panel > .panel-head { order: 0; }
+  .panel > .pick-hint,
+  .panel > .error,
+  .panel > .zone,
+  .panel > .fileinfo,
+  .panel > .size-warn { order: 1; }
+  .panel > .capability-actions.primaryrow { order: 2; }
+  .panel > .panel-foot { order: 3; }
+  .panel > .playrow,
+  .panel > [data-ab-hint],
+  .panel > .meta,
+  .panel > .share-card { order: 4; }
+  .panel[data-state="working"] > .display,
+  .panel[data-state="error"] > .display { order: 5; }
+  .panel > .display { order: 7; }
+  .panel > .controls { order: 8; }
+}
+
+/* ---- one-screen result state: the frozen loop rule (drop-zone, presets,
+   boost control, result, adjust/download controls + sample strip inside
+   1440x900) binds in the success state too. Tighten the panel rhythm, and on
+   desktop yield the A/B hint's full sentence (the Before/After buttons carry
+   their own labels); on phones the hint stays, since it names exactly the
+   phone-speaker limitation it warns about. ---- */
+.panel { gap: 12px; padding-bottom: 12px; }
+.display { min-height: 100px; }
+.share-card { margin-top: 8px; padding: 10px 14px; }
+.demo-chip { min-height: 36px; padding: 6px 10px; }
+.demo-more { margin-top: 2px; }
+@media (min-width: 721px) {
+  .panel[data-state="success"] > .hint[data-ab-hint] { display: none; }
+}
+
+/* final one-screen trim: success bottom <= 900 at 1440x900 (measured 907) */
+.panel { padding-bottom: 8px; }
+.display { min-height: 96px; }
+.share-card { padding: 8px 14px; }
+.controls { gap: 10px 16px; }
