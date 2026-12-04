@@ -9,8 +9,7 @@
       <text x="146" y="130" font-size="22" font-weight="600" fill="#f2ead9">Gentle</text>
       <path d="M64 340 h164 M64 340 c0 -6 20 -8 30 -8 c14 0 20 6 34 6 c40 0 30 -18 50 -18 c20 0 16 14 50 14" fill="none" stroke="#a89a80" stroke-width="3"/>
       <path d="M64 340 c10 -14 30 -22 50 -24 c30 -3 40 8 64 6 c20 -2 34 4 50 8" fill="none" stroke="#e5952c" stroke-width="4"/>
-      <text x="146" y="376" font-size="18" fill="#e5952c" font-weight="600">+6 dB</text>
-      <text x="146" y="376" font-size="18" fill="#e5952c" font-weight="600" dx="0" dy="0"><tspan x="146" dy="0">+6 dB</tspan><tspan x="146" dy="24" fill="#a89a80">below 90 Hz</tspan></text>
+      <text x="146" y="376" font-size="18" fill="#e5952c" font-weight="600"><tspan x="146">+6 dB</tspan><tspan x="146" dy="24" fill="#a89a80">below 90 Hz</tspan></text>
       <text x="146" y="430" font-size="17" fill="#a89a80">headphones</text>
     </g>
     <!-- Warm -->
