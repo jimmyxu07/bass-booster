@@ -198,8 +198,30 @@ function humanFallback() {
 // the pricing page and any future checkout quote the same numbers. No prices:
 // nothing is on sale, so no product, price or checkout exists to quote.
 const PLAN_LIMITS = {
-  free: { max_file_mb: 100, max_duration_min: 90, batch_files: 1 },
-  pro: { max_file_mb: 500, max_duration_min: 180, batch_files: 10 },
+  free: {
+    max_file_mb: 100,
+    max_duration_min: 90,
+    batch_files: 1,
+    processing: "in-browser",
+    export_formats: ["wav"],
+    preset_sync: false,
+  },
+  pro: {
+    max_file_mb: 500,
+    max_duration_min: 180,
+    batch_files: 10,
+    processing: "cloud",
+    export_formats: ["wav", "mp3"],
+    preset_sync: false,
+  },
+  studio: {
+    max_file_mb: 500,
+    max_duration_min: 180,
+    batch_files: 25,
+    processing: "cloud",
+    export_formats: ["wav", "mp3", "flac"],
+    preset_sync: true,
+  },
 };
 
 function planAnswer() {
@@ -211,6 +233,12 @@ function planAnswer() {
     plans: {
       free: { id: "free", name: "Free", status: "available", limits: { ...PLAN_LIMITS.free } },
       pro: { id: "pro", name: "Pro", status: "coming_soon", limits: { ...PLAN_LIMITS.pro } },
+      studio: {
+        id: "studio",
+        name: "Studio",
+        status: "coming_soon",
+        limits: { ...PLAN_LIMITS.studio },
+      },
     },
   };
 }

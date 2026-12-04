@@ -1340,7 +1340,19 @@ details.faq-item p {
   margin-inline: auto;
   padding-block: var(--space-4) var(--space-5);
   display: grid;
+  /* minmax(0, …): a wide child (the pricing compare table) must not stretch
+     the single track past the viewport on phones — it scrolls inside its own
+     wrapper instead. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+}
+/* Wide tables scroll inside their own box instead of widening the column. */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.table-scroll > table {
+  min-width: 100%;
 }
 .legal h1 {
   font-size: var(--type-display);

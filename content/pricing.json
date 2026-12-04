@@ -1,8 +1,8 @@
 {
-  "title": "Pricing – Bass Booster Free vs Pro",
-  "description": "Bass Booster is free and unlimited in your browser: every preset, no watermark, no sign-up. See what the free tier includes and what the coming Pro tier will add.",
+  "title": "Pricing – Bass Booster Free, Pro and Studio",
+  "description": "Bass Booster is free and unlimited in your browser: every preset, no watermark, no sign-up. See what the free tier includes and what the planned Pro and Studio tiers will add.",
   "h1": "Pricing",
-  "heroText": "Every boost on this site runs free, right in your browser. A Pro tier is planned for bigger files and batch jobs — here is exactly what it will change, and what it will never change.",
+  "heroText": "Every boost on this site runs free, right in your browser. A paid ladder is planned — Pro for capacity, Studio for everything synced. Here is exactly what each tier will change, and what it will never change.",
   "ctas": [
     {
       "label": "Boost a song now",
@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Two tiers",
-      "body": "The tool you use today is the free tier — full presets, unlimited boosts, no watermark, no sign-up. Pro adds capacity; it never takes the free tool away.",
+      "title": "Three tiers",
+      "body": "The tool you use today is the free tier — full presets, unlimited boosts, no watermark, no sign-up. Pro and Studio add capacity and convenience; they never take the free tool away.",
       "items": [
         {
           "title": "Free — available now",
@@ -22,37 +22,41 @@
         },
         {
           "title": "Pro — coming soon",
-          "body": "Planned: cloud processing for files past your browser's memory (about 500 MB), batch runs of up to 10 files, and a faster lane for long tracks. The price is announced when Pro opens. The free tier stays exactly as it is today."
+          "body": "Planned: batch runs of up to 10 files in one go, cloud processing for files past your browser's memory (about 500 MB), and MP3 export out alongside WAV. The price is announced when Pro opens. The free tier stays exactly as it is today."
+        },
+        {
+          "title": "Studio — coming soon",
+          "body": "Planned: everything Pro has, plus batch runs of up to 25 files, FLAC export out, and preset sync — your intensity and frequency settings follow you between devices once sign-in is connected. The price is announced when Studio opens."
         }
       ]
     },
     {
       "id": "compare",
-      "title": "Free and Pro, side by side",
+      "title": "Free, Pro and Studio, side by side",
       "body": "These are the same numbers the site's plans endpoint serves (GET /api/pay/plan), so this page and any future upgrade flow quote the same limits.",
       "table": {
         "caption": "What each tier includes",
-        "columns": ["", "Free (today)", "Pro (coming soon)"],
+        "columns": ["", "Free (today)", "Pro (coming soon)", "Studio (coming soon)"],
         "rows": [
-          { "cells": ["Boost jobs", "Unlimited", "Unlimited"] },
-          { "cells": ["File size", "Up to ~100 MB (browser memory)", "Planned: ~500 MB via cloud"] },
-          { "cells": ["Track length", "Up to ~90 minutes", "Planned: longer files in the cloud"] },
-          { "cells": ["Batch", "One file at a time", "Planned: up to 10 files per run"] },
-          { "cells": ["Processing", "In this browser tab, on your device", "Planned: in the cloud"] },
-          { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus more formats at launch"] },
-          { "cells": ["Price", "$0 — for good", "Announced when Pro opens"] }
+          { "cells": ["Boost jobs", "Unlimited", "Unlimited", "Unlimited"] },
+          { "cells": ["Batch", "One file at a time", "Up to 10 files per run", "Up to 25 files per run"] },
+          { "cells": ["File size", "Up to ~100 MB (browser memory)", "Planned: ~500 MB via cloud", "Planned: ~500 MB via cloud"] },
+          { "cells": ["Processing", "In this browser tab, on your device", "Planned: in the cloud", "Planned: in the cloud"] },
+          { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus MP3 out", "Same, plus MP3 and FLAC out"] },
+          { "cells": ["Preset sync", "—", "—", "Planned: synced across devices (with sign-in)"] },
+          { "cells": ["Price", "$0 — for good", "Announced when Pro opens", "Announced when Studio opens"] }
         ]
       }
     },
     {
       "id": "when",
-      "title": "When Pro opens",
-      "body": "Pro is not on sale yet: the sign-in and payment rails it needs are not connected, so there is nothing to buy today — no upgrade button, no trial, no card form anywhere on the site. When Pro opens, this page and the tool will say so together, and the free tool stays free."
+      "title": "When Pro and Studio open",
+      "body": "Neither tier is on sale yet: the sign-in and payment rails they need are not connected, so there is nothing to buy today — no upgrade button, no trial, no card form anywhere on the site. When they open, this page and the tool will say so together, and the free tool stays free."
     },
     {
       "id": "why",
       "title": "Why the boost is free",
-      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. Pro pays for cloud time: real processing power for files your browser cannot hold, which is the only thing worth paying for here."
+      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. The paid tiers pay for cloud time and sync: real processing power for files your browser cannot hold, and settings that follow you between devices, which is the only thing worth paying for here."
     }
   ],
   "faq": [
@@ -61,12 +65,12 @@
       "answer": "Yes. Every preset, unlimited boosts, full-length WAV export, no watermark and no sign-up. The tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
     },
     {
-      "question": "What will Pro add?",
-      "answer": "Capacity, not taken-away features: cloud processing for files past your browser's memory (about 500 MB), batch runs of up to 10 files, and a faster lane for long tracks. The free tier stays exactly as it is."
+      "question": "What will Pro and Studio add?",
+      "answer": "Capacity and convenience, never taken-away features: bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices. The exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
     },
     {
-      "question": "When does Pro open, and what will it cost?",
-      "answer": "When the sign-in and payment rails are connected. The price will be announced on this page the day Pro opens — there is no early-bird list and no card form today."
+      "question": "When do the paid tiers open, and what will they cost?",
+      "answer": "When the sign-in and payment rails are connected. Prices will be announced on this page the day the tiers open — there is no early-bird list and no card form today."
     }
   ],
   "schema": {

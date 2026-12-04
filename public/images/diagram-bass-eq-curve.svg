@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img">
+  <!-- Self-authored diagram: a low-shelf bass boost curve (gain vs frequency). -->
+  <rect width="1200" height="620" fill="#241d13"/>
+  <g font-family="ui-sans-serif, system-ui, Arial, sans-serif">
+    <!-- grid -->
+    <g stroke="#3a3222" stroke-width="1">
+      <line x1="90" y1="110" x2="1140" y2="110"/>
+      <line x1="90" y1="230" x2="1140" y2="230"/>
+      <line x1="90" y1="470" x2="1140" y2="470"/>
+    </g>
+    <!-- axes -->
+    <line x1="90" y1="110" x2="90" y2="470" stroke="#5a5140" stroke-width="2"/>
+    <line x1="90" y1="470" x2="1140" y2="470" stroke="#5a5140" stroke-width="2"/>
+    <!-- 0 dB reference -->
+    <line x1="90" y1="350" x2="1140" y2="350" stroke="#5a5140" stroke-width="1" stroke-dasharray="7 7"/>
+    <text x="78" y="356" font-size="18" fill="#a89a80" text-anchor="end">0 dB</text>
+    <text x="78" y="236" font-size="18" fill="#a89a80" text-anchor="end">+12</text>
+    <!-- the curve: flat low shelf at +14 dB below the cutoff, then falling -->
+    <path d="M 90 200 H 620 C 690 200 700 350 820 350 H 1140" fill="none" stroke="#e5952c" stroke-width="5" stroke-linecap="round"/>
+    <!-- cutoff marker -->
+    <line x1="660" y1="200" x2="660" y2="470" stroke="#d6861f" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="660" cy="216" r="8" fill="#e5952c"/>
+    <text x="660" y="186" font-size="21" font-weight="600" fill="#f2ead9" text-anchor="middle">cutoff (your slider)</text>
+    <text x="400" y="160" font-size="21" font-weight="600" fill="#f2ead9" text-anchor="middle">bass lifted by the dB you set</text>
+    <text x="960" y="312" font-size="21" fill="#a89a80" text-anchor="middle">mids and treble untouched</text>
+    <!-- frequency axis -->
+    <text x="90" y="512" font-size="19" fill="#a89a80" text-anchor="middle">40 Hz</text>
+    <text x="660" y="512" font-size="19" fill="#a89a80" text-anchor="middle">120 Hz</text>
+    <text x="1140" y="512" font-size="19" fill="#a89a80" text-anchor="middle">320 Hz</text>
+    <text x="90" y="560" font-size="21" font-weight="600" fill="#f2ead9">What the boost does to the EQ curve</text>
+    <text x="90" y="592" font-size="18" fill="#7a6e58">A low shelf: everything under the cutoff rises together, so the character of the song stays intact.</text>
+  </g>
+</svg>

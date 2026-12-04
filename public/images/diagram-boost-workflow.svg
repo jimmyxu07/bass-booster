@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img">
+  <!-- Self-authored diagram for Bass Booster: the four-step boost workflow. -->
+  <rect width="1200" height="460" fill="#241d13"/>
+  <g font-family="ui-sans-serif, system-ui, Arial, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="50" y="130" width="230" height="180" rx="14" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+      <circle cx="165" cy="180" r="26" fill="#e5952c"/>
+      <text x="165" y="189" font-size="26" font-weight="700" fill="#1d1812">1</text>
+      <text x="165" y="245" font-size="26" font-weight="600" fill="#f2ead9">Add a file</text>
+      <text x="165" y="282" font-size="19" fill="#a89a80">MP3 · WAV · FLAC · OGG</text>
+    </g>
+    <path d="M288 220 h40 m-12 -12 12 12 -12 12" stroke="#a89a80" stroke-width="3" fill="none"/>
+    <g>
+      <rect x="336" y="130" width="230" height="180" rx="14" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+      <circle cx="451" cy="180" r="26" fill="#e5952c"/>
+      <text x="451" y="189" font-size="26" font-weight="700" fill="#1d1812">2</text>
+      <text x="451" y="245" font-size="26" font-weight="600" fill="#f2ead9">Pick a preset</text>
+      <text x="451" y="282" font-size="19" fill="#a89a80">Gentle to Extreme</text>
+    </g>
+    <path d="M574 220 h40 m-12 -12 12 12 -12 12" stroke="#a89a80" stroke-width="3" fill="none"/>
+    <g>
+      <rect x="622" y="130" width="230" height="180" rx="14" fill="#2e2517" stroke="#5a5140" stroke-width="2"/>
+      <circle cx="737" cy="180" r="26" fill="#e5952c"/>
+      <text x="737" y="189" font-size="26" font-weight="700" fill="#1d1812">3</text>
+      <text x="737" y="245" font-size="26" font-weight="600" fill="#f2ead9">Adjust the boost</text>
+      <text x="737" y="282" font-size="19" fill="#a89a80">dB and Hz sliders</text>
+    </g>
+    <path d="M860 220 h40 m-12 -12 12 12 -12 12" stroke="#a89a80" stroke-width="3" fill="none"/>
+    <g>
+      <rect x="908" y="130" width="230" height="180" rx="14" fill="#38301f" stroke="#e5952c" stroke-width="2"/>
+      <circle cx="1023" cy="180" r="26" fill="#e5952c"/>
+      <text x="1023" y="189" font-size="26" font-weight="700" fill="#1d1812">4</text>
+      <text x="1023" y="245" font-size="26" font-weight="600" fill="#f2ead9">Download</text>
+      <text x="1023" y="282" font-size="19" fill="#a89a80">full-length WAV</text>
+    </g>
+    <text x="600" y="80" font-size="24" fill="#a89a80">The whole job runs in your browser tab — nothing uploads</text>
+    <text x="600" y="390" font-size="19" fill="#7a6e58">Anti-clipping guard on · before/after A/B preview included at every step</text>
+  </g>
+</svg>

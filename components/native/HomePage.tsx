@@ -22,6 +22,13 @@ type PagePicture = {
   altKey: keyof UiStrings;
   captionKey: keyof UiStrings;
   flip?: boolean;
+  extra?: {
+    src: string;
+    width: number;
+    height: number;
+    altKey: keyof UiStrings;
+    captionKey: keyof UiStrings;
+  };
 };
 
 const PICTURES: Record<string, PagePicture> = {
@@ -31,6 +38,13 @@ const PICTURES: Record<string, PagePicture> = {
     height: 1059,
     altKey: "figureWorkflowAlt",
     captionKey: "figureWorkflowCaption",
+    extra: {
+      src: "/images/diagram-boost-workflow.svg",
+      width: 1200,
+      height: 460,
+      altKey: "figureWorkflowDiagramAlt",
+      captionKey: "figureWorkflowDiagramCaption",
+    },
   },
   "why-local": {
     src: "/images/section-local.png",
@@ -46,6 +60,13 @@ const PICTURES: Record<string, PagePicture> = {
     height: 1253,
     altKey: "figureFormatsAlt",
     captionKey: "figureFormatsCaption",
+    extra: {
+      src: "/images/badge-audio-formats.svg",
+      width: 1200,
+      height: 420,
+      altKey: "figureFormatsBadgesAlt",
+      captionKey: "figureFormatsBadgesCaption",
+    },
   },
 };
 
@@ -124,6 +145,18 @@ function HomeSection({
               loading="lazy"
             />
             <figcaption>{t[picture.captionKey]}</figcaption>
+          </figure>
+        ) : null}
+        {picture?.extra ? (
+          <figure className="section-figure section-figure-extra">
+            <img
+              src={picture.extra.src}
+              alt={t[picture.extra.altKey]}
+              width={picture.extra.width}
+              height={picture.extra.height}
+              loading="lazy"
+            />
+            <figcaption>{t[picture.extra.captionKey]}</figcaption>
           </figure>
         ) : null}
       </div>

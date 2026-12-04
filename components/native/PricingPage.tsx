@@ -51,6 +51,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               <section id="compare">
                 <h2>{compare?.title}</h2>
                 {compare?.body ? <p>{renderInlineCopy(compare.body, "compare-body")}</p> : null}
+                <div className="table-scroll">
                 <table className="compare-table">
                   {table.caption ? <caption>{table.caption}</caption> : null}
                   <thead>
@@ -78,6 +79,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </section>
             ) : null}
             {rest.map((section) => (

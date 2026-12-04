@@ -1,9 +1,42 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
+
+type GuideFigure = {
+  src: string;
+  width: number;
+  height: number;
+  altKey: UiStringKey;
+  captionKey: UiStringKey;
+};
+
+/** One self-authored diagram per key section, illustrating the copy. */
+const GUIDE_FIGURES: Record<string, GuideFigure> = {
+  "what-massive-means": {
+    src: "/images/diagram-spectrum-before-after.svg",
+    width: 1200,
+    height: 620,
+    altKey: "figureSpectrumAlt",
+    captionKey: "figureSpectrumCaption",
+  },
+  steps: {
+    src: "/images/diagram-boost-workflow.svg",
+    width: 1200,
+    height: 460,
+    altKey: "figureWorkflowDiagramAlt",
+    captionKey: "figureWorkflowDiagramCaption",
+  },
+  "mp3-or-wav": {
+    src: "/images/badge-audio-formats.svg",
+    width: 1200,
+    height: 420,
+    altKey: "figureFormatsBadgesAlt",
+    captionKey: "figureFormatsBadgesCaption",
+  },
+};
 
 /** The massive-boost guide, on the legal pages' reading column — the same
  * ink, type and section bones as /how-to-boost-bass/; the copy agent's
@@ -59,6 +92,18 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
                       </li>
                     ))}
                   </ul>
+                ) : null}
+                {GUIDE_FIGURES[section.id] ? (
+                  <figure className="section-figure guide-figure">
+                    <img
+                      src={GUIDE_FIGURES[section.id].src}
+                      alt={t[GUIDE_FIGURES[section.id].altKey]}
+                      width={GUIDE_FIGURES[section.id].width}
+                      height={GUIDE_FIGURES[section.id].height}
+                      loading="lazy"
+                    />
+                    <figcaption>{t[GUIDE_FIGURES[section.id].captionKey]}</figcaption>
+                  </figure>
                 ) : null}
               </section>
             ))}

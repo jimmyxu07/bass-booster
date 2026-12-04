@@ -27,6 +27,10 @@ import {
 } from "@/lib/bass-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/telemetry";
+// The selling funnel's one delegate (paywall_shown / cta_click for the
+// marked upgrade note): a no-op on the server, installed once per load.
+import { installShipsiteFunnel } from "@/lib/telemetry";
+installShipsiteFunnel(track);
 
 const DEMO_PATH = "/audio/demo-pamgaea.mp3";
 // A stalled or very slow demo download must never leave the button greyed:
@@ -1185,6 +1189,20 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               {t.madeWith}{" "}
               <a href="/" aria-label={t.madeWithAria}>
                 Bass Booster
+              </a>
+            </span>
+            {/* The planned upgrade note: one quiet line beside the result's
+                share row, never a buy button — nothing is on sale until the
+                sign-in and payment rails open (the release hold stands). */}
+            <span
+              className="upgrade-note"
+              data-shipsite-paywall
+              data-shipsite-moment="result"
+              data-shipsite-offer="pro"
+            >
+              {t.upgradeAsk}{" "}
+              <a href="/pricing/" className="quiet" data-shipsite-cta>
+                {t.upgradeSee}
               </a>
             </span>
           </div>
