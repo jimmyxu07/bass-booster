@@ -1302,8 +1302,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             >
               “{entry.title}”
             </a>
-          ))}{" "}
-          <span className="credit-note">{t.demoMoreCredit}</span>
+          ))}
         </p>
       </div>
 

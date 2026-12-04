@@ -19,7 +19,7 @@
     {
       "id": "steps",
       "title": "Make a bass boosted song in three steps",
-      "body": "The whole job happens on one screen and takes seconds, because the audio is processed on your device rather than sent to a server.",
+      "body": "The whole job happens on one screen and takes seconds, because the audio never leaves your device.",
       "items": [
         {
           "title": "1. Drop in your file",

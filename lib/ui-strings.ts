@@ -110,7 +110,6 @@ const primary = {
   demoCreditShortAfter: ", CC BY 4.0",
   demoMore: "More demo tracks:",
   demoMoreAria: "Play the {title} demo",
-  demoMoreCredit: "both by Kevin MacLeod (incompetech.com), CC BY 4.0",
   shareLead: "Happy with the result?",
   shareAction: "Share this tool",
   shareCopied: "Link copied",
