@@ -1,6 +1,6 @@
 {
   "title": "Pricing – Bass Booster Free, Pro and Studio",
-  "description": "Bass Booster is free and unlimited in your browser: every preset, no watermark, no sign-up. See what the free tier includes and what the planned Pro and Studio tiers will add.",
+  "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes and what planned Pro and Studio tiers add.",
   "h1": "Pricing",
   "heroText": "Every boost on this site runs free, right in your browser. A paid ladder is planned — Pro for capacity, Studio for everything synced. Here is exactly what each tier will change, and what it will never change.",
   "ctas": [
@@ -14,11 +14,11 @@
     {
       "id": "plans",
       "title": "Three tiers",
-      "body": "The tool you use today is the free tier — full presets, unlimited boosts, no watermark, no sign-up. Pro and Studio add capacity and convenience; they never take the free tool away.",
+      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. Pro and Studio add capacity and convenience; they never take the free tool away.",
       "items": [
         {
           "title": "Free — available now",
-          "body": "All five presets. Unlimited boosts. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
+          "body": "All five presets. Boosts with no daily cap. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
         },
         {
           "title": "Pro — coming soon",
@@ -38,7 +38,7 @@
         "caption": "What each tier includes",
         "columns": ["", "Free (today)", "Pro (coming soon)", "Studio (coming soon)"],
         "rows": [
-          { "cells": ["Boost jobs", "Unlimited", "Unlimited", "Unlimited"] },
+          { "cells": ["Boost jobs", "No daily cap", "No daily cap", "No daily cap"] },
           { "cells": ["Batch", "One file at a time", "Up to 10 files per run", "Up to 25 files per run"] },
           { "cells": ["File size", "Up to ~100 MB (browser memory)", "Planned: ~500 MB via cloud", "Planned: ~500 MB via cloud"] },
           { "cells": ["Processing", "In this browser tab, on your device", "Planned: in the cloud", "Planned: in the cloud"] },
@@ -62,7 +62,7 @@
   "faq": [
     {
       "question": "Is Bass Booster really free?",
-      "answer": "Yes. Every preset, unlimited boosts, full-length WAV export, no watermark and no sign-up. The tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
+      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up. The tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
     },
     {
       "question": "What will Pro and Studio add?",

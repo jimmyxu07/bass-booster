@@ -1943,9 +1943,11 @@ main li a {
 }
 .compare-table thead th {
   background: var(--surface-2);
+  white-space: nowrap;
 }
 .compare-table tbody th {
   font-weight: 600;
+  white-space: nowrap;
 }
 @media (max-width: 720px) {
   .plan-cards {
