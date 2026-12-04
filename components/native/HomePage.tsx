@@ -133,7 +133,9 @@ function HomeSection({
               {section.steps.map((step) => (
                 <li key={step.title}>
                   <b>{step.title}</b>
-                  {step.body ? <span className="step-body">{` ${step.body}`}</span> : null}
+                  {step.body ? (
+                    <span className="step-body">{renderInlineCopy(` ${step.body}`, `${section.id}-step:${step.title.slice(0, 10)}`)}</span>
+                  ) : null}
                 </li>
               ))}
             </ol>
@@ -143,7 +145,9 @@ function HomeSection({
               {section.items.map((item) => (
                 <li key={item.title}>
                   <b>{item.title}</b>
-                  {item.body ? <span>{` ${item.body}`}</span> : null}
+                  {item.body ? (
+                    <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 10)}`)}</span>
+                  ) : null}
                 </li>
               ))}
             </ul>
