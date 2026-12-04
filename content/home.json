@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps stand between the song you have and the bass-boosted version you want — and every one of them happens on this page. Most songs are done in seconds, because your device does the computing. For the scene-by-scene version — which preset suits headphones, the car or a subwoofer, and how to keep a strong boost clean — read [how to boost bass in an audio file](/how-to-boost-bass/).",
+      "body": "Three steps stand between the song you have and the bass-boosted version you want, and every one of them happens on this page. For which preset suits headphones, the car or a subwoofer, read [how to boost bass in an audio file](/how-to-boost-bass/).",
       "steps": [
         {
           "title": "Choose a song",
-          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel, or click to pick one. Before anything runs, the tool shows the file's duration, size and format, so you can check it read the right thing."
+          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel — the tool shows its duration and format before anything runs."
         },
         {
           "title": "Set the boost level",
-          "body": "Pick one of the five scene presets — Gentle for headphones, Warm for home speakers, Strong for the car, Deep for a subwoofer, or Extreme — or set it yourself with the intensity (2–18 dB) and bass frequency (40–250 Hz) sliders. The anti-clipping guard is on by default; switch it off only if you want the full, unrestrained push."
+          "body": "Pick a scene preset, or set intensity (2–18 dB) and bass frequency (40–250 Hz) yourself. The anti-clipping guard is on by default."
         },
         {
           "title": "Preview, then download",
-          "body": "Flip between Before and After to hear exactly what the boost changed, then download the result as a WAV file. It plays anywhere, carries no watermark, and nothing was uploaded to make it."
+          "body": "Flip between Before and After to hear what the boost changed, then download the result as a WAV file — no watermark, nothing uploaded."
         }
       ]
     },
@@ -42,30 +42,30 @@
       "items": [
         {
           "title": "Your file stays yours",
-          "body": "The audio is decoded, boosted and encoded on your own device. Nothing is sent anywhere, so there is no upload queue to wait in and no copy of your song left on someone else's disk."
+          "body": "The audio is decoded, boosted and encoded on your own device — nothing is sent anywhere and no copy of your song is left behind."
         },
         {
           "title": "Works wherever you do",
-          "body": "Everything runs in the browser, so the tool works on a laptop at home or a phone before a drive. Open the page, boost the bass, take the file."
+          "body": "Everything runs in the browser: a laptop at home or a phone before a drive. Open the page, boost the bass, take the file."
         },
         {
           "title": "Free, with nothing to sign",
-          "body": "There is no plan, no trial clock and no account. Boost one song or fifty — the tool asks for nothing in return."
+          "body": "There is no plan, no trial clock and no account. Boost one song or fifty — see [what the free tier includes](/pricing/)."
         }
       ]
     },
     {
       "id": "formats-limits",
       "title": "Formats and honest limits",
-      "body": "The tool reads MP3, WAV, FLAC and OGG files and hands back a downloadable WAV copy of the boosted result. What it changes is the low end of the sound; it does not split stems, change tempo or retune the track.",
+      "body": "The tool reads MP3, WAV, FLAC and OGG files and hands back a downloadable WAV copy of the boosted result. It changes the low end of the sound; it does not split stems, change tempo or retune the track.",
       "items": [
         {
           "title": "Anti-clipping protection",
-          "body": "A strong bass boost can push a track past its loudest clean level, which arrives as crackling distortion. The anti-clipping guard, on by default, pulls the peaks that would clip back under the ceiling and tells you by how many dB. Switch it off if you would rather judge the clipping yourself."
+          "body": "The guard, on by default, pulls over-loud peaks back under the clean ceiling and tells you by how many dB — [why, and how to avoid it](/how-to-boost-bass/)."
         },
         {
           "title": "Very large files",
-          "body": "There is no hard size limit: everything happens on your device, so the real limits are your machine's memory and patience. The tool warns you before it starts on an unusually large file, and only a file the browser cannot decode at all is refused."
+          "body": "No hard size limit: everything happens on your device, so your machine's memory decides. The tool warns before starting on an unusually large file."
         }
       ]
     },
@@ -73,12 +73,17 @@
       "id": "faq",
       "title": "Questions people ask",
       "body": "Quick answers to what visitors most often want to know before they boost their first track."
+    },
+    {
+      "id": "boost-now",
+      "title": "Ready when your song is",
+      "body": "The tool is at the top of this page and it is free: [add an audio file](#panel) and hear the bass boost before you download anything."
     }
   ],
   "faq": [
     {
       "question": "Can I boost bass on my phone?",
-      "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer, because your device does all the processing itself."
+      "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer."
     },
     {
       "question": "Do I need an account or a subscription?",
@@ -86,11 +91,11 @@
     },
     {
       "question": "What exactly do the sliders change?",
-      "answer": "Boost intensity sets how many decibels are added to the low end (2–18 dB here). Bass frequency sets where the low end ends, between 40 and 250 Hz: a low value thickens only the deepest notes, a higher value adds weight further up. The five presets are starting points for these two sliders."
+      "answer": "Boost intensity sets how many decibels are added to the low end (2–18 dB here). Bass frequency sets where the low end ends, between 40 and 250 Hz. The five presets are starting points for these two sliders."
     },
     {
       "question": "Will boosting the bass change the rest of the song?",
-      "answer": "The boost lifts only the frequencies below the bass frequency you set; vocals and instruments above it keep their level. With the anti-clipping guard on, only the loudest peaks of a very strong boost are pulled back under the ceiling, so the added bass keeps its full weight and the sound stays clean."
+      "answer": "The boost lifts only the frequencies below the bass frequency you set; vocals and instruments above it keep their level. With the anti-clipping guard on, a very strong boost stays clean."
     },
     {
       "question": "What if a result sounds distorted?",

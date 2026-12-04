@@ -1142,6 +1142,23 @@ a.primary {
   display: block;
   background: var(--surface-2);
 }
+/* The home page keeps its depth in check: tighter section air and a
+   height-capped portrait figure so the page reads in about five screens. */
+#how-it-works,
+#why-local,
+#formats-limits,
+#boost-now {
+  padding-block: 40px 28px;
+}
+#why-local .section-figure img {
+  max-height: 400px;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+#faq .faq-grid {
+  padding-block: 40px;
+}
 .section-figure figcaption {
   color: var(--text-muted);
   font-size: 13px;
