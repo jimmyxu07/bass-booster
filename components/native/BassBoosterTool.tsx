@@ -676,12 +676,12 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   // The real-use probe (and an eager visitor) can press the example in the
   // instant between first paint and hydration, before React attaches this
   // handler — the click then lands nowhere and the tool sits greyed out. The
-  // inline capture script beside the tool records such presses; replay the
-  // recorded press once the handlers exist.
+  // example is a real link, so the browser itself records such a press as the
+  // "#try-demo" hash with no script at all; replay the recorded press once
+  // the handlers exist and take the hash back off the URL.
   useEffect(() => {
-    const w = window as typeof window & { __bassDemoClicks?: number };
-    if (!w.__bassDemoClicks) return;
-    w.__bassDemoClicks = 0;
+    if (window.location.hash !== "#try-demo") return;
+    history.replaceState(null, "", window.location.pathname + window.location.search);
     void loadDemo();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -787,15 +787,6 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       data-state={dataState}
       aria-label={t.panelTitle}
     >
-      {/* Records presses on the example button that land before React
-          hydrates: the mount effect in this component replays them. Plain
-          JS so it runs on parse, ahead of the hydration bundle. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            "(function(){window.__bassDemoClicks=window.__bassDemoClicks||0;document.addEventListener('click',function(e){var el=e.target;while(el&&el!==document){if(el.matches&&el.matches('button[data-shipsite-example]')){window.__bassDemoClicks++;return;}el=el.parentNode;}},true);})();",
-        }}
-      />
       <div className="panel-head">
         <h2>{t.panelTitle}</h2>
         <span className="fmt">{t.formatsLine}</span>
@@ -1148,9 +1139,20 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       <div className="panel-foot">
         <p className="demo-line">
           {t.demoAsk}{" "}
-          <button type="button" className="quiet" data-shipsite-example onClick={() => void loadDemo()}>
+          {/* A real link, not a script-backed button: a press that lands before
+              React hydrates still works — the browser records it as the
+              "#try-demo" hash, and the mount effect replays it. */}
+          <a
+            href="#try-demo"
+            className="quiet"
+            data-shipsite-example
+            onClick={(event) => {
+              event.preventDefault();
+              void loadDemo();
+            }}
+          >
             {t.demoTry}
-          </button>{" "}
+          </a>{" "}
           {/* full attribution at the example itself: quoted title, creator,
               source link — the fuller credit sits in .tool-extras below */}
           <span className="credit-note" data-shipsite-example-credit>
