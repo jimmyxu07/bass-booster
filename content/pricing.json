@@ -18,6 +18,7 @@
       "items": [
         {
           "title": "Free — available now",
+          "recommended": true,
           "body": "All five presets. Boosts with no daily cap. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
         },
         {
@@ -56,7 +57,7 @@
     {
       "id": "why",
       "title": "Why the boost is free",
-      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. The paid tiers pay for cloud time and sync: real processing power for files your browser cannot hold, and settings that follow you between devices, which is the only thing worth paying for here."
+      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. When the paid tiers open, they pay for the cloud time and the sync infrastructure behind the extras listed above, nothing else."
     }
   ],
   "faq": [

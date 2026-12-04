@@ -38,7 +38,8 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 {plans.items?.length ? (
                   <div className="plan-cards">
                     {plans.items.map((item) => (
-                      <div className="plan-card" key={item.title}>
+                      <div className={item.recommended ? "plan-card recommended" : "plan-card"} key={item.title}>
+                        {item.recommended ? <p className="plan-badge">Recommended</p> : null}
                         <h3>{item.title}</h3>
                         <p>{renderCopy(item.body)}</p>
                       </div>

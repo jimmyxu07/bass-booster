@@ -1019,8 +1019,8 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
+    "/fonts/instrument-sans.css",
+    "/fonts/bricolage-grotesque.css"
   ],
   "ogImage": "/images/hero-car-audio.png",
   "brandLogo": "/brand/logo.svg",
