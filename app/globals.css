@@ -397,7 +397,10 @@
 
 /* import */
 
-.zone:focus-within .drop {
+/* The keyboard-focus ring: the file input itself is visually hidden, so the
+ * ring is drawn on the drop zone beside it (input and .zone are siblings). */
+.zone:focus-within .drop,
+.file-input:focus-visible ~ .zone .drop {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

@@ -61,7 +61,7 @@
       "items": [
         {
           "title": "Anti-clipping protection",
-          "body": "A strong bass boost can push a track past its loudest clean level, which arrives as crackling distortion. The anti-clipping guard, on by default, pulls the overall level down when that would happen and tells you by how many dB. Switch it off if you would rather judge the clipping yourself."
+          "body": "A strong bass boost can push a track past its loudest clean level, which arrives as crackling distortion. The anti-clipping guard, on by default, pulls the peaks that would clip back under the ceiling and tells you by how many dB. Switch it off if you would rather judge the clipping yourself."
         },
         {
           "title": "Very large files",
@@ -90,7 +90,7 @@
     },
     {
       "question": "Will boosting the bass change the rest of the song?",
-      "answer": "The boost lifts only the frequencies below the bass frequency you set; vocals and instruments above it keep their level. With the anti-clipping guard on, a very strong boost can make the whole track slightly quieter overall, because the guard pulls the level down to keep the sound clean."
+      "answer": "The boost lifts only the frequencies below the bass frequency you set; vocals and instruments above it keep their level. With the anti-clipping guard on, only the loudest peaks of a very strong boost are pulled back under the ceiling, so the added bass keeps its full weight and the sound stays clean."
     },
     {
       "question": "What if a result sounds distorted?",

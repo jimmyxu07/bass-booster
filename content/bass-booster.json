@@ -73,7 +73,7 @@
     {
       "id": "anti-clipping",
       "title": "Anti-clipping, in plain language",
-      "body": "Audio has a ceiling — a loudest level the format can represent. When a bass boost pushes a track past that ceiling, the tops of the sound wave get flat-cut, and you hear clipping distortion: a harsh, crackling edge that ruins an otherwise good boost. Anti-clipping protection prevents clipping by scaling the boosted audio down just enough that its peaks stay under the ceiling, so you keep the added bass without the distortion. Any tool worth using does this automatically — if a booster lets you crank the low end with no protection, expect a crunchy result on loud tracks."
+      "body": "Audio has a ceiling — a loudest level the format can represent. When a bass boost pushes a track past that ceiling, the tops of the sound wave get flat-cut, and you hear clipping distortion: a harsh, crackling edge that ruins an otherwise good boost. Anti-clipping protection prevents clipping by pulling the boosted audio's peaks back under the ceiling just enough, so you keep the added bass without the distortion. Any tool worth using does this automatically — if a booster lets you crank the low end with no protection, expect a crunchy result on loud tracks."
     },
     {
       "id": "try-it",

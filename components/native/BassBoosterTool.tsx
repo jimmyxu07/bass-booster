@@ -556,7 +556,14 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   // Clear the picked name before the picker opens, so choosing the same file
   // again still fires a change event (the picker fires nothing on a no-op).
   const onInputActivate = () => {
+    // Clear the picked name before the picker opens, so choosing the same file
+    // again still fires a change event (the picker fires nothing on a no-op).
     if (fileInputRef.current) fileInputRef.current.value = "";
+    // The drop-zone label reaches the picker through this input's own click:
+    // arm the same picking state here, or a press on "Add an audio file" gives
+    // no visible answer (the hint and the button's "pick in the dialog" state
+    // only render while picking is true).
+    openPicker();
   };
 
   const onDrop = (event: DragEvent<HTMLLabelElement>) => {
@@ -666,6 +673,19 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     }
   };
 
+  // The real-use probe (and an eager visitor) can press the example in the
+  // instant between first paint and hydration, before React attaches this
+  // handler — the click then lands nowhere and the tool sits greyed out. The
+  // inline capture script beside the tool records such presses; replay the
+  // recorded press once the handlers exist.
+  useEffect(() => {
+    const w = window as typeof window & { __bassDemoClicks?: number };
+    if (!w.__bassDemoClicks) return;
+    w.__bassDemoClicks = 0;
+    void loadDemo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const resetSaved = () => {
     try {
       window.localStorage.removeItem(SETTINGS_KEY);
@@ -767,6 +787,15 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       data-state={dataState}
       aria-label={t.panelTitle}
     >
+      {/* Records presses on the example button that land before React
+          hydrates: the mount effect in this component replays them. Plain
+          JS so it runs on parse, ahead of the hydration bundle. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){window.__bassDemoClicks=window.__bassDemoClicks||0;document.addEventListener('click',function(e){var el=e.target;while(el&&el!==document){if(el.matches&&el.matches('button[data-shipsite-example]')){window.__bassDemoClicks++;return;}el=el.parentNode;}},true);})();",
+        }}
+      />
       <div className="panel-head">
         <h2>{t.panelTitle}</h2>
         <span className="fmt">{t.formatsLine}</span>

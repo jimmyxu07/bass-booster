@@ -45,7 +45,7 @@
         },
         {
           "title": "5. Export the boosted file",
-          "body": "Happy with it? Export. You choose whether to keep the MP3 or export as WAV, and the file saves straight back to your device with no watermark. The next sections cover that choice."
+          "body": "Happy with it? Export. The tool hands back a downloadable WAV copy of the boosted result, and it saves straight to your device with no watermark. The next section covers when that WAV is worth the extra megabytes."
         }
       ]
     },
@@ -57,22 +57,22 @@
     {
       "id": "mp3-or-wav",
       "title": "Keep MP3 or export WAV — which to choose",
-      "body": "At export time you pick one of two formats, and each makes sense in a different situation.",
+      "body": "The tool's export is a WAV. What you keep on your device afterwards is your choice, and each makes sense in a different situation.",
       "items": [
         {
-          "title": "Keep MP3",
-          "body": "MP3 is compressed, so the file stays small and easy to share, message, or load onto a phone or USB stick for the car. Since the source file was already MP3, keeping MP3 means you're not multiplying lossy compression on top of it. For everyday listening, this is the practical choice."
+          "title": "Keep your original MP3",
+          "body": "MP3 is compressed, so the file stays small and easy to share, message, or load onto a phone or USB stick for the car. Your original MP3 stays untouched on your device, and for everyday listening many people keep using it. Re-encoding the boosted result to MP3 would add another lossy compression generation on top of the source, so keep the original rather than re-encoding the boosted copy."
         },
         {
           "title": "Export WAV",
-          "body": "WAV is uncompressed, so it captures the boosted audio with no further loss — but it takes up far more space. Choose it if the track is a starting point for further editing, or if you simply want the cleanest possible copy of the boost and don't mind the larger file. Either way it plays on any standard device."
+          "body": "WAV is uncompressed, so it captures the boosted audio with no further loss — but it takes up far more space. This is the format the tool exports, and the right pick if the track is a starting point for further editing, or if you want the cleanest possible copy of the boost and don't mind the larger file. It plays on any standard device."
         }
       ]
     },
     {
       "id": "avoid-clipping",
       "title": "Avoiding distortion: why extreme gain clips and how to keep it clean",
-      "body": "Clipping is the harsh, crackling distortion you get when an audio signal is pushed louder than the format can represent — the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy: lift them by 15 or 18 dB and a track that was already near its maximum level overshoots hard. Anti-clipping protection prevents this by normalizing the boosted signal — scaling it back down just enough that the peaks stay below the ceiling. You keep the heavy low end and lose the distortion. Your own check: in the A/B preview, a clean result shows smooth waveform peaks, while an unprotected over-boost shows them squared off. If you see that, pull the gain back a step rather than accepting the crunch."
+      "body": "Clipping is the harsh, crackling distortion you get when an audio signal is pushed louder than the format can represent — the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy: lift them by 15 or 18 dB and a track that was already near its maximum level overshoots hard. Anti-clipping protection prevents this by pulling the boosted signal's peaks back under the ceiling just enough. You keep the heavy low end and lose the distortion. Your own check: in the A/B preview, a clean result shows smooth waveform peaks, while an unprotected over-boost shows them squared off. If you see that, pull the gain back a step rather than accepting the crunch."
     },
     {
       "id": "judging-the-result",

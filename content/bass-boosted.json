@@ -27,7 +27,7 @@
         },
         {
           "title": "2. Set the strength and keep anti-clipping on",
-          "body": "Choose a preset or dial in a custom boost strength, and leave prevent-clipping (normalize) switched on — it keeps the boosted low end from distorting. Step four below shows exactly what it protects you from."
+          "body": "Choose a preset or dial in a custom boost strength, and leave prevent-clipping (normalize) switched on — it keeps the boosted low end from distorting. The clipping section below shows exactly what it protects you from."
         },
         {
           "title": "3. A/B the result and export locally",
@@ -43,7 +43,7 @@
     {
       "id": "clipping",
       "title": "The honest part: boosting bass can clip, and how this tool prevents it",
-      "body": "Pushing low frequencies up adds energy, and low frequencies carry the most energy in a track. Lift them enough and a song that was already near its maximum level overshoots — the waveform's peaks get flat-cut, and you hear harsh crackling instead of punch. That's clipping, and it's why some \"bass boosted\" rips sound fuzzy rather than heavy. This tool's prevent-clipping (normalize) setting scales the boosted signal back down so its peaks stay inside the ceiling: you keep the added weight and lose the distortion. The before/after pair above demonstrates it — the boosted waveform peaks stay smooth, not squared off. If you want a deeper walkthrough of boost levels and frequency choices, the guide on how to boost bass covers the tuning side in detail."
+      "body": "Pushing low frequencies up adds energy, and low frequencies carry the most energy in a track. Lift them enough and a song that was already near its maximum level overshoots — the waveform's peaks get flat-cut, and you hear harsh crackling instead of punch. That's clipping, and it's why some \"bass boosted\" rips sound fuzzy rather than heavy. This tool's prevent-clipping (normalize) setting pulls the boosted signal's peaks back inside the ceiling: you keep the added weight and lose the distortion. The before/after pair above demonstrates it — the boosted waveform peaks stay smooth, not squared off. If you want a deeper walkthrough of boost levels and frequency choices, the guide on how to boost bass covers the tuning side in detail."
     },
     {
       "id": "next-step",
