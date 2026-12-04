@@ -96,6 +96,18 @@ export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
                 ) : null}
                 {section.id === "before-and-after" ? <BeforeAfterEvidence /> : null}
+                {section.id === "clipping" ? (
+                  <figure className="section-figure guide-figure">
+                    <img
+                      src="/images/diagram-clipping-guard.svg"
+                      alt={t.figureClippingGuardAlt}
+                      width={1200}
+                      height={460}
+                      loading="lazy"
+                    />
+                    <figcaption>{t.figureClippingGuardCaption}</figcaption>
+                  </figure>
+                ) : null}
                 {section.items?.length ? (
                   <ul>
                     {section.items.map((item) => (

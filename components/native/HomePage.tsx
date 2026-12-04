@@ -29,6 +29,13 @@ type PagePicture = {
     altKey: keyof UiStrings;
     captionKey: keyof UiStrings;
   };
+  extra2?: {
+    src: string;
+    width: number;
+    height: number;
+    altKey: keyof UiStrings;
+    captionKey: keyof UiStrings;
+  };
 };
 
 const PICTURES: Record<string, PagePicture> = {
@@ -44,6 +51,13 @@ const PICTURES: Record<string, PagePicture> = {
       height: 460,
       altKey: "figureWorkflowDiagramAlt",
       captionKey: "figureWorkflowDiagramCaption",
+    },
+    extra2: {
+      src: "/images/diagram-preset-comparison.svg",
+      width: 1200,
+      height: 480,
+      altKey: "figurePresetCompareAlt",
+      captionKey: "figurePresetCompareCaption",
     },
   },
   "why-local": {
@@ -157,6 +171,18 @@ function HomeSection({
               loading="lazy"
             />
             <figcaption>{t[picture.extra.captionKey]}</figcaption>
+          </figure>
+        ) : null}
+        {picture?.extra2 ? (
+          <figure className="section-figure section-figure-extra">
+            <img
+              src={picture.extra2.src}
+              alt={t[picture.extra2.altKey]}
+              width={picture.extra2.width}
+              height={picture.extra2.height}
+              loading="lazy"
+            />
+            <figcaption>{t[picture.extra2.captionKey]}</figcaption>
           </figure>
         ) : null}
       </div>
