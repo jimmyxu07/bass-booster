@@ -985,7 +985,22 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
           >
-            <span className="choose">{t.chooseFile}</span>{" "}
+            {/* The empty state's one solid-accent button: the primary action,
+                sitting inside the drop target. preventDefault stops the
+                label's htmlFor activation and stopPropagation its click
+                handler, so one press opens exactly one picker. */}
+            <button
+              type="button"
+              className="choose"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                openPicker();
+                fileInputRef.current?.click();
+              }}
+            >
+              {t.chooseFile}
+            </button>
             <p>{t.dropHint}</p>
           </label>
         </div>
@@ -1179,33 +1194,35 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       )}
 
       {dataState === "success" && (
+        /* One compact card: lead, share action, made-with credit and the
+           upgrade note flow as a single wrapping row on desktop and stack
+           as their own lines on a phone — the frozen one-screen rule needs
+           the result state inside the first 900px of the viewport. */
         <div className="share-card" data-share-card>
           <p className="share-lead">{t.shareLead}</p>
-          <div className="share-row">
-            <button type="button" className="btn-ghost share-btn" onClick={() => void shareResult()}>
-              {shareCopied ? t.shareCopied : t.shareAction}
-            </button>
-            <span className="made-with">
-              {t.madeWith}{" "}
-              <a href="/" aria-label={t.madeWithAria}>
-                Bass Booster
-              </a>
-            </span>
-            {/* The planned upgrade note: one quiet line beside the result's
-                share row, never a buy button — nothing is on sale until the
-                sign-in and payment rails open (the release hold stands). */}
-            <span
-              className="upgrade-note"
-              data-shipsite-paywall
-              data-shipsite-moment="result"
-              data-shipsite-offer="pro"
-            >
-              {t.upgradeAsk}{" "}
-              <a href="/pricing/" className="quiet" data-shipsite-cta>
-                {t.upgradeSee}
-              </a>
-            </span>
-          </div>
+          <button type="button" className="btn-ghost share-btn" onClick={() => void shareResult()}>
+            {shareCopied ? t.shareCopied : t.shareAction}
+          </button>
+          <span className="made-with">
+            {t.madeWith}{" "}
+            <a href="/" aria-label={t.madeWithAria}>
+              Bass Booster
+            </a>
+          </span>
+          {/* The planned upgrade note: one quiet line beside the result's
+              share row, never a buy button — nothing is on sale until the
+              sign-in and payment rails open (the release hold stands). */}
+          <span
+            className="upgrade-note"
+            data-shipsite-paywall
+            data-shipsite-moment="result"
+            data-shipsite-offer="pro"
+          >
+            {t.upgradeAsk}{" "}
+            <a href="/pricing/" className="quiet" data-shipsite-cta>
+              {t.upgradeSee}
+            </a>
+          </span>
         </div>
       )}
 
@@ -1302,19 +1319,23 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           </div>
         ) : (
           <>
-            <button
-              type="button"
-              className={!ready && !busy ? "primary is-notready" : "primary"}
-              data-jtbd-action="boost"
-              // Idle/working: aria-disabled, a press still answers by pointing at
-              // the input. Error state (file picked but undecodable): clickable —
-              // the press re-points at the input instead of refusing.
-              aria-disabled={busy || (!ready && dataState !== "error") || undefined}
-              aria-busy={busy || undefined}
-              onClick={onPrimary}
-            >
-              {busy ? stageText || t.boostWorking : picking && !ready ? t.pickInDialog : ready ? t.boostReady : t.boostNotReady}
-            </button>
+            {/* The drop zone above is the empty state's one main action. The
+                boost button appears once a file is loaded (or while a job
+                runs) — and also after a rejected file, so the run control is
+                still there to press: with nothing decodable it opens the file
+                picker again (onPrimary's !loaded branch). The card never shows
+                a dimmed, dead duplicate of the drop zone's label. */}
+            {(busy || ready || error) && (
+              <button
+                type="button"
+                className="primary"
+                data-jtbd-action="boost"
+                aria-busy={busy || undefined}
+                onClick={onPrimary}
+              >
+                {busy ? stageText || t.boostWorking : t.boostReady}
+              </button>
+            )}
             <p className="hint">
               {t.readyHint}
             </p>

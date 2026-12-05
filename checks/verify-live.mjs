@@ -22,6 +22,41 @@ const note = (name, ok, detail) => {
 const PANEL = '[data-tool="bass-boost"]';
 const SUCCESS = `${PANEL}[data-state="success"]`;
 
+// --- the frozen one-screen rule (owner principle P4) ---
+// The whole tool loop — drop zone, presets, boost control, file-info row,
+// result with A/B preview, adjust and Download controls, sample strip —
+// stays inside the first 900px of the 1440x900 viewport in every state
+// (empty, loaded, result), and the card keeps a real working width
+// (>= 700px). Measured in all three states so a later patch that grows
+// the card fails the build immediately, not just in the empty state.
+const measureLoop = (page) =>
+  page.evaluate(() => {
+    const tool = document.querySelector('[data-tool="bass-boost"]');
+    const r = tool.getBoundingClientRect();
+    const bottom = (sel) => {
+      const el = document.querySelector(sel);
+      return el ? Math.round(el.getBoundingClientRect().bottom) : null;
+    };
+    return {
+      state: tool.getAttribute("data-state"),
+      panelBottom: Math.round(r.bottom),
+      panelWidth: Math.round(r.width),
+      fileinfo: bottom(".fileinfo"),
+      download: bottom('[data-download="wav"]'),
+      meta: bottom(".meta[data-tool-output]"),
+      foot: bottom(".panel-foot"),
+    };
+  });
+
+async function noteLoop(page, tag) {
+  const m = await measureLoop(page);
+  const over = Object.entries(m)
+    .filter(([k, v]) => k !== "state" && typeof v === "number" && v > 900)
+    .map(([k, v]) => `${k}=${v}`);
+  const ok = m.panelBottom <= 900 && m.panelWidth >= 700 && over.length === 0;
+  note(`desktop loop fits 1440x900 (${tag})`, ok, JSON.stringify(m));
+}
+
 // The platform's real fixture (a complete song), when provided.
 let fixture = null;
 if (process.env.SHIPSITE_FIXTURES) {
@@ -60,6 +95,37 @@ const audioState = (page) =>
     return a ? { paused: a.paused, t: a.currentTime, src: a.currentSrc.length } : null;
   });
 
+// A real-size WAV (3:00 stereo 44.1 kHz, ~30 MB) generated locally, so the
+// gate rehearses a genuine uploaded file — and measures the loaded state —
+// even where the platform's fixture is not mounted. Same size class as the
+// QA fixture.
+const makeWav = (file, secs = 180) => {
+  const rate = 44100;
+  const ch = 2;
+  const frames = rate * secs;
+  const dataLen = frames * ch * 2;
+  const buf = Buffer.alloc(44 + dataLen);
+  buf.write("RIFF", 0, "ascii");
+  buf.writeUInt32LE(36 + dataLen, 4);
+  buf.write("WAVE", 8, "ascii");
+  buf.write("fmt ", 12, "ascii");
+  buf.writeUInt32LE(16, 16);
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(ch, 22);
+  buf.writeUInt32LE(rate, 24);
+  buf.writeUInt32LE(rate * ch * 2, 28);
+  buf.writeUInt16LE(ch * 2, 32);
+  buf.writeUInt16LE(16, 34);
+  buf.write("data", 36, "ascii");
+  buf.writeUInt32LE(dataLen, 40);
+  for (let i = 0; i < frames; i++) {
+    const v = Math.round((Math.sin((2 * Math.PI * 220 * i) / rate) * 12000) | 0);
+    buf.writeInt16LE(v, 44 + i * 4);
+    buf.writeInt16LE(v, 46 + i * 4);
+  }
+  writeFileSync(file, buf);
+};
+
 const waitSuccess = (page, ms = 300000) =>
   page.waitForSelector(SUCCESS, { timeout: ms, state: "attached" });
 
@@ -67,19 +133,27 @@ async function boostVia(page, loadInput, { auto = false } = {}) {
   await page.waitForSelector(PANEL, { timeout: 30000 });
   const t0 = Date.now();
   if (!auto) {
-    const primary = page.locator(`${PANEL} button.primary`).first();
-    note("primary not ready", (await primary.getAttribute("aria-disabled")) === "true",
-      await primary.innerText().catch(() => "?"));
+    // Empty state: the amber drop zone is the one main action — no dimmed,
+    // dead duplicate of its label under it (a disabled ghost button reads
+    // as a rendering artifact, and full-width as a banner, not a control).
+    const ghostBtns = await page.locator(`${PANEL} button.primary`).count();
+    const dzShown = await page.getByText(/or drop it here/i).first().isVisible();
+    note("empty state: drop zone is the only main action", ghostBtns === 0 && dzShown,
+      `primary buttons=${ghostBtns}, drop zone visible=${dzShown}`);
     await loadInput();
     // the tool stays in its idle state with the file meta shown until the
     // visitor presses Boost, so readiness is the fileinfo line, not a state
     await page.waitForSelector(`${PANEL} .fileinfo`, { timeout: 180000 });
     const preMeta = await page.locator(`${PANEL} .fileinfo`).innerText().catch(() => "");
-    note("file meta shown before processing", /\d+\s*:\s*\d\d/.test(preMeta) && /MP3/i.test(preMeta) && /MB/i.test(preMeta),
+    note("file meta shown before processing", /\d+\s*:\s*\d\d/.test(preMeta) && /\b(MP3|WAV|FLAC|OGG|M4A)\b/i.test(preMeta) && /MB/i.test(preMeta),
       preMeta.replace(/\n/g, " ").slice(0, 90));
+    const primary = page.locator(`${PANEL} button.primary`).first();
     const ready = await primary.getAttribute("aria-disabled");
     note("primary ready after file", ready === null || ready === "false",
       `aria-disabled=${ready}, label="${(await primary.innerText()).trim()}"`);
+    // the one-screen rule, loaded state: file info, presets, boost control
+    // and the ready primary all sit inside the first screen
+    await noteLoop(page, "loaded");
     await primary.click();
     await page.waitForSelector(`${PANEL}[data-state="working"] .stage`, { timeout: 20000 });
   } else {
@@ -231,6 +305,10 @@ async function desktop(browser) {
   const page = await ctx.newPage();
   wire(page);
   await page.goto(`${URL_}/`, { waitUntil: "networkidle" });
+  await page.waitForSelector(PANEL, { timeout: 30000 });
+
+  // --- the one-screen rule, empty state ---
+  await noteLoop(page, "empty");
 
   // --- real full-size song first (verify_live supplies it through
   // SHIPSITE_FIXTURES); without it, the bundled demo track rehearses the
@@ -244,23 +322,23 @@ async function desktop(browser) {
     out.realInput.push({ tool: "bass-boost", fixtures: [fixture.id || fixture.file], ok: true, finished: true,
       seconds: Math.round(seconds), detail: "song boosted locally, WAV result offered" });
   } else {
-    seconds = await boostVia(page, async () => {
+    // no platform fixture here: generate a real 3:00 stereo WAV and run the
+    // manual path (pick file -> Boost), so the loaded state is still measured
+    const big = path.join(process.cwd(), ".cache/verify/big.wav");
+    makeWav(big);
+    seconds = await boostVia(page, () =>
+      page.setInputFiles('input[data-tool-input="source"]', big));
+    out.realInput.push({ tool: "bass-boost", fixtures: ["generated 3:00 stereo WAV"], ok: true, finished: true,
+      seconds: Math.round(seconds), detail: "locally generated WAV boosted locally, WAV result offered" });
+    await page.reload({ waitUntil: "networkidle" });
+    // the bundled demo track still has to run itself from one press
+    await boostVia(page, async () => {
       await page.locator(".demo-line a[data-shipsite-example][href='#try-demo']", { hasText: /demo track/i }).first().click();
     }, { auto: true });
   }
 
-  // --- whole loop inside the first desktop screen after the run ---
-  const loop = await page.evaluate(() => {
-    const bottoms = {};
-    const pick = (name, el) => { if (el) bottoms[name] = Math.round(el.getBoundingClientRect().bottom); };
-    pick("panel", document.querySelector('[data-tool="bass-boost"]'));
-    pick("fileinfo", document.querySelector(".fileinfo"));
-    pick("download", document.querySelector('[data-download="wav"]'));
-    pick("meta", document.querySelector(".meta[data-tool-output]"));
-    return bottoms;
-  });
-  const over = Object.entries(loop).filter(([, v]) => v > 900);
-  note("desktop loop fits 1440x900", over.length === 0, JSON.stringify(loop));
+  // --- whole loop inside the first desktop screen in the result state ---
+  await noteLoop(page, "result");
 
   await runToolControls(page, "desktop");
 

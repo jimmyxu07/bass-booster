@@ -269,7 +269,7 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: clamp(24px, 4vw, 56px);
   align-items: start;
   padding-block: clamp(24px, 4.5vh, 44px) var(--space-5);
@@ -445,10 +445,13 @@
   background: #38301f;
 }
 .drop .choose {
+  /* The empty state's one primary action, styled like .primary: solid accent
+     fill on the same token pairing, so the tool shows an accent-filled
+     button in every state (empty: add a file; loaded: boost bass). */
   appearance: none;
-  border: 2px solid var(--edge);
-  background: var(--surface);
-  color: var(--text);
+  border: 2px solid var(--active-amber);
+  background: var(--accent);
+  color: var(--accent-ink);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -457,9 +460,13 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  cursor: pointer;
 }
-.drop:hover .choose {
-  border-color: var(--accent);
+.drop .choose:hover {
+  background: var(--hover-amber);
+}
+.drop .choose:active {
+  background: var(--active-amber);
 }
 .drop p {
   margin: 0;
@@ -477,6 +484,16 @@
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   min-width: 0;
+}
+/* the icon is a 20x20 viewBox svg; without a size it renders at its
+   300x150 intrinsic size and blows the file row (and the one-screen rule) up
+   by ~180px in the loaded state */
+.fileinfo .fileicon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: currentColor;
+  color: var(--text-muted);
 }
 .fileinfo .fname {
   color: var(--text);
@@ -845,17 +862,6 @@ a.primary {
 }
 .primary[aria-disabled="true"]:hover,
 .primary[aria-disabled="true"]:active {
-  background: var(--notready-fill);
-  color: var(--notready-text);
-}
-/* Error state: same not-ready look, but the button stays operable —
-   its press answers by pointing back at the file input. */
-.primary.is-notready {
-  background: var(--notready-fill);
-  color: var(--notready-text);
-}
-.primary.is-notready:hover,
-.primary.is-notready:active {
   background: var(--notready-fill);
   color: var(--notready-text);
 }
@@ -1845,15 +1851,19 @@ main li a {
   margin: 0 0 8px;
   font-weight: 600;
 }
-.share-card .share-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
 .share-card .share-btn {
   cursor: pointer;
+}
+/* phone: the card's items stack as their own lines under the lead */
+@media (max-width: 720px) {
+  .share-card .share-btn {
+    margin-top: 8px;
+  }
+  .share-card .made-with,
+  .share-card .upgrade-note {
+    display: block;
+    margin-top: 6px;
+  }
 }
 .share-card .made-with {
   color: var(--text-muted);
@@ -1866,7 +1876,7 @@ main li a {
   font-size: 0.92em;
 }
 .panel-foot .demo-chip {
-  margin-right: 10px;
+  margin-right: 6px;
 }
 
 /* ---- phone fold (parity I6 / frozen D11): at phone width the input, the
@@ -1907,8 +1917,20 @@ main li a {
 .panel { gap: 12px; padding-bottom: 12px; }
 .display { min-height: 100px; }
 .share-card { margin-top: 8px; padding: 10px 14px; }
-.demo-chip { min-height: 36px; padding: 6px 10px; }
+.demo-chip { min-height: 30px; padding: 4px 10px; }
 .demo-more { margin-top: 2px; }
+.share-card .share-lead { margin: 0 0 2px; font-size: 13px; }
+.share-card .share-row { gap: 6px 10px; }
+.share-card .share-btn,
+.share-card .upgrade-note { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.share-card .made-with { font-size: 13px; padding: 4px 0; }
+@media (min-width: 721px) {
+  .share-card { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; }
+  .share-card .share-lead { margin: 0; }
+  /* the note reads as a quiet line, not a chip, so the card stays two
+     short rows at the panel's real width */
+  .share-card .upgrade-note { min-height: 0; padding: 0 2px; }
+}
 @media (min-width: 721px) {
   .panel[data-state="success"] > .hint[data-ab-hint] { display: none; }
 }
