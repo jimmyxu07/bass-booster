@@ -210,7 +210,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <img src="/images/hero-car-audio.png" alt="" />
           </div>
           <div className="wrap">
-            <section className="hero">
+            <section className="hero" id="tool">
               <div className="hero-copy">
                 <h1 className="site-claim">{content.h1}</h1>
                 <p className="tagline">{t.displayLine}</p>

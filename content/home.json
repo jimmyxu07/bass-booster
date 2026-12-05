@@ -77,7 +77,7 @@
     {
       "id": "boost-now",
       "title": "Ready when your song is",
-      "body": "The tool is at the top of this page and it is free: [add an audio file](#panel) and hear the bass boost before you download anything."
+      "body": "The tool is at the top of this page and it is free: [add an audio file](#tool) and hear the bass boost before you download anything."
     }
   ],
   "faq": [
@@ -90,16 +90,8 @@
       "answer": "No. There is no sign-up, no plan and nothing to cancel. Open the page, drop in a song and download the boosted result — the full tool is free."
     },
     {
-      "question": "What exactly do the sliders change?",
-      "answer": "Boost intensity sets how many decibels are added to the low end (2–18 dB here). Bass frequency sets where the low end ends, between 40 and 250 Hz. The five presets are starting points for these two sliders."
-    },
-    {
       "question": "Will boosting the bass change the rest of the song?",
       "answer": "The boost lifts only the frequencies below the bass frequency you set; vocals and instruments above it keep their level. With the anti-clipping guard on, a very strong boost stays clean."
-    },
-    {
-      "question": "What if a result sounds distorted?",
-      "answer": "Distorted bass usually means the boost is too strong for that track, or the guard was switched off. Turn the guard back on or take a lower intensity, and use the Before/After flip to check the difference. If a result still seems wrong, [write to us](/contact/) with the file's format and the settings you used."
     },
     {
       "question": "Can I use the boosted file however I like?",
