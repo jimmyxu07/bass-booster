@@ -67,6 +67,14 @@
     {
       "question": "Does my file get uploaded anywhere?",
       "answer": "No. All processing happens locally in your browser — the audio never leaves your device, and no upload step ever happens. If you want to verify it, open the tool and watch your network inspector: no audio data is sent anywhere."
+    },
+    {
+      "question": "Can I bass boost a whole playlist of music at once?",
+      "answer": "The free tool boosts one track at a time: drop in an MP3, WAV, FLAC or OGG, save the boosted WAV, then load the next song. Keep the same preset for every track and the whole playlist comes out consistent — and since everything runs in your browser, nothing is uploaded and there's no queue."
+    },
+    {
+      "question": "How do I get an extreme bass boosted sound?",
+      "answer": "Push the strength up to the Extreme preset and leave prevent-clipping on — extreme boosts are exactly where the anti-clipping guard earns its keep, keeping the added weight clean instead of crackly. The guide on how to massively bass boost an MP3 walks through the extreme settings step by step."
     }
   ]
 }
