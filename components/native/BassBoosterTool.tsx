@@ -91,6 +91,11 @@ function readSavedSettings(): typeof DEFAULT_SETTINGS | null {
   }
 }
 
+/* The loaded-file waveform portrait, drawn on a real <canvas> so the
+   tool's before/after strip is pixels, not vector nodes: before (the
+   original mix, dim teal-green var(--original)) and after (the boosted
+   mix, amber var(--accent)) each get one canvas with the same bars the
+   SVG version drew — same peak scale, same rounding. */
 function WaveBars({
   peaks,
   height,
@@ -100,31 +105,45 @@ function WaveBars({
   height: number;
   color: string;
 }) {
-  return (
-    <svg
-      className="wave"
-      viewBox={`0 0 ${PEAK_BARS * BAR_UNIT} 64`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      style={{ height }}
-      focusable="false"
-    >
-      {(peaks ?? []).map((peak, index) => {
-        const barHeight = Math.max(2.5, Math.min(60, peak * 60));
-        return (
-          <rect
-            key={index}
-            x={index * BAR_UNIT + 1}
-            y={(64 - barHeight) / 2}
-            width={BAR_UNIT - 2}
-            height={barHeight}
-            rx={1.5}
-            fill={color}
-          />
+  const ref = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const style = getComputedStyle(canvas);
+    const fill = color.startsWith("var(")
+      ? style.getPropertyValue(color.slice(4, -1)).trim() || "#7cc7b2"
+      : color;
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const boxH = Math.max(1, Math.round(height * dpr));
+      if (canvas.width !== width || canvas.height !== boxH) {
+        canvas.width = width;
+        canvas.height = boxH;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, boxH);
+      ctx.fillStyle = fill;
+      const bars = peaks ?? [];
+      const unit = width / PEAK_BARS;
+      bars.forEach((peak, index) => {
+        const barH = Math.max(2.5 * dpr, Math.min(boxH - 4, peak * (boxH - 4)));
+        ctx.fillRect(
+          index * unit + dpr,
+          (boxH - barH) / 2,
+          Math.max(1, unit - 2 * dpr),
+          barH,
         );
-      })}
-    </svg>
-  );
+      });
+    };
+    draw();
+    window.addEventListener("resize", draw);
+    return () => window.removeEventListener("resize", draw);
+  }, [peaks, height, color]);
+
+  return <canvas ref={ref} className="wave" style={{ height }} aria-hidden="true" />;
 }
 
 function BoostCurve({ intensityDb, cutoffHz }: { intensityDb: number; cutoffHz: number }) {
@@ -999,6 +1018,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             <button
               type="button"
               className="choose"
+              data-tool-primary={error ? undefined : "true"}
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -1344,6 +1364,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
                 (1x1 clipped element, hit-target check never passes). */}
             <a
               className="primary"
+              data-tool-primary="true"
               data-download="wav"
               href={afterUrl ?? "#"}
               download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
@@ -1370,6 +1391,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               <button
                 type="button"
                 className="primary"
+                data-tool-primary="true"
                 data-jtbd-action="boost"
                 aria-busy={busy || undefined}
                 onClick={onPrimary}

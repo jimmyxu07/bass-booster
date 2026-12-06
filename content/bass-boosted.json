@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "1. Add your song",
-          "body": "Drop an MP3, WAV, FLAC or OGG onto the tool on the home page; files up to 150 MB decode locally, so nothing uploads."
+          "body": "Drop an MP3, WAV, FLAC or OGG onto the tool on the home page; there is no hard size limit — decoding happens on your device, so your machine's memory decides, and an unusually large file warns before starting."
         },
         {
           "title": "2. Pick a preset, keep the guard on",
