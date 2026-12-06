@@ -1411,10 +1411,12 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           {t.demoAsk}{" "}
           {/* A real link, not a script-backed button: a press that lands before
               React hydrates still works — the browser records it as the
-              "#try-demo" hash, and the mount effect replays it. */}
+              "#try-demo" hash, and the mount effect replays it. Styled as a
+              real button (border + fill, no underline cue): the owner could
+              not find the switch-music control when it read as a quiet link. */}
           <a
             href="#try-demo"
-            className="quiet"
+            className="demo-btn"
             data-shipsite-example
             onClick={(event) => {
               event.preventDefault();
@@ -1436,7 +1438,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             <a
               key={entry.key}
               href={entry.hash}
-              className="quiet demo-chip"
+              className="demo-btn demo-chip"
               data-shipsite-example
               data-demo={entry.key}
               aria-label={formatMessage(t.demoMoreAria, { title: entry.title })}

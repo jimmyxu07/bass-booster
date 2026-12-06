@@ -362,6 +362,38 @@
   outline-offset: 2px;
 }
 
+/* demo-track switchers ("Try the demo track", the per-track chips): the
+   owner could not find them when they read as underlined quiet links, so
+   they are styled as real buttons — border + fill, no underline cue. Kept
+   compact (32px) so the one-screen loop rule still holds. (.panel-foot a
+   re-imposes the link underline, so the selector outranks it.) */
+.demo-btn,
+.panel-foot a.demo-btn {
+  appearance: none;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 5px 12px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.demo-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.demo-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* ---------- the tool panel ---------- */
 
 .panel {
@@ -2024,7 +2056,7 @@ main li a {
 .panel { gap: 12px; padding-bottom: 12px; }
 .display { min-height: 100px; }
 .share-card { margin-top: 8px; padding: 10px 14px; }
-.demo-chip { min-height: 30px; padding: 4px 10px; }
+.demo-chip { min-height: 30px; padding: 4px 11px; }
 .demo-more { margin-top: 2px; }
 .share-card .share-lead { margin: 0 0 2px; font-size: 13px; }
 .share-card .share-row { gap: 6px 10px; }
