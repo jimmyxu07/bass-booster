@@ -4,6 +4,12 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
+type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
+
+function sectionTable(section: { table?: unknown }): SectionTable | null {
+  const table = section.table as SectionTable | undefined;
+  return table && Array.isArray(table.columns) && Array.isArray(table.rows) ? table : null;
+}
 
 /** The before/after evidence for this page's copy: a waveform pair and an
  * A/B listen made by running this site's own tool on its credited demo
@@ -89,11 +95,39 @@ export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
                 )}
               </p>
             ) : null}
-            {sections.map((section) => (
+            {sections.map((section) => {
+              const table = sectionTable(section);
+              return (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? (
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                ) : null}
+                {table ? (
+                  <div className="table-scroll">
+                    <table>
+                      {table.caption ? <caption>{table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {table.columns.map((column) => (
+                            <th key={column} scope="col">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row) => (
+                          <tr key={row[0]}>
+                            <th scope="row">{row[0]}</th>
+                            {row.slice(1).map((cell, cellIndex) => (
+                              <td key={cellIndex}>{renderInlineCopy(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : null}
                 {section.id === "before-and-after" ? <BeforeAfterEvidence /> : null}
                 {section.id === "clipping" ? (
@@ -114,14 +148,15 @@ export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
                       <li key={item.title}>
                         <b>{item.title}</b>
                         {item.body ? (
-                          <span>{` ${item.body}`}</span>
+                          <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item`)}</span>
                         ) : null}
                       </li>
                     ))}
                   </ul>
                 ) : null}
               </section>
-            ))}
+              );
+            })}
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
