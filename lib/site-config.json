@@ -195,6 +195,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-04",
       "canonical": "/about/"
+    },
+    {
+      "path": "/mp3-volume-booster/",
+      "contentKey": "mp3-volume-booster",
+      "role": "guide",
+      "title": "MP3 Volume Booster – Make an MP3 Louder Without Clipping",
+      "description": "Make an MP3 louder online, free, without clipping. Nothing is uploaded and no sign-up is needed — the volume boost runs in your browser and exports clean WAV.",
+      "index": true,
+      "navLabel": "MP3 Volume Booster",
+      "lastModified": "2026-12-06",
+      "canonical": "/mp3-volume-booster/"
     }
   ],
   "nav": [
@@ -217,6 +228,10 @@
     {
       "label": "Bass Boosted",
       "href": "/bass-boosted/"
+    },
+    {
+      "label": "MP3 Volume Booster",
+      "href": "/mp3-volume-booster/"
     },
     {
       "label": "Pricing",
@@ -1047,6 +1062,10 @@
         {
           "label": "Bass Boosted",
           "href": "/bass-boosted/"
+        },
+        {
+          "label": "MP3 Volume Booster",
+          "href": "/mp3-volume-booster/"
         }
       ]
     },
@@ -1076,6 +1095,12 @@
   "footerNote": "Bass Booster is an independent site and is not affiliated with any audio software or player brand. Your audio is processed on your own device and never uploaded.",
   "contactEmail": "hello@bassbooster.online",
   "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "clarity": "zl67q00t1z",
     "cloudflare": "ee09ed9b1f8d47e9bb80adf5ca8a11ad",

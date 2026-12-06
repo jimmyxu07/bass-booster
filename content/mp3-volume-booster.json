@@ -1,0 +1,72 @@
+{
+  "title": "MP3 Volume Booster – Make an MP3 Louder Without Clipping",
+  "description": "Make an MP3 louder online, free, without clipping. Nothing is uploaded and no sign-up is needed — the volume boost runs in your browser and exports clean WAV.",
+  "h1": "MP3 Volume Booster: Make Your MP3 Louder Without Clipping",
+  "heroText": "Yes — you can make an MP3 louder right here in your browser, for free, without the distortion that usually comes with it. Bass Booster runs the volume boost locally on your device: nothing is uploaded, there's no sign-up, and the finished file exports as a clean WAV. This guide explains what a volume boost actually is, walks through the steps, and shows you how to keep the louder result free of clipping.",
+  "ctas": [
+    {
+      "label": "Boost Your MP3's Volume",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "louder-vs-bass",
+      "title": "Louder and bassier are two different fixes",
+      "body": "Boosting an MP3's volume means raising its overall gain — every part of the track, quiet and loud alike, comes up together. That's the fix when a file plays too quietly: a quiet voice recording, a song ripped at a low level, a track that gets drowned out in the car. It's a different job from adding low end. A bass boost changes the tonal balance — it lifts only the low frequencies so the track hits harder, without making the quiet parts louder. So the question to ask yourself is simple: if the whole thing is too quiet, you want a volume boost, and this page is for you. If the volume is fine but the track lacks punch and weight, you want a bass boost instead — our [bass booster guide](/bass-booster/) covers that end of it."
+    },
+    {
+      "id": "steps",
+      "title": "How to make an MP3 louder, step by step",
+      "body": "The whole job takes well under a minute, and every step happens in the [tool on the home page](/). Nothing is uploaded and no sign-up is needed.",
+      "items": [
+        {
+          "title": "1. Drop your MP3 into the tool",
+          "body": "Open the [tool](/) and drag your MP3 onto it, or pick it from your device. The file decodes straight in your browser — there is no upload step at any point."
+        },
+        {
+          "title": "2. Raise the volume",
+          "body": "Use the gain control in the [tool](/) to lift the overall loudness. Raise it, then listen: the aim is the quietest playback you'll use — say, phone speakers or a laptop — sounding full and easy to hear, not the loudest setting you can get away with."
+        },
+        {
+          "title": "3. Keep anti-clipping on",
+          "body": "Leave anti-clipping protection switched on in the [tool](/). It normalizes the boosted audio so pushing the gain up doesn't push the signal past its ceiling. The next section explains exactly what it's saving you from."
+        },
+        {
+          "title": "4. Preview, then export",
+          "body": "Flip the before/after preview in the [tool](/) to compare the original with the boosted version, and watch the waveform as you listen. Satisfied? Export — the louder file saves straight back to your device."
+        }
+      ]
+    },
+    {
+      "id": "prevent-clipping",
+      "title": "Why louder files clip — and how to stop it",
+      "body": "Every audio format has a ceiling: a maximum level the waveform can represent. Clipping is what happens when a signal is pushed past it — the tops of the waveform get flat-cut off, and you hear it as harsh crackling or fuzz on the loudest hits. Volume boosts are the classic cause: raise the gain and a track that was already mastered near its maximum overshoots immediately. The fix is headroom plus normalization, and anti-clipping protection in the tool does both for you — it scales the boosted signal back down just enough that its peaks stay under the ceiling, so you keep the added loudness without the distortion. You can verify the result yourself in the preview: flip to the boosted version and watch the waveform. A clean boost keeps smooth, rounded peaks; an over-boosted, unprotected one shows them squared off flat."
+    },
+    {
+      "id": "volume-and-bass",
+      "title": "When the louder version also needs weight",
+      "body": "Sometimes a quiet track isn't fixed by volume alone: turn it up and it's audible, but still thin. That's the sign the low end needs lifting too, and you don't need a second tool for it. In the same tool, the [bass booster presets](/bass-booster/) — from Gentle up to Extreme — lift the low frequencies of the same file, and the anti-clipping protection watches the peaks for both changes at once. The order that works best: boost the bass first, judge it on headphones, then raise the overall volume to taste on top. Doing it in one pass in one tool also means the final normalization accounts for the bass boost's extra energy, which keeps the finished file cleaner than boosting twice in two different programs."
+    },
+    {
+      "id": "formats-and-output",
+      "title": "Formats, output and where it works",
+      "body": "The tool accepts MP3, WAV, FLAC and OGG files, so a volume-boosted track can start in any of them. The exported result is a WAV — uncompressed, so none of the boost is lost to re-compression — saved straight back to your device with no watermark. Because everything runs locally in the browser, it works on phone browsers as well as desktop: the same steps above, done on a mid-range phone, produce the same clean result. There's no file-count limit or usage cap — the free tier is the full tool, every time you need it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does boosting the volume change the pitch or speed?",
+      "answer": "No. A volume boost is a pure gain change — it scales the loudness of the audio without touching its pitch, tempo or duration. Your three-minute song is still a three-minute song, just louder."
+    },
+    {
+      "question": "Can I undo a volume boost?",
+      "answer": "Easily — just keep your original file and boost a fresh copy whenever you need to. That's also why it's worth exporting a new file rather than overwriting: lowering an over-boosted file that clipped won't repair the distortion, but re-boosting the untouched original with anti-clipping on always gives you a clean result."
+    },
+    {
+      "question": "How loud should I set the boost?",
+      "answer": "Loud enough that the track is comfortable at your quietest listening situation, and no louder. Pushing past that point buys you nothing — anti-clipping keeps the file clean, but an unnecessarily hot file just leaves less room for anything downstream to adjust. Trust the preview: if the boosted version sounds clean next to the original, the setting is right."
+    }
+  ]
+}

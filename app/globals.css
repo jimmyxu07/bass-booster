@@ -1534,11 +1534,11 @@ main li a {
   }
 }
 
-@media (max-width: 640px) {
-  .header-row {
-    height: 56px;
-    gap: 12px;
-  }
+/* Tablet + phone header fold: the inline links (seven, plus the contact
+   action) only fit beside the brand from about 790px up, so everything
+   below that folds to the menu. Phone-only layout rules stay in the 640px
+   block that follows. */
+@media (max-width: 810px) {
   .site-header nav.site-nav a:not(.action) {
     display: none;
   }
@@ -1593,6 +1593,13 @@ main li a {
   .site-header .mobile-nav a[aria-current="page"] {
     color: var(--text);
     font-weight: 700;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-row {
+    height: 56px;
+    gap: 12px;
   }
   .brand {
     font-size: 17px;
