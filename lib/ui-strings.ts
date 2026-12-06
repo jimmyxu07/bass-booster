@@ -69,6 +69,12 @@ const primary = {
   stageFinishing: "Finishing…",
   stageDemo: "Loading demo track…",
   workingHint: "Usually a few seconds — it runs on your device.",
+  estimateLeft: "≈{seconds}s left",
+  chipLoad: "Load",
+  chipDecode: "Decode",
+  chipBoost: "Boost",
+  chipFinish: "Finish",
+  jobStepsLabel: "Boosting steps",
   cancel: "Cancel",
 
   // tool: result

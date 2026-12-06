@@ -205,6 +205,9 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [error, setError] = useState<ErrorInfo | null>(null);
   const [stage, setStage] = useState<StageKey | null>(null);
   const [progress, setProgress] = useState(0);
+  // Seconds the working panel estimates are left; null falls back to the
+  // static hint (unknown-length jobs, or the estimate has run out).
+  const [estimateLeft, setEstimateLeft] = useState<number | null>(null);
   const [sizeWarn, setSizeWarn] = useState(false);
   const [originalPeaks, setOriginalPeaks] = useState<number[] | null>(null);
   const [boostedPeaks, setBoostedPeaks] = useState<number[] | null>(null);
@@ -259,6 +262,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       window.clearInterval(estimateTimerRef.current);
       estimateTimerRef.current = null;
     }
+    setEstimateLeft(null);
   }, []);
 
   const startEstimate = useCallback(
@@ -266,11 +270,14 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       stopEstimate();
       const total = Math.max(900, seconds * 1000);
       const startedAt = performance.now();
+      setEstimateLeft(Math.max(1, Math.ceil(seconds)));
       estimateTimerRef.current = window.setInterval(() => {
         if (generationRef.current !== generation) {
           stopEstimate();
           return;
         }
+        const left = Math.ceil((total - (performance.now() - startedAt)) / 1000);
+        setEstimateLeft(left > 0 ? left : null);
         const ratio = Math.min(0.9, (performance.now() - startedAt) / total);
         setProgress(8 + ratio * 84);
       }, 120);
@@ -1056,10 +1063,40 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         onKeyDown={onSeekKey}
       >
         {dataState === "working" ? (
-          <div className="working">
+          <div className="working" data-stage={stage ?? undefined}>
             <p className="stage" aria-live="polite">
               {stageText}
             </p>
+            <ol className="jobsteps" aria-label={t.jobStepsLabel}>
+              {(() => {
+                const stepIndex =
+                  stage === "decoding"
+                    ? 1
+                    : stage === "boosting"
+                      ? 2
+                      : stage === "finishing"
+                        ? 3
+                        : 0;
+                const labels = [t.chipLoad, t.chipDecode, t.chipBoost, t.chipFinish];
+                return labels.map((label, i) => {
+                  const done = i < stepIndex;
+                  const active = i === stepIndex;
+                  return (
+                    <li
+                      key={label}
+                      data-done={done || undefined}
+                      data-active={active || undefined}
+                      aria-current={active ? "step" : undefined}
+                    >
+                      <span className="mark" aria-hidden="true">
+                        {done ? "✓" : i + 1}
+                      </span>
+                      {label}
+                    </li>
+                  );
+                });
+              })()}
+            </ol>
             <div
               className="bar"
               role="progressbar"
@@ -1071,7 +1108,11 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               <i style={{ width: `${Math.round(progress)}%` }} />
             </div>
             <p className="estimate">
-              <span>{t.workingHint}</span>
+              <span>
+                {estimateLeft !== null
+                  ? formatMessage(t.estimateLeft, { seconds: String(estimateLeft) })
+                  : t.workingHint}
+              </span>
               <button type="button" className="quiet" onClick={cancelJob}>
                 {t.cancel}
               </button>

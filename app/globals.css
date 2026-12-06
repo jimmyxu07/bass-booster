@@ -603,6 +603,51 @@
   font-weight: 700;
   font-size: 15px;
 }
+.working .jobsteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.working .jobsteps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  border: 1px solid #3a3223;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+.working .jobsteps li .mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid #3a3223;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.working .jobsteps li[data-active] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.working .jobsteps li[data-active] .mark {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.working .jobsteps li[data-done] {
+  color: var(--text);
+}
+.working .jobsteps li[data-done] .mark {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
 .working .bar {
   height: 8px;
   border-radius: 4px;
