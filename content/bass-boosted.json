@@ -1,15 +1,8 @@
 {
-  "title": "How to Bass Boost a Song Online Free (MP3 & WAV)",
-  "description": "How to bass boost a song online, free and in your browser: MP3 or WAV in, boosted WAV out, no upload, with presets and anti-clipping built in.",
-  "h1": "How to Bass Boost a Song Online for Free",
-  "heroText": "Bass boosting a song takes about a minute here: drop an MP3, WAV, FLAC or OGG into the tool on the home page, pick how much low end you want, and save the boosted track. It runs entirely in your browser, with no upload and no sign-up; everything on this page, including the before/after proof, was made with that same tool.",
-  "ctas": [
-    {
-      "label": "Bass boost a song now",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Song Bass Booster – Boost the Bass on Your Songs Online, Free",
+  "description": "Boost the bass on your songs online, free — no upload, no watermark, WAV download. Pick a preset, hear it against the original and save the boosted WAV, right in your browser.",
+  "h1": "Song Bass Booster",
+  "heroText": "Boost the bass on your songs online, free — no upload, no watermark, WAV download. Drop an MP3, WAV, FLAC or OGG into the tool on this page, pick how much low end you want, and save the boosted track. Everything runs in your browser, with no sign-up.",
   "sections": [
     {
       "id": "what-it-means",
@@ -23,7 +16,7 @@
       "items": [
         {
           "title": "1. Add your song",
-          "body": "Drop an MP3, WAV, FLAC or OGG onto the tool on the home page; there is no hard size limit — decoding happens on your device, so your machine's memory decides, and an unusually large file warns before starting."
+          "body": "Drop an MP3, WAV, FLAC or OGG onto the tool at the top of this page; there is no hard size limit — decoding happens on your device, so your machine's memory decides, and an unusually large file warns before starting."
         },
         {
           "title": "2. Pick a preset, keep the guard on",
@@ -78,7 +71,7 @@
     {
       "id": "next-step",
       "title": "Try it on your own track",
-      "body": "That's the whole method: add a song, pick a preset from the table, export. [Open the tool on the home page](/) and run your own MP3 or WAV through it, free, in your browser. To push past the presets, the walkthrough on [how to massively bass boost an MP3](/massively-bass-boost-mp3/) covers the extreme settings and how to keep them clean."
+      "body": "That's the whole method: add a song, pick a preset from the table, export. The tool at the top of this page runs your own MP3 or WAV through it, free, in your browser. To push past the presets, the walkthrough on [how to massively bass boost an MP3](/massively-bass-boost-mp3/) covers the extreme settings and how to keep them clean."
     }
   ],
   "faq": [
@@ -88,7 +81,7 @@
     },
     {
       "question": "How do I bass boost a song for free?",
-      "answer": "Add your song to the tool on the home page, pick a preset, and export. Boosting and the WAV download are free: no account, no watermark, and the file never leaves your browser."
+      "answer": "Add your song to the tool at the top of this page, pick a preset, and export. Boosting and the WAV download are free: no account, no watermark, and the file never leaves your browser."
     },
     {
       "question": "Which file formats can I bass boost?",

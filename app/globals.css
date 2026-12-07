@@ -308,6 +308,22 @@
   padding-block: 4px;
 }
 
+/* the Song Bass Booster page (/bass-boosted/): its h1 is the page's own
+   headline — it does the job on this page instead of pointing at home, so
+   it reads at the display size the guides use, not the home h1's quiet
+   role; the lede keeps the hero measure */
+.tool-hero-copy h1 {
+  font-size: var(--type-display);
+  margin: 0 0 10px;
+}
+.tool-hero-copy .lede {
+  color: var(--text-muted);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  max-width: 56ch;
+  margin: 0;
+}
+
 /* ---------- quiet links (the only secondary action style) ---------- */
 
 .quiet {
