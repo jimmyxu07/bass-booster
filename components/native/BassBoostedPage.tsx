@@ -1,16 +1,23 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { BassBoosterTool } from "./BassBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
+type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
+
+function sectionTable(section: { table?: unknown }): SectionTable | null {
+  const table = section.table as SectionTable | undefined;
+  return table && Array.isArray(table.columns) && Array.isArray(table.rows) ? table : null;
+}
 
 /** The before/after evidence for this page's copy: a waveform pair and an
  * A/B listen made by running this site's own tool on its credited demo
  * sample (scripts/make-bass-boosted-evidence.mjs generates the four files
  * from the tool's real WAV export — the "strong · car" preset, guard on).
- * The figures are content, not the tool itself: the tool stays on the home
- * page this page's CTA points at. */
+ * The figures are content, not the tool itself: they prove what the tool
+ * above produces. */
 function BeforeAfterEvidence() {
   return (
     <div className="ab-evidence">
@@ -53,13 +60,13 @@ function BeforeAfterEvidence() {
   );
 }
 
-/** The bass-boosted guide, on the same reading column and section bones as
- * /how-to-boost-bass/ and /massively-bass-boost-mp3/ — the copy agent's
- * words render untouched. It answers the "bass boosted" search intent (make
- * your own, not generic EQ theory), shows the site's own before/after as
- * evidence, and hands the reader back to the tool and the neighbouring
- * guides. The CTA into the tool renders as the primary button, like the
- * sibling guides. */
+/** The Song Bass Booster page: the owner's ask is that this page does the
+ * job itself — "boost the bass on your songs online, free — no upload, no
+ * watermark, WAV download" — so it serves the same in-browser tool the home
+ * page serves (one instance per page; the tool's own markup rules live
+ * inside the component), with the page's guide sections, presets table,
+ * before/after evidence and FAQ reading below it on the same .legal bones
+ * as the sibling guides. */
 export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -69,31 +76,49 @@ export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="site-main">
         <div className="wrap">
+          <section className="hero tool-hero" id="tool">
+            <div className="tool-hero-copy">
+              <h1>{content.h1}</h1>
+              {content.heroText ? (
+                <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+              ) : null}
+            </div>
+            <BassBoosterTool uiStrings={t} />
+          </section>
           <article className="legal">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p>{renderInlineCopy(content.heroText, "hero")}</p>
-            ) : null}
-            {content.ctas?.length ? (
-              <p className="hero-ctas">
-                {content.ctas.map((cta) =>
-                  cta.primary ? (
-                    <a key={cta.href} className="primary" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ) : (
-                    <a key={cta.href} className="quiet" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ),
-                )}
-              </p>
-            ) : null}
-            {sections.map((section) => (
+            {sections.map((section) => {
+              const table = sectionTable(section);
+              return (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? (
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                ) : null}
+                {table ? (
+                  <div className="table-scroll">
+                    <table>
+                      {table.caption ? <caption>{table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {table.columns.map((column) => (
+                            <th key={column} scope="col">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row) => (
+                          <tr key={row[0]}>
+                            <th scope="row">{row[0]}</th>
+                            {row.slice(1).map((cell, cellIndex) => (
+                              <td key={cellIndex}>{renderInlineCopy(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 ) : null}
                 {section.id === "before-and-after" ? <BeforeAfterEvidence /> : null}
                 {section.id === "clipping" ? (
@@ -114,14 +139,15 @@ export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
                       <li key={item.title}>
                         <b>{item.title}</b>
                         {item.body ? (
-                          <span>{` ${item.body}`}</span>
+                          <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item`)}</span>
                         ) : null}
                       </li>
                     ))}
                   </ul>
                 ) : null}
               </section>
-            ))}
+              );
+            })}
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>

@@ -125,6 +125,7 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
                 <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/mp3-volume-booster/">MP3 volume booster</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>

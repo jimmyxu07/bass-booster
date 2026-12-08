@@ -145,7 +145,7 @@
       "contentKey": "how-to-boost-bass",
       "role": "guide",
       "title": "How to Boost Bass in Audio File (MP3, WAV, FLAC)",
-      "description": "Learn how to boost bass in any audio file online for free — MP3, WAV, FLAC or OGG — in your browser with presets, custom boost strength and anti-clipping protection.",
+      "description": "Boost bass in an MP3 online for free — in your browser, no upload, no watermark. Step-by-step guide with presets, custom strength and anti-clipping protection.",
       "index": true,
       "navLabel": "How to boost bass",
       "lastModified": "2026-11-29",
@@ -177,11 +177,11 @@
       "path": "/bass-boosted/",
       "contentKey": "bass-boosted",
       "role": "guide",
-      "title": "Bass Boosted: Make Your Own Bass Boosted Song Online",
-      "description": "What bass boosted means and how to turn any MP3, WAV, FLAC or OGG into a bass boosted track in your browser — free, no upload, with real before/after proof.",
+      "title": "Song Bass Booster – Boost the Bass on Your Songs Online, Free",
+      "description": "Boost the bass on your songs online, free — no upload, no watermark, WAV download. Pick a preset, hear it against the original and save the boosted WAV, right in your browser.",
       "index": true,
       "navLabel": "Bass Boosted",
-      "lastModified": "2026-12-03",
+      "lastModified": "2026-12-07",
       "canonical": "/bass-boosted/"
     },
     {
@@ -195,6 +195,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-04",
       "canonical": "/about/"
+    },
+    {
+      "path": "/mp3-volume-booster/",
+      "contentKey": "mp3-volume-booster",
+      "role": "guide",
+      "title": "MP3 Volume Booster – Make an MP3 Louder Without Clipping",
+      "description": "Make an MP3 louder online, free, without clipping. Nothing is uploaded and no sign-up is needed — the volume boost runs in your browser and exports clean WAV.",
+      "index": true,
+      "navLabel": "MP3 Volume Booster",
+      "lastModified": "2026-12-06",
+      "canonical": "/mp3-volume-booster/"
     }
   ],
   "nav": [
@@ -217,6 +228,10 @@
     {
       "label": "Bass Boosted",
       "href": "/bass-boosted/"
+    },
+    {
+      "label": "MP3 Volume Booster",
+      "href": "/mp3-volume-booster/"
     },
     {
       "label": "Pricing",
@@ -1047,6 +1062,10 @@
         {
           "label": "Bass Boosted",
           "href": "/bass-boosted/"
+        },
+        {
+          "label": "MP3 Volume Booster",
+          "href": "/mp3-volume-booster/"
         }
       ]
     },
@@ -1076,7 +1095,14 @@
   "footerNote": "Bass Booster is an independent site and is not affiliated with any audio software or player brand. Your audio is processed on your own device and never uploaded.",
   "contactEmail": "hello@bassbooster.online",
   "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
+    "ga4": "G-R996NP6J6W",
     "clarity": "zl67q00t1z",
     "cloudflare": "ee09ed9b1f8d47e9bb80adf5ca8a11ad",
     "plausible": {

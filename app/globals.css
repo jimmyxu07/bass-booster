@@ -269,7 +269,7 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: clamp(24px, 4vw, 56px);
   align-items: start;
   padding-block: clamp(24px, 4.5vh, 44px) var(--space-5);
@@ -300,6 +300,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 22px;
+  line-height: 1.4;
+}
+/* the line-meter reads each link's padded box as a text line; keep the
+   vertical padding tight so the row reads as one paragraph, not a list */
+.hero-ctas .quiet {
+  padding-block: 4px;
+}
+
+/* the Song Bass Booster page (/bass-boosted/): its h1 is the page's own
+   headline — it does the job on this page instead of pointing at home, so
+   it reads at the display size the guides use, not the home h1's quiet
+   role; the lede keeps the hero measure */
+.tool-hero-copy h1 {
+  font-size: var(--type-display);
+  margin: 0 0 10px;
+}
+.tool-hero-copy .lede {
+  color: var(--text-muted);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  max-width: 56ch;
+  margin: 0;
 }
 
 /* ---------- quiet links (the only secondary action style) ---------- */
@@ -352,6 +374,38 @@
   color: var(--accent);
 }
 .btn-ghost:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* demo-track switchers ("Try the demo track", the per-track chips): the
+   owner could not find them when they read as underlined quiet links, so
+   they are styled as real buttons — border + fill, no underline cue. Kept
+   compact (32px) so the one-screen loop rule still holds. (.panel-foot a
+   re-imposes the link underline, so the selector outranks it.) */
+.demo-btn,
+.panel-foot a.demo-btn {
+  appearance: none;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 5px 12px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.demo-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.demo-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -445,10 +499,13 @@
   background: #38301f;
 }
 .drop .choose {
+  /* The empty state's one primary action, styled like .primary: solid accent
+     fill on the same token pairing, so the tool shows an accent-filled
+     button in every state (empty: add a file; loaded: boost bass). */
   appearance: none;
-  border: 2px solid var(--edge);
-  background: var(--surface);
-  color: var(--text);
+  border: 2px solid var(--active-amber);
+  background: var(--accent);
+  color: var(--accent-ink);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -457,9 +514,13 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  cursor: pointer;
 }
-.drop:hover .choose {
-  border-color: var(--accent);
+.drop .choose:hover {
+  background: var(--hover-amber);
+}
+.drop .choose:active {
+  background: var(--active-amber);
 }
 .drop p {
   margin: 0;
@@ -477,6 +538,16 @@
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   min-width: 0;
+}
+/* the icon is a 20x20 viewBox svg; without a size it renders at its
+   300x150 intrinsic size and blows the file row (and the one-screen rule) up
+   by ~180px in the loaded state */
+.fileinfo .fileicon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: currentColor;
+  color: var(--text-muted);
 }
 .fileinfo .fname {
   color: var(--text);
@@ -579,6 +650,51 @@
   color: var(--text);
   font-weight: 700;
   font-size: 15px;
+}
+.working .jobsteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.working .jobsteps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 5px;
+  border: 1px solid #3a3223;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+.working .jobsteps li .mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid #3a3223;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.working .jobsteps li[data-active] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.working .jobsteps li[data-active] .mark {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.working .jobsteps li[data-done] {
+  color: var(--text);
+}
+.working .jobsteps li[data-done] .mark {
+  color: var(--text);
+  border-color: var(--text-muted);
 }
 .working .bar {
   height: 8px;
@@ -845,17 +961,6 @@ a.primary {
 }
 .primary[aria-disabled="true"]:hover,
 .primary[aria-disabled="true"]:active {
-  background: var(--notready-fill);
-  color: var(--notready-text);
-}
-/* Error state: same not-ready look, but the button stays operable —
-   its press answers by pointing back at the file input. */
-.primary.is-notready {
-  background: var(--notready-fill);
-  color: var(--notready-text);
-}
-.primary.is-notready:hover,
-.primary.is-notready:active {
   background: var(--notready-fill);
   color: var(--notready-text);
 }
@@ -1353,7 +1458,7 @@ details.faq-item p {
 /* ---------- legal pages ---------- */
 
 .legal {
-  max-width: 760px;
+  max-width: 680px;
   margin-inline: auto;
   padding-block: var(--space-4) var(--space-5);
   display: grid;
@@ -1396,7 +1501,56 @@ details.faq-item p {
   margin: 0 0 10px;
   padding-left: 22px;
   display: grid;
-  gap: 6px;
+  gap: 12px;
+}
+/* the presets table (bass-boosted guide): the tool's real values, with a
+   header row and row headers so the grid reads properly — never an unstyled
+   table */
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.legal caption {
+  caption-side: bottom;
+  padding-top: 8px;
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.legal th,
+.legal td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.legal thead th {
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+.legal tbody th {
+  color: var(--text);
+  white-space: nowrap;
+}
+.legal tbody td {
+  color: var(--text-muted);
+  line-height: 1.5;
+  min-width: 160px;
+}
+/* titles break between phrases, prose wraps so no stray short last line */
+.legal h1,
+.legal h2,
+.legal h3 {
+  text-wrap: balance;
+}
+.legal p,
+.legal li {
+  text-wrap: pretty;
 }
 .legal a {
   color: var(--accent);
@@ -1528,11 +1682,11 @@ main li a {
   }
 }
 
-@media (max-width: 640px) {
-  .header-row {
-    height: 56px;
-    gap: 12px;
-  }
+/* Tablet + phone header fold: the inline links (seven, plus the contact
+   action) only fit beside the brand from about 790px up, so everything
+   below that folds to the menu. Phone-only layout rules stay in the 640px
+   block that follows. */
+@media (max-width: 810px) {
   .site-header nav.site-nav a:not(.action) {
     display: none;
   }
@@ -1587,6 +1741,13 @@ main li a {
   .site-header .mobile-nav a[aria-current="page"] {
     color: var(--text);
     font-weight: 700;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-row {
+    height: 56px;
+    gap: 12px;
   }
   .brand {
     font-size: 17px;
@@ -1845,15 +2006,19 @@ main li a {
   margin: 0 0 8px;
   font-weight: 600;
 }
-.share-card .share-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
 .share-card .share-btn {
   cursor: pointer;
+}
+/* phone: the card's items stack as their own lines under the lead */
+@media (max-width: 720px) {
+  .share-card .share-btn {
+    margin-top: 8px;
+  }
+  .share-card .made-with,
+  .share-card .upgrade-note {
+    display: block;
+    margin-top: 6px;
+  }
 }
 .share-card .made-with {
   color: var(--text-muted);
@@ -1866,7 +2031,7 @@ main li a {
   font-size: 0.92em;
 }
 .panel-foot .demo-chip {
-  margin-right: 10px;
+  margin-right: 6px;
 }
 
 /* ---- phone fold (parity I6 / frozen D11): at phone width the input, the
@@ -1907,8 +2072,20 @@ main li a {
 .panel { gap: 12px; padding-bottom: 12px; }
 .display { min-height: 100px; }
 .share-card { margin-top: 8px; padding: 10px 14px; }
-.demo-chip { min-height: 36px; padding: 6px 10px; }
+.demo-chip { min-height: 30px; padding: 4px 11px; }
 .demo-more { margin-top: 2px; }
+.share-card .share-lead { margin: 0 0 2px; font-size: 13px; }
+.share-card .share-row { gap: 6px 10px; }
+.share-card .share-btn,
+.share-card .upgrade-note { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.share-card .made-with { font-size: 13px; padding: 4px 0; }
+@media (min-width: 721px) {
+  .share-card { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px; }
+  .share-card .share-lead { margin: 0; }
+  /* the note reads as a quiet line, not a chip, so the card stays two
+     short rows at the panel's real width */
+  .share-card .upgrade-note { min-height: 0; padding: 0 2px; }
+}
 @media (min-width: 721px) {
   .panel[data-state="success"] > .hint[data-ab-hint] { display: none; }
 }

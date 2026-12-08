@@ -91,6 +91,11 @@ function readSavedSettings(): typeof DEFAULT_SETTINGS | null {
   }
 }
 
+/* The loaded-file waveform portrait, drawn on a real <canvas> so the
+   tool's before/after strip is pixels, not vector nodes: before (the
+   original mix, dim teal-green var(--original)) and after (the boosted
+   mix, amber var(--accent)) each get one canvas with the same bars the
+   SVG version drew — same peak scale, same rounding. */
 function WaveBars({
   peaks,
   height,
@@ -100,31 +105,45 @@ function WaveBars({
   height: number;
   color: string;
 }) {
-  return (
-    <svg
-      className="wave"
-      viewBox={`0 0 ${PEAK_BARS * BAR_UNIT} 64`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      style={{ height }}
-      focusable="false"
-    >
-      {(peaks ?? []).map((peak, index) => {
-        const barHeight = Math.max(2.5, Math.min(60, peak * 60));
-        return (
-          <rect
-            key={index}
-            x={index * BAR_UNIT + 1}
-            y={(64 - barHeight) / 2}
-            width={BAR_UNIT - 2}
-            height={barHeight}
-            rx={1.5}
-            fill={color}
-          />
+  const ref = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const style = getComputedStyle(canvas);
+    const fill = color.startsWith("var(")
+      ? style.getPropertyValue(color.slice(4, -1)).trim() || "#7cc7b2"
+      : color;
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const boxH = Math.max(1, Math.round(height * dpr));
+      if (canvas.width !== width || canvas.height !== boxH) {
+        canvas.width = width;
+        canvas.height = boxH;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, boxH);
+      ctx.fillStyle = fill;
+      const bars = peaks ?? [];
+      const unit = width / PEAK_BARS;
+      bars.forEach((peak, index) => {
+        const barH = Math.max(2.5 * dpr, Math.min(boxH - 4, peak * (boxH - 4)));
+        ctx.fillRect(
+          index * unit + dpr,
+          (boxH - barH) / 2,
+          Math.max(1, unit - 2 * dpr),
+          barH,
         );
-      })}
-    </svg>
-  );
+      });
+    };
+    draw();
+    window.addEventListener("resize", draw);
+    return () => window.removeEventListener("resize", draw);
+  }, [peaks, height, color]);
+
+  return <canvas ref={ref} className="wave" style={{ height }} aria-hidden="true" />;
 }
 
 function BoostCurve({ intensityDb, cutoffHz }: { intensityDb: number; cutoffHz: number }) {
@@ -205,6 +224,9 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [error, setError] = useState<ErrorInfo | null>(null);
   const [stage, setStage] = useState<StageKey | null>(null);
   const [progress, setProgress] = useState(0);
+  // Seconds the working panel estimates are left; null falls back to the
+  // static hint (unknown-length jobs, or the estimate has run out).
+  const [estimateLeft, setEstimateLeft] = useState<number | null>(null);
   const [sizeWarn, setSizeWarn] = useState(false);
   const [originalPeaks, setOriginalPeaks] = useState<number[] | null>(null);
   const [boostedPeaks, setBoostedPeaks] = useState<number[] | null>(null);
@@ -259,6 +281,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       window.clearInterval(estimateTimerRef.current);
       estimateTimerRef.current = null;
     }
+    setEstimateLeft(null);
   }, []);
 
   const startEstimate = useCallback(
@@ -266,11 +289,14 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       stopEstimate();
       const total = Math.max(900, seconds * 1000);
       const startedAt = performance.now();
+      setEstimateLeft(Math.max(1, Math.ceil(seconds)));
       estimateTimerRef.current = window.setInterval(() => {
         if (generationRef.current !== generation) {
           stopEstimate();
           return;
         }
+        const left = Math.ceil((total - (performance.now() - startedAt)) / 1000);
+        setEstimateLeft(left > 0 ? left : null);
         const ratio = Math.min(0.9, (performance.now() - startedAt) / total);
         setProgress(8 + ratio * 84);
       }, 120);
@@ -985,7 +1011,23 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
           >
-            <span className="choose">{t.chooseFile}</span>{" "}
+            {/* The empty state's one solid-accent button: the primary action,
+                sitting inside the drop target. preventDefault stops the
+                label's htmlFor activation and stopPropagation its click
+                handler, so one press opens exactly one picker. */}
+            <button
+              type="button"
+              className="choose"
+              data-tool-primary={error ? undefined : "true"}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                openPicker();
+                fileInputRef.current?.click();
+              }}
+            >
+              {t.chooseFile}
+            </button>
             <p>{t.dropHint}</p>
           </label>
         </div>
@@ -1041,10 +1083,40 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         onKeyDown={onSeekKey}
       >
         {dataState === "working" ? (
-          <div className="working">
+          <div className="working" data-stage={stage ?? undefined}>
             <p className="stage" aria-live="polite">
               {stageText}
             </p>
+            <ol className="jobsteps" aria-label={t.jobStepsLabel}>
+              {(() => {
+                const stepIndex =
+                  stage === "decoding"
+                    ? 1
+                    : stage === "boosting"
+                      ? 2
+                      : stage === "finishing"
+                        ? 3
+                        : 0;
+                const labels = [t.chipLoad, t.chipDecode, t.chipBoost, t.chipFinish];
+                return labels.map((label, i) => {
+                  const done = i < stepIndex;
+                  const active = i === stepIndex;
+                  return (
+                    <li
+                      key={label}
+                      data-done={done || undefined}
+                      data-active={active || undefined}
+                      aria-current={active ? "step" : undefined}
+                    >
+                      <span className="mark" aria-hidden="true">
+                        {done ? "✓" : i + 1}
+                      </span>
+                      {label}
+                    </li>
+                  );
+                });
+              })()}
+            </ol>
             <div
               className="bar"
               role="progressbar"
@@ -1056,7 +1128,11 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
               <i style={{ width: `${Math.round(progress)}%` }} />
             </div>
             <p className="estimate">
-              <span>{t.workingHint}</span>
+              <span>
+                {estimateLeft !== null
+                  ? formatMessage(t.estimateLeft, { seconds: String(estimateLeft) })
+                  : t.workingHint}
+              </span>
               <button type="button" className="quiet" onClick={cancelJob}>
                 {t.cancel}
               </button>
@@ -1179,33 +1255,35 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       )}
 
       {dataState === "success" && (
+        /* One compact card: lead, share action, made-with credit and the
+           upgrade note flow as a single wrapping row on desktop and stack
+           as their own lines on a phone — the frozen one-screen rule needs
+           the result state inside the first 900px of the viewport. */
         <div className="share-card" data-share-card>
           <p className="share-lead">{t.shareLead}</p>
-          <div className="share-row">
-            <button type="button" className="btn-ghost share-btn" onClick={() => void shareResult()}>
-              {shareCopied ? t.shareCopied : t.shareAction}
-            </button>
-            <span className="made-with">
-              {t.madeWith}{" "}
-              <a href="/" aria-label={t.madeWithAria}>
-                Bass Booster
-              </a>
-            </span>
-            {/* The planned upgrade note: one quiet line beside the result's
-                share row, never a buy button — nothing is on sale until the
-                sign-in and payment rails open (the release hold stands). */}
-            <span
-              className="upgrade-note"
-              data-shipsite-paywall
-              data-shipsite-moment="result"
-              data-shipsite-offer="pro"
-            >
-              {t.upgradeAsk}{" "}
-              <a href="/pricing/" className="quiet" data-shipsite-cta>
-                {t.upgradeSee}
-              </a>
-            </span>
-          </div>
+          <button type="button" className="btn-ghost share-btn" onClick={() => void shareResult()}>
+            {shareCopied ? t.shareCopied : t.shareAction}
+          </button>
+          <span className="made-with">
+            {t.madeWith}{" "}
+            <a href="/" aria-label={t.madeWithAria}>
+              Bass Booster
+            </a>
+          </span>
+          {/* The planned upgrade note: one quiet line beside the result's
+              share row, never a buy button — nothing is on sale until the
+              sign-in and payment rails open (the release hold stands). */}
+          <span
+            className="upgrade-note"
+            data-shipsite-paywall
+            data-shipsite-moment="result"
+            data-shipsite-offer="pro"
+          >
+            {t.upgradeAsk}{" "}
+            <a href="/pricing/" className="quiet" data-shipsite-cta>
+              {t.upgradeSee}
+            </a>
+          </span>
         </div>
       )}
 
@@ -1286,6 +1364,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
                 (1x1 clipped element, hit-target check never passes). */}
             <a
               className="primary"
+              data-tool-primary="true"
               data-download="wav"
               href={afterUrl ?? "#"}
               download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
@@ -1302,19 +1381,24 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           </div>
         ) : (
           <>
-            <button
-              type="button"
-              className={!ready && !busy ? "primary is-notready" : "primary"}
-              data-jtbd-action="boost"
-              // Idle/working: aria-disabled, a press still answers by pointing at
-              // the input. Error state (file picked but undecodable): clickable —
-              // the press re-points at the input instead of refusing.
-              aria-disabled={busy || (!ready && dataState !== "error") || undefined}
-              aria-busy={busy || undefined}
-              onClick={onPrimary}
-            >
-              {busy ? stageText || t.boostWorking : picking && !ready ? t.pickInDialog : ready ? t.boostReady : t.boostNotReady}
-            </button>
+            {/* The drop zone above is the empty state's one main action. The
+                boost button appears once a file is loaded (or while a job
+                runs) — and also after a rejected file, so the run control is
+                still there to press: with nothing decodable it opens the file
+                picker again (onPrimary's !loaded branch). The card never shows
+                a dimmed, dead duplicate of the drop zone's label. */}
+            {(busy || ready || error) && (
+              <button
+                type="button"
+                className="primary"
+                data-tool-primary="true"
+                data-jtbd-action="boost"
+                aria-busy={busy || undefined}
+                onClick={onPrimary}
+              >
+                {busy ? stageText || t.boostWorking : t.boostReady}
+              </button>
+            )}
             <p className="hint">
               {t.readyHint}
             </p>
@@ -1327,10 +1411,12 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           {t.demoAsk}{" "}
           {/* A real link, not a script-backed button: a press that lands before
               React hydrates still works — the browser records it as the
-              "#try-demo" hash, and the mount effect replays it. */}
+              "#try-demo" hash, and the mount effect replays it. Styled as a
+              real button (border + fill, no underline cue): the owner could
+              not find the switch-music control when it read as a quiet link. */}
           <a
             href="#try-demo"
-            className="quiet"
+            className="demo-btn"
             data-shipsite-example
             onClick={(event) => {
               event.preventDefault();
@@ -1352,7 +1438,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             <a
               key={entry.key}
               href={entry.hash}
-              className="quiet demo-chip"
+              className="demo-btn demo-chip"
               data-shipsite-example
               data-demo={entry.key}
               aria-label={formatMessage(t.demoMoreAria, { title: entry.title })}
