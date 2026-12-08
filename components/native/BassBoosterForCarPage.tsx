@@ -1,0 +1,129 @@
+import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
+import { renderInlineCopy } from "@/lib/md-inline";
+
+type FaqEntry = { question: string; answer: string };
+
+type GuideFigure = {
+  src: string;
+  width: number;
+  height: number;
+  altKey: UiStringKey;
+  captionKey: UiStringKey;
+};
+
+/** One self-authored diagram per key section, illustrating the copy. */
+const GUIDE_FIGURES: Record<string, GuideFigure> = {
+  "three-steps": {
+    src: "/images/diagram-boost-workflow.svg",
+    width: 1200,
+    height: 460,
+    altKey: "figureWorkflowDiagramAlt",
+    captionKey: "figureWorkflowDiagramCaption",
+  },
+  "preset-strengths": {
+    src: "/images/diagram-bass-eq-curve.svg",
+    width: 1200,
+    height: 620,
+    altKey: "figureEqCurveAlt",
+    captionKey: "figureEqCurveCaption",
+  },
+  "car-frequencies": {
+    src: "/images/chart-bass-frequency-ranges.svg",
+    width: 1200,
+    height: 560,
+    altKey: "figureBassRangeChartAlt",
+    captionKey: "figureBassRangeChartCaption",
+  },
+};
+
+/** The car-audio guide, on the legal pages' reading column — the same ink,
+ * type and section bones as /how-to-boost-bass/; the copy agent's words
+ * render untouched. It answers the car-cabin question the general guides
+ * leave open (file boost vs head-unit EQ, the three steps, which
+ * frequencies matter inside a car), then hands the reader to the tool and
+ * the neighbouring pages. */
+export function BassBoosterForCarPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const sections = content.sections ?? [];
+  const faq = (content.faq ?? []) as FaqEntry[];
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <article className="legal">
+            <h1>{content.h1}</h1>
+            {content.heroText ? (
+              <p>{renderInlineCopy(content.heroText, "hero")}</p>
+            ) : null}
+            {content.ctas?.length ? (
+              <p className="hero-ctas">
+                {content.ctas.map((cta) =>
+                  cta.primary ? (
+                    <a key={cta.href} className="primary" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ) : (
+                    <a key={cta.href} className="quiet" href={cta.href}>
+                      {renderInlineCopy(cta.label)}
+                    </a>
+                  ),
+                )}
+              </p>
+            ) : null}
+            {sections.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? (
+                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                ) : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? (
+                          <span>
+                            {renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 12)}`)}
+                          </span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {GUIDE_FIGURES[section.id] ? (
+                  <figure className="section-figure guide-figure">
+                    <img
+                      src={GUIDE_FIGURES[section.id].src}
+                      alt={t[GUIDE_FIGURES[section.id].altKey]}
+                      width={GUIDE_FIGURES[section.id].width}
+                      height={GUIDE_FIGURES[section.id].height}
+                      loading="lazy"
+                    />
+                    <figcaption>{t[GUIDE_FIGURES[section.id].captionKey]}</figcaption>
+                  </figure>
+                ) : null}
+              </section>
+            ))}
+            {faq.length ? (
+              <section id="faq">
+                <h2>{t.faqHeading}</h2>
+                <div className="faq-list">
+                  {faq.map((item) => (
+                    <details className="faq-item" key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </article>
+        </div>
+      </main>
+      <SiteFooter config={config} updated={route.lastModified} />
+    </>
+  );
+}

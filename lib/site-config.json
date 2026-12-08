@@ -206,6 +206,17 @@
       "navLabel": "MP3 Volume Booster",
       "lastModified": "2026-12-06",
       "canonical": "/mp3-volume-booster/"
+    },
+    {
+      "path": "/bass-booster-for-car/",
+      "contentKey": "bass-booster-for-car",
+      "role": "guide",
+      "title": "Bass Booster for Car – Boost Car Music Bass Online, Free",
+      "description": "Boost the bass in your car music files online, free — MP3, WAV, FLAC & OGG. No upload, no watermark, anti-clipping so your car speakers stay clean.",
+      "index": true,
+      "navLabel": "Bass Booster for Car",
+      "lastModified": "2026-12-08",
+      "canonical": "/bass-booster-for-car/"
     }
   ],
   "nav": [
@@ -228,6 +239,10 @@
     {
       "label": "Bass Boosted",
       "href": "/bass-boosted/"
+    },
+    {
+      "label": "Bass Booster for Car",
+      "href": "/bass-booster-for-car/"
     },
     {
       "label": "MP3 Volume Booster",

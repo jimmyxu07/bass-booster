@@ -12,6 +12,7 @@ import { BassBoosterGuidePage } from "./BassBoosterGuidePage";
 import { HowToBoostBassPage } from "./HowToBoostBassPage";
 import { MassivelyBassBoostMp3Page } from "./MassivelyBassBoostMp3Page";
 import { Mp3VolumeBoosterPage } from "./Mp3VolumeBoosterPage";
+import { BassBoosterForCarPage } from "./BassBoosterForCarPage";
 import { BassBoostedPage } from "./BassBoostedPage";
 import { PricingPage } from "./PricingPage";
 import { AboutPage } from "./AboutPage";
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/about/": AboutPage,
   "/mp3-volume-booster/": Mp3VolumeBoosterPage,
+  "/bass-booster-for-car/": BassBoosterForCarPage,
 };
 
