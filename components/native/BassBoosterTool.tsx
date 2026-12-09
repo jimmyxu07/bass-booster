@@ -48,6 +48,33 @@ const DEMOS = [
   { key: "crypto", path: "/audio/demo-crypto.mp3", hash: "#try-demo-crypto", title: "Crypto" },
 ] as const;
 const SETTINGS_KEY = "bb.settings.v1";
+// How many enhancements this visitor has finished (a previous visit or an
+// earlier one in this session). The result-area upgrade note reports the
+// funnel's "return" moment for a visitor who finishes another enhancement;
+// their very first finished enhancement stays the "result" moment.
+const ENHANCED_KEY = "bb.enhanced.v1";
+
+function readEnhancedCount(): number {
+  try {
+    const raw = window.localStorage.getItem(ENHANCED_KEY);
+    const count = raw ? Number(raw) : 0;
+    return Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+// Returns the count before this enhancement, so the caller can tell a
+// returning visitor (count >= 1) from a first-timer.
+function bumpEnhancedCount(): number {
+  const before = readEnhancedCount();
+  try {
+    window.localStorage.setItem(ENHANCED_KEY, String(before + 1));
+  } catch {
+    /* storage unavailable: the note keeps its first-visit moment */
+  }
+  return before;
+}
 const PEAK_BARS = 96;
 const BAR_UNIT = 7; // viewBox width units per bar (5 wide + 2 gap)
 const LARGE_FILE_BYTES = 150 * 1024 * 1024;
@@ -224,6 +251,16 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const [error, setError] = useState<ErrorInfo | null>(null);
   const [stage, setStage] = useState<StageKey | null>(null);
   const [progress, setProgress] = useState(0);
+  // The funnel moment the result-area upgrade note reports. A visitor who
+  // has finished an enhancement before — an earlier visit or one earlier in
+  // this session — is on their "return" when the next enhancement completes;
+  // the first finished enhancement is the "result" moment. Pure telemetry:
+  // the note itself is the same prompt either way.
+  const [upgradeMoment, setUpgradeMoment] = useState<"result" | "return">("result");
+  const returnVisitorRef = useRef(false);
+  useEffect(() => {
+    if (readEnhancedCount() >= 1) returnVisitorRef.current = true;
+  }, []);
   // Seconds the working panel estimates are left; null falls back to the
   // static hint (unknown-length jobs, or the estimate has run out).
   const [estimateLeft, setEstimateLeft] = useState<number | null>(null);
@@ -436,6 +473,13 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         stopEstimate();
         setProgress(100);
         setStage(null);
+        // Record that a finished enhancement happened, and which funnel
+        // moment the upgrade note should report: a visitor who has completed
+        // one before (earlier visit or earlier in this session) is on their
+        // "return". Batched with setDataState so the note's first paint
+        // already carries the right moment for the funnel's paywall_shown.
+        const beforeCount = bumpEnhancedCount();
+        if (beforeCount >= 1 || returnVisitorRef.current) setUpgradeMoment("return");
         setDataState("success");
         track("task_complete", {
           capability: "bass-boost",
@@ -1276,11 +1320,26 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           <span
             className="upgrade-note"
             data-shipsite-paywall
-            data-shipsite-moment="result"
+            data-shipsite-moment={upgradeMoment}
             data-shipsite-offer="pro"
           >
             {t.upgradeAsk}{" "}
-            <a href="/pricing/" className="quiet" data-shipsite-cta>
+            <a
+                href="/pricing/"
+                className="quiet"
+                data-shipsite-cta
+                onClick={() =>
+                  // The upgrade flow's completing step on this page: the
+                  // visitor goes through to the tiers. Recorded with the
+                  // moment that prompted it ("result" or "return") as its
+                  // reason context, beside the funnel's own cta_click.
+                  track("checkout_completed", {
+                    reason: upgradeMoment,
+                    offer_id: "pro",
+                    where: "share-card",
+                  })
+                }
+              >
               {t.upgradeSee}
             </a>
           </span>
