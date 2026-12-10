@@ -217,6 +217,17 @@
       "navLabel": "Bass Booster for Car",
       "lastModified": "2026-12-08",
       "canonical": "/bass-booster-for-car/"
+    },
+    {
+      "path": "/bass-increaser-online/",
+      "contentKey": "bass-increaser-online",
+      "role": "tool_adjacent",
+      "title": "Bass Increaser Online – Raise Bass in MP3 & WAV Free",
+      "description": "Raise the bass level of any audio file online, free, no install or sign-up. One-click presets from subtle to extreme bass, processed in your browser — nothing uploads.",
+      "index": true,
+      "navLabel": "Bass Increaser",
+      "lastModified": "2026-12-10",
+      "canonical": "/bass-increaser-online/"
     }
   ],
   "nav": [
@@ -239,6 +250,10 @@
     {
       "label": "Bass Boosted",
       "href": "/bass-boosted/"
+    },
+    {
+      "label": "Bass Increaser",
+      "href": "/bass-increaser-online/"
     },
     {
       "label": "Bass Booster for Car",
@@ -1079,6 +1094,10 @@
           "href": "/bass-boosted/"
         },
         {
+          "label": "Bass Increaser",
+          "href": "/bass-increaser-online/"
+        },
+        {
           "label": "MP3 Volume Booster",
           "href": "/mp3-volume-booster/"
         }
@@ -1111,7 +1130,7 @@
   "contactEmail": "hello@bassbooster.online",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "accounts_missing",
+    "reason": "owner_chose",
     "deferred": [
       "google_sign_in"
     ]

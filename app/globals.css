@@ -1557,6 +1557,14 @@ details.faq-item p {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* the related-pages note (a sentence handing the reader to a neighbouring
+   page, between the last section and the FAQ): set off by a hairline so it
+   reads as its own small block, not a stray paragraph */
+.legal .related-note {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
 .legal a.primary {
   color: var(--accent-ink);
   text-decoration: none;

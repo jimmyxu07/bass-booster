@@ -1,0 +1,91 @@
+{
+  "title": "Bass Increaser Online – Raise Bass in MP3 & WAV Free",
+  "description": "Raise the bass level of any audio file online, free, no install or sign-up. One-click presets from subtle to extreme bass, processed in your browser — nothing uploads.",
+  "h1": "Bass Increaser Online – Raise the Bass of Any Audio File",
+  "heroText": "Yes — you can increase the bass level of any MP3, WAV, FLAC or OGG file online, free, with no install, no sign-up and no watermark. This page is the tool, set up for exactly that job: drop a file in, choose how much low-end to add, hear the result and download it. Everything runs in your browser — your music is never uploaded.",
+  "ctas": [
+    {
+      "label": "Raise the bass",
+      "href": "/bass-increaser-online/#tool",
+      "primary": true
+    },
+    {
+      "label": "What is a bass booster?",
+      "href": "/bass-booster/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-tool",
+      "title": "A bass increaser, not a general toolbox",
+      "body": "This page is the same engine that powers the Bass Booster home page, opened on one task: raising the bass level of a file you already have. That focus is why there's nothing to configure before you start — drop your song in, and the controls you see are the ones the job needs. Pick the amount of low-end, flip between the original and the raised version while you listen, and save the file back to your device. No account, no upload step, and the finished track is yours to use anywhere."
+    },
+    {
+      "id": "presets",
+      "title": "One-click bass, from subtle to extreme",
+      "body": "You don't have to know what a decibel is to use this. Each preset is one click, tuned for a different listening situation — and each one is a starting point you can adjust from.",
+      "items": [
+        {
+          "title": "Gentle — for headphones",
+          "body": "Headphones already sit close to your ears and reproduce deep lows easily, so a small lift adds weight without turning the low end into a boom. Start here if you'll mostly listen on earbuds or a headset."
+        },
+        {
+          "title": "Strong — for the car",
+          "body": "Road noise and small door speakers eat low frequencies, so car listening rewards a bigger raise. This preset pushes the low end hard enough to survive the cabin."
+        },
+        {
+          "title": "Extreme — for the full bass-boosted effect",
+          "body": "The maximum setting, for when you want the track to hit like the bass-boosted versions you hear online. Big, physical, and best judged on headphones first — where you can also hear whether it stays clean."
+        }
+      ]
+    },
+    {
+      "id": "anti-clipping",
+      "title": "More bass without the distortion",
+      "body": "Raising low frequencies adds energy fast, and a track that's already near its maximum level can overshoot — that overshoot is clipping, the harsh crackle that ruins most amateur bass boosts. This tool prevents it: anti-clipping normalization pulls the raised signal back inside the ceiling, so even Extreme stays clean. If you want the unmanaged sound instead, you can switch the protection off. Either way, you don't have to trust it blindly — every strength level has a before/after A/B listen, so you can flip between the original and the raised version and hear exactly what you're saving."
+    },
+    {
+      "id": "privacy",
+      "title": "Your files never leave your device",
+      "body": "There is no upload. All processing runs locally in your own browser, so your audio never travels anywhere — which you can confirm yourself by watching the network inspector while the tool works. That privacy has a practical bonus: because nothing travels over the network, there's no upload wait. Private music, unreleased recordings, a friend's track — they all process straight away, wherever you are, on phone or computer."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How to raise the bass in three steps",
+      "body": "The whole job takes a few seconds of actual work. Here's all there is to it.",
+      "items": [
+        {
+          "title": "1. Drop in your file",
+          "body": "Drag your MP3, WAV, FLAC or OGG onto the tool, or pick it from your device. It loads straight into the browser."
+        },
+        {
+          "title": "2. Choose your bass level",
+          "body": "Click a preset — Gentle for headphones, Strong for the car, Extreme for the full effect — or set the strength yourself, and use the A/B listen to check it sounds right."
+        },
+        {
+          "title": "3. Export",
+          "body": "Save the raised file back to your device. No watermark, nothing uploaded, and it plays on any player."
+        }
+      ]
+    },
+    {
+      "id": "learn-more",
+      "title": "Going deeper",
+      "body": "If you're wondering what actually distinguishes a bass booster from an ordinary equalizer — and why boosting the low end of a file beats tweaking playback settings — our page on [what a bass booster is](/bass-booster/) covers it in plain language. And once you've made your first raised track, the guide to [how to boost bass](/how-to-boost-bass/) walks through tuning the boost scene by scene: which frequencies suit car speakers, which suit home systems, and how to judge the result on headphones before you commit. Ready when you are — drop a file into the tool at the top of this page and raise the bass."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which formats does the bass increaser support?",
+      "answer": "The four common ones: MP3, WAV, FLAC and OGG. Drop any of them in and they load straight into the browser, and every export comes back as a WAV that plays anywhere."
+    },
+    {
+      "question": "Is raising the bass really free?",
+      "answer": "Yes — no payment, no sign-up and no watermark, and there's no limit on how many files you process, because the work happens on your own device rather than on our servers."
+    },
+    {
+      "question": "How do I avoid distortion at extreme levels?",
+      "answer": "Keep anti-clipping protection on — it's the safeguard against the harsh crackle extreme raises would otherwise cause. Then use the before/after A/B listen at the level you've chosen: if the after version sounds clean, it is clean. If you're chasing the very biggest effect, judge it on headphones first, where distortion is easiest to hear."
+    }
+  ]
+}
