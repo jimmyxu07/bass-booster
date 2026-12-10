@@ -60,6 +60,11 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
                 ) : null}
               </section>
             ))}
+            <p className="related-note">
+              The same job travels under other names: if you were searching for a{" "}
+              <a href="/bass-increaser-online/">bass increaser online</a>, this is it — the same
+              in-browser boost, the same presets, no upload.
+            </p>
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
@@ -80,6 +85,7 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
                 <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
                 <a className="quiet" href="/mp3-volume-booster/">MP3 volume booster</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
+                <a className="quiet" href="/bass-increaser-online/">Bass increaser online</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>

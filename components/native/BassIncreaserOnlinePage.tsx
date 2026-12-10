@@ -1,0 +1,98 @@
+import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { BassBoosterTool } from "./BassBoosterTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { renderInlineCopy } from "@/lib/md-inline";
+
+type FaqEntry = { question: string; answer: string };
+
+/** The Bass Increaser Online landing: the synonym phrase searchers type
+ * routed into the same in-browser tool the home page serves (one instance
+ * per page; the tool's own markup rules live inside the component), on the
+ * same .legal reading bones as the sibling tool_adjacent page /bass-boosted/.
+ * The copy agent's words in content/bass-increaser-online.json render
+ * untouched; nothing new runs behind it. */
+export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const sections = content.sections ?? [];
+  const faq = (content.faq ?? []) as FaqEntry[];
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main" className="site-main">
+        <div className="wrap">
+          <section className="hero tool-hero" id="tool">
+            <div className="tool-hero-copy">
+              <h1>{content.h1}</h1>
+              {content.heroText ? (
+                <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+              ) : null}
+              {content.ctas?.length ? (
+                <p className="hero-ctas">
+                  {content.ctas.map((cta) =>
+                    cta.primary ? (
+                      <a key={cta.href} className="primary" href={cta.href}>
+                        {renderInlineCopy(cta.label)}
+                      </a>
+                    ) : (
+                      <a key={cta.href} className="quiet" href={cta.href}>
+                        {renderInlineCopy(cta.label)}
+                      </a>
+                    ),
+                  )}
+                </p>
+              ) : null}
+            </div>
+            <BassBoosterTool uiStrings={t} />
+          </section>
+          <article className="legal">
+            {sections.map((section) => (
+              <section id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? (
+                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                ) : null}
+                {section.items?.length ? (
+                  <ul>
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? (
+                          <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item`)}</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+            {faq.length ? (
+              <section id="faq">
+                <h2>{t.faqHeading}</h2>
+                <div className="faq-list">
+                  {faq.map((item) => (
+                    <details className="faq-item" key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            <section id="more-on-this-site">
+              <p className="hero-ctas">
+                <a className="quiet" href="/">Bass Booster</a>
+                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
+                <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
+                <a className="quiet" href="/privacy/">Privacy Policy</a>
+                <a className="quiet" href="/contact/">Contact</a>
+              </p>
+            </section>
+          </article>
+        </div>
+      </main>
+      <SiteFooter config={config} updated={route.lastModified} />
+    </>
+  );
+}

@@ -104,6 +104,11 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 ) : null}
               </section>
             ))}
+            <p className="related-note">
+              These steps drive the site's own tool — the one most people find by searching for a{" "}
+              <a href="/bass-increaser-online/">bass increaser online</a>. Same engine, same
+              presets, everything in your browser.
+            </p>
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
@@ -123,6 +128,7 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
                 <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
+                <a className="quiet" href="/bass-increaser-online/">Bass increaser online</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>
