@@ -1,11 +1,11 @@
 {
-  "title": "How to Boost Bass in Audio File (MP3, WAV, FLAC)",
-  "description": "Boost bass in an MP3 online for free — in your browser, no upload, no watermark. Step-by-step guide with presets, custom strength and anti-clipping protection.",
-  "h1": "How to Boost Bass in an Audio File",
-  "heroText": "Yes — you can boost bass in an audio file online for free, right in your browser with Bass Booster. No software to install, no sign-up, no watermark, and your files never leave your device. This guide walks you through the exact steps, then helps you tune the boost for your speakers and keep the result free of distortion.",
+  "title": "Add Bass to Audio: How to Add More Bass to a Track (Free)",
+  "description": "Add more bass to any track free online — Bass Booster adds bass to MP3, WAV, FLAC and OGG in your browser. No upload, no sign-up, no watermark.",
+  "h1": "Add Bass to Audio",
+  "heroText": "Yes — adding more bass to a track is a two-minute job with the free online tool below. Bass Booster adds bass to MP3, WAV, FLAC and OGG right in your browser: no upload, no sign-up, no watermark. This guide walks through exactly how to add more bass, how to tune it to where you'll play it, and how to keep the result clean.",
   "ctas": [
     {
-      "label": "Open the Bass Booster",
+      "label": "Open the free online tool",
       "href": "/",
       "primary": true
     }
@@ -74,6 +74,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "How do I add more bass to a track?",
+      "answer": "Open the free tool on the home page, drop your track in, pick a preset or set the boost strength and frequency yourself, keep anti-clipping protection on, then export. It runs entirely in your browser and takes under a minute."
+    },
     {
       "question": "Does boosting bass lower audio quality?",
       "answer": "Not if it's done carefully. Boosting low frequencies is a straightforward EQ change, and with anti-clipping protection on, the boosted file stays clean at any strength you choose. The quality loss people associate with bass boosting almost always comes from unmanaged clipping — which is exactly what the protection prevents."
