@@ -36,6 +36,13 @@ const GUIDE_FIGURES: Record<string, GuideFigure> = {
     altKey: "figureBassRangeChartAlt",
     captionKey: "figureBassRangeChartCaption",
   },
+  clipping: {
+    src: "/images/diagram-clipping-guard.svg",
+    width: 1200,
+    height: 460,
+    altKey: "figureClippingGuardAlt",
+    captionKey: "figureClippingGuardCaption",
+  },
 };
 
 /** The how-to guide, on the legal pages' reading column — the same ink,
