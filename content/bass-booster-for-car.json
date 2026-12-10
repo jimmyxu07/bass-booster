@@ -47,7 +47,7 @@
     },
     {
       "id": "why-in-browser",
-      "title": "Why in-browser beats uploading your playlists to a server",
+      "title": "Why in-browser beats upload-and-wait boosters",
       "body": "Upload-based boosters send every track to a server before anything happens — which means waiting on the transfer, on your connection, and on their queue, often close to a minute per song before processing even starts. It also means your music — arguably your most personal library — sits on someone else's machine. Processing in your browser avoids both: the audio never leaves your device, so your playlists stay private by default, and there's no transfer to wait for. It matters most for size: lossless FLAC and WAV files are big, and pushing a whole playlist's worth over mobile data is slow and expensive. In the browser, the size of the file barely matters — it's decoded locally, processed locally, and saved locally."
     },
     {
