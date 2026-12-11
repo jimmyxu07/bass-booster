@@ -1,9 +1,28 @@
 {
   "title": "Bass Boosted: What It Means + How to Bass Boost Songs Free",
   "description": "What bass boosted means and how to make bass boosted songs or music online free — upload an MP3 and boost the bass in one click.",
-  "h1": "Song Bass Booster",
+  "h1": "Bass Boosted: Make Bass Boosted Songs Online Free",
   "heroText": "Boost the bass on your songs online, free — no upload, no watermark, WAV download. Drop an MP3, WAV, FLAC or OGG into the tool on this page, pick how much low end you want, and save the boosted track. Everything runs in your browser, with no sign-up.",
   "sections": [
+    {
+      "id": "bass-boosted-guide",
+      "title": "Bass boosted, in one place: the term, the sound and the file",
+      "body": "This page gathers everything the phrase \"bass boosted\" stands for. A bass boosted song is an ordinary track whose low frequencies — the kick, the bass line, anything under about 150 Hz — have been lifted with a low-shelf filter until the playback thumps. Nothing is re-recorded: same vocals, same melody, only heavier underneath. The style you hear labelled bass boosted on YouTube, SoundCloud and TikTok playlists is made exactly this way, in a browser, in seconds. On this page you can hear a real before/after pair, see the waveform difference, read which settings make the classic car sound, and then run the same tool on your own song for free — no account, no watermark, nothing uploaded.",
+      "items": [
+        {
+          "title": "The sound, defined",
+          "body": "Bass boosted is the result of a bass boost: one low-shelf filter raising everything under a chosen cutoff by a fixed number of decibels. The term on music platforms doubles as a genre label for edits made that way."
+        },
+        {
+          "title": "Where the phrase shows up",
+          "body": "Song titles, playlist names and edits marked \"bass boosted\" all point to the same treatment: the low end pushed to the front so the track hits like a subwoofer is in the room."
+        },
+        {
+          "title": "What you can do here",
+          "body": "Read what the term means, compare the boosted sound with the original, then drop your own MP3, WAV, FLAC or OGG into the tool at the top of this page and export a bass boosted WAV, free."
+        }
+      ]
+    },
     {
       "id": "what-it-means",
       "title": "What \"bass boosted\" actually means",

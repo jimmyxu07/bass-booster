@@ -60,7 +60,7 @@ function BeforeAfterEvidence() {
   );
 }
 
-/** The Song Bass Booster page: the owner's ask is that this page does the
+/** The Bass Boosted page: the owner's ask is that this page does the
  * job itself — "boost the bass on your songs online, free — no upload, no
  * watermark, WAV download" — so it serves the same in-browser tool the home
  * page serves (one instance per page; the tool's own markup rules live
