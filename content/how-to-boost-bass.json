@@ -129,6 +129,10 @@
     {
       "question": "Are my files uploaded anywhere?",
       "answer": "No. All processing happens locally in your browser — the audio never leaves your device, and no upload step ever happens. You can verify it yourself: with the tool open, your network inspector shows no audio data being sent anywhere."
+    },
+    {
+      "question": "What does \"bass boosted\" mean?",
+      "answer": "A bass boosted song is a track whose low frequencies have been pushed up hard — the heavy, club-style sound. The [bass boosted meaning](/bass-boosted/) guide explains the term and walks through making your own, step by step."
     }
   ]
 }

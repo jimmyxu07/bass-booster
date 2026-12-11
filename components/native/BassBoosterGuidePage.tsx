@@ -52,7 +52,7 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
                       <li key={item.title}>
                         <b>{item.title}</b>
                         {item.body ? (
-                          <span>{` ${item.body}`}</span>
+                          <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 10)}`)}</span>
                         ) : null}
                       </li>
                     ))}
