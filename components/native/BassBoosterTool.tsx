@@ -687,6 +687,13 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     // The job the visitor stopped is its own outcome ("stopped"): the next
     // action reports it, or pagehide does as a leave.
     if (jobStartedAtRef.current) {
+      // A job whose task_start already went out (boosting or finishing) gets
+      // the task_error that pairs it, reason "cancelled" — without it the
+      // funnel's failure step never sees a stopped job and start→result
+      // becomes unmeasurable for every cancel.
+      if (stage === "boosting" || stage === "finishing") {
+        track("task_error", { capability: "bass-boost", reason: "cancelled" });
+      }
       lastJobSettingsRef.current = { ...settingsRef.current };
       if (loaded) {
         lastJobFileRef.current = {
