@@ -1,6 +1,6 @@
 {
-  "title": "Song Bass Booster – Boost the Bass on Your Songs Online, Free",
-  "description": "Boost the bass on your songs online, free — no upload, no watermark, WAV download. Pick a preset, hear it against the original and save the boosted WAV, right in your browser.",
+  "title": "Bass Boosted: What It Means + How to Bass Boost Songs Free",
+  "description": "What bass boosted means and how to make bass boosted songs or music online free — upload an MP3 and boost the bass in one click.",
   "h1": "Song Bass Booster",
   "heroText": "Boost the bass on your songs online, free — no upload, no watermark, WAV download. Drop an MP3, WAV, FLAC or OGG into the tool on this page, pick how much low end you want, and save the boosted track. Everything runs in your browser, with no sign-up.",
   "sections": [
@@ -33,13 +33,43 @@
       "title": "Which bass boost settings to use",
       "body": "A bass boost is a low shelf: it lifts everything under a cutoff frequency by a fixed number of decibels. The tool's one-tap presets set both values, and the sliders fine-tune them, with boost strength 2–18 dB and shelf frequency 40–250 Hz.",
       "table": {
-        "columns": ["Preset", "Boost", "Shelf frequency", "Best for"],
+        "columns": [
+          "Preset",
+          "Boost",
+          "Shelf frequency",
+          "Best for"
+        ],
         "rows": [
-          ["Gentle · headphones", "6 dB", "90 Hz", "A light lift that keeps the original balance"],
-          ["Warm · home", "6 dB", "120 Hz", "Same gentle gain, aimed a touch higher"],
-          ["Strong · car", "10 dB", "150 Hz", "The classic bass boosted punch in a car"],
-          ["Deep · subwoofer", "14 dB", "80 Hz", "Sub-bass weight on systems that reach low"],
-          ["Extreme", "18 dB", "120 Hz", "Maximum boost, anti-clipping guard on"]
+          [
+            "Gentle · headphones",
+            "6 dB",
+            "90 Hz",
+            "A light lift that keeps the original balance"
+          ],
+          [
+            "Warm · home",
+            "6 dB",
+            "120 Hz",
+            "Same gentle gain, aimed a touch higher"
+          ],
+          [
+            "Strong · car",
+            "10 dB",
+            "150 Hz",
+            "The classic bass boosted punch in a car"
+          ],
+          [
+            "Deep · subwoofer",
+            "14 dB",
+            "80 Hz",
+            "Sub-bass weight on systems that reach low"
+          ],
+          [
+            "Extreme",
+            "18 dB",
+            "120 Hz",
+            "Maximum boost, anti-clipping guard on"
+          ]
         ],
         "caption": "The five presets exactly as the tool sets them; every value stays adjustable with the two sliders."
       }
