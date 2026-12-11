@@ -1139,6 +1139,7 @@
     "ga4": "G-R996NP6J6W",
     "clarity": "zl67q00t1z",
     "cloudflare": "ee09ed9b1f8d47e9bb80adf5ca8a11ad",
+    "gtm": "GTM-WCHMRJC5",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bassbooster.online"

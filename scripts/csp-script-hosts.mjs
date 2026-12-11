@@ -49,6 +49,8 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
+  "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
 ]);
 
 /**
