@@ -43,6 +43,13 @@ const GUIDE_FIGURES: Record<string, GuideFigure> = {
     altKey: "figureClippingGuardAlt",
     captionKey: "figureClippingGuardCaption",
   },
+  "bass-boost-online-free-mp3": {
+    src: "/images/diagram-spectrum-before-after.svg",
+    width: 1200,
+    height: 620,
+    altKey: "figureSpectrumAlt",
+    captionKey: "figureSpectrumCaption",
+  },
 };
 
 /** The how-to guide, on the legal pages' reading column — the same ink,
