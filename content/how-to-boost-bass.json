@@ -1,6 +1,6 @@
 {
-  "title": "Add Bass to Audio: How to Add More Bass to a Track (Free)",
-  "description": "Add more bass to any track free online — Bass Booster adds bass to MP3, WAV, FLAC and OGG in your browser. No upload, no sign-up, no watermark.",
+  "title": "Add Bass to Audio: How to Boost Bass in Audio Files Online, Free",
+  "description": "Boost the low end of any MP3 or WAV file online, free — Bass Booster adds bass to your audio in the browser. No upload, no sign-up, no watermark.",
   "h1": "Add Bass to Audio",
   "heroText": "Yes — adding more bass to a track is a two-minute job with the free online tool below. Bass Booster adds bass to MP3, WAV, FLAC and OGG right in your browser: no upload, no sign-up, no watermark. This guide walks through exactly how to add more bass, how to tune it to where you'll play it, and how to keep the result clean.",
   "ctas": [
@@ -42,7 +42,25 @@
     {
       "id": "bass-boost-online-free-mp3",
       "title": "Bass boost online, free, for MP3 files",
-      "body": "Searching for a bass boost online free MP3 tool usually means one of three things, and this page covers all of them. You want to boost the bass of an MP3 file online without paying: the tool on the home page is free, with no sign-up and no watermark on the export. You want it to work in the browser: it runs entirely on your own device — nothing is uploaded, so it works in seconds even on a slow connection. And you want the MP3 kept usable: the boosted audio exports as a clean WAV that plays everywhere, so you can boost the bass of an MP3 for free without installing software or creating an account. For the heavier club-style effect, see [bass boosted](/bass-boosted/); for the general walkthrough, follow the steps above. And for music destined for a car, the [bass booster for car](/bass-booster-for-car/) guide weighs the head unit against the boosted file and tunes the low end for the cabin."
+      "body": "Searching for a bass boost online free MP3 tool usually means one of three things, and this page covers all of them.",
+      "items": [
+        {
+          "title": "Free, with no sign-up",
+          "body": "You want to boost the bass of an MP3 file online without paying: the tool on the home page is free, with no sign-up and no watermark on the export."
+        },
+        {
+          "title": "Runs in the browser",
+          "body": "You want it to work in the browser: it runs entirely on your own device — nothing is uploaded, so it works in seconds even on a slow connection."
+        },
+        {
+          "title": "The MP3 stays usable",
+          "body": "You want the MP3 kept usable: the boosted audio exports as a clean WAV that plays everywhere, so you can boost the bass of an MP3 for free without installing software or creating an account."
+        },
+        {
+          "title": "Where to go next",
+          "body": "For the heavier club-style effect, see [bass boosted](/bass-boosted/); for the general walkthrough, follow the steps above. And for music destined for a car, the [bass booster for car](/bass-booster-for-car/) guide weighs the head unit against the boosted file and tunes the low end for the cabin."
+        }
+      ]
     },
     {
       "id": "scene-tuning",
@@ -70,7 +88,21 @@
     {
       "id": "clipping",
       "title": "Why boosting bass can cause distortion — and how anti-clipping protection stops it",
-      "body": "Clipping is a harsh, crackling distortion that happens when an audio signal is pushed louder than the format can represent: the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy — lift them by a few dB and a track that was already near its maximum level overshoots. Anti-clipping protection (normalize) prevents this by pulling the boosted signal's peaks back inside the ceiling, keeping the added bass without the distortion. You can confirm it worked yourself: flip the before/after A/B preview and watch the waveform — a clean result keeps smooth peaks, while an over-boosted, unprotected one shows them squared off. And if the sound you are really after is the heavy club-style effect, our guide to [making your own bass boosted song](/bass-boosted/) walks through that recipe step by step, with real before-and-after audio you can play."
+      "body": "Clipping is a harsh, crackling distortion that happens when an audio signal is pushed louder than the format can represent: the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy — lift them by a few dB and a track that was already near its maximum level overshoots.",
+      "items": [
+        {
+          "title": "How the protection stops it",
+          "body": "Anti-clipping protection (normalize) prevents this by pulling the boosted signal's peaks back inside the ceiling, keeping the added bass without the distortion."
+        },
+        {
+          "title": "Check the result yourself",
+          "body": "You can confirm it worked: flip the before/after A/B preview and watch the waveform — a clean result keeps smooth peaks, while an over-boosted, unprotected one shows them squared off."
+        },
+        {
+          "title": "After the club-style sound?",
+          "body": "And if the sound you are really after is the heavy club-style effect, our guide to [making your own bass boosted song](/bass-boosted/) walks through that recipe step by step, with real before-and-after audio you can play."
+        }
+      ]
     }
   ],
   "faq": [
