@@ -128,23 +128,23 @@
     {
       "id": "levels",
       "title": "Recommended levels for headphones, home speakers, cars and subwoofers",
-      "body": "The same boosted file sounds different on each system, so the settings that flatter one can swamp another. A well-behaved audio bass booster gives you a preset for each of these situations — on the tool here they are the four named presets, and these are the numbers behind them:",
+      "body": "The same boosted file sounds different on each system, so the settings that flatter one can swamp another. A well-behaved audio bass booster gives you a preset for each of these situations — on the tool here they are the four named presets: Gentle (about 4–6 dB, cutoff 100–150 Hz) for headphones, Warm (6–8 dB, 60–100 Hz) for home systems, Strong (8–12 dB, 60–80 Hz) for cars and Deep (10–14 dB, 40–60 Hz) for subwoofers. What each system needs beside those numbers:",
       "items": [
         {
           "title": "Headphones — Gentle",
-          "body": "About 4–6 dB with the cutoff around 100–150 Hz. Small drivers distort easily when fed a heavy low shelf, and headphones sit close to the ear, so restraint pays."
+          "body": "Small drivers distort easily when fed a heavy low shelf, and headphones sit close to the ear, so restraint pays. If a boosted track starts to flap or buzz on a note it used to hold, the drivers are running out of travel — step the strength down one preset before you blame the file."
         },
         {
           "title": "Home systems — Warm",
-          "body": "6–8 dB with the cutoff around 60–100 Hz. Bookshelf and floor-standing speakers have real bass drivers and room to breathe."
+          "body": "Bookshelf and floor-standing speakers have real bass drivers and room to breathe, so the warm setting fills the room without thickening voices. If a voice starts to sound chesty, walk the cutoff down a notch rather than cutting the strength."
         },
         {
           "title": "Cars — Strong",
-          "body": "8–12 dB with the cutoff around 60–80 Hz. Road noise masks low bass, so car mixes carry more of it by design — this is the setting most bass-booster-for-car searches are after."
+          "body": "Road noise masks low bass, so car mixes carry more of it by design. Set the strength while parked, then listen again at driving volume: the boost that sounds generous in a quiet garage disappears under highway noise."
         },
         {
           "title": "Subwoofers — Deep",
-          "body": "10–14 dB with the cutoff down at 40–60 Hz. A subwoofer only reproduces the deepest band, so aim the boost there rather than at the mid-bass a sub never plays."
+          "body": "A subwoofer reproduces only the deepest band, so aim the boost there rather than at the mid-bass a sub never plays. On a system without a sub, this deep setting mostly vanishes — small speakers simply cannot reproduce that band, however loud the file asks."
         }
       ]
     },

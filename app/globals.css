@@ -401,6 +401,15 @@
   align-items: center;
   transition: border-color 150ms ease, color 150ms ease;
 }
+/* Phone-width floors: a tap target a thumb can hit is 40px or more (the
+   desktop loop keeps the compact 32px so the one-screen rule holds). */
+@media (max-width: 720px) {
+  .demo-btn,
+  .panel-foot a.demo-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+}
 .demo-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
