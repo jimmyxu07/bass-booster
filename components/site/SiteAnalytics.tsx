@@ -9,41 +9,61 @@ import { onAnalyticsEvent, track } from "@/lib/telemetry";
 export type AnalyticsTags = {
   ga4?: string;
   clarity?: string;
+  gtm?: string;
   cloudflare?: string;
   plausible?: { src?: string; domain?: string };
 };
 
+type AnalyticsWindow = {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  clarity?: ((verb: string, ...rest: unknown[]) => void) & { q?: unknown[] };
+};
+
 function loadTags(tags: AnalyticsTags) {
+  const w = window as unknown as AnalyticsWindow;
   if (tags.ga4) {
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function gtag() {
+      w.dataLayer!.push(arguments);
+    };
+    w.gtag("js", new Date());
+    w.gtag("config", tags.ga4);
     const s = document.createElement("script");
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`;
     document.head.appendChild(s);
-    const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
-    w.dataLayer = w.dataLayer || [];
-    w.gtag = function gtag(...args: unknown[]) {
-      w.dataLayer!.push(args);
-    };
-    w.gtag("js", new Date());
-    w.gtag("config", tags.ga4);
   }
   if (tags.clarity) {
+    w.clarity =
+      w.clarity ||
+      function clarity(...args: unknown[]) {
+        (w.clarity!.q = w.clarity!.q || []).push(args);
+      };
     const s = document.createElement("script");
     s.async = true;
     s.src = `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`;
     document.head.appendChild(s);
   }
+  if (tags.gtm) {
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`;
+    document.head.appendChild(s);
+  }
   if (tags.cloudflare) {
     const s = document.createElement("script");
     s.defer = true;
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: tags.cloudflare }));
     s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    s.dataset.cfBeacon = JSON.stringify({ token: tags.cloudflare });
     document.head.appendChild(s);
   }
   if (tags.plausible?.src) {
     const s = document.createElement("script");
     s.defer = true;
-    s.dataset.domain = tags.plausible.domain ?? "";
+    s.setAttribute("data-domain", tags.plausible.domain ?? "");
     s.src = tags.plausible.src;
     document.head.appendChild(s);
   }
