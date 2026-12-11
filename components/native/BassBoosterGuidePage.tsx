@@ -13,7 +13,9 @@ type FaqEntry = { question: string; answer: string };
  * neighbouring pages. */
 export function BassBoosterGuidePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
+  const allSections = content.sections ?? [];
+  const sections = allSections.filter((section) => section.id !== "try-it");
+  const closing = allSections.find((section) => section.id === "try-it");
   const faq = (content.faq ?? []) as FaqEntry[];
   return (
     <>
@@ -76,6 +78,26 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
                     </details>
                   ))}
                 </div>
+              </section>
+            ) : null}
+            {closing ? (
+              <section id={closing.id}>
+                <h2>{closing.title}</h2>
+                {closing.body ? (
+                  <p>{renderInlineCopy(closing.body, `${closing.id}-body`)}</p>
+                ) : null}
+                {closing.items?.length ? (
+                  <ul>
+                    {closing.items.map((item) => (
+                      <li key={item.title}>
+                        <b>{item.title}</b>
+                        {item.body ? (
+                          <span>{renderInlineCopy(` ${item.body}`, `${closing.id}-item:${item.title.slice(0, 10)}`)}</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </section>
             ) : null}
             <section id="more-on-this-site">

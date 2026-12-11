@@ -2,7 +2,7 @@
   "title": "Bass Increaser Online – Raise Bass in MP3 & WAV Free",
   "description": "Raise the bass level of any audio file online, free, no install or sign-up. One-click presets from subtle to extreme bass, processed in your browser — nothing uploads.",
   "h1": "Bass Increaser Online – Raise the Bass of Any Audio File",
-  "heroText": "Yes — you can increase the bass level of any MP3, WAV, FLAC or OGG file online, free, with no install, no sign-up and no watermark. This page is the tool, set up for exactly that job: drop a file in, choose how much low-end to add, hear the result and download it. Everything runs in your browser — your music is never uploaded.",
+  "heroText": "Yes — you can increase bass in audio files of every common kind — MP3, WAV, FLAC or OGG — online, free, with no install, no sign-up and no watermark. This page is the tool, set up for exactly that job and tuned for the deep end: drop a file in, pick the deep-bass preset (or set your own amount), hear the difference and download it. Everything runs in your browser — your music is never uploaded.",
   "ctas": [
     {
       "label": "Raise the bass",
@@ -17,8 +17,31 @@
   "sections": [
     {
       "id": "the-tool",
-      "title": "A bass increaser, not a general toolbox",
-      "body": "This page is the same engine that powers the Bass Booster home page, opened on one task: raising the bass level of a file you already have. That focus is why there's nothing to configure before you start — drop your song in, and the controls you see are the ones the job needs. Pick the amount of low-end, flip between the original and the raised version while you listen, and save the file back to your device. No account, no upload step, and the finished track is yours to use anywhere."
+      "title": "The deep-bass boosting tool",
+      "body": "This page is the same engine that powers the Bass Booster home page, opened on one task: giving a file a deeper, heavier bottom end than its original mix. The mechanism is the low-shelf filter every bass tool uses — everything under a chosen frequency gets pushed up — and the Deep preset here pushes that shelf down low and up high: 14 dB of lift below 80 Hz, aimed at the sub-bass region where head-thumping weight lives. Drop your song in, pick the deep-bass preset or dial in your own amount, flip between the original and the raised version while you listen, and save a clean WAV back to your device. No account, no upload step, no watermark — and the whole job runs locally in your browser."
+    },
+    {
+      "id": "who-for",
+      "title": "Who this is for: people who want deeper, head-thumping bass",
+      "body": "Not every bass job is the same. A gentle lift that fixes a thin-sounding track is one job; this page serves the loud end of it — making the low end hit harder. It fits:",
+      "items": [
+        {
+          "title": "Car listeners",
+          "body": "If your system loses the bottom end at speed or your subwoofer sits idle, a deep boost puts real weight back under the music, where road noise was swallowing it."
+        },
+        {
+          "title": "Subwoofer and bass-heavy setups",
+          "body": "If you listen on gear built to reach low — a sub, bass-heavy headphones, a bedroom rig with a real low end — the Deep preset feeds it exactly the band it was bought for."
+        },
+        {
+          "title": "Producers and DJs checking a reference",
+          "body": "Want to hear how a track behaves with the low end pushed? Drop it in, raise it, listen — nothing uploads, so unreleased material stays on your machine."
+        },
+        {
+          "title": "Anyone making a bass boosted edit",
+          "body": "The deep end is where the online \"bass boosted\" sound comes from. If that's the target, this is the same engine those edits are made with — pick Deep or Extreme and export."
+        }
+      ]
     },
     {
       "id": "presets",
@@ -34,20 +57,14 @@
           "body": "Road noise and small door speakers eat low frequencies, so car listening rewards a bigger raise. This preset pushes the low end hard enough to survive the cabin."
         },
         {
+          "title": "Deep — the deep-bass preset",
+          "body": "The one this page is tuned for: a low-shelf filter pushed up hard and low (14 dB below 80 Hz), aimed at subwoofers and bass-heavy headphones, where the head-thumping weight lives. Start here for the deepest result."
+        },
+        {
           "title": "Extreme — for the full bass-boosted effect",
           "body": "The maximum setting, for when you want the track to hit like the bass-boosted versions you hear online. Big, physical, and best judged on headphones first — where you can also hear whether it stays clean."
         }
       ]
-    },
-    {
-      "id": "anti-clipping",
-      "title": "More bass without the distortion",
-      "body": "Raising low frequencies adds energy fast, and a track that's already near its maximum level can overshoot — that overshoot is clipping, the harsh crackle that ruins most amateur bass boosts. This tool prevents it: anti-clipping normalization pulls the raised signal back inside the ceiling, so even Extreme stays clean. If you want the unmanaged sound instead, you can switch the protection off. Either way, you don't have to trust it blindly — every strength level has a before/after A/B listen, so you can flip between the original and the raised version and hear exactly what you're saving."
-    },
-    {
-      "id": "privacy",
-      "title": "Your files never leave your device",
-      "body": "There is no upload. All processing runs locally in your own browser, so your audio never travels anywhere — which you can confirm yourself by watching the network inspector while the tool works. That privacy has a practical bonus: because nothing travels over the network, there's no upload wait. Private music, unreleased recordings, a friend's track — they all process straight away, wherever you are, on phone or computer."
     },
     {
       "id": "how-it-works",
@@ -60,13 +77,42 @@
         },
         {
           "title": "2. Choose your bass level",
-          "body": "Click a preset — Gentle for headphones, Strong for the car, Extreme for the full effect — or set the strength yourself, and use the A/B listen to check it sounds right."
+          "body": "Click a preset — Gentle for headphones, Strong for the car, Deep for the deepest low end, Extreme for the full effect — or set the strength yourself, and use the A/B listen to check it sounds right."
         },
         {
           "title": "3. Export",
           "body": "Save the raised file back to your device. No watermark, nothing uploaded, and it plays on any player."
         }
       ]
+    },
+    {
+      "id": "strength-frequency",
+      "title": "Choosing the strength and the frequency",
+      "body": "Increasing the bass in audio comes down to two numbers, and they do different jobs. The strength, in dB, is how much louder the low end becomes. The frequency, in Hz, is where the lift starts: everything below it is raised, everything above is untouched. The tool runs strength from 2 to 18 dB and frequency from 40 to 250 Hz. For the deep end:",
+      "items": [
+        {
+          "title": "Deep means low, not just loud",
+          "body": "A big lift at 150–250 Hz adds mid-bass punch that can thicken vocals; the deepest result comes from a large lift at a low frequency. That's why the Deep preset pairs 14 dB with an 80 Hz shelf — the effort lands in the rumble rather than the vocals."
+        },
+        {
+          "title": "How deep to go",
+          "body": "40–60 Hz is subwoofer territory: felt more than heard, and worth boosting only if your playback reaches down there. 60–100 Hz is the chest-hit most people mean by deep bass, and the band where a boost starts to translate on ordinary systems."
+        },
+        {
+          "title": "Match the target system",
+          "body": "Small speakers can't reproduce the deepest band at all, however loud the file asks for it. If the file is headed for small players, set the frequency to where the system actually has output — otherwise the boost mostly disappears."
+        }
+      ]
+    },
+    {
+      "id": "anti-clipping",
+      "title": "Anti-clipping, explained",
+      "body": "Raising low frequencies adds energy fast, and a track that's already near its maximum level can overshoot — that overshoot is clipping, the harsh crackle that ruins most amateur bass boosts. This tool prevents it: anti-clipping normalization pulls the raised signal back inside the ceiling, so even Extreme stays clean. If you want the unmanaged sound instead, you can switch the protection off. Either way, you don't have to trust it blindly — every strength level has a before/after A/B listen, so you can flip between the original and the raised version and hear exactly what you're saving."
+    },
+    {
+      "id": "privacy",
+      "title": "Your files never leave your device",
+      "body": "There is no upload. All processing runs locally in your own browser, so your audio never travels anywhere — which you can confirm yourself by watching the network inspector while the tool works. That privacy has a practical bonus: because nothing travels over the network, there's no upload wait. Private music, unreleased recordings, a friend's track — they all process straight away, wherever you are, on phone or computer."
     },
     {
       "id": "learn-more",
