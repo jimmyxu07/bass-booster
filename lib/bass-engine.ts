@@ -79,6 +79,15 @@ function decodeInContext(ctx: BaseAudioContext, bytes: ArrayBuffer): Promise<Aud
   });
 }
 
+/** Thrown when the offline render pipeline itself fails — the browser's
+ * audio render worker could not build or run the shelf/limiter graph. */
+export class BoostRenderError extends Error {
+  constructor() {
+    super("offline audio render failed");
+    this.name = "BoostRenderError";
+  }
+}
+
 /** Decode a visitor's file. Throws AudioDecodeError with a reason the panel
  * can name in place: "empty" for a 0-byte file, "decode" for anything the
  * browser's decoder refuses. */
@@ -159,32 +168,38 @@ async function renderShelf(
   intensityDb: number,
   limiter: boolean,
 ): Promise<AudioBuffer> {
-  const offline = new OfflineAudioContext({
-    numberOfChannels: original.numberOfChannels,
-    length: original.length,
-    sampleRate: original.sampleRate,
-  });
-  const source = offline.createBufferSource();
-  source.buffer = original;
-  const shelf = offline.createBiquadFilter();
-  shelf.type = "lowshelf";
-  shelf.frequency.value = cutoffHz;
-  shelf.gain.value = intensityDb;
-  source.connect(shelf);
-  let tail: AudioNode = shelf;
-  if (limiter) {
-    const guard = offline.createDynamicsCompressor();
-    guard.threshold.value = -0.6; // dBFS: a hair under the 0.98 ceiling
-    guard.knee.value = 3; // soft entry, no hard edge on the waveform
-    guard.ratio.value = 20;
-    guard.attack.value = 0.002;
-    guard.release.value = 0.12;
-    shelf.connect(guard);
-    tail = guard;
+  try {
+    const offline = new OfflineAudioContext({
+      numberOfChannels: original.numberOfChannels,
+      length: original.length,
+      sampleRate: original.sampleRate,
+    });
+    const source = offline.createBufferSource();
+    source.buffer = original;
+    const shelf = offline.createBiquadFilter();
+    shelf.type = "lowshelf";
+    shelf.frequency.value = cutoffHz;
+    shelf.gain.value = intensityDb;
+    source.connect(shelf);
+    let tail: AudioNode = shelf;
+    if (limiter) {
+      const guard = offline.createDynamicsCompressor();
+      guard.threshold.value = -0.6; // dBFS: a hair under the 0.98 ceiling
+      guard.knee.value = 3; // soft entry, no hard edge on the waveform
+      guard.ratio.value = 20;
+      guard.attack.value = 0.002;
+      guard.release.value = 0.12;
+      shelf.connect(guard);
+      tail = guard;
+    }
+    tail.connect(offline.destination);
+    source.start(0);
+    return await offline.startRendering();
+  } catch {
+    // A render failure is the render worker's, not the visitor's input:
+    // name it so the failure lands in the funnel with its own reason.
+    throw new BoostRenderError();
   }
-  tail.connect(offline.destination);
-  source.start(0);
-  return offline.startRendering();
 }
 
 /** Loudest sample of a buffer (every 4th sample, as the waveform peak scan). */

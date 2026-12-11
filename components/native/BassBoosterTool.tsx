@@ -14,6 +14,7 @@ import {
 import {
   audioContext,
   AudioDecodeError,
+  BoostRenderError,
   computePeaks,
   decodeAudioFile,
   encodeWav,
@@ -458,14 +459,18 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           cutoffHz: cutoff,
           guard: anticlip ? 1 : 0,
         };
-      } catch {
+      } catch (jobError) {
         if (generationRef.current !== generation) return;
+        // The failure's own family lands in the funnel: the offline audio
+        // graph failing to build or render is a worker error, anything else
+        // in the job is a plain boost failure.
+        const reason = jobError instanceof BoostRenderError ? "worker_error" : "boost_failed";
         stopEstimate();
         setStage(null);
         setProgress(0);
         setError({ body: t.errorJob });
         setDataState("error");
-        track("task_error", { capability: "bass-boost", reason: "boost_failed" });
+        track("task_error", { capability: "bass-boost", reason });
         lastJobSettingsRef.current = { intensity, cutoff, anticlip };
         lastJobFileRef.current = {
           name: source.file.name,
@@ -474,7 +479,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         };
         pendingJobRef.current = {
           outcome: "error",
-          reason: "boost_failed",
+          reason,
           ms: Date.now() - jobStartedAtRef.current,
           durS: source.duration,
           fmt: extOf(source.file.name),
@@ -506,7 +511,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   );
 
   const loadFile = useCallback(
-    async (file: File, autoBoost: boolean) => {
+    async (file: File, autoBoost: boolean, stageKey: StageKey = "decoding") => {
       const generation = ++generationRef.current;
       // The visitor's own file takes the link at once: any in-flight demo
       // download stops now, not at its next chunk.
@@ -539,7 +544,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       setPlaying(false);
       setPosition(0);
       setDataState("working");
-      setStage(autoBoost ? "demo" : "decoding");
+      setStage(stageKey);
       setProgress(5);
       startEstimate(Math.max(1.5, file.size / (12 * 1024 * 1024)), generation);
       try {
@@ -569,9 +574,13 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             ? decodeError.reason === "empty"
               ? "empty_file"
               : KNOWN_AUDIO_EXTS.includes(decodeError.ext)
-                ? "decode_failed"
+                ? file.size > LARGE_FILE_BYTES
+                  ? "file_too_large"
+                  : "decode_failed"
                 : "unsupported_format"
-            : "decode_failed";
+            : file.size > LARGE_FILE_BYTES
+              ? "file_too_large"
+              : "decode_failed";
         lastJobSettingsRef.current = { ...settingsRef.current };
         lastJobFileRef.current = {
           name: file.name,
@@ -608,9 +617,13 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     [finishDecode, startEstimate, stopEstimate],
   );
 
+  // The one-step path: choosing or dropping a file IS the start — the boost
+  // runs straight after the decode on the settings already on the panel, so
+  // landing on the page costs one action to reach a result (a visitor who
+  // wants other settings adjusts them and presses Boost bass again).
   const onInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) void loadFile(file, false);
+    if (file) void loadFile(file, true);
   };
 
   // Clear the picked name before the picker opens, so choosing the same file
@@ -630,7 +643,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
     event.preventDefault();
     setDragging(false);
     const file = event.dataTransfer.files?.[0];
-    if (file) void loadFile(file, false);
+    if (file) void loadFile(file, true);
   };
 
   const pickerDone = () => {
@@ -806,7 +819,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
         type: blob.type || "audio/mpeg",
         lastModified: 0,
       });
-      await loadFile(file, true);
+      await loadFile(file, true, "demo");
     } catch {
       window.clearTimeout(timer);
       if (demoAbortRef.current === controller) demoAbortRef.current = null;
@@ -1353,56 +1366,56 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
       </div>
 
       <div className="capability-actions primaryrow">
-        {dataState === "success" ? (
+        {(busy || ready || error || dataState === "success") && (
           <div className="actions-row">
-            <button type="button" className="secondary" onClick={() => loaded && doBoost(loaded, ++generationRef.current)}>
-              {t.boostReady}
-            </button>
-            {/* The download is a real anchor: href is the blob, download is the
-                filename. A hidden delegate anchor reads as a second download
-                control to the platform's real-use probe and cannot be clicked
-                (1x1 clipped element, hit-target check never passes). */}
-            <a
-              className="primary"
-              data-tool-primary="true"
-              data-download="wav"
-              href={afterUrl ?? "#"}
-              download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
-              onClick={() => {
-                reportJob("download");
-                track("export", { capability: "bass-boost", format: "wav" });
-              }}
+            {/* One persistent button node for the whole loaded life-cycle
+                (working → success, and back on adjust/re-boost): the tool
+                auto-starts the boost the moment a file lands, so a press
+                aimed at the busy button can arrive after success — the node
+                must survive that transition or the press is lost. Only its
+                styling and flags change with the state; the download anchor
+                takes data-tool-primary over in success, as before. */}
+            <button
+              type="button"
+              className={dataState === "success" ? "secondary" : "primary"}
+              data-tool-primary={dataState === "success" ? undefined : "true"}
+              data-jtbd-action="boost"
+              aria-busy={busy || undefined}
+              onClick={onPrimary}
             >
-              {t.downloadWav}
-            </a>
-            <button type="button" className="btn-ghost" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
-              {t.chooseAnother}
+              {busy ? stageText || t.boostWorking : t.boostReady}
             </button>
-          </div>
-        ) : (
-          <>
-            {/* The drop zone above is the empty state's one main action. The
-                boost button appears once a file is loaded (or while a job
-                runs) — and also after a rejected file, so the run control is
-                still there to press: with nothing decodable it opens the file
-                picker again (onPrimary's !loaded branch). The card never shows
-                a dimmed, dead duplicate of the drop zone's label. */}
-            {(busy || ready || error) && (
-              <button
-                type="button"
-                className="primary"
-                data-tool-primary="true"
-                data-jtbd-action="boost"
-                aria-busy={busy || undefined}
-                onClick={onPrimary}
-              >
-                {busy ? stageText || t.boostWorking : t.boostReady}
-              </button>
+            {dataState === "success" && (
+              <>
+                {/* The download is a real anchor: href is the blob, download
+                    is the filename. A hidden delegate anchor reads as a second
+                    download control to the platform's real-use probe and
+                    cannot be clicked (1x1 clipped element, hit-target check
+                    never passes). */}
+                <a
+                  className="primary"
+                  data-tool-primary="true"
+                  data-download="wav"
+                  href={afterUrl ?? "#"}
+                  download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
+                  onClick={() => {
+                    reportJob("download");
+                    track("export", { capability: "bass-boost", format: "wav" });
+                  }}
+                >
+                  {t.downloadWav}
+                </a>
+                <button type="button" className="btn-ghost" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
+                  {t.chooseAnother}
+                </button>
+              </>
             )}
-            <p className="hint">
-              {t.readyHint}
-            </p>
-          </>
+          </div>
+        )}
+        {dataState !== "success" && (busy || ready || error) && (
+          <p className="hint">
+            {t.readyHint}
+          </p>
         )}
       </div>
 

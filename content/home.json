@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Choose a song",
-          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel — the tool shows its duration and format before anything runs."
+          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel — the boost starts straight away on the default settings, with the file's duration and format shown as it works."
         },
         {
           "title": "Set the boost level",
