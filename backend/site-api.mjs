@@ -91,6 +91,27 @@ const SCHEMA_SQL = [
     payload TEXT NOT NULL,
     created_at TEXT NOT NULL
   )`,
+  `CREATE INDEX IF NOT EXISTS idx_shipsite_contact_messages_created_at
+    ON shipsite_contact_messages (created_at)`,
+  // Sign-in with the owner's own Google client: accounts and sessions live in
+  // this site's D1 (migrations/0002_signin.sql in the real databases).
+  `CREATE TABLE IF NOT EXISTS shipsite_accounts (
+    id TEXT PRIMARY KEY,
+    google_sub TEXT NOT NULL UNIQUE,
+    email TEXT,
+    name TEXT,
+    created_at TEXT NOT NULL,
+    last_seen_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS shipsite_sessions (
+    id TEXT PRIMARY KEY,
+    token_hash TEXT NOT NULL UNIQUE,
+    user_sub TEXT NOT NULL,
+    user_email TEXT,
+    expires_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_shipsite_sessions_expires_at
+    ON shipsite_sessions (expires_at)`,
 ];
 const schemaReady = new Map();
 
@@ -243,34 +264,278 @@ function planAnswer() {
   };
 }
 
-// ---- Sign-in readiness -----------------------------------------------------
+// ---- Sign-in with the owner's own Google client ----------------------------
 // GET /api/auth/config answers exactly {"sign_in_ready":true|false} and
 // nothing else: true only when the Worker holds the owner's Google client id
-// AND secret. GET /api/auth/google/start agrees with it, and while no sign-in
-// flow exists on this Worker (the plan's first version has no accounts and no
-// client is saved), a script call gets 409 {"error":"google_auth_not_configured"}
-// and a browser navigation gets a 302 to a page of the site that says so — never
-// a raw error page (run_5e0891aa-f74, 2026-12-01). The start route hands no
-// visitor to any off-site sign-in provider: the backend reaches no service the
-// plan did not choose.
+// AND secret. While they are not saved, GET /api/auth/google/start keeps the
+// not-ready answer (a script call gets 409
+// {"error":"google_auth_not_configured"}, a browser navigation gets a 302 to a
+// page of the site that says so — never a raw error page,
+// run_5e0891aa-f74, 2026-12-01). Once the owner's client is saved, the same
+// route sends the browser to accounts.google.com with this site's own
+// client_id, scope "openid email profile", a random state and a random nonce,
+// and Google returns to this site's own /api/auth/google/callback. The
+// callback exchanges the code at Google's token endpoint, checks the returned
+// id_token fully (RS256 signature against Google's public keys, issuer,
+// audience, expiry, nonce), keeps the visitor's account and session in this
+// site's D1 (never the platform's), and returns them to the site. The site
+// launches free first, so no page carries a Sign in control yet: the flow is
+// ready and turns on by itself when the owner's client arrives.
 function signInReady(env) {
   return Boolean(
     String(env.GOOGLE_CLIENT_ID ?? "").trim() && String(env.GOOGLE_CLIENT_SECRET ?? "").trim(),
   );
 }
 
-function googleStartAnswer(request, env) {
-  // No sign-in flow is built on this Worker (the plan's first version has no
-  // accounts), so every caller gets the not-ready answer below: a browser
-  // never meets a raw error page, and the backend calls no provider at all.
-  if ((request.headers.get("accept") ?? "").includes("text/html")) {
-    const back = new URL("/?sign_in=google_auth_not_configured", request.url).toString();
-    return new Response(null, {
-      status: 302,
-      headers: { Location: back, "Cache-Control": "no-store" },
-    });
+const GOOGLE_AUTH_BASE = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+// Google's OpenID discovery names the signing-keys host (jwks_uri); it is read
+// from there at run time, never hard-coded.
+const GOOGLE_DISCOVERY_URL = "https://accounts.google.com/.well-known/openid-configuration";
+const SESSION_COOKIE = "shipsite_session";
+const STATE_COOKIE = "shipsite_oauth_state";
+const SESSION_DAYS = 30;
+
+function browserNavigation(request) {
+  return (request.headers.get("accept") ?? "").includes("text/html");
+}
+
+// A sign-in problem always lands the visitor back on the site with a reason
+// in the query string, never on a raw error page (run_5e0891aa-f74).
+function signInFailedRedirect(requestUrl, reason) {
+  const back = new URL(`/?sign_in=${encodeURIComponent(reason)}`, requestUrl).toString();
+  return new Response(null, {
+    status: 302,
+    headers: { Location: back, "Cache-Control": "no-store" },
+  });
+}
+
+function googleNotReadyAnswer(request) {
+  if (browserNavigation(request)) {
+    return signInFailedRedirect(request.url, "google_auth_not_configured");
   }
   return json({ error: "google_auth_not_configured" }, 409);
+}
+
+function randomHex(bytes) {
+  const raw = new Uint8Array(bytes);
+  crypto.getRandomValues(raw);
+  return Array.from(raw, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function cookieHeader(name, value, maxAgeSeconds) {
+  const parts = [`${name}=${value}`, "Path=/", "HttpOnly", "Secure", "SameSite=Lax"];
+  parts.push(maxAgeSeconds === 0 ? "Max-Age=0" : `Max-Age=${maxAgeSeconds}`);
+  return parts.join("; ");
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Google's public signing keys, cached in this isolate (they rotate rarely;
+// an hour is well inside Google's cache window).
+const jwksCache = { keys: null, fetchedAt: 0 };
+
+async function googleSigningKeys() {
+  if (jwksCache.keys && Date.now() - jwksCache.fetchedAt < 3600_000) return jwksCache.keys;
+  const discovery = await fetch(GOOGLE_DISCOVERY_URL, { cf: { cacheTtl: 86400 } });
+  if (!discovery.ok) throw new Error(`discovery_status_${discovery.status}`);
+  const jwksUri = (await discovery.json())?.jwks_uri;
+  if (typeof jwksUri !== "string" || !jwksUri.startsWith("https://")) {
+    throw new Error("jwks_uri_missing");
+  }
+  const response = await fetch(jwksUri, { cf: { cacheTtl: 600 } });
+  if (!response.ok) throw new Error(`jwks_status_${response.status}`);
+  const jwks = await response.json();
+  if (!Array.isArray(jwks?.keys) || jwks.keys.length === 0) throw new Error("jwks_malformed");
+  jwksCache.keys = jwks.keys;
+  jwksCache.fetchedAt = Date.now();
+  return jwks.keys;
+}
+
+function b64urlToBytes(part) {
+  const b64 = part.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+  const binary = atob(padded);
+  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+}
+
+// Full check of the id_token Google returned: RS256 signature against
+// Google's published keys, issuer, audience (this site's own client_id),
+// expiry and the nonce this Worker sent with the state.
+async function verifyIdToken(idToken, clientId, expectedNonce) {
+  const parts = String(idToken).split(".");
+  if (parts.length !== 3) throw new Error("token_shape");
+  const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
+  const claims = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
+  if (header.alg !== "RS256") throw new Error("token_alg");
+  const keys = await googleSigningKeys();
+  const jwk = keys.find((key) => key.kid === header.kid);
+  if (!jwk) throw new Error("token_kid");
+  const key = await crypto.subtle.importKey(
+    "jwk",
+    jwk,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    false,
+    ["verify"],
+  );
+  const ok = await crypto.subtle.verify(
+    { name: "RSASSA-PKCS1-v1_5" },
+    key,
+    b64urlToBytes(parts[2]),
+    new TextEncoder().encode(`${parts[0]}.${parts[1]}`),
+  );
+  if (!ok) throw new Error("token_signature");
+  const issuers = ["accounts.google.com", "https://accounts.google.com"];
+  if (!issuers.includes(claims.iss)) throw new Error("token_issuer");
+  if (claims.aud !== clientId) throw new Error("token_audience");
+  if (typeof claims.exp !== "number" || claims.exp * 1000 < Date.now() - 30_000) {
+    throw new Error("token_expired");
+  }
+  if (!expectedNonce || claims.nonce !== expectedNonce) throw new Error("token_nonce");
+  return claims;
+}
+
+async function googleStart(request, env) {
+  if (!signInReady(env)) return googleNotReadyAnswer(request);
+  if (!rateAllows(request, "auth", 30, 60_000)) {
+    if (browserNavigation(request)) return signInFailedRedirect(request.url, "google_rate_limited");
+    return json({ error: "rate_limited" }, 429);
+  }
+  const origin = new URL(request.url).origin;
+  const state = randomHex(16);
+  const nonce = randomHex(16);
+  const authorizeUrl = new URL(GOOGLE_AUTH_BASE);
+  authorizeUrl.searchParams.set("client_id", String(env.GOOGLE_CLIENT_ID).trim());
+  authorizeUrl.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
+  authorizeUrl.searchParams.set("response_type", "code");
+  authorizeUrl.searchParams.set("scope", "openid email profile");
+  authorizeUrl.searchParams.set("state", state);
+  authorizeUrl.searchParams.set("nonce", nonce);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: authorizeUrl.toString(),
+      "Cache-Control": "no-store",
+      "Set-Cookie": cookieHeader(STATE_COOKIE, `${state}.${nonce}`, 600),
+    },
+  });
+}
+
+async function googleCallback(request, env, ctx) {
+  const url = new URL(request.url);
+  if (!signInReady(env)) {
+    if (browserNavigation(request)) return signInFailedRedirect(request.url, "google_auth_not_configured");
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  if (!env.DB) return signInFailedRedirect(request.url, "google_storage_unavailable");
+  const stateCookie = request.headers.get("cookie") ?? "";
+  const stateMatch = stateCookie.match(new RegExp(`(?:^|;\\s*)${STATE_COOKIE}=([^;]+)`));
+  const statePair = stateMatch ? stateMatch[1] : "";
+  const [state, nonce] = statePair.split(".");
+  const code = url.searchParams.get("code") ?? "";
+  const returnedState = url.searchParams.get("state") ?? "";
+  const clearStateCookie = cookieHeader(STATE_COOKIE, "", 0);
+  if (!code || !state || !nonce || returnedState !== state) {
+    const headers = { Location: signInFailedRedirect(request.url, "google_sign_in_failed").headers.get("Location"), "Cache-Control": "no-store", "Set-Cookie": clearStateCookie };
+    return new Response(null, { status: 302, headers });
+  }
+  let claims;
+  try {
+    const tokenResponse = await fetch(GOOGLE_TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: String(env.GOOGLE_CLIENT_ID).trim(),
+        client_secret: String(env.GOOGLE_CLIENT_SECRET).trim(),
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenResponse.ok) throw new Error(`token_status_${tokenResponse.status}`);
+    const tokens = await tokenResponse.json();
+    if (!tokens?.id_token) throw new Error("token_missing");
+    claims = await verifyIdToken(tokens.id_token, String(env.GOOGLE_CLIENT_ID).trim(), nonce);
+  } catch {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL("/?sign_in=google_sign_in_failed", request.url).toString(),
+        "Cache-Control": "no-store",
+        "Set-Cookie": clearStateCookie,
+      },
+    });
+  }
+  const now = new Date().toISOString();
+  const sub = str(claims.sub).slice(0, 255);
+  const email = str(claims.email).slice(0, 254);
+  const name = str(claims.name).slice(0, 200);
+  if (!sub) {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL("/?sign_in=google_sign_in_failed", request.url).toString(),
+        "Cache-Control": "no-store",
+        "Set-Cookie": clearStateCookie,
+      },
+    });
+  }
+  await ensureSchema(env);
+  await env.DB
+    .prepare(
+      `INSERT INTO shipsite_accounts (id, google_sub, email, name, created_at, last_seen_at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(google_sub) DO UPDATE SET
+         email = excluded.email, name = excluded.name, last_seen_at = excluded.last_seen_at`,
+    )
+    .bind(hexId("acct_"), sub, email, name, now, now)
+    .run();
+  const token = randomHex(32);
+  const tokenHash = await sha256Hex(token);
+  const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString();
+  await env.DB
+    .prepare(
+      `INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at)
+       VALUES (?, ?, ?, ?, ?)`,
+    )
+    .bind(hexId("ses_"), tokenHash, sub, email, expiresAt)
+    .run();
+  // Expired sessions are swept on each sign-in; the expires_at index keeps
+  // the delete cheap.
+  ctx.waitUntil(
+    env.DB.prepare("DELETE FROM shipsite_sessions WHERE expires_at < ?").bind(now).run(),
+  );
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: new URL("/", request.url).toString(),
+      "Cache-Control": "no-store",
+      "Set-Cookie": cookieHeader(SESSION_COOKIE, token, SESSION_DAYS * 86400),
+    },
+  });
+}
+
+// GET /api/auth/me: what the signed-in cookie says, for pages and scripts.
+async function authMe(request, env) {
+  const cookieHeader_ = request.headers.get("cookie") ?? "";
+  const match = cookieHeader_.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([^;]+)`));
+  if (!match) return json({ signed_in: false }, 200);
+  if (!env.DB) return json({ signed_in: false }, 200);
+  await ensureSchema(env);
+  const tokenHash = await sha256Hex(match[1]);
+  const row = await env.DB
+    .prepare(
+      "SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?",
+    )
+    .bind(tokenHash)
+    .first();
+  if (!row || row.expires_at <= new Date().toISOString()) {
+    return json({ signed_in: false }, 200);
+  }
+  return json({ signed_in: true, sub: row.user_sub, email: row.user_email }, 200);
 }
 
 export async function handleSiteApi(request, env, ctx) {
@@ -288,7 +553,13 @@ export async function handleSiteApi(request, env, ctx) {
     return json({ sign_in_ready: signInReady(env) }, 200);
   }
   if (request.method === "GET" && pathname === "/api/auth/google/start") {
-    return googleStartAnswer(request, env);
+    return googleStart(request, env);
+  }
+  if (request.method === "GET" && pathname === "/api/auth/google/callback") {
+    return googleCallback(request, env, ctx);
+  }
+  if (request.method === "GET" && pathname === "/api/auth/me") {
+    return authMe(request, env);
   }
   return humanFallback();
 }
