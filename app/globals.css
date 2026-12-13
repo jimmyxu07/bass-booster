@@ -381,7 +381,7 @@
 /* demo-track switchers ("Try the demo track", the per-track chips): the
    owner could not find them when they read as underlined quiet links, so
    they are styled as real buttons — border + fill, no underline cue. Kept
-   compact (32px) so the one-screen loop rule still holds. (.panel-foot a
+   compact but at or above the 40px control floor. (.panel-foot a
    re-imposes the link underline, so the selector outranks it.) */
 .demo-btn,
 .panel-foot a.demo-btn {
@@ -394,15 +394,14 @@
   font-weight: 600;
   text-decoration: none;
   padding: 5px 12px;
-  min-height: 32px;
+  min-height: 40px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   transition: border-color 150ms ease, color 150ms ease;
 }
-/* Phone-width floors: a tap target a thumb can hit is 40px or more (the
-   desktop loop keeps the compact 32px so the one-screen rule holds). */
+/* Phone-width floors: a tap target a thumb can hit is 40px or more. */
 @media (max-width: 720px) {
   .demo-btn,
   .panel-foot a.demo-btn {
@@ -521,6 +520,9 @@
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   min-height: 44px;
+  /* the panel's main control reads as one: at least 30% of the zone's
+     width (672px at 1440), not a small button in empty room */
+  min-width: min(210px, 100%);
   display: inline-flex;
   align-items: center;
   cursor: pointer;
@@ -756,6 +758,53 @@
 .presets,
 .checkline {
   grid-column: 1 / -1;
+}
+/* the fine-tuning fold: one disclosure for the sliders and the guard */
+.more-options {
+  grid-column: 1 / -1;
+}
+/* a closed disclosure hides its contents outright: the engine's own
+   closed-details rule is not enough (its children keep boxes and stay in
+   the first-screen control count), so this rule, not the UA's, does it */
+.more-options:not([open]) > :not(summary) {
+  display: none;
+}
+.more-options summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-small);
+  font-weight: 700;
+  color: var(--text-muted);
+  list-style: none;
+}
+.more-options summary::-webkit-details-marker {
+  display: none;
+}
+.more-options summary::before {
+  content: "+";
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-size: 16px;
+  width: 1.2em;
+}
+.more-options[open] summary::before {
+  content: "–";
+}
+.more-options[open] .ctl:first-of-type {
+  margin-top: 4px;
+}
+/* open on desktop, the summary gives back its row: the sliders are the
+   visible fine-tuning again and the one-screen success loop gains nothing */
+@media (min-width: 721px) {
+  .more-options[open] summary {
+    display: none;
+  }
+  .more-options[open] .ctl:first-of-type {
+    margin-top: 0;
+  }
 }
 @media (max-width: 720px) {
   .controls {
@@ -1464,6 +1513,18 @@ details.faq-item p {
   max-width: 72ch;
 }
 
+/* the aside's portrait photograph fills its own track — never its 975px
+   intrinsic width, which painted far past the column and read as a wide,
+   empty column beside the narrow form */
+.contact-figure {
+  margin: 0;
+  max-width: 100%;
+}
+.contact-figure img {
+  width: 100%;
+  height: auto;
+}
+
 /* ---------- legal pages ---------- */
 
 .legal {
@@ -2089,7 +2150,7 @@ main li a {
 .panel { gap: 12px; padding-bottom: 12px; }
 .display { min-height: 100px; }
 .share-card { margin-top: 8px; padding: 10px 14px; }
-.demo-chip { min-height: 30px; padding: 4px 11px; }
+.demo-chip { min-height: 40px; padding: 4px 11px; }
 .demo-more { margin-top: 2px; }
 .share-card .share-lead { margin: 0 0 2px; font-size: 13px; }
 .share-card .share-row { gap: 6px 10px; }

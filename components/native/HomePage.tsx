@@ -214,10 +214,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               <div className="hero-copy">
                 <h1 className="site-claim">{content.h1}</h1>
                 <p className="tagline">{t.displayLine}</p>
-                <p className="lede">{t.heroLede}</p>
               </div>
               <BassBoosterTool uiStrings={t} />
               <div className="hero-foot">
+                {/* the lede runs under the tool, not above it: the first
+                    screen's one-path rule keeps explanation out of the
+                    visitor's way before the first input */}
+                {t.heroLede ? <p className="lede">{t.heroLede}</p> : null}
                 {content.heroText ? (
                   <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
                 ) : null}

@@ -1325,51 +1325,59 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             </button>
           ))}
         </div>
-        <div className="ctl">
-          <div className="row">
-            <label htmlFor="intensity">{t.intensityLabel}</label>
-            <output htmlFor="intensity">+{intensity} dB</output>
-          </div>
-          <input
-            id="intensity"
-            data-tool-input="intensity"
-            type="range"
-            min={2}
-            max={18}
-            step={1}
-            value={intensity}
-            onChange={(event) => setIntensity(Number(event.target.value))}
-          />
-        </div>
-        <div className="ctl">
-          <div className="row">
-            <label htmlFor="cutoff">{t.cutoffLabel}</label>
-            <output htmlFor="cutoff">{cutoff} Hz</output>
-          </div>
-          <input
-            id="cutoff"
-            data-tool-input="cutoff"
-            type="range"
-            min={40}
-            max={250}
-            step={5}
-            value={cutoff}
-            onChange={(event) => setCutoff(Number(event.target.value))}
-          />
-        </div>
-        <div className="checkline">
-          <label className="check">
+        {/* Fine-tuning folded behind one disclosure (P5 / first-screen rule):
+            the idle screen asks six decisions — a file and a preset — not
+            nine. The sliders open on their own once a file is loaded, the
+            adjust phase is when they matter, and on desktop the open
+            summary hides so the one-screen success loop gains no row. */}
+        <details className="more-options" open={Boolean(loaded)}>
+          <summary>More options</summary>
+          <div className="ctl">
+            <div className="row">
+              <label htmlFor="intensity">{t.intensityLabel}</label>
+              <output htmlFor="intensity">+{intensity} dB</output>
+            </div>
             <input
-              type="checkbox"
-              checked={anticlip}
-              onChange={(event) => setAnticlip(event.target.checked)}
+              id="intensity"
+              data-tool-input="intensity"
+              type="range"
+              min={2}
+              max={18}
+              step={1}
+              value={intensity}
+              onChange={(event) => setIntensity(Number(event.target.value))}
             />
-            <span>
-              {t.anticlipLabel} <small>{t.anticlipHint}</small>
-            </span>
-          </label>
-          {!anticlip && <span className="guard-off">{t.guardOffWarn}</span>}
-        </div>
+          </div>
+          <div className="ctl">
+            <div className="row">
+              <label htmlFor="cutoff">{t.cutoffLabel}</label>
+              <output htmlFor="cutoff">{cutoff} Hz</output>
+            </div>
+            <input
+              id="cutoff"
+              data-tool-input="cutoff"
+              type="range"
+              min={40}
+              max={250}
+              step={5}
+              value={cutoff}
+              onChange={(event) => setCutoff(Number(event.target.value))}
+            />
+          </div>
+          <div className="checkline">
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={anticlip}
+                onChange={(event) => setAnticlip(event.target.checked)}
+              />
+              <span>
+                {t.anticlipLabel} <small>{t.anticlipHint}</small>
+              </span>
+            </label>
+            {!anticlip && <span className="guard-off">{t.guardOffWarn}</span>}
+          </div>
+        </details>
       </div>
 
       <div className="capability-actions primaryrow">
