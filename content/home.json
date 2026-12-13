@@ -2,7 +2,7 @@
   "title": "Bass Booster – Boost Bass in MP3, WAV, FLAC & OGG Online",
   "description": "Boost the bass of any MP3, WAV, FLAC or OGG file right in your browser. No upload, no sign-up, no watermark — preview the result and download your bass boosted track.",
   "h1": "Bass Booster",
-  "heroText": "Drop in a song and boost its low frequencies right on this page. Everything runs in your browser: your file is never uploaded, no account is needed and the finished bass boosted track downloads straight to your device. MP3, WAV, FLAC and OGG all work, and the result carries no watermark. [How your file stays private](/privacy/)",
+  "heroText": "Drop in a song and boost its low frequencies right on this page. Looking for a bass booster online? This one is free, works with MP3, WAV, FLAC and OGG, and runs entirely in your browser: nothing is uploaded, no account is needed, and the bass boosted track downloads straight to your device with no watermark. [How your file stays private](/privacy/)",
   "ctas": [
     {
       "label": "Boost my song now",
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
+      "title": "How the free online bass booster works",
       "body": "Three steps stand between the song you have and the bass-boosted version you want, and every one of them happens on this page. For which preset suits headphones, the car or a subwoofer, read [how to boost bass in an audio file](/how-to-boost-bass/). And if raising the deep end of a track is the whole job you came for, the same tool also lives on our [bass increaser online](/bass-increaser-online/) page, tuned for it.",
       "steps": [
         {
@@ -81,6 +81,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Is this a free bass booster online for MP3, WAV, FLAC and OGG?",
+      "answer": "Yes. This bass booster online is free and runs entirely in your browser: it works on MP3, WAV, FLAC and OGG files, nothing is uploaded, there is no sign-up and no watermark on the result."
+    },
     {
       "question": "Can I boost bass on my phone?",
       "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer."
