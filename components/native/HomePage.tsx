@@ -103,6 +103,19 @@ function HomeSection({
               {section.body ? (
                 <p className="faq-lede">{renderInlineCopy(section.body, "faq-lede")}</p>
               ) : null}
+              {/* quick facts drawn in code from claims already on the page:
+                  the screen after the heading carries a table the eye can
+                  land on */}
+              <table className="compare-table faq-facts">
+                <caption className="visually-hidden">Bass Booster quick facts</caption>
+                <tbody>
+                  <tr><th scope="row">Input</th><td>MP3, WAV, FLAC and OGG</td></tr>
+                  <tr><th scope="row">Export</th><td>Full-length WAV, no watermark</td></tr>
+                  <tr><th scope="row">Processing</th><td>In your browser — the file never uploads</td></tr>
+                  <tr><th scope="row">Sign-up</th><td>None</td></tr>
+                  <tr><th scope="row">Cost</th><td>Free</td></tr>
+                </tbody>
+              </table>
               <p className="faq-contact">
                 {t.faqContactLead} <a href="/contact/">{t.faqContactLink}</a>{" "}
                 {t.faqContactTail}

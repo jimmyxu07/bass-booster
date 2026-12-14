@@ -269,10 +269,10 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   align-items: start;
-  padding-block: clamp(24px, 4.5vh, 44px) var(--space-5);
+  padding-block: clamp(10px, 1.8vh, 20px) var(--space-5);
 }
 
 /* the frozen h1 sits above the comp's display line in the quiet role the
@@ -1212,7 +1212,7 @@ a.primary {
 }
 
 .section-copy {
-  max-width: 72ch;
+  max-width: 680px;
 }
 .section-copy h2 {
   font-size: var(--type-title);
@@ -1363,7 +1363,7 @@ a.primary {
 .faq-list {
   display: grid;
   gap: 10px;
-  max-width: 880px;
+  max-width: 680px;
 }
 details.faq-item {
   background: var(--surface-2);
@@ -1404,14 +1404,14 @@ details.faq-item p {
   margin: 0 0 14px;
   color: var(--text-muted);
   line-height: 1.6;
-  max-width: 72ch;
+  max-width: 680px;
 }
 
 /* ---------- contact ---------- */
 
 .page-head {
   padding-block: var(--space-4) var(--space-3);
-  max-width: 72ch;
+  max-width: 680px;
 }
 .page-head h1 {
   font-size: var(--type-display);
@@ -1782,9 +1782,6 @@ main li a {
 /* ---------- responsive ---------- */
 
 @media (max-width: 1020px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .content-section {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1968,27 +1965,17 @@ main li a {
   }
 }
 
-/* hero: the copy holds the panel's vertical middle so neither column ends
-   far before the other */
-@media (min-width: 901px) {
-  .hero {
-    align-items: center;
-  }
-}
-
-/* the FAQ band reads as one two-column row: heading and lede hold the
-   narrower column, the questions fill the width beside it, and every block
-   on the page starts at the same content edge */
+/* the FAQ band reads as one column: the short intro (heading, lede, quick
+   facts, contact) leads above the long list of questions, so no column is
+   left empty and every block starts at the same content edge */
 .faq-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
-@media (max-width: 1020px) {
-  .faq-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.faq-intro {
+  max-width: 680px;
 }
 
 /* one section rhythm across the pages */
@@ -2017,22 +2004,6 @@ main li a {
   text-underline-offset: 3px;
 }
 
-/* hero rows: the claim fills the left of row 1 and the panel sits to its
-   right; the lede, the quiet links and the sample strip run below the
-   section — outside the tool's bottom */
-@media (min-width: 901px) {
-  .hero-copy {
-    grid-row: 1;
-    grid-column: 1;
-    align-self: center;
-  }
-  .hero .panel {
-    grid-row: 1;
-    grid-column: 2;
-    align-self: start;
-  }
-}
-
 /* ---------- one-path first screen ---------- */
 /* the comp's headline: one display thought at the comp's size */
 .tagline {
@@ -2047,9 +2018,32 @@ main li a {
   margin-top: 26px;
 }
 .hero-foot .lede {
-  max-width: 68ch;
+  max-width: 680px;
   margin: 0 0 16px;
 }
+
+/* hero: one column at every width — the claim and the display line sit on
+   one baseline directly above the full-width panel, so the tool leads the
+   first screen; the lede, the quiet links and the sample strip run below
+   the section — outside the tool's bottom. Kept after the base rules so
+   the one-baseline row wins the cascade. */
+@media (min-width: 721px) {
+  .hero-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 18px;
+    row-gap: 4px;
+  }
+  .hero-copy h1 {
+    margin: 0;
+  }
+  .tagline {
+    max-width: none;
+    margin: 0;
+  }
+}
+
 .demo-credit {
   margin: 0;
   color: var(--text-muted);
@@ -2101,6 +2095,23 @@ main li a {
   .points li {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
+  }
+}
+/* steps read as scannable cards: the numbered bold lead and one short line
+   each, laid side by side instead of one long stack (ol.steps only;
+   ul.points keeps its bullet list) */
+@media (min-width: 721px) {
+  ol.steps {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  ol.steps li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 16px 14px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+  }
+  ol.steps li + li {
+    margin-top: 0;
   }
 }
 
@@ -2239,6 +2250,48 @@ main li a {
   font-size: 13px;
   font-weight: 700;
 }
+/* pricing: a code-drawn status strip so the run of text under "When Pro
+   and Studio open" carries something the eye can land on */
+.tier-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.tier-status .tier-cell {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px 12px;
+}
+.tier-status .tier-cell b {
+  color: var(--text);
+}
+.tier-status .pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.tier-status .pill.live {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 720px) {
+  .tier-status {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .compare-table {
   width: 100%;
   border-collapse: collapse;
