@@ -87,6 +87,15 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+                {section.id === "when" ? (
+                  /* the tier status strip: the run of text under this
+                     heading carries a code-drawn diagram for the eye */
+                  <ul className="tier-status" aria-label="Tier availability today">
+                    <li className="tier-cell"><b>Free</b><span className="pill live">Live</span></li>
+                    <li className="tier-cell"><b>Pro</b><span className="pill">Not yet</span></li>
+                    <li className="tier-cell"><b>Studio</b><span className="pill">Not yet</span></li>
+                  </ul>
+                ) : null}
                 {section.items?.length ? (
                   <ul>
                     {section.items.map((item) => (
@@ -102,14 +111,14 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
             {faq.length ? (
               <section id="faq">
                 <h2>Questions people ask</h2>
-                <ul>
+                <div className="faq-list">
                   {faq.map((entry) => (
-                    <li key={entry.question}>
-                      <b>{entry.question}</b>
+                    <details className="faq-item" key={entry.question}>
+                      <summary>{entry.question}</summary>
                       <p>{renderInlineCopy(entry.answer, `faq-${entry.question.slice(0, 24)}`)}</p>
-                    </li>
+                    </details>
                   ))}
-                </ul>
+                </div>
               </section>
             ) : null}
           </article>
