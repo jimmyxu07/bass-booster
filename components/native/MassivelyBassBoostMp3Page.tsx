@@ -4,6 +4,12 @@ import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
+type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
+
+function sectionTable(section: { table?: unknown }): SectionTable | null {
+  const table = section.table as SectionTable | undefined;
+  return table && Array.isArray(table.columns) && Array.isArray(table.rows) ? table : null;
+}
 
 type GuideFigure = {
   src: string;
@@ -28,6 +34,13 @@ const GUIDE_FIGURES: Record<string, GuideFigure> = {
     height: 460,
     altKey: "figureWorkflowDiagramAlt",
     captionKey: "figureWorkflowDiagramCaption",
+  },
+  "avoid-clipping": {
+    src: "/images/diagram-clipping-guard.svg",
+    width: 1200,
+    height: 460,
+    altKey: "figureClippingGuardAlt",
+    captionKey: "figureClippingGuardCaption",
   },
   "mp3-or-wav": {
     src: "/images/badge-audio-formats.svg",
@@ -75,24 +88,66 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
                 )}
               </p>
             ) : null}
-            {sections.map((section) => (
+            {sections.map((section) => {
+              const table = sectionTable(section);
+              const after = (section as { after?: string }).after;
+              return (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? (
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
                 ) : null}
+                {table ? (
+                  <div className="table-scroll">
+                    <table>
+                      {table.caption ? <caption>{table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {table.columns.map((column) => (
+                            <th key={column} scope="col">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row) => (
+                          <tr key={row[0]}>
+                            <th scope="row">{row[0]}</th>
+                            {row.slice(1).map((cell, cellIndex) => (
+                              <td key={cellIndex}>{renderInlineCopy(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+                {section.steps?.length ? (
+                  <ol className="steps">
+                    {section.steps.map((step) => (
+                      <li key={step.title}>
+                        <b>{step.title}</b>
+                        {step.body ? (
+                          <span className="li-body">{renderInlineCopy(step.body, `${section.id}-step`)}</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
                 {section.items?.length ? (
-                  <ul>
+                  <ul className="points">
                     {section.items.map((item) => (
                       <li key={item.title}>
                         <b>{item.title}</b>
                         {item.body ? (
-                          <span>{` ${item.body}`}</span>
+                          <span className="li-body">{renderInlineCopy(item.body, `${section.id}-item`)}</span>
                         ) : null}
                       </li>
                     ))}
                   </ul>
                 ) : null}
+                {after ? <p>{renderInlineCopy(after, `${section.id}-after`)}</p> : null}
                 {GUIDE_FIGURES[section.id] ? (
                   <figure className="section-figure guide-figure">
                     <img
@@ -106,7 +161,8 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
                   </figure>
                 ) : null}
               </section>
-            ))}
+              );
+            })}
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
