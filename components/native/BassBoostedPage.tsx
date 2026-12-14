@@ -76,15 +76,24 @@ export function BassBoostedPage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="site-main">
         <div className="wrap">
-          <section className="hero tool-hero" id="tool">
-            <div className="tool-hero-copy">
-              <h1>{content.h1}</h1>
-              {content.heroText ? (
-                <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
-              ) : null}
-            </div>
-            <BassBoosterTool uiStrings={t} />
-          </section>
+          {/* the lede renders below the tool (heroFoot), outside the tool's
+              bottom like on home, so the first screen asks for the file and
+              the boost alone; the tool owns the section.hero wrapper */}
+          <BassBoosterTool
+            uiStrings={t}
+            heroSlot={
+              <div className="tool-hero-copy">
+                <h1>{content.h1}</h1>
+              </div>
+            }
+            heroFoot={
+              content.heroText ? (
+                <div className="hero-foot">
+                  <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+                </div>
+              ) : undefined
+            }
+          />
           <article className="legal">
             {sections.map((section) => {
               const table = sectionTable(section);

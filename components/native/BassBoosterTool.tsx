@@ -10,6 +10,7 @@ import {
   type DragEvent,
   type KeyboardEvent,
   type MouseEvent,
+  type ReactNode,
 } from "react";
 import {
   audioContext,
@@ -209,7 +210,20 @@ function sameInput(file: File, last: { name: string; size: number; lastModified:
   return !!last && file.name === last.name && file.size === last.size && file.lastModified === last.lastModified;
 }
 
-export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
+export function BassBoosterTool({
+  uiStrings: t,
+  heroSlot,
+  heroFoot,
+}: {
+  uiStrings: UiStrings;
+  /** When given, the component owns the hero section: the slot (the page's
+   * claim) renders inside it, the panel beside it, and everything the first
+   * screen must not carry (lede, quiet links, sample strip, licences) lands
+   * below the section — outside the tool's bottom. */
+  heroSlot?: ReactNode;
+  /** Rendered below the hero section (and below the sample strip). */
+  heroFoot?: ReactNode;
+}) {
   const [dataState, setDataState] = useState<PanelState>("idle");
   const [shareCopied, setShareCopied] = useState(false);
   const shareCopiedTimerRef = useRef<number | null>(null);
@@ -973,8 +987,7 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
   const busy = dataState === "working";
   const showWave = loaded !== null && dataState !== "working";
 
-  return (
-    <>
+  const panelNode = (
     <section
       className="panel"
       data-tool="bass-boost"
@@ -1433,8 +1446,11 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           </p>
         )}
       </div>
+    </section>
+  );
 
-      <div className="panel-foot">
+  const demoFoot = (
+    <div className="panel-foot">
         <p className="demo-line">
           {t.demoAsk}{" "}
           {/* A real link, not a script-backed button: a press that lands before
@@ -1479,7 +1495,21 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
             </a>
           ))}
         </p>
-      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {heroSlot !== undefined ? (
+        <section className="hero" id="tool">
+          {heroSlot}
+          {panelNode}
+        </section>
+      ) : (
+        panelNode
+      )}
+      {demoFoot}
+      {heroFoot}
 
       {afterUrl && beforeUrl && (
         <audio
@@ -1498,7 +1528,6 @@ export function BassBoosterTool({ uiStrings: t }: { uiStrings: UiStrings }) {
           }}
         />
       )}
-    </section>
 
       <div className="tool-extras">
         <p className="demo-credit" id="demo-credit">

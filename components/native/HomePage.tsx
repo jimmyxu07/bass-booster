@@ -210,31 +210,39 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <img src="/images/hero-car-audio.png" alt="" />
           </div>
           <div className="wrap">
-            <section className="hero" id="tool">
-              <div className="hero-copy">
-                <h1 className="site-claim">{content.h1}</h1>
-                <p className="tagline">{t.displayLine}</p>
-              </div>
-              <BassBoosterTool uiStrings={t} />
-              <div className="hero-foot">
-                {/* the lede runs under the tool, not above it: the first
-                    screen's one-path rule keeps explanation out of the
-                    visitor's way before the first input */}
-                {t.heroLede ? <p className="lede">{t.heroLede}</p> : null}
-                {content.heroText ? (
-                  <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
-                ) : null}
-                {content.ctas?.length ? (
-                  <p className="hero-ctas">
-                    {content.ctas.map((cta) => (
-                      <a key={cta.href} className="quiet" href={cta.href}>
-                        {cta.label}
-                      </a>
-                    ))}
-                  </p>
-                ) : null}
-              </div>
-            </section>
+            {/* the hero section holds only the claim and the panel: the lede,
+                the quiet links, the demo chips and the licences all render
+                below the section — outside the tool's bottom — so the first
+                screen asks for the file and the boost alone */}
+            <BassBoosterTool
+              uiStrings={t}
+              heroSlot={
+                <div className="hero-copy">
+                  <h1 className="site-claim">{content.h1}</h1>
+                  <p className="tagline">{t.displayLine}</p>
+                </div>
+              }
+              heroFoot={
+                <div className="hero-foot">
+                  {/* the lede runs under the tool, not above it: the first
+                      screen's one-path rule keeps explanation out of the
+                      visitor's way before the first input */}
+                  {t.heroLede ? <p className="lede">{t.heroLede}</p> : null}
+                  {content.heroText ? (
+                    <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+                  ) : null}
+                  {content.ctas?.length ? (
+                    <p className="hero-ctas">
+                      {content.ctas.map((cta) => (
+                        <a key={cta.href} className="quiet" href={cta.href}>
+                          {cta.label}
+                        </a>
+                      ))}
+                    </p>
+                  ) : null}
+                </div>
+              }
+            />
           </div>
           {sections.map((section) => (
             <HomeSection key={section.id} section={section} faq={faq} t={t} />
