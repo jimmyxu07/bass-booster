@@ -1502,6 +1502,32 @@ details.faq-item p {
   margin-top: var(--space-4);
 }
 
+/* second row, spanning both columns: the two short sections and the
+   portrait each hold a column of their own, so neither side of the grid
+   ends far before the other and the form never sits beside a bare column */
+.contact-more {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding-block: var(--space-4) 0;
+}
+.contact-more section + section {
+  margin-top: var(--space-4);
+}
+.contact-more-copy { min-width: 0; }
+.contact-more h2 {
+  font-size: var(--type-heading);
+  margin: 0 0 8px;
+}
+.contact-more .sub {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 72ch;
+}
+
 .contact-aside h2 {
   font-size: var(--type-title);
   margin: 0 0 12px;
@@ -1513,16 +1539,23 @@ details.faq-item p {
   max-width: 72ch;
 }
 
-/* the aside's portrait photograph fills its own track — never its 975px
-   intrinsic width, which painted far past the column and read as a wide,
-   empty column beside the narrow form */
+/* the portrait photograph runs in the second row's own track at a reading
+   size — never its 975px intrinsic width, which painted far past the column
+   and read as a wide, empty column beside the narrow form. It is pinned to
+   the row's wide track, so the two short sections stack in the narrow one
+   and neither column ends far before the other. */
 .contact-figure {
   margin: 0;
   max-width: 100%;
+  justify-self: start;
+  grid-column: 2;
 }
 .contact-figure img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;
   height: auto;
+  display: block;
 }
 
 /* ---------- legal pages ---------- */
@@ -1755,8 +1788,12 @@ main li a {
   .content-section {
     grid-template-columns: minmax(0, 1fr);
   }
-  .contact-grid {
+  .contact-grid,
+  .contact-more {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .contact-figure {
+    grid-column: auto;
   }
 }
 
