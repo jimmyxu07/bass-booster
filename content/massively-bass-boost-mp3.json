@@ -14,7 +14,18 @@
     {
       "id": "what-massive-means",
       "title": "What \"massively boosting\" actually means",
-      "body": "A bass boost is a low-shelf filter: every frequency below a cutoff point gets raised by a set amount of gain, measured in dB. A modest boost is a few dB; a massive one pushes the gain toward the top of the tool's range, up to 18 dB. The cutoff matters just as much. For a genuinely heavy, chest-hitting effect you want it low — roughly 60–150 Hz — so the extra energy lands in the sub-bass and bass regions where kick drums and 808s live, rather than muddying vocals and guitars.",
+      "body": "A bass boost is a low-shelf filter: every frequency below a cutoff point gets raised by a set amount of gain, measured in dB. To massively bass boost a MP3 file you therefore set two numbers — a gain near the top of the tool's range, up to 18 dB, and a low cutoff. For a genuinely heavy, chest-hitting effect the cutoff wants to sit roughly between 60 and 150 Hz, so the extra energy lands in the sub-bass and bass regions where kick drums and 808s live, rather than muddying vocals and guitars. The tool's presets encode those two numbers for you, from a first warm lift to the top of the range:",
+      "table": {
+        "caption": "What each preset sets, from a first step to the top of the range",
+        "columns": ["Preset", "Boost", "Cutoff", "What it does"],
+        "rows": [
+          ["Gentle · headphones", "+6 dB", "90 Hz", "A warm lift you can listen to all day — the first step above a modest boost."],
+          ["Warm · home", "+6 dB", "120 Hz", "The same lift aimed lower, for speakers that already have some low end."],
+          ["Strong · car", "+10 dB", "150 Hz", "Heavier and punchier; the car cabin adds its own reinforcement on top."],
+          ["Deep · subwoofer", "+14 dB", "80 Hz", "Massive: the sub-bass takes over and the anti-clipping guard starts doing real work."],
+          ["Extreme", "+18 dB", "120 Hz", "The heaviest setting the tool offers — reach for it when +14 dB still feels light."]
+        ]
+      },
       "items": [
         {
           "title": "The useful range",
@@ -24,28 +35,28 @@
     },
     {
       "id": "steps",
-      "title": "Massively bass boost your MP3, step by step",
-      "body": "The whole job takes under a minute in the browser. Here's exactly what to do.",
-      "items": [
+      "title": "How to massively bass boost a MP3 file, step by step",
+      "body": "The whole job takes under a minute in the browser, and nothing is uploaded at any step. Here is exactly what to do, with the settings that produce a genuinely massive result.",
+      "steps": [
         {
-          "title": "1. Open the tool and drop in your MP3",
-          "body": "Open Bass Booster on the home page and drag your MP3 onto it, or pick the file from your device. It loads instantly because nothing is uploaded — the decoding happens locally in your browser."
+          "title": "Open the tool and drop in your MP3",
+          "body": "Open Bass Booster on the home page and drag your MP3 onto the drop zone, or click the drop zone to pick a file from your device. Loading is instant because decoding happens locally in your browser — there is no upload step at all."
         },
         {
-          "title": "2. Set a heavy gain and a low frequency",
-          "body": "For a massive effect, push the boost strength high — near the top of the 2–18 dB range — and set the bass frequency low, somewhere in the 60–150 Hz band. The lower the frequency, the deeper the effect; the higher the gain, the heavier it hits. Start strong and back off only if the preview shows distortion."
+          "title": "Pick a heavy preset",
+          "body": "In the preset row choose Deep · subwoofer for the classic massive sound, or Extreme for the heaviest setting. Each preset sets both boost sliders at once — the exact gain and cutoff of every preset are in the table above — so this one click does most of the work."
         },
         {
-          "title": "3. Keep anti-clipping protection on",
-          "body": "At these strengths, anti-clipping protection is not optional — it normalizes the boosted signal so the peaks stay inside the format's ceiling. Without it, a boost this heavy would distort on nearly every modern track. The section below explains exactly what it's doing."
+          "title": "Fine-tune the two sliders",
+          "body": "Open the options panel under the controls and set Boost intensity between 14 and 18 dB and Bass frequency between 60 and 150 Hz: lower toward 60 Hz for pure sub-bass depth, higher toward 150 Hz for a warmer kick-drum thump. Start strong and back off a step or two only if the preview distorts."
         },
         {
-          "title": "4. Preview with headphones",
-          "body": "Flip the before/after A/B preview to hear the difference, and watch the waveform — clean peaks mean a clean boost, squared-off peaks mean you've gone too far. Listen on headphones for this check: they reveal distortion that small speakers smooth over, so a result that sounds clean on headphones will hold up anywhere."
+          "title": "Keep the anti-clipping guard on",
+          "body": "At a massive strength the anti-clipping guard is not optional: it keeps heavy bass from distorting by pulling the boosted peaks back inside the format's ceiling. Unticking it trades a clean file for a louder-but-crunching one, so leave the box ticked. The section below shows exactly what it costs."
         },
         {
-          "title": "5. Export the boosted file",
-          "body": "Happy with it? Export. The tool hands back a downloadable WAV copy of the boosted result, and it saves straight to your device with no watermark. The next section covers when that WAV is worth the extra megabytes."
+          "title": "A/B the preview, then export",
+          "body": "Flip the Before/After switch to compare the boosted result against the original, and watch the waveform: smooth peaks mean a clean boost, squared-off peaks mean you have gone too far. Happy with it? Export hands back a downloadable WAV copy with no watermark — the next section covers when that WAV beats keeping the MP3."
         }
       ]
     },
@@ -72,18 +83,73 @@
     {
       "id": "avoid-clipping",
       "title": "Avoiding distortion: why extreme gain clips and how to keep it clean",
-      "body": "Clipping is the harsh, crackling distortion you get when an audio signal is pushed louder than the format can represent — the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy: lift them by 15 or 18 dB and a track that was already near its maximum level overshoots hard. Anti-clipping protection prevents this by pulling the boosted signal's peaks back under the ceiling just enough. You keep the heavy low end and lose the distortion. Your own check: in the A/B preview, a clean result shows smooth waveform peaks, while an unprotected over-boost shows them squared off. If you see that, pull the gain back a step rather than accepting the crunch."
+      "body": "Clipping is the harsh, crackling distortion you get when an audio signal is pushed louder than the format can represent — the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy, so how far you can push the gain depends on how much headroom the original master left:",
+      "table": {
+        "caption": "Worst-case overshoot against the full-scale ceiling, when a bass peak is among the loudest moments of the track",
+        "columns": ["Starting peak level", "+10 dB boost", "+14 dB boost", "+18 dB boost"],
+        "rows": [
+          ["−6 dBFS (loud modern master)", "4 dB over — clips", "8 dB over — clips", "12 dB over — clips"],
+          ["−1 dBFS (very hot master)", "9 dB over — clips", "13 dB over — clips", "17 dB over — clips"],
+          ["−14 dBFS (quiet or older master)", "fits, 4 dB spare", "just fits, 0 dB spare", "4 dB over — clips"]
+        ]
+      },
+      "items": [
+        {
+          "title": "Why bass clips first",
+          "body": "A 14 dB low-shelf lift asks the loudest bass moments to exceed the ceiling by as much as 14 dB, and on a modern master that was already near full scale, that is exactly where the crunch starts. Quieter masters have spare headroom and take more gain before anything clips."
+        },
+        {
+          "title": "What the anti-clipping guard does",
+          "body": "The guard measures that overshoot and scales the whole boosted signal down just enough to keep every peak inside the ceiling — you lose a few dB of overall loudness and keep the heavy low end clean. That trade is why a guarded file can sound slightly quieter, and why raising the volume where you listen beats unticking the guard."
+        },
+        {
+          "title": "Your own check",
+          "body": "In the A/B preview, a clean result shows smooth waveform peaks, while an unprotected over-boost shows them squared off. If you see that, pull Boost intensity back a step rather than accepting the crunch."
+        }
+      ],
+      "after": "The figure below shows the difference the guard makes on the same boost: without it the tallest peaks are flat-cut into distortion; with it they are pulled back inside the ceiling."
     },
     {
       "id": "judging-the-result",
       "title": "Laptop speakers, car speakers and headphones hear bass differently",
-      "body": "The same boosted file sounds different depending on what plays it, because not every speaker can reproduce deep bass in the first place. Laptop speakers are physically tiny: they can't move the air that sub-bass needs, so even a massive boost comes out as a thin, slightly warmer sound — don't judge the weight of your file on them. Headphones sit right at your ears and reproduce low frequencies well, making them the best place to hear exactly how much bass you added and whether any distortion slipped in. Car speakers are the classic target for bass boosting: with dedicated drivers and a cabin that reinforces low frequencies, a file that sounds pleasantly heavy on headphones can hit genuinely hard in a car — sometimes harder than you expected. The practical habit: do your distortion check on headphones, then test the final file in the environment you made it for. If it overwhelms the car, dial the gain down a few dB and export again — it takes seconds. When the file finally lands the way you want it, you have effectively made a [bass boosted song](/bass-boosted/): our guide runs the same job from a fresh file to a finished heavy boost, with the before-and-after audio to prove it. And if the file needs to be louder all round rather than deeper — more volume without clipping — the [MP3 volume booster](/mp3-volume-booster/) guide covers that job with the same protection."
+      "body": "The same boosted file sounds different depending on what plays it, because not every speaker can reproduce deep bass in the first place. Judge each aspect of the result on the device that matters for it:",
+      "items": [
+        {
+          "title": "Laptop speakers",
+          "body": "Physically tiny drivers cannot move the air that sub-bass needs, so even a massive boost comes out as a thin, slightly warmer sound — never judge the weight of your file on them."
+        },
+        {
+          "title": "Headphones",
+          "body": "They sit right at your ears and reproduce low frequencies well, making them the best place to hear exactly how much bass you added and whether any distortion slipped in."
+        },
+        {
+          "title": "Car speakers",
+          "body": "The classic target for bass boosting: dedicated drivers plus a cabin that reinforces low frequencies, so a file that sounds pleasantly heavy on headphones can hit genuinely hard in a car — sometimes harder than you expected."
+        }
+      ],
+      "after": "The practical habit: do the distortion check on headphones, then test the final file in the environment you made it for — and if it overwhelms the car, dial the gain down a few dB and export again, it takes seconds. When the file finally lands the way you want it, you have effectively made a [bass boosted song](/bass-boosted/): our guide runs the same job from a fresh file to a finished heavy boost, with the before-and-after audio to prove it. And if the file needs to be louder all round rather than deeper — more volume without clipping — the [MP3 volume booster](/mp3-volume-booster/) guide covers that job with the same protection."
     }
   ],
   "faq": [
     {
       "question": "Can I boost an already bass-boosted MP3 again?",
       "answer": "You can, but it's usually better to go back to the original file and apply one stronger boost than to stack a second pass on a boosted copy. Each pass on an MP3 re-encodes the audio, and the first boost may already sit close to the clipping limit, so a second one distorts sooner."
+    },
+    {
+      "question": "How many dB should I use for a massive bass boost?",
+      "answer": "Pick one of the two heaviest presets — Deep · subwoofer or Extreme — rather than guessing a number: their exact gain and cutoff are in the presets table above. If the result still feels light in the car or on headphones, open the options panel and push Boost intensity up a step or two; the anti-clipping guard keeps it clean."
+    },
+    {
+      "question": "What bass frequency is best for a massive boost?",
+      "answer": "Around 80 Hz if you want sub-bass depth, or up near 150 Hz for a warmer kick-drum thump — the presets encode both choices. Very low settings only pay off on gear that can actually reproduce sub-bass (headphones, subwoofers, car systems); a laptop speaker converts a 60 Hz boost into little more than warmth."
+    },
+    {
+      "question": "How far can I push the boost before it clips?",
+      "answer": "It depends on how much headroom your MP3's master left. The overshoot table in the distortion section above shows the worst case for common starting peak levels — a loud modern master clips several dB earlier than a quiet one. With the anti-clipping guard on you never hear the crunch; you just trade some overall loudness for it."
+    },
+    {
+      "question": "Does a massive bass boost reduce audio quality?",
+      "answer": "No. The tool decodes your MP3 to full-resolution audio, applies the boost and exports a WAV, so there is no second lossy encoding — and your original MP3 stays untouched on your device. The only changes you hear are the boost itself and the small level drop the anti-clipping guard applies."
     },
     {
       "question": "Does a massive bass boost work on every genre?",
