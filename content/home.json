@@ -108,6 +108,10 @@
     {
       "question": "Can I use the boosted file however I like?",
       "answer": "The tool gives you a modified copy of the file you gave it and claims no rights over your audio. What you may do with the result depends on your rights in the original recording, which is yours to check — see the [Terms of Use](/terms/)."
+    },
+    {
+      "question": "What does \"bass boosted\" mean?",
+      "answer": "It's the name for a track whose low end has been raised until it thumps — exactly what this tool makes. Our [bass boosted meaning](/bass-boosted/) guide defines the term, shows how the same boosted file sounds on headphones, in a car and on a subwoofer, and plays a real before-and-after pair made with this tool."
     }
   ],
   "schema": {
