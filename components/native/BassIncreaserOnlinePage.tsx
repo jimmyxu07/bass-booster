@@ -21,30 +21,40 @@ export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteP
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="site-main">
         <div className="wrap">
-          <section className="hero tool-hero" id="tool">
-            <div className="tool-hero-copy">
-              <h1>{content.h1}</h1>
-              {content.heroText ? (
-                <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
-              ) : null}
-              {content.ctas?.length ? (
-                <p className="hero-ctas">
-                  {content.ctas.map((cta) =>
-                    cta.primary ? (
-                      <a key={cta.href} className="primary" href={cta.href}>
-                        {renderInlineCopy(cta.label)}
-                      </a>
-                    ) : (
-                      <a key={cta.href} className="quiet" href={cta.href}>
-                        {renderInlineCopy(cta.label)}
-                      </a>
-                    ),
-                  )}
-                </p>
-              ) : null}
-            </div>
-            <BassBoosterTool uiStrings={t} />
-          </section>
+          {/* the lede and the quiet links render below the tool (heroFoot),
+              outside the tool's bottom like on home, so the first screen
+              asks for the file and the boost alone; the tool owns the
+              section.hero wrapper */}
+          <BassBoosterTool
+            uiStrings={t}
+            heroSlot={
+              <div className="tool-hero-copy">
+                <h1>{content.h1}</h1>
+              </div>
+            }
+            heroFoot={
+              <div className="hero-foot">
+                {content.heroText ? (
+                  <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+                ) : null}
+                {content.ctas?.length ? (
+                  <p className="hero-ctas">
+                    {content.ctas.map((cta) =>
+                      cta.primary ? (
+                        <a key={cta.href} className="primary" href={cta.href}>
+                          {renderInlineCopy(cta.label)}
+                        </a>
+                      ) : (
+                        <a key={cta.href} className="quiet" href={cta.href}>
+                          {renderInlineCopy(cta.label)}
+                        </a>
+                      ),
+                    )}
+                  </p>
+                ) : null}
+              </div>
+            }
+          />
           <article className="legal">
             {sections.map((section) => (
               <section id={section.id} key={section.id}>
