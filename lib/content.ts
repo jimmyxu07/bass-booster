@@ -156,13 +156,25 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // Sentence-level cleanup runs per paragraph: the `\n\n` breaks the renderers
+  // split on (HomePage, PricingPage FAQ answers) are the paragraph structure,
+  // so they must survive — joining every sentence back with a single space
+  // collapsed a deliberately multi-paragraph body into one long block
+  // (run_d7fbbbd5-ccc finding 4).
+  const paragraphs = String(value ?? "").split(/\n\n+/);
+  return paragraphs
+    .map((paragraph) => {
+      const normalized = stripEvidenceMarkers(paragraph).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+      if (!normalized) return "";
+      return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim();
+    })
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
+    .join("\n\n")
     .trim();
 }
 

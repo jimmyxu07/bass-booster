@@ -115,7 +115,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                   {faq.map((entry) => (
                     <details className="faq-item" key={entry.question}>
                       <summary>{entry.question}</summary>
-                      <p>{renderInlineCopy(entry.answer, `faq-${entry.question.slice(0, 24)}`)}</p>
+                      {entry.answer.split("\n\n").map((chunk, index) => (
+                        <p key={index}>{renderInlineCopy(chunk, `faq-${entry.question.slice(0, 24)}-${index}`)}</p>
+                      ))}
                     </details>
                   ))}
                 </div>

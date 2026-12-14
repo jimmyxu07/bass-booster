@@ -63,15 +63,15 @@
   "faq": [
     {
       "question": "Is Bass Booster really free?",
-      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up. The tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
+      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up.\n\nThe tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
     },
     {
       "question": "What will Pro and Studio add?",
-      "answer": "Only additions, never anything taken away: bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices. The exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
+      "answer": "Bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices.\n\nThe exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
     },
     {
       "question": "When do the paid tiers open, and what will they cost?",
-      "answer": "When the sign-in and payment rails are connected. Prices will be announced on this page the day the tiers open — there is no early-bird list and no card form today."
+      "answer": "When the sign-in and payment rails are connected.\n\nPrices will be announced on this page the day the tiers open — there is no early-bird list and no card form today."
     }
   ],
   "schema": {

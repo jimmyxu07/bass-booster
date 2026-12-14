@@ -50,6 +50,10 @@
   --type-heading: 19px;
   --type-body: 17px;
   --type-small: 14px;
+  /* one reading measure for prose and the headings inside it, everywhere
+     (72ch = 792px at the 17px base font; matches the design token's value,
+     which loads after this sheet) */
+  --measure: 72ch;
 }
 
 /* ---------- page shell ---------- */
@@ -229,7 +233,7 @@
 }
 .footer-note p {
   margin: 0;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .footer-note .fine {
   flex: none;
@@ -287,7 +291,7 @@
   color: var(--text-muted);
   font-size: var(--type-body);
   line-height: 1.6;
-  max-width: 56ch;
+  max-width: var(--measure);
   margin: 0 0 18px;
 }
 .hero-copy .lede a {
@@ -320,7 +324,7 @@
   color: var(--text-muted);
   font-size: var(--type-body);
   line-height: 1.6;
-  max-width: 56ch;
+  max-width: var(--measure);
   margin: 0;
 }
 
@@ -1212,7 +1216,7 @@ a.primary {
 }
 
 .section-copy {
-  max-width: 680px;
+  max-width: var(--measure);
 }
 .section-copy h2 {
   font-size: var(--type-title);
@@ -1363,7 +1367,7 @@ a.primary {
 .faq-list {
   display: grid;
   gap: 10px;
-  max-width: 680px;
+  max-width: var(--measure);
 }
 details.faq-item {
   background: var(--surface-2);
@@ -1404,14 +1408,14 @@ details.faq-item p {
   margin: 0 0 14px;
   color: var(--text-muted);
   line-height: 1.6;
-  max-width: 680px;
+  max-width: var(--measure);
 }
 
 /* ---------- contact ---------- */
 
 .page-head {
   padding-block: var(--space-4) var(--space-3);
-  max-width: 680px;
+  max-width: var(--measure);
 }
 .page-head h1 {
   font-size: var(--type-display);
@@ -1525,7 +1529,7 @@ details.faq-item p {
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 
 .contact-aside h2 {
@@ -1536,7 +1540,7 @@ details.faq-item p {
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0 0 8px;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 
 /* the portrait photograph runs in the second row's own track at a reading
@@ -1561,7 +1565,7 @@ details.faq-item p {
 /* ---------- legal pages ---------- */
 
 .legal {
-  max-width: 680px;
+  max-width: var(--measure);
   margin-inline: auto;
   padding-block: var(--space-4) var(--space-5);
   display: grid;
@@ -1945,12 +1949,14 @@ main li a {
 /* the composition's section rows: prose 7, media 5, alternating sides */
 .content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  /* the prose column is exactly the page's one reading measure, so every
+     paragraph on the page ends at the same edge (finding 3, run_d7fbbbd5) */
+  grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
   gap: clamp(24px, 4vw, 48px);
   align-items: start;
 }
 .content-grid.flip {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
 }
 .content-grid.flip .section-figure {
   order: -1;
@@ -1975,7 +1981,7 @@ main li a {
   align-items: start;
 }
 .faq-intro {
-  max-width: 680px;
+  max-width: var(--measure);
 }
 
 /* one section rhythm across the pages */
@@ -2018,7 +2024,7 @@ main li a {
   margin-top: 26px;
 }
 .hero-foot .lede {
-  max-width: 680px;
+  max-width: var(--measure);
   margin: 0 0 16px;
 }
 

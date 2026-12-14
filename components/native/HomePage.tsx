@@ -140,7 +140,11 @@ function HomeSection({
       <div className={`wrap content-grid${picture?.flip ? " flip" : ""}`}>
         <div className="section-copy">
           <h2>{section.title}</h2>
-          {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+          {section.body
+            ? section.body.split("\n\n").map((chunk, index) => (
+                <p key={index}>{renderInlineCopy(chunk, `${section.id}-body-${index}`)}</p>
+              ))
+            : null}
           {section.steps?.length ? (
             <ol className="steps">
               {section.steps.map((step) => (
