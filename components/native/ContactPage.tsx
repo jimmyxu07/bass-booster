@@ -4,9 +4,10 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
-/** The contact page: the form sits where the eye lands — left, widest,
- * beside the copy that says what to put in it. One page, one job: reach a
- * person. */
+/** The contact page: the form sits where the eye lands — left, beside the
+ * copy that says what to put in it; the two short sections and the portrait
+ * photograph run as a second row beneath both columns, so no side of the
+ * grid ends far before the other. One page, one job: reach a person. */
 export function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -50,6 +51,16 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
                     ) : null}
                   </section>
                 ) : null}
+              </div>
+              <div className="contact-more">
+                <div className="contact-more-copy">
+                  {rest.map((section) => (
+                    <section id={section.id} key={section.id}>
+                      <h2>{section.title}</h2>
+                      {section.body ? <p className="sub">{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
+                    </section>
+                  ))}
+                </div>
                 <figure className="section-figure contact-figure">
                   <img
                     src="/images/contact-desk.png"
@@ -60,12 +71,6 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
                   />
                   <figcaption>{t.contactFigureCaption}</figcaption>
                 </figure>
-                {rest.map((section) => (
-                  <section id={section.id} key={section.id}>
-                    <h2>{section.title}</h2>
-                    {section.body ? <p className="sub">{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
-                  </section>
-                ))}
               </div>
             </div>
           </article>
