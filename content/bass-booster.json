@@ -40,6 +40,37 @@
       ]
     },
     {
+      "id": "bass-booster-extension",
+      "title": "Bass booster extension: what it is, and when you actually need one",
+      "body": "A bass booster extension is a browser add-on — a Chrome extension, a Firefox add-on — that lifts the low end of what you hear while you listen, instead of editing a music file. It sits between the tab and your speakers: everything the page plays passes through its low-shelf filter first. So it answers a different question than the file tool this site is built around. An extension makes the music you are streaming right now sound heavier; it cannot hand you a bass-boosted file to keep. Both are legitimate tools — which one you need depends on where the music lives.",
+      "items": [
+        {
+          "title": "What a bass booster extension does",
+          "body": "After a one-time install from your browser's add-on store, it adds a toolbar button that opens a small panel: a strength slider, sometimes a few presets, usually an on/off switch. Turn it on for the tab you are listening in and every sound that tab plays gets the low shelf applied live — a streaming service, a video site, a web player. Nothing is processed into a file and nothing is saved: the effect exists only while the extension is switched on."
+        },
+        {
+          "title": "Who it suits",
+          "body": "It is the right tool if you listen mainly to streaming services and never need the result as a file — you want today's playlist to hit harder on your laptop speakers and are happy re-enabling the boost each session. It suits a person, not a song. The boost does not travel with the music: play that track anywhere the extension is not installed — your phone, the car, a friend's system — and it is the original, unboosted file again."
+        },
+        {
+          "title": "Extension vs. boosting the file online",
+          "body": "The file tool on this site's home page takes the opposite path: it edits the song itself, so the heavier bass is baked into a WAV you can play on any device with nothing installed and nothing running. That is the route the [step-by-step guide](/how-to-boost-bass/) walks through, and the [bass boosted song](/bass-boosted/) guide shows what the result sounds like with a real before-and-after pair made with it. In short: an extension boosts your listening; a file tool boosts your music."
+        },
+        {
+          "title": "Setting one up",
+          "body": "Install it from your browser's official add-on store and approve the permissions it asks for — it needs access to the audio of the pages you turn it on for. Pin its icon to the toolbar so you can find it again, open a tab with music, raise the strength slider, and check the panel's on/off switch is actually on: on many extensions the boost only starts after that toggle, and it is the single most-missed step."
+        },
+        {
+          "title": "When it seems to have no effect",
+          "body": "The usual causes, in order: the boost is enabled for a different tab than the one playing; the on/off toggle inside the panel is still off; the track itself has little low end to lift (a voice recording or acoustic set barely changes); or the music is playing through a system app like a desktop streaming client, which the browser never touches. Test with a bass-heavy track in the same tab you enabled it for before blaming your speakers."
+        },
+        {
+          "title": "System sound and conflicts",
+          "body": "Most extensions boost one tab at a time; the ones that claim to boost all system sound have to hook deeper into the operating system and are the fragile ones. Two audio boosters installed together fight over the same pipeline — disable all but one. And a very strong boost can crackle on loud passages for the same reason any boost can (clipping); if the extension offers no clipping protection, keep its strength moderate."
+        }
+      ]
+    },
+    {
       "id": "choosing-checklist",
       "title": "Which bass booster to choose for your file and situation",
       "body": "Whichever kind you lean toward, the best bass boosters pass every line on this list. Scan it before you commit a file to anything:",
@@ -177,6 +208,14 @@
     {
       "question": "Can a bass booster work on streaming music like Spotify?",
       "answer": "Not this kind. A file-based bass booster edits a music file you own — the output is a boosted copy you can play anywhere. Streaming services and live system audio need a different shape of tool, such as an equalizer extension, and can't hand you a finished bass-boosted file."
+    },
+    {
+      "question": "Do I need a bass booster extension, or the file tool?",
+      "answer": "Ask where the music lives. If it is on a streaming service and you only want your listening to sound heavier, an extension does that live — with the install, the permissions and the per-tab toggling that come with it. If it is a file you own and you want the heavier bass to travel with the song — to your phone, the car or anyone else's speakers — a file tool is the answer, because the boost is baked into the audio itself."
+    },
+    {
+      "question": "My bass booster extension has no effect — is it broken?",
+      "answer": "Usually not. The common causes: the boost is enabled for another tab than the one playing, the on/off toggle inside the panel is still off, or the music is playing through a system app the browser cannot touch. Try a bass-heavy track in the tab you enabled it for — if that works, the extension is fine and the setup is the issue."
     },
     {
       "question": "Is a bass booster the same as an equalizer?",
