@@ -50,10 +50,13 @@
   --type-heading: 19px;
   --type-body: 17px;
   --type-small: 14px;
-  /* one reading measure for prose and the headings inside it, everywhere
-     (72ch = 792px at the 17px base font; matches the design token's value,
-     which loads after this sheet) */
-  --measure: 72ch;
+  /* one reading measure for prose and the headings inside it, everywhere.
+     (56ch ≈ 616px at the 17px base font: Instrument Sans runs ~7.6px per
+     character of body copy, so 72ch measured ~104 characters a line — past
+     the 45–90-character reading measure. 56ch keeps the widest line ≈80.
+     The recipe design token sets the same value and loads after this sheet,
+     so both copies must stay in step.) */
+  --measure: 56ch;
 }
 
 /* ---------- page shell ---------- */
@@ -1263,10 +1266,12 @@ a.primary {
   display: grid;
   place-items: center;
 }
+/* the lead flows inline, like .points b: a display:block lead opened a
+   second box inside the li, so the gap from the lead's line to the body's
+   first line measured ~44px (2.6× the 17px body size) and the block read
+   as lines drifting apart, not one paragraph */
 .steps b {
   color: var(--text);
-  display: block;
-  margin-bottom: 2px;
 }
 
 .points {
