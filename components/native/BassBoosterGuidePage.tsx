@@ -65,7 +65,9 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
             <p className="related-note">
               The same job travels under other names: if you were searching for a{" "}
               <a href="/bass-increaser-online/">bass increaser online</a>, this is it — the same
-              in-browser boost, the same presets, no upload.
+              in-browser boost, the same presets, no upload. And if what you searched for was the{" "}
+              <a href="/bass-boosted/">bass boosted meaning</a>, our page on bass boosted songs
+              explains the term and lets you make one free.
             </p>
             {faq.length ? (
               <section id="faq">
