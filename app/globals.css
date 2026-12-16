@@ -137,6 +137,20 @@
   display: block;
 }
 
+/* Desktop: the nav sits in the page's reading-measure column — the same
+   second track every .content-grid band uses — so all two-track bands on
+   the site put their column 2 on one line instead of the nav's start
+   drifting with its own item widths (post-launch finding, ver_d5b2d32f-cf1). */
+@media (min-width: 1021px) {
+  .header-row {
+    display: grid;
+    grid-template-columns: minmax(auto, 1fr) minmax(0, var(--measure));
+    /* the same gap expression as .content-grid, so the line coincides */
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+}
+
 .site-header nav.site-nav {
   display: flex;
   align-items: center;
