@@ -70,6 +70,91 @@
       ]
     },
     {
+      "id": "what-is-a-bass-boost-generator",
+      "title": "What is a bass boost generator? The two-sentence answer",
+      "body": "A bass boost generator is a tool that takes an audio file and rewrites its low end: it raises every frequency below a point you choose, by an amount you choose, and hands you back a new file with the bass lifted. Some people call the same tool a bass boosting generator or a bass boost maker — under any of those names, the one on this page runs the whole job in your browser, so your song is never uploaded."
+    },
+    {
+      "id": "generator-three-steps",
+      "title": "The tool on this page is the generator: follow the three steps",
+      "body": "Nothing to install and nothing to sign: the panel at the top of this page is the generator itself. [Open it](#tool) and follow the three steps below.",
+      "steps": [
+        {
+          "title": "Add the song",
+          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel — or press Try the demo track to hear the generator on a real song first."
+        },
+        {
+          "title": "Set the low-shelf lift",
+          "body": "Pick a scene preset, or move the sliders yourself: the low-shelf filter raises everything below your chosen bass frequency, and the anti-clipping guard keeps the peaks clean."
+        },
+        {
+          "title": "Download the boosted file",
+          "body": "Flip between Before and After to confirm the lift, then download the result as a WAV — no watermark, and nothing ever left your device."
+        }
+      ]
+    },
+    {
+      "id": "generator-worked-example",
+      "title": "A worked example: the same song, before and after",
+      "body": "Take the demo track on this page — “Pamgaea” by Kevin MacLeod (incompetech.com), CC BY 4.0 — and run it through the Strong preset. Here is what the generator changes and what your ears get:",
+      "table": {
+        "caption": "The same song before and after the Strong preset (10 dB lift, low shelf at 150 Hz)",
+        "columns": ["", "Before", "After"],
+        "rows": [
+          {
+            "cells": ["Low end", "Sits under the mix — on laptop speakers the kick is felt more than heard", "Lifted 10 dB below 150 Hz, so the kick lands as a thump that carries the track"]
+          },
+          {
+            "cells": ["Vocals and mids", "The reference you already know", "Unchanged — the lift stops at 150 Hz, so voices and guitars keep their level"]
+          },
+          {
+            "cells": ["Loud peaks", "Within the original ceiling", "Trimmed back by the anti-clipping guard, so the heavier low end stays clean instead of distorting"]
+          },
+          {
+            "cells": ["The file", "Your original, untouched", "A full-length WAV download, no watermark, nothing uploaded"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "generator-vs-preset",
+      "title": "Why a bass boosting generator beats a one-click preset",
+      "body": "A one-click preset plays one fixed curve: whatever the song actually needed, it gets the same lift at the same point. A bass boost generator exposes the two numbers that decide the result — how hard the low shelf pushes, and where the lift stops — so the same tool can serve a quiet voice memo and a thin EDM mix. On this page both are always in reach: start from a preset, then move the sliders and use the Before/After flip until it sounds right on your song and your speakers.",
+      "items": [
+        {
+          "title": "The lift, adjustable",
+          "body": "How many decibels the low shelf adds. Start low on a well-recorded track, push higher when the source sounds thin."
+        },
+        {
+          "title": "The cutoff, adjustable",
+          "body": "Where the boost stops. Lower keeps the bump in the sub region; higher warms voices and guitars along with the bass."
+        },
+        {
+          "title": "The guard, switchable",
+          "body": "Anti-clipping runs by default and can be switched off when you know the headroom is there — the choice stays yours."
+        }
+      ]
+    },
+    {
+      "id": "generator-faq",
+      "title": "Common questions: free, formats, uploads",
+      "body": "The three things visitors check before their first boost — the full [questions people ask](#faq) list sits just below.",
+      "items": [
+        {
+          "title": "Is it free?",
+          "body": "Yes — no sign-up, no trial clock and no watermark on the download."
+        },
+        {
+          "title": "Which formats does it take?",
+          "body": "MP3, WAV, FLAC and OGG go in, and the boosted result downloads as a WAV that any player or editor opens as-is."
+        },
+        {
+          "title": "Does my file get uploaded?",
+          "body": "No. Decoding, the boost and the export all run in your browser — your audio never leaves your device."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Questions people ask",
       "body": "Quick answers to what visitors most often want to know before they boost their first track."

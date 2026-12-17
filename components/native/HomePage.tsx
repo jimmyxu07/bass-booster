@@ -169,6 +169,32 @@ function HomeSection({
               ))}
             </ul>
           ) : null}
+          {section.table ? (
+            <div className="table-scroll">
+              <table className="compare-table">
+                {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                <thead>
+                  <tr>
+                    {section.table.columns.map((column) => (
+                      <th key={column} scope="col">
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, rowIndex) => (
+                    <tr key={rowIndex}>
+                      <th scope="row">{renderInlineCopy(row.cells[0], `${section.id}-row-${rowIndex}`)}</th>
+                      {row.cells.slice(1).map((cell, cellIndex) => (
+                        <td key={cellIndex}>{renderInlineCopy(cell, `${section.id}-cell-${rowIndex}-${cellIndex}`)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
         </div>
         {picture ? (
           <figure className="section-figure">
