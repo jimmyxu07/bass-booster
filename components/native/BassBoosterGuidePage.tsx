@@ -4,6 +4,62 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
+type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
+type SectionFigure = { src: string; alt: string; caption?: string; width?: number; height?: number };
+type GuideSection = {
+  id: string;
+  title: string;
+  body?: string;
+  items?: { title: string; body?: string }[];
+  table?: SectionTable;
+  figure?: SectionFigure;
+};
+
+/** Tables and figures land where the text explains them — the same
+ * `.table-scroll` / `.section-figure` kit the bass-boosted guide renders on
+ * these .legal bones. Cells and captions stay terse: they restate what the
+ * section's own words already carry, never a new fact. */
+function sectionTable(table: SectionTable) {
+  return (
+    <div className="table-scroll">
+      <table>
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row[0]}>
+              <th scope="row">{row[0]}</th>
+              {row.slice(1).map((cell, index) => (
+                <td key={index}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function sectionFigure(figure: SectionFigure) {
+  return (
+    <figure className="section-figure">
+      <img
+        src={figure.src}
+        alt={figure.alt}
+        width={figure.width}
+        height={figure.height}
+        loading="lazy"
+      />
+      {figure.caption ? <figcaption>{figure.caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 /** The "what is it" guide, beside /how-to-boost-bass/ on the legal pages'
  * reading column — the same ink, type and section bones as /privacy/ and
@@ -13,7 +69,7 @@ type FaqEntry = { question: string; answer: string };
  * neighbouring pages. */
 export function BassBoosterGuidePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const allSections = content.sections ?? [];
+  const allSections = (content.sections ?? []) as GuideSection[];
   const sections = allSections.filter((section) => section.id !== "try-it");
   const closing = allSections.find((section) => section.id === "try-it");
   const faq = (content.faq ?? []) as FaqEntry[];
@@ -48,6 +104,8 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
                 {section.body ? (
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
                 ) : null}
+                {section.figure ? sectionFigure(section.figure) : null}
+                {section.table ? sectionTable(section.table) : null}
                 {section.items?.length ? (
                   <ul>
                     {section.items.map((item) => (

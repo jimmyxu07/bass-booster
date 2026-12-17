@@ -96,7 +96,7 @@
     {
       "id": "generator-worked-example",
       "title": "A worked example: the same song, before and after",
-      "body": "Take the demo track on this page — “Pamgaea” by Kevin MacLeod (incompetech.com), CC BY 4.0 — and run it through the Strong preset. Here is what the generator changes and what your ears get:",
+      "body": "Take the demo track on this page and run it through the Strong preset. Here is what the generator changes and what your ears get:",
       "table": {
         "caption": "The same song before and after the Strong preset (10 dB lift, low shelf at 150 Hz)",
         "columns": ["", "Before", "After"],

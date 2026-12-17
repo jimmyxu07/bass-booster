@@ -18,7 +18,14 @@
     {
       "id": "what-it-does",
       "title": "What a bass booster actually does to a music file",
-      "body": "Most bass boosters use one simple filter called a low-shelf filter. Think of it as a line drawn at a certain point in the sound: everything below that point gets turned up, everything above it stays as it was. Two numbers control the effect, and both are easy to understand in everyday terms. The first is the cutoff frequency, measured in Hz — it's the \"below which\" point, so 100 Hz means only the deep rumble gets lifted while vocals and melodies stay untouched. The second is the gain, measured in dB — it's how much louder those low frequencies become. A bigger gain means a heavier, more prominent bass. That's the whole trick: pick the point, set the amount, and the track takes on the deeper, heavier low end bass boosters are known for."
+      "body": "Most bass boosters use one simple filter called a low-shelf filter. Think of it as a line drawn at a certain point in the sound: everything below that point gets turned up, everything above it stays as it was. Two numbers control the effect, and both are easy to understand in everyday terms. The first is the cutoff frequency, measured in Hz — it's the \"below which\" point, so 100 Hz means only the deep rumble gets lifted while vocals and melodies stay untouched. The second is the gain, measured in dB — it's how much louder those low frequencies become. A bigger gain means a heavier, more prominent bass. That's the whole trick: pick the point, set the amount, and the track takes on the deeper, heavier low end bass boosters are known for.",
+      "figure": {
+        "src": "/images/diagram-bass-eq-curve.svg",
+        "alt": "Diagram of a low-shelf boost: the curve turns up every frequency below the cutoff point and leaves higher frequencies unchanged",
+        "caption": "The low-shelf filter in one picture: below the cutoff the curve lifts, above it the track stays as it was.",
+        "width": 1200,
+        "height": 620
+      }
     },
     {
       "id": "three-kinds",
@@ -37,7 +44,17 @@
           "title": "Browser extensions",
           "body": "Extensions such as a Chrome bass booster adjust what you hear while listening — they shape the output of a tab or your whole system rather than editing a file. That makes them useful for live listening, but they can't produce a bass-boosted copy of a song, they exist only for the specific browser they're built for, and they require the same install-and-permissions dance as any add-on. If your goal is a finished file, an extension isn't the right shape of tool."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three shapes of bass booster, side by side.",
+        "columns": ["", "Online tool", "Mobile app", "Browser extension"],
+        "rows": [
+          ["Needs installing", "No", "Yes, from an app store", "Yes, from the add-on store"],
+          ["Works on", "Any device with a browser", "One platform only", "One browser only"],
+          ["Hands you a boosted file", "Yes", "Usually yes", "No — live listening only"],
+          ["Watch out for", "Sites that upload your file, watermarks or sign-up walls", "Storage, permissions, ads, subscriptions", "The boost never travels with the song"]
+        ]
+      }
     },
     {
       "id": "bass-booster-extension",
@@ -68,7 +85,16 @@
           "title": "System sound and conflicts",
           "body": "Most extensions boost one tab at a time; the ones that claim to boost all system sound have to hook deeper into the operating system and are the fragile ones. Two audio boosters installed together fight over the same pipeline — disable all but one. And a very strong boost can crackle on loud passages for the same reason any boost can (clipping); if the extension offers no clipping protection, keep its strength moderate."
         }
-      ]
+      ],
+      "table": {
+        "columns": ["", "Bass booster extension", "Boosting the file"],
+        "rows": [
+          ["What it changes", "What you hear while listening", "The song file itself"],
+          ["Gives you a kept file", "No", "Yes — a boosted WAV to keep"],
+          ["Boost travels with the song", "No — play it anywhere else and it's the original again", "Yes — any device, nothing installed"],
+          ["Needs", "A one-time install and permissions", "Nothing but the browser"]
+        ]
+      }
     },
     {
       "id": "choosing-checklist",
@@ -122,12 +148,28 @@
           "title": "OGG",
           "body": "A lossy format like MP3, handled the same way: decoded, boosted, exported as WAV. Unusual bitrates are fine — if your player can play the file, the browser can boost it."
         }
-      ]
+      ],
+      "table": {
+        "columns": ["", "What the format is", "What boosting does to it"],
+        "rows": [
+          ["MP3", "The most common lossy format", "Decoded, boosted, exported as WAV"],
+          ["WAV", "Lossless already", "The boost simply reshapes the tone"],
+          ["FLAC", "Lossless compression", "Decodes to exactly the WAV-quality audio"],
+          ["OGG", "Lossy, like MP3", "Decoded, boosted, exported as WAV — unusual bitrates fine"]
+        ]
+      }
     },
     {
       "id": "parameters",
       "title": "How many dB, how many Hz: setting the parameters",
       "body": "The two numbers in every bass booster do different jobs, and most confusion comes from mixing them up. The gain, in dB, sets how much louder the low end becomes; the cutoff, in Hz, sets which part of the sound counts as \"low\". On the free tool here the gain runs from 2 to 18 dB and the cutoff from 40 to 250 Hz, which covers everything a bass boost can sensibly do. A few grounded starting points:",
+      "figure": {
+        "src": "/images/chart-bass-frequency-ranges.svg",
+        "alt": "Chart of where the bass sits in the frequency range, from sub-bass up to the point where the boost reaches voices",
+        "caption": "Where the cutoff can land: 40–80 Hz lifts only the deepest rumble, 100–150 Hz adds chest to kicks and bass guitars, 150–250 Hz warms thin voices.",
+        "width": 1200,
+        "height": 560
+      },
       "items": [
         {
           "title": "Subtle, everyday listening",
@@ -154,10 +196,27 @@
     {
       "id": "anti-clipping",
       "title": "Anti-clipping, in plain language",
-      "body": "Audio has a ceiling — a loudest level the format can represent. When a bass boost pushes a track past that ceiling, the tops of the sound wave get flat-cut, and you hear clipping distortion: a harsh, crackling edge that ruins an otherwise good boost. Anti-clipping protection prevents clipping by pulling the boosted audio's peaks back under the ceiling just enough, so you keep the added bass without the distortion. Any tool worth using does this automatically — if a booster lets you crank the low end with no protection, expect a crunchy result on loud tracks."
+      "body": "Audio has a ceiling — a loudest level the format can represent. When a bass boost pushes a track past that ceiling, the tops of the sound wave get flat-cut, and you hear clipping distortion: a harsh, crackling edge that ruins an otherwise good boost. Anti-clipping protection prevents clipping by pulling the boosted audio's peaks back under the ceiling just enough, so you keep the added bass without the distortion. Any tool worth using does this automatically — if a booster lets you crank the low end with no protection, expect a crunchy result on loud tracks.",
+      "figure": {
+        "src": "/images/diagram-clipping-guard.svg",
+        "alt": "Diagram comparing a boosted wave whose flat-cut tops clip with one the anti-clipping guard pulls back under the ceiling",
+        "caption": "How the guard works: a raw boost flat-cuts the wave's tops; anti-clipping pulls the peaks back under the ceiling instead.",
+        "width": 1200,
+        "height": 460
+      }
     },
     {
       "id": "levels",
+      "table": {
+        "columns": ["Preset", "Strength", "Cutoff", "Best for"],
+        "rows": [
+          ["Gentle", "6 dB", "90 Hz", "Headphones"],
+          ["Warm", "6 dB", "120 Hz", "Home systems"],
+          ["Strong", "10 dB", "150 Hz", "Cars"],
+          ["Deep", "14 dB", "80 Hz", "Subwoofers"],
+          ["Extreme", "18 dB", "120 Hz", "Maximum effect"]
+        ]
+      },
       "title": "Bass booster for headphones, cars, home systems and subwoofers: how the scene changes the setting",
       "body": "The same boosted file sounds different on each system, so the settings that flatter one can swamp another — the restraint a bass booster for headphones needs is not what a car wants. The tool on this site gives each situation its own preset, and they are the only place on this page where exact numbers live: Gentle (6 dB, cutoff 90 Hz) for headphones, Warm (6 dB, 120 Hz) for home systems, Strong (10 dB, 150 Hz) for cars, Deep (14 dB, 80 Hz) for subwoofers and Extreme (18 dB, 120 Hz) for the maximum effect. What each system needs around those numbers:",
       "items": [
