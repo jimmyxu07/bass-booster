@@ -119,7 +119,7 @@
     {
       "id": "generator-vs-preset",
       "title": "Why a bass boosting generator beats a one-click preset",
-      "body": "A one-click preset plays one fixed curve: whatever the song actually needed, it gets the same lift at the same point. A bass boost generator exposes the two numbers that decide the result — how hard the low shelf pushes, and where the lift stops — so the same tool can serve a quiet voice memo and a thin EDM mix. On this page both are always in reach: start from a preset, then move the sliders and use the Before/After flip until it sounds right on your song and your speakers.",
+      "body": "A one-click preset plays one fixed curve: whatever the song actually needed, it gets the same lift at the same point.\n\n**A generator exposes the two numbers that decide the result.** How hard the low shelf pushes, and where the lift stops — so the same tool can serve a quiet voice memo and a thin EDM mix.\n\n**On this page both are always in reach.** Start from a preset, then move the sliders and use the Before/After flip until it sounds right on your song and your speakers.",
       "items": [
         {
           "title": "The lift, adjustable",

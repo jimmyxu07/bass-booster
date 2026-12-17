@@ -101,9 +101,13 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
             {sections.map((section) => (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
-                ) : null}
+                {section.body
+                  ? section.body.split("\n\n").map((chunk, index) => (
+                      <p key={index}>
+                        {renderInlineCopy(chunk, `${section.id}-body-${index}`)}
+                      </p>
+                    ))
+                  : null}
                 {section.figure ? sectionFigure(section.figure) : null}
                 {section.table ? sectionTable(section.table) : null}
                 {section.items?.length ? (
