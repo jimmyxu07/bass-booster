@@ -53,8 +53,8 @@ function BeforeAfterEvidence() {
         <audio controls preload="none" src="/audio/bass-boosted-after.wav"></audio>
       </div>
       <p className="ab-note">
-        A/B listen: a 20-second excerpt of the same passage, exactly as this tool produces it. Sample: “Pamgaea” by
-        Kevin MacLeod (<a href="https://incompetech.com/music/royalty-free/index.html">incompetech.com</a>), CC BY 4.0.
+        A/B listen: a 20-second excerpt of the same passage, exactly as this tool produces it — the same demo
+        track credited with the tool above.
       </p>
     </div>
   );
