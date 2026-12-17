@@ -171,6 +171,10 @@
       "answer": "Yes. This bass booster online is free and runs entirely in your browser: it works on MP3, WAV, FLAC and OGG files, nothing is uploaded, there is no sign-up and no watermark on the result."
     },
     {
+      "question": "Can I use this as a bass boost generator?",
+      "answer": "Yes — that is exactly what the tool on this page is. Give it an audio file by dropping an MP3, WAV, FLAC or OGG onto the panel, choose the boost amount with a scene preset or the two sliders, and it generates the boosted output locally in your browser. Nothing is uploaded, and the finished bass boosted track downloads as a WAV."
+    },
+    {
       "question": "Can I boost bass on my phone?",
       "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer."
     },
@@ -218,6 +222,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use this as a bass boost generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Give the tool an audio file, choose the boost amount with a preset or the sliders, and it generates the bass-boosted output locally in your browser — nothing is uploaded, and the result downloads as a WAV."
+            }
+          },
           {
             "@type": "Question",
             "name": "Can I boost bass on my phone?",
