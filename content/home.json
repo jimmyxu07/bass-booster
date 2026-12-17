@@ -119,7 +119,7 @@
     {
       "id": "generator-vs-preset",
       "title": "Why a bass boosting generator beats a one-click preset",
-      "body": "A one-click preset plays one fixed curve: whatever the song actually needed, it gets the same lift at the same point. A bass boost generator exposes the two numbers that decide the result — how hard the low shelf pushes, and where the lift stops — so the same tool can serve a quiet voice memo and a thin EDM mix. On this page both are always in reach: start from a preset, then move the sliders and use the Before/After flip until it sounds right on your song and your speakers.",
+      "body": "A one-click preset plays one fixed curve: whatever the song actually needed, it gets the same lift at the same point.\n\n**A generator exposes the two numbers that decide the result.** How hard the low shelf pushes, and where the lift stops — so the same tool can serve a quiet voice memo and a thin EDM mix.\n\n**On this page both are always in reach.** Start from a preset, then move the sliders and use the Before/After flip until it sounds right on your song and your speakers.",
       "items": [
         {
           "title": "The lift, adjustable",
@@ -171,6 +171,10 @@
       "answer": "Yes. This bass booster online is free and runs entirely in your browser: it works on MP3, WAV, FLAC and OGG files, nothing is uploaded, there is no sign-up and no watermark on the result."
     },
     {
+      "question": "Can I use this as a bass boost generator?",
+      "answer": "Yes — that is exactly what the tool on this page is. Give it an audio file by dropping an MP3, WAV, FLAC or OGG onto the panel, choose the boost amount with a scene preset or the two sliders, and it generates the boosted output locally in your browser. Nothing is uploaded, and the finished bass boosted track downloads as a WAV."
+    },
+    {
       "question": "Can I boost bass on my phone?",
       "answer": "Yes. The tool runs entirely in your phone's browser — the same panel, the same presets, no app to install. Very long tracks take longer."
     },
@@ -218,6 +222,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use this as a bass boost generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Give the tool an audio file, choose the boost amount with a preset or the sliders, and it generates the bass-boosted output locally in your browser — nothing is uploaded, and the result downloads as a WAV."
+            }
+          },
           {
             "@type": "Question",
             "name": "Can I boost bass on my phone?",
