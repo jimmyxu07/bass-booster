@@ -1,0 +1,81 @@
+{
+  "title": "Bass Boost Tool – Boost Bass Online, Free, No Upload",
+  "description": "Drag in an MP3 or WAV and boost the bass in your browser — free, no sign-up, no upload required. Compare before and after and download without watermark.",
+  "h1": "Bass Boost Tool",
+  "heroText": "Drop an MP3, WAV, FLAC or OGG into the tool below, pick a strength preset, and boost the bass — free, with no sign-up and no watermark. Nothing uploads: the whole job runs in your browser, on your device, and you hear exactly what you're getting before you export.",
+  "ctas": [
+    {
+      "label": "Boost your bass",
+      "href": "/bass-boost-tool/",
+      "primary": true
+    },
+    {
+      "label": "Read the how-to guide",
+      "href": "/how-to-boost-bass/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "strength-presets",
+      "title": "One control does the job: the strength preset",
+      "body": "Drag your file onto the tool — or tap to pick one from your device — and the preset picker is the only decision you have to make. The presets run from a light thickening that just fills out thin-sounding tracks up to a heavy boost built for car systems, and a licensed sample track is loaded into the tool so you can hear each level before you commit your own file to it. Pick the closest one, listen, and move up or down a notch — no numbers to set unless you want them.",
+      "items": [
+        {
+          "title": "Gentle — light thickening",
+          "body": "A small lift that adds warmth and body without changing the character of the track. The right starting point for headphones and for recordings that already have some low end."
+        },
+        {
+          "title": "Strong — everyday weight",
+          "body": "A clear step up in punch for music that sounds flat on small speakers. The most-used setting for phone-and-speaker listening."
+        },
+        {
+          "title": "Extreme — heavy bass",
+          "body": "The full club-style push for systems with real low-end drivers. Listen on the A/B preview before exporting at this level — it's easy to add more, harder to undo distortion."
+        }
+      ]
+    },
+    {
+      "id": "before-after-preview",
+      "title": "Hear before and after, in the same player",
+      "body": "Most online boosters process your file on a server and hand you a download — you only find out whether the bass is right after you've saved it and played it somewhere else. This tool doesn't work that way. The A/B toggle flips between the original and the boosted version of the same file in one player, and the waveform underneath shows you the difference as it plays: you'll see the low end swell and know instantly whether a preset is too timid or too much. You judge the result here, on the page, before anything is exported."
+    },
+    {
+      "id": "anti-clipping",
+      "title": "Anti-clipping is built into the flow",
+      "body": "Push bass hard and you risk clipping: a harsh, crackling distortion that happens when the boosted signal is driven past the ceiling the format can represent. Low frequencies carry the most energy in a track, so a bass boost is the fastest way to hit that ceiling. The tool's normalize toggle is part of the same flow as the boost itself — it pulls the boosted peaks back inside the limit, so the added bass arrives without the distortion, and the waveform in the preview lets you confirm the peaks stayed smooth."
+    },
+    {
+      "id": "runs-in-your-browser",
+      "title": "Your file stays on your device",
+      "body": "Every step above — decoding, boosting, the A/B listen, the export — happens in your browser. There is no upload step and no audio leaves the page at any point: zero audio network requests, which you can verify in your browser's developer tools if you want to. Your file never touches a server, so it stays private on your device, and the tool works the same on a phone as on a laptop."
+    },
+    {
+      "id": "guide-or-tool",
+      "title": "This page boosts — the guide explains",
+      "body": "Two pages, two jobs. This one is the hands-on action: drop a file, pick a preset, export. If you want the principles behind it — what the low end actually is, why boosts smear vocals, and how to tune the settings for a car, headphones or a home system — [the how-to guide](/how-to-boost-bass/) covers that scene by scene. And if you're after a plain definition of what bass boosting means in the first place, start with [bass booster](/bass-booster/)."
+    },
+    {
+      "id": "boost-now",
+      "title": "Ready when your file is",
+      "body": "Scroll back to the tool at the top, drop in your track, pick a strength preset, and boost. Flip the A/B preview until it sounds right, then export — the whole thing happens on this page, on your device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will boosting the bass distort or clip my track?",
+      "answer": "Not with the normalize toggle on, which is how the tool is set up — it keeps the boosted signal inside its ceiling. You can confirm it yourself: a clean result shows smooth peaks in the waveform, an over-boosted one squares them off."
+    },
+    {
+      "question": "How do I pick a strength preset for my car, headphones or home speakers?",
+      "answer": "Start gentle on headphones — they're closest to the recording and reveal distortion first. Cars reward a heavier preset, because road noise masks the low end and their drivers handle deep bass well. Home speakers sit in between. [The how-to guide](/how-to-boost-bass/) lists specific settings and frequency ranges for each setup."
+    },
+    {
+      "question": "How is this different from an equalizer?",
+      "answer": "An equalizer moves many frequency bands by small amounts — the right tool when you're fixing a mix, band by band. This tool does one job: lift the low end by a chosen amount, keep it from clipping, and hand you a file. That's why it's one preset instead of a rack of sliders."
+    },
+    {
+      "question": "Which audio formats are supported?",
+      "answer": "All four formats on this page load straight from your device. The boosted result exports as a WAV that plays on anything — phone, car head unit, laptop — with no watermark added."
+    }
+  ]
+}

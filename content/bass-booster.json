@@ -271,6 +271,10 @@
           "body": "One of the five strength presets from Gentle to Extreme, or set the dB gain and Hz cutoff yourself; the anti-clipping guard manages the peaks automatically."
         },
         {
+          "title": "Rather skip the settings entirely?",
+          "body": "The [Bass Boost Tool](/bass-boost-tool/) runs this same engine behind one-click strength presets, with the before/after comparison front and centre."
+        },
+        {
           "title": "Confirm it sounds right.",
           "body": "The before/after preview lets you hear the difference before you commit."
         },
