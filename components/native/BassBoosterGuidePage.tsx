@@ -129,7 +129,9 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
               <a href="/bass-increaser-online/">bass increaser online</a>, this is it — the same
               in-browser boost, the same presets, no upload. And if what you searched for was the{" "}
               <a href="/bass-boosted/">bass boosted meaning</a>, our page on bass boosted songs
-              explains the term and lets you make one free.
+              explains the term and lets you make one free. For a one-click answer, the{" "}
+              <a href="/bass-boost-tool/">Bass Boost Tool</a> runs the same engine behind
+              ready-made strength presets, before/after comparison right in the player.
             </p>
             {faq.length ? (
               <section id="faq">
@@ -172,6 +174,7 @@ export function BassBoosterGuidePage({ route, content, config }: NativeRouteProp
                 <a className="quiet" href="/mp3-volume-booster/">MP3 volume booster</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
                 <a className="quiet" href="/bass-increaser-online/">Bass increaser online</a>
+                <a className="quiet" href="/bass-boost-tool/">Bass Boost Tool</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>

@@ -228,12 +228,27 @@
       "navLabel": "Bass Increaser",
       "lastModified": "2026-12-10",
       "canonical": "/bass-increaser-online/"
+    },
+    {
+      "path": "/bass-boost-tool/",
+      "contentKey": "bass-boost-tool",
+      "role": "tool_variant",
+      "title": "Bass Boost Tool – Boost Bass Online, Free, No Upload",
+      "description": "Drag in an MP3 or WAV and boost the bass in your browser — free, no sign-up, no upload required. Compare before and after and download without watermark.",
+      "index": true,
+      "navLabel": "Bass Boost Tool",
+      "lastModified": "2026-12-18",
+      "canonical": "/bass-boost-tool/"
     }
   ],
   "nav": [
     {
       "label": "Bass Booster",
       "href": "/"
+    },
+    {
+      "label": "Bass Boost Tool",
+      "href": "/bass-boost-tool/"
     },
     {
       "label": "How to boost bass",
@@ -1094,13 +1109,17 @@
           "href": "/bass-boosted/"
         },
         {
-          "label": "Bass Increaser",
-          "href": "/bass-increaser-online/"
-        },
-        {
-          "label": "MP3 Volume Booster",
-          "href": "/mp3-volume-booster/"
-        }
+      "label": "Bass Increaser",
+      "href": "/bass-increaser-online/"
+    },
+    {
+      "label": "Bass Boost Tool",
+      "href": "/bass-boost-tool/"
+    },
+    {
+      "label": "MP3 Volume Booster",
+      "href": "/mp3-volume-booster/"
+    }
       ]
     },
     {
