@@ -41,12 +41,32 @@
       "body": "A volume booster and a bass booster both use gain, but they aim it at different parts of the signal — knowing which you need is the difference between a louder file and a heavier one:",
       "table": {
         "caption": "Volume booster vs bass booster at a glance.",
-        "columns": ["", "Volume booster", "Bass booster"],
+        "columns": [
+          "",
+          "Volume booster",
+          "Bass booster"
+        ],
         "rows": [
-          ["What it lifts", "Everything: vocals, drums, bass and noise floor together", "Only the low frequencies, under a chosen cutoff"],
-          ["How the result sounds", "Uniformly louder, same tonal balance", "Same loudness, heavier and punchier low end"],
-          ["What it fixes", "A file that plays too quietly on every device", "A file that's audible but thin and lacks thump"],
-          ["The one risk", "Clipping when peaks pass the ceiling", "Boominess and distortion in the boosted band"]
+          [
+            "What it lifts",
+            "Everything: vocals, drums, bass and noise floor together",
+            "Only the low frequencies, under a chosen cutoff"
+          ],
+          [
+            "How the result sounds",
+            "Uniformly louder, same tonal balance",
+            "Same loudness, heavier and punchier low end"
+          ],
+          [
+            "What it fixes",
+            "A file that plays too quietly on every device",
+            "A file that's audible but thin and lacks thump"
+          ],
+          [
+            "The one risk",
+            "Clipping when peaks pass the ceiling",
+            "Boominess and distortion in the boosted band"
+          ]
         ]
       }
     },
@@ -61,12 +81,32 @@
       "body": "Take a quiet MP3 — an old rip whose peaks sit at −12 dBFS, so it needs the volume cranked on a phone to be audible. A +6 dB gain in the MP3 volume booster doubles the signal's level and lifts the peaks to −6 dBFS: still 6 dB of headroom under the ceiling, so nothing clips and the file plays at a comfortable loudness everywhere.",
       "table": {
         "caption": "+6 dB on a file with 12 dB of headroom.",
-        "columns": ["", "Before", "After +6 dB"],
+        "columns": [
+          "",
+          "Before",
+          "After +6 dB"
+        ],
         "rows": [
-          ["Peak level", "−12 dBFS", "−6 dBFS"],
-          ["Headroom to the ceiling", "12 dB", "6 dB"],
-          ["Clipping", "None", "None"],
-          ["How it plays on a phone", "Quiet — volume near maximum", "Comfortable at normal settings"]
+          [
+            "Peak level",
+            "−12 dBFS",
+            "−6 dBFS"
+          ],
+          [
+            "Headroom to the ceiling",
+            "12 dB",
+            "6 dB"
+          ],
+          [
+            "Clipping",
+            "None",
+            "None"
+          ],
+          [
+            "How it plays on a phone",
+            "Quiet — volume near maximum",
+            "Comfortable at normal settings"
+          ]
         ]
       },
       "items": [
@@ -80,29 +120,6 @@
       "id": "formats-in-out",
       "title": "Formats: MP3, WAV, FLAC, OGG",
       "body": "The same audio volume booster takes all four common formats as inputs, with no conversion step in front of it: MP3 and OGG (lossy), FLAC (lossless) and WAV (uncompressed) all decode in the browser and take the gain the same way. The output is always WAV — uncompressed, so the boost survives exactly and the file imports into any editor, DJ deck or car head unit. The starting format matters only for what you keep: boosting a WAV or FLAC preserves every original sample, while boosting an MP3 keeps the lossy compression already applied to it — the boost itself adds no new loss."
-    },
-    {
-      "id": "faq-quick",
-      "title": "FAQ",
-      "body": "Quick answers on the volume booster, before the full list below:",
-      "items": [
-        {
-          "title": "Is boosting the volume bad for my speakers?",
-          "body": "No — the file is louder, not the playback. A boosted file reaches a comfortable level with the volume knob lower, which is easier on speakers and ears than a quiet file played at maximum."
-        },
-        {
-          "title": "Does a louder file mean lower quality?",
-          "body": "The gain change itself is lossless — it scales every sample equally. Quality only suffers if the boost clips, which the anti-clipping guard prevents, or if you re-encode to MP3 afterwards; exporting WAV avoids both."
-        },
-        {
-          "title": "Why is my MP3 quiet in the first place?",
-          "body": "Usually mastering: older rips, music extracted from video and some streaming rips were mastered several dB quieter than modern loudness standards. The loudness is in the file, just at a low level — which is exactly what a gain boost restores."
-        },
-        {
-          "title": "Why not just turn my device's volume up?",
-          "body": "You can, but the loudness isn't in the file: on a louder system, in another app or on a device with a weak amplifier, the quiet MP3 is quiet again. Boosting the file makes the loudness travel with it."
-        }
-      ]
     },
     {
       "id": "steps",
@@ -155,6 +172,22 @@
     {
       "question": "How loud should I set the boost?",
       "answer": "Loud enough that the track is comfortable at your quietest listening situation, and no louder. Pushing past that point buys you nothing — anti-clipping keeps the file clean, but an unnecessarily hot file just leaves less room for anything downstream to adjust. Trust the preview: if the boosted version sounds clean next to the original, the setting is right."
+    },
+    {
+      "question": "Is boosting the volume bad for my speakers?",
+      "answer": "No — the file is louder, not the playback. A boosted file reaches a comfortable level with the volume knob lower, which is easier on speakers and ears than a quiet file played at maximum."
+    },
+    {
+      "question": "Does a louder file mean lower quality?",
+      "answer": "The gain change itself is lossless — it scales every sample equally. Quality only suffers if the boost clips, which the anti-clipping guard prevents, or if you re-encode to MP3 afterwards; exporting WAV avoids both."
+    },
+    {
+      "question": "Why is my MP3 quiet in the first place?",
+      "answer": "Usually mastering: older rips, music extracted from video and some streaming rips were mastered several dB quieter than modern loudness standards. The loudness is in the file, just at a low level — which is exactly what a gain boost restores."
+    },
+    {
+      "question": "Why not just turn my device's volume up?",
+      "answer": "You can, but the loudness isn't in the file: on a louder system, in another app or on a device with a weak amplifier, the quiet MP3 is quiet again. Boosting the file makes the loudness travel with it."
     }
   ]
 }
