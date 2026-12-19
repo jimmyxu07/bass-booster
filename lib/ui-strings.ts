@@ -29,7 +29,7 @@ const primary = {
   faqContactTail: "Every message reaches the people who build this tool.",
 
   // home hero: the comp's display line and short lede (approved design copy)
-  displayLine: "Bass Booster: feel the low end, keep the song.",
+  displayLine: "A free browser bass booster: lift the low end of any MP3, WAV, FLAC or OGG — no upload, no watermark.",
   heroLede:
     "Drop a song in, boost its low end, hear it against the original — nothing leaves your browser.",
 
