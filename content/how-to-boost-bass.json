@@ -145,7 +145,7 @@
     {
       "id": "online-three-steps",
       "title": "Online in three steps: load, set strength, preview and download",
-      "body": "You can bass boost audio online in three steps. Nothing uploads: the audio is processed in your own browser.",
+      "body": "You can bass boost audio online in three steps. Nothing uploads: the audio is processed in your own browser. If you would rather skip the manual dialling, the [bass boost tool](/bass-boost-tool/) wraps this same engine around one-click strength presets with the before/after comparison front and centre.",
       "items": [
         {
           "title": "1. Load your song",

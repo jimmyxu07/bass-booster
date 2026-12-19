@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Bass Booster Free, Pro and Studio",
-  "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes and what planned Pro and Studio tiers add.",
+  "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes, and what the Pro Pass ($9 once) adds.",
   "h1": "Pricing",
-  "heroText": "Every boost on this site runs free, right in your browser. A paid ladder is planned — Pro for capacity, Studio for everything synced. Here is exactly what each tier will change, and what it will never change.",
+  "heroText": "Every boost on this site runs free, right in your browser. The Pro Pass locks in the paid extras — batch runs, cloud processing past your browser's memory, MP3 export — at today's price. Here is exactly what each tier includes, and what never changes.",
   "ctas": [
     {
       "label": "Boost a song now",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Three tiers",
-      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. Pro and Studio add capacity and convenience; they never take the free tool away.",
+      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. The Pro Pass adds the paid extras on top; it never takes the free tool away.",
       "items": [
         {
           "title": "Free — available now",
@@ -22,42 +22,44 @@
           "body": "All five presets. Boosts with no daily cap. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
         },
         {
-          "title": "Pro — coming soon",
-          "body": "Planned: batch runs of up to 10 files in one go, cloud processing for files past your browser's memory (about 500 MB), and MP3 export out alongside WAV. The price is announced when Pro opens. The free tier stays exactly as it is today."
+          "title": "Pro Pass — $9, once",
+          "price": "$9",
+          "period": "once, yours for good",
+          "body": "One payment, no renewal, no subscription. The pass covers every Pro feature the day it ships: batch runs of up to 10 files in one go, cloud processing for files past your browser's memory (about 500 MB), and MP3 export out alongside WAV. Paid once, it is yours for good — including everything Pro adds later. The free tier stays exactly as it is today."
         },
         {
           "title": "Studio — coming soon",
-          "body": "Planned: everything Pro has, plus batch runs of up to 25 files, FLAC export out, and preset sync — your intensity and frequency settings follow you between devices once sign-in is connected. The price is announced when Studio opens."
+          "body": "Planned: everything the Pro Pass covers, plus batch runs of up to 25 files, FLAC export out, and preset sync — your intensity and frequency settings follow you between devices once sign-in is connected. The price is announced when Studio opens."
         }
       ]
     },
     {
       "id": "compare",
       "title": "Free, Pro and Studio, side by side",
-      "body": "These are the same numbers the site's plans endpoint serves (GET /api/pay/plan), so this page and any future upgrade flow quote the same limits.",
+      "body": "These are the same numbers the site's plans endpoint serves (GET /api/pay/plan), so this page and the upgrade flow quote the same limits.",
       "table": {
         "caption": "What each tier includes",
-        "columns": ["", "Free (today)", "Pro (coming soon)", "Studio (coming soon)"],
+        "columns": ["", "Free (today)", "Pro Pass ($9 once)", "Studio (coming soon)"],
         "rows": [
           { "cells": ["Boost jobs", "No daily cap", "No daily cap", "No daily cap"] },
           { "cells": ["Batch", "One file at a time", "Up to 10 files per run", "Up to 25 files per run"] },
-          { "cells": ["File size", "Up to ~100 MB (browser memory)", "Planned: ~500 MB via cloud", "Planned: ~500 MB via cloud"] },
-          { "cells": ["Processing", "In this browser tab, on your device", "Planned: in the cloud", "Planned: in the cloud"] },
-          { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus MP3 out", "Same, plus MP3 and FLAC out"] },
+          { "cells": ["File size", "Up to ~100 MB (browser memory)", "About 500 MB via cloud", "About 500 MB via cloud"] },
+          { "cells": ["Processing", "In this browser tab, on your device", "In the cloud, as it ships", "In the cloud, as it ships"] },
+          { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus MP3 out, as it ships", "Same, plus MP3 and FLAC out"] },
           { "cells": ["Preset sync", "—", "—", "Planned: synced across devices (with sign-in)"] },
-          { "cells": ["Price", "$0 — for good", "Announced when Pro opens", "Announced when Studio opens"] }
+          { "cells": ["Price", "$0 — for good", "$9 once, no renewal", "Announced when Studio opens"] }
         ]
       }
     },
     {
       "id": "when",
-      "title": "When Pro and Studio open",
-      "body": "Neither tier is on sale yet: the sign-in and payment rails they need are not connected, so there is nothing to buy today — no upgrade button, no trial, no card form anywhere on the site. When they open, this page and the tool will say so together, and the free tool stays free."
+      "title": "What is on sale today",
+      "body": "The Pro Pass is on sale now: the buy button on this page opens the hosted checkout, and your pass activates the moment payment clears. Paid and the page did not catch up? The receipt email brings the pass back — no account needed. Studio is not on sale yet: it opens when preset sync ships, and this page will say so the day it does. The free tool stays exactly as it is."
     },
     {
       "id": "why",
       "title": "Why the boost is free",
-      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. When the paid tiers open, they pay for the cloud time and the sync infrastructure behind the extras listed above, nothing else."
+      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. The Pro Pass pays for the cloud time and the sync infrastructure behind the extras listed above, nothing else."
     }
   ],
   "faq": [
@@ -70,8 +72,8 @@
       "answer": "Bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices.\n\nThe exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
     },
     {
-      "question": "When do the paid tiers open, and what will they cost?",
-      "answer": "When the sign-in and payment rails are connected.\n\nPrices will be announced on this page the day the tiers open — there is no early-bird list and no card form today."
+      "question": "Is the Pro Pass on sale now, and what does it cost?",
+      "answer": "Yes — $9 once, no renewal, no subscription.\n\nThe buy button on this page takes you to the hosted checkout, and your pass activates as soon as payment clears. Studio opens later; its price will be announced here the day it opens."
     }
   ],
   "schema": {
