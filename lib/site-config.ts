@@ -158,6 +158,10 @@ export type SiteConfig = {
   navIcons?: Record<string, { d: string; filled: boolean }>;
   /** @deprecated As navIcons. */
   sectionIcons?: Record<string, { d: string; filled: boolean }>;
+  /** The header's action link per page; a page without an entry falls back
+   *  to the contact link. Keys are normalized route paths (no trailing
+   *  slash), so every page's header action is its own next step. */
+  headerActions?: Record<string, { label: string; href: string }>;
   design: {
     background: string;
     surface: string;

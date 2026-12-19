@@ -187,7 +187,7 @@
     {
       "id": "three-strengths",
       "title": "Real example: the same song at three boost strengths",
-      "body": "Numbers on a slider mean little until you hear them. Here is the same hip-hop track — a punchy kick, a mid-weight bassline, a clear vocal — run through the tool at three strengths, all with the anti-clipping guard on. If you'd rather skip the numbers altogether, the [Bass Boost Tool](/bass-boost-tool/) wraps the same engine around one-click strength presets with the before/after comparison front and centre.",
+      "body": "Numbers on a slider mean little until you hear them. Here is the same hip-hop track — a punchy kick, a mid-weight bassline, a clear vocal — run through the tool at three strengths, all with the anti-clipping guard on. The dB and Hz values below are the tool's real preset values, so what you read here is what the sliders actually sit at.",
       "items": [
         {
           "title": "Gentle: about 6 dB",

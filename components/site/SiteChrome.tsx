@@ -29,6 +29,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const navEntries: NavLink[] = (config.nav ?? []).filter((entry) => normalizePath(entry.href) !== "/");
   const contactEntry: NavLink | undefined =
     (config.footerGroups ?? []).flatMap((group: FooterGroup) => group.links).find((link) => link.href.startsWith("/contact"));
+  // The header's action is each page's own next step; pages without one
+  // keep the contact link.
+  const actionEntry: NavLink | undefined = config.headerActions?.[here] ?? contactEntry;
 
   return (
     <>
@@ -51,9 +54,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
                 {entry.label}
               </a>
             ))}
-            {contactEntry ? (
-              <a className="action" href={contactEntry.href} aria-current={here === normalizePath(contactEntry.href) ? "page" : undefined}>
-                {contactEntry.label}
+            {actionEntry ? (
+              <a className="action" href={actionEntry.href} aria-current={here === normalizePath(actionEntry.href) ? "page" : undefined}>
+                {actionEntry.label}
               </a>
             ) : null}
             {navEntries.length ? (

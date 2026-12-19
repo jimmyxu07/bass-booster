@@ -288,7 +288,21 @@
     }
   ],
   "navGroups": [],
-  "navMore": [],
+    "navMore": [],
+    "headerActions": {
+      "/": { "label": "Get the Pro Pass – $9", "href": "/pricing/" },
+      "/pricing": { "label": "Open the free tool", "href": "/" },
+      "/how-to-boost-bass": { "label": "Boost a track now", "href": "/bass-boost-tool/" },
+      "/bass-boost-tool": { "label": "Read the how-to guide", "href": "/how-to-boost-bass/" },
+      "/massively-bass-boost-mp3": { "label": "Open the boost tool", "href": "/bass-boost-tool/" },
+      "/bass-booster": { "label": "Boost bass in your browser", "href": "/" },
+      "/bass-boosted": { "label": "Boost a song now", "href": "/bass-boost-tool/" },
+      "/bass-increaser-online": { "label": "Try the one-click presets", "href": "/bass-boost-tool/" },
+      "/bass-booster-for-car": { "label": "Boost car audio bass", "href": "/bass-boost-tool/" },
+      "/mp3-volume-booster": { "label": "Try the free tool", "href": "/" },
+      "/about": { "label": "See pricing", "href": "/pricing/" },
+      "/contact": { "label": "Boost a track free", "href": "/" }
+    },
   "design": {
     "background": "#17140f",
     "surface": "#241e15",
@@ -1148,6 +1162,12 @@
   "footerNote": "Bass Booster is an independent site and is not affiliated with any audio software or player brand. Your audio is processed on your own device and never uploaded.",
   "contactEmail": "hello@bassbooster.online",
   "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "owner_chose",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-R996NP6J6W",
     "clarity": "zl67q00t1z",
@@ -1157,11 +1177,5 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bassbooster.online"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "owner_chose",
-    "deferred": [
-      "google_sign_in"
-    ]
   }
 }

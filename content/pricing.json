@@ -73,7 +73,7 @@
     },
     {
       "question": "Is the Pro Pass on sale now, and what does it cost?",
-      "answer": "Yes — $9 once, no renewal, no subscription.\n\nThe buy button on this page takes you to the hosted checkout, and your pass activates as soon as payment clears. Studio opens later; its price will be announced here the day it opens."
+      "answer": "Yes — $9 once, no renewal, no subscription.\n\nYou never make an account to buy: the receipt email that follows payment carries a restore link, so the pass follows you to any new browser or device. Studio opens later; its price will be announced here the day it opens."
     }
   ],
   "schema": {
