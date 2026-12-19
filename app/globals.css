@@ -168,6 +168,9 @@
   display: inline-flex;
   align-items: center;
   border-radius: var(--radius-sm);
+  /* a header link is one line, never squeezed to a word or a letter a line
+     (post-launch finding, ver_4e73b3bd-349) */
+  white-space: nowrap;
 }
 .site-header nav.site-nav a:hover {
   color: var(--text);
@@ -1847,11 +1850,11 @@ main li a {
   }
 }
 
-/* Tablet + phone header fold: the inline links (seven, plus the contact
-   action) only fit beside the brand from about 790px up, so everything
-   below that folds to the menu. Phone-only layout rules stay in the 640px
-   block that follows. */
-@media (max-width: 810px) {
+/* Tablet + phone header fold: the four primary inline links plus the
+   page's action pill only fit beside the brand from about 990px up, so
+   everything below that folds to the menu. Phone-only layout rules stay in
+   the 640px block that follows. */
+@media (max-width: 980px) {
   .site-header nav.site-nav a:not(.action) {
     display: none;
   }
@@ -1906,6 +1909,15 @@ main li a {
   .site-header .mobile-nav a[aria-current="page"] {
     color: var(--text);
     font-weight: 700;
+  }
+}
+
+/* Very narrow phones: the action pill would push the brand and the Menu
+   toggle past the viewport, so it steps aside — every page's own primary
+   action sits in the page body directly below the header. */
+@media (max-width: 480px) {
+  .site-header nav.site-nav a.action {
+    display: none;
   }
 }
 

@@ -121,9 +121,10 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
             <p className="related-note">
               These steps drive the site's own tool — the one most people find by searching for a{" "}
               <a href="/bass-increaser-online/">bass increaser online</a>. Same engine, same
-              presets, everything in your browser. If you want the fastest route, the{" "}
-              <a href="/bass-boost-tool/">Bass Boost Tool</a> wraps this same engine around
-              one-click strength presets with the before/after comparison front and centre.
+              presets, everything in your browser. Prefer to keep reading before you boost? The{" "}
+              <a href="/bass-boosted/">bass boosted</a> guide covers the heavier club-style sound,
+              and <a href="/bass-booster-for-car/">bass booster for car</a> tunes the low end for
+              car systems.
             </p>
             {faq.length ? (
               <section id="faq">

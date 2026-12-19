@@ -29,6 +29,15 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const navEntries: NavLink[] = (config.nav ?? []).filter((entry) => normalizePath(entry.href) !== "/");
   const contactEntry: NavLink | undefined =
     (config.footerGroups ?? []).flatMap((group: FooterGroup) => group.links).find((link) => link.href.startsWith("/contact"));
+  // The header's action is each page's own next step; pages without one
+  // keep the contact link.
+  const actionEntry: NavLink | undefined = config.headerActions?.[here] ?? contactEntry;
+  // Desktop shows only the primary links inline; the rest stay one click
+  // away in the Menu panel and in the footer. Ten nowrap links plus the
+  // action cannot fit the header row beside the brand without squeezing
+  // (post-launch finding, ver_4e73b3bd-349).
+  const INLINE_NAV_HREFS = ["/bass-boost-tool/", "/how-to-boost-bass/", "/pricing/", "/about/"];
+  const inlineEntries = navEntries.filter((entry) => INLINE_NAV_HREFS.includes(entry.href));
 
   return (
     <>
@@ -46,14 +55,14 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <span>{config.brandName}</span>
           </a>
           <nav className="site-nav" aria-label={t.navAria}>
-            {navEntries.map((entry) => (
+            {inlineEntries.map((entry) => (
               <a key={entry.href} href={entry.href} aria-current={here === normalizePath(entry.href) ? "page" : undefined}>
                 {entry.label}
               </a>
             ))}
-            {contactEntry ? (
-              <a className="action" href={contactEntry.href} aria-current={here === normalizePath(contactEntry.href) ? "page" : undefined}>
-                {contactEntry.label}
+            {actionEntry ? (
+              <a className="action" href={actionEntry.href} aria-current={here === normalizePath(actionEntry.href) ? "page" : undefined}>
+                {actionEntry.label}
               </a>
             ) : null}
             {navEntries.length ? (
