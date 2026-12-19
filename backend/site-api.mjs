@@ -8,6 +8,8 @@
 // not raw JSON: a visitor who opens one of these addresses in a browser gets
 // words, and a probe that never existed gets a 405.
 
+import { handlePay } from "./payments.mjs";
+
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const MAX_PROPS_BYTES = 2048;
 const MAX_MESSAGE_CHARS = 10000;
@@ -253,7 +255,7 @@ function planAnswer() {
     used: {},
     plans: {
       free: { id: "free", name: "Free", status: "available", limits: { ...PLAN_LIMITS.free } },
-      pro: { id: "pro", name: "Pro", status: "coming_soon", limits: { ...PLAN_LIMITS.pro } },
+      pro: { id: "pro", name: "Pro", status: "available", limits: { ...PLAN_LIMITS.pro } },
       studio: {
         id: "studio",
         name: "Studio",
@@ -545,6 +547,10 @@ export async function handleSiteApi(request, env, ctx) {
   }
   if (request.method === "POST" && pathname === "/api/_site/contact") {
     return storeContact(request, env, ctx);
+  }
+  if (pathname.startsWith("/api/pay/")) {
+    const handled = await handlePay(request, env, ctx);
+    if (handled) return handled;
   }
   if (request.method === "GET" && pathname === "/api/pay/plan") {
     return json(planAnswer(), 200);
