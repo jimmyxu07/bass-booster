@@ -32,6 +32,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   // The header's action is each page's own next step; pages without one
   // keep the contact link.
   const actionEntry: NavLink | undefined = config.headerActions?.[here] ?? contactEntry;
+  // Desktop shows only the primary links inline; the rest stay one click
+  // away in the Menu panel and in the footer. Ten nowrap links plus the
+  // action cannot fit the header row beside the brand without squeezing
+  // (post-launch finding, ver_4e73b3bd-349).
+  const INLINE_NAV_HREFS = ["/bass-boost-tool/", "/how-to-boost-bass/", "/pricing/", "/about/"];
+  const inlineEntries = navEntries.filter((entry) => INLINE_NAV_HREFS.includes(entry.href));
 
   return (
     <>
@@ -49,7 +55,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <span>{config.brandName}</span>
           </a>
           <nav className="site-nav" aria-label={t.navAria}>
-            {navEntries.map((entry) => (
+            {inlineEntries.map((entry) => (
               <a key={entry.href} href={entry.href} aria-current={here === normalizePath(entry.href) ? "page" : undefined}>
                 {entry.label}
               </a>
