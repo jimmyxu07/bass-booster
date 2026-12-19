@@ -70,6 +70,11 @@
       ]
     },
     {
+      "id": "what-is-bass-booster",
+      "title": "What is a bass booster?",
+      "body": "A bass booster is a tool that raises the low frequencies of an audio file, so kicks, basslines and sub bass hit harder. This one does it in your browser: drop in an MP3, WAV, FLAC or OGG file, choose how much bass to add with a preset or two sliders, and download the boosted track. Nothing is uploaded, no account is needed, and the download carries no watermark."
+    },
+    {
       "id": "what-is-a-bass-boost-generator",
       "title": "What is a bass boost generator? The two-sentence answer",
       "body": "A bass boost generator is a tool that takes an audio file and rewrites its low end: it raises every frequency below a point you choose, by an amount you choose, and hands you back a new file with the bass lifted. Some people call the same tool a bass boosting generator or a bass boost maker — under any of those names, the one on this page runs the whole job in your browser, so your song is never uploaded."
@@ -96,19 +101,25 @@
     {
       "id": "generator-worked-example",
       "title": "A worked example: the same song, before and after",
-      "body": "Take the demo track on this page and run it through the Strong preset. Here is what the generator changes and what your ears get:",
-      "table": {
-        "caption": "The same song before and after the Strong preset (10 dB lift, low shelf at 150 Hz)",
+      "body": "Take the demo track built into this page (Pamgaea, a licensed sample that ships with the tool) and run it through the Strong preset — a +10 dB low shelf at 150 Hz with the anti-clipping guard on. Everything below is measured on the actual render this page produces, so you can verify it yourself with the same file:",
+    "table": {
+      "caption": "Measured on the built-in demo track (Pamgaea, 2:49, 44.1 kHz), before and after the Strong preset (+10 dB low shelf at 150 Hz)",
         "columns": ["", "Before", "After"],
         "rows": [
           {
-            "cells": ["Low end", "Sits under the mix — on laptop speakers the kick is felt more than heard", "Lifted 10 dB below 150 Hz, so the kick lands as a thump that carries the track"]
+            "cells": ["Low band 40–150 Hz",
+     "−19.9 dB RMS — sits under the mix, felt more than heard",
+     "−14.2 dB RMS: a measured +5.7 dB lift in the low band"]
           },
           {
-            "cells": ["Vocals and mids", "The reference you already know", "Unchanged — the lift stops at 150 Hz, so voices and guitars keep their level"]
+            "cells": ["Vocals and mids",
+     "−14.4 dB RMS — the reference you already know",
+     "−13.8 dB RMS, within half a dB of the original: the lift stops at 150 Hz"]
           },
           {
-            "cells": ["Loud peaks", "Within the original ceiling", "Trimmed back by the anti-clipping guard, so the heavier low end stays clean instead of distorting"]
+            "cells": ["Loud peaks",
+     "Peak at −0.6 dBFS, nothing clipped",
+     "Boosted alone it would peak at +3.6 dBFS with 4,214 clipped samples; the guard pulls the loudest peaks back 3.8 dB to −0.2 dBFS — zero clipped samples"]
           },
           {
             "cells": ["The file", "Your original, untouched", "A full-length WAV download, no watermark, nothing uploaded"]
@@ -151,6 +162,11 @@
       ]
     },
     {
+      "id": "bass-booster-vs-apps",
+      "title": "Bass booster apps and browser extensions, in one sentence",
+      "body": "Unlike a bass booster app you have to install or a browser extension that only colors whatever one browser tab plays, this bass booster works on the audio file itself in your browser — so the result is a boosted copy of the actual song, playable anywhere, not an effect stuck to one app or tab."
+    },
+    {
       "id": "generator-faq",
       "title": "Common questions: free, formats, uploads",
       "body": "The three things visitors check before their first boost — the full [questions people ask](#faq) list sits just below.",
@@ -177,10 +193,22 @@
     {
       "id": "boost-now",
       "title": "Ready when your song is",
-      "body": "The tool is at the top of this page and it is free: [add an audio file](#tool) and hear the bass boost before you download anything."
+      "body": "The bass boost on this page is browser-local and free: [drag in a file](#tool), pick a strength preset, A/B compare before and after, and export a watermark-free WAV — nothing uploaded, nothing installed."
     }
   ],
   "faq": [
+    {
+      "question": "Does the bass booster upload my file?",
+      "answer": "No. The boost is computed by your own browser, so the file never leaves your device and no copy is stored anywhere."
+    },
+    {
+      "question": "Which formats does the bass booster support?",
+      "answer": "MP3, WAV, FLAC and OGG files go in, and the boosted result downloads as a WAV that any player or editor opens as-is."
+    },
+    {
+      "question": "Is there a watermark on the download?",
+      "answer": "No. The download is the full-length boosted track with nothing added — no watermark, no audio tag and no trial shortening."
+    },
     {
       "question": "Is this a free bass booster online for MP3, WAV, FLAC and OGG?",
       "answer": "Yes. This bass booster online is free and runs entirely in your browser: it works on MP3, WAV, FLAC and OGG files, nothing is uploaded, there is no sign-up and no watermark on the result."

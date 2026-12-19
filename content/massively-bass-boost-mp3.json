@@ -160,7 +160,7 @@
     {
       "id": "judging-the-result",
       "title": "Laptop speakers, car speakers and headphones hear bass differently",
-      "body": "The same boosted file sounds different depending on what plays it, because not every speaker can reproduce deep bass in the first place. Judge each aspect of the result on the device that matters for it:",
+      "body": "The same boosted file sounds different depending on what plays it, because not every speaker can reproduce deep bass in the first place. If the file is headed for a car stereo, the [bass booster for car](/bass-booster-for-car/) guide tunes the same boost for the cabin. Judge each aspect of the result on the device that matters for it:",
       "table": {
         "caption": "What each playback device can hear from the same boosted file",
         "columns": ["Device", "Reproduces sub-bass?", "Judge there for"],
