@@ -126,12 +126,12 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 ) : null}
                 {section.table ? sectionTable(section) : null}
                 {section.items?.length ? (
-                  <ul>
+                  <ul className="points">
                     {section.items.map((item) => (
                       <li key={item.title}>
                         <b>{item.title}</b>
                         {item.body ? (
-                          <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 10)}`)}</span>
+                          <span className="li-body">{renderInlineCopy(item.body, `${section.id}-item`)}</span>
                         ) : null}
                       </li>
                     ))}
