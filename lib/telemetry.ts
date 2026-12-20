@@ -35,10 +35,21 @@ export function track(name: string, props?: Record<string, unknown>): void {
   }
   try {
     const body = JSON.stringify({ name, path, props: props ?? {} });
-    if (typeof navigator !== "undefined" && navigator.sendBeacon) {
-      navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
-    } else {
-      void fetch("/api/_site/events", { method: "POST", body, keepalive: true }).catch(() => {});
+    // keepalive fetch first: it survives leaving the page just like a beacon,
+    // and — unlike a beacon, which is only ever "queued" — its response proves
+    // the report landed. The measurement kit drops its own coverage of a step
+    // it saw once it sees this helper reported it; trusting a queued beacon as
+    // delivered is what silently lost the export record (found 2026-12-20).
+    try {
+      void fetch("/api/_site/events", { method: "POST", body, keepalive: true }).catch(() => {
+        if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+          navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+        }
+      });
+    } catch {
+      if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+        navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+      }
     }
   } catch {
     // analytics never blocks the visitor

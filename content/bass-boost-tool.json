@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "id": "three-steps",
+      "id": "runs-in-your-browser",
       "title": "Boost the bass in three steps",
       "body": "This bass boost tool is built around one small loop: give it a file, tell it how much low end to add, take the result home. No timeline to learn, no account to make, no upload to wait for — the whole job runs in your browser, in three moves, each mapped to one control on the tool. By the second file you'll be working faster than you can read this page.",
       "steps": [
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "id": "before-after-listen",
+      "id": "before-after-preview",
       "title": "A real before-and-after listen",
       "body": "Most bass booster online services run your file on a server and hand you a download, so you only find out whether the bass is right after you've saved it and played it somewhere else. This tool works the other way round: the A/B toggle flips between the original and the boosted version of the same file in one player, and the waveform underneath shows the difference as it plays. You judge the boost here, on the page, before anything is exported — five flips of the toggle here save five wasted exports and a folder full of almost-right files.",
       "items": [
@@ -87,7 +87,7 @@
       "after": "Use the listen the way an engineer would: compare a few times at an honest volume — loud playback flatters every boost — and decide on the third or fourth flip, not the first. If the boosted side only sounds better because it is louder, that's a volume illusion rather than a better setting; turn the volume down and listen again."
     },
     {
-      "id": "presets-for-every-scene",
+      "id": "strength-presets",
       "title": "Presets, matched to the scene: headphones, home, car, subwoofer",
       "body": "Each strength preset is one concrete starting point — a fixed gain at a fixed bass frequency — so you never have to guess at numbers to begin. The right one depends mostly on where you'll listen: headphones hear everything and punish an over-boost first, small speakers need the help, cars mask the low end under road noise, and a subwoofer invites the heaviest push. That's also why there are five presets rather than two: the gap between a phone speaker and a subwoofer is too wide for one \"medium\" to bridge. Pick the row that matches your setup, listen on the A/B preview, and move a notch up or down from there.",
       "table": {
@@ -191,7 +191,7 @@
   "faq": [
     {
       "question": "Will boosting the bass distort or clip my track?",
-      "answer": "Not with the normalize toggle on, which is how the tool is set up — it keeps the boosted signal inside its ceiling. You can confirm it yourself: a clean result shows smooth peaks in the waveform, an over-boosted one squares them off."
+      "answer": "Not with the normalize toggle on, which is how the tool is set up — it keeps the boosted signal inside its ceiling. Try one deliberately extreme setting once — Extreme on a quiet acoustic track, say: the guard audibly holds the loud parts clean, which is exactly the protection your everyday settings get for free."
     },
     {
       "question": "How do I pick a strength preset for my car, headphones or home speakers?",
@@ -207,7 +207,7 @@
     }
   ],
   "closing": {
-    "id": "back-to-the-tool",
+    "id": "boost-now",
     "title": "Back to the tool and finish your song",
     "body": "That's everything a bass booster tool needs from you: a file, one bass frequency, one gain, an anti-clip guard that has your back, and a free WAV at the end. Drop in your track, pick the preset that matches where you'll listen, and export. Prefer more depth first? The plain definition lives on [bass booster](/bass-booster/), the scene-by-scene settings on [the how-to guide](/how-to-boost-bass/), and the extreme end of the range on [massive MP3 bass boost](/massively-bass-boost-mp3/). If a question this page didn't answer is still open, the [contact page](/contact/) is read by a person. Otherwise the tool at the top of this page is waiting — the A/B preview makes trying one more setting cost nothing.",
     "cta": {

@@ -203,7 +203,7 @@
     },
     {
       "question": "Which formats does the bass booster support?",
-      "answer": "MP3, WAV, FLAC and OGG files go in, and the boosted result downloads as a WAV that any player or editor opens as-is."
+      "answer": "The same four formats this page takes, with one format out: WAV, and that is deliberate — the boost is written back losslessly, with no second lossy encode on top of the one an MP3 already carries, so the download is exactly the preview you approved. The trade is size: WAV stores every sample, so a full song lands several times heavier than the MP3 you started from."
     },
     {
       "question": "Is there a watermark on the download?",
