@@ -129,7 +129,7 @@ export function BassBoostToolPage({ route, content, config }: NativeRouteProps) 
                 </section>
               );
             })}
-            <p className="related-note">
+            <p id="guide-or-tool" className="related-note">
               Prefer the numbers? The full walkthrough of every slider — boost
               strength, cutoff frequency, per-scene settings — lives on the{" "}
               <a href="/how-to-boost-bass/">how-to boost bass</a> guide, and the

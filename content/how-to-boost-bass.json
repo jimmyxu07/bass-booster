@@ -51,16 +51,28 @@
       "body": "Where the song will play should pick the level, and that is easier to decide before you export than after. For anyone working out how to bass boost songs for a car system versus headphones, it comes down to this:",
       "items": [
         {
-          "title": "For the car",
-          "body": "Car speakers and subwoofers reproduce deep lows well, so a heavy level lands the way you want — that is the setting for bass boosted songs played through a car system. Keep the cutoff low, around 60–100 Hz, so the lift stays in the sub region, and expect the cabin to add some boom of its own: if it turns muddy, back off toward the medium level. The [bass booster for car](/bass-booster-for-car/) guide tunes this in detail."
+          "title": "For the car: go heavy",
+          "body": "Car speakers and subwoofers reproduce deep lows well, so the heavy level lands the way you want. The [bass booster for car](/bass-booster-for-car/) guide tunes this in detail."
         },
         {
-          "title": "For headphones",
-          "body": "Headphone drivers distort easily and small enclosures flatter the bass already, so the light level is usually enough. Judge it on the headphones themselves — they reveal squared-off peaks that phone and laptop speakers smooth over — and raise the level only if the track genuinely needs it."
+          "title": "For the car: keep the cutoff low",
+          "body": "Stay around 60–100 Hz so the lift stays in the sub region, and expect the cabin to add boom of its own — if it turns muddy, back off toward the medium level."
         },
         {
-          "title": "Getting the file where it plays",
-          "body": "The exported WAV is lossless, so copy it to your phone or a USB stick as-is. If a head unit or an app only accepts MP3, convert the WAV to a high-bitrate MP3 — the boost lives in the audio itself, not in the file format, so it survives the conversion."
+          "title": "For headphones: go light",
+          "body": "Headphone drivers distort easily and small enclosures flatter the bass already, so the light level is usually enough."
+        },
+        {
+          "title": "For headphones: judge on the headphones",
+          "body": "They reveal squared-off peaks that phone and laptop speakers smooth over. Raise the level only if the track genuinely needs it."
+        },
+        {
+          "title": "Moving the file: copy the WAV as-is",
+          "body": "The exported WAV is lossless, so copy it to your phone or a USB stick unchanged."
+        },
+        {
+          "title": "Moving the file: convert only if you must",
+          "body": "If a head unit or an app only accepts MP3, convert to a high-bitrate MP3 — the boost lives in the audio itself, so it survives the conversion."
         }
       ]
     },
@@ -76,7 +88,7 @@
       "items": [
         {
           "title": "1. Drop in your audio file",
-          "body": "Open the tool on the home page and either drag your file onto it or pick one from your device. MP3, WAV, FLAC and OGG are all supported, so whatever format your music or recording is in, it will load straight into the browser."
+          "body": "Pick one song at a time — the tool boosts a single track per pass. Drop the file in or choose it from your device, and when it finishes, the switch-music control loads the next song without reloading the page."
         },
         {
           "title": "2. Choose a preset or set the boost yourself",
@@ -202,7 +214,7 @@
       "items": [
         {
           "title": "1. Load your song",
-          "body": "Open the tool on the home page and drop an MP3, WAV, FLAC or OGG file onto it, or pick one from your device. It loads straight into the browser and starts boosting on the default settings."
+          "body": "No file at hand? The tool's demo track loads a sample song so you can hear the whole flow before touching your own music. A real file loads straight into the browser and starts boosting on the default settings, so a preview is ready before you touch a control."
         },
         {
           "title": "2. Set the strength",
@@ -244,7 +256,7 @@
       "items": [
         {
           "title": "Gentle: about 6 dB",
-          "body": "The Gentle preset sits at 6 dB around 90 Hz. The track gains weight and warmth: the kick and bassline step forward, the vocal stays exactly where it was, and nothing else moves. This is the setting for headphones, laptop listening and any track that already carries a decent low end."
+          "body": "The track gains weight and warmth: the kick and bassline step forward, the vocal stays exactly where it was, and nothing else moves. This is the setting for headphones, laptop listening and any track that already carries a decent low end."
         },
         {
           "title": "Strong: about 10 dB",
