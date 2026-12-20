@@ -4,6 +4,7 @@ import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
+type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
 
 type GuideFigure = {
   src: string;
@@ -12,6 +13,37 @@ type GuideFigure = {
   altKey: UiStringKey;
   captionKey: UiStringKey;
 };
+
+/** The same `.table-scroll` kit the bass-boosted and car guides render on
+ * these .legal bones — data rows restate what the section's words carry. */
+function sectionTable(section: { table?: unknown }) {
+  const table = section.table as SectionTable | undefined;
+  if (!table || !Array.isArray(table.columns) || !Array.isArray(table.rows)) return null;
+  return (
+    <div className="table-scroll">
+      <table>
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row[0]}>
+              <th scope="row">{row[0]}</th>
+              {row.slice(1).map((cell, index) => (
+                <td key={index}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 /** One self-authored diagram per key section, illustrating the copy. */
 const GUIDE_FIGURES: Record<string, GuideFigure> = {
@@ -92,6 +124,7 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 {section.body ? (
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
                 ) : null}
+                {section.table ? sectionTable(section) : null}
                 {section.items?.length ? (
                   <ul>
                     {section.items.map((item) => (
