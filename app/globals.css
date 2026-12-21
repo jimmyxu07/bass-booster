@@ -1345,6 +1345,13 @@ a.primary {
 .points b {
   color: var(--text);
 }
+.points-group h3 {
+  font-size: var(--type-title);
+  margin: var(--space-4) 0 6px;
+}
+.points-group:first-of-type h3 {
+  margin-top: var(--space-2);
+}
 
 .section-figure {
   margin: 0;

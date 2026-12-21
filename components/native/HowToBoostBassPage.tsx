@@ -125,7 +125,23 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
                 ) : null}
                 {section.table ? sectionTable(section) : null}
-                {section.items?.length ? (
+                {section.groups?.length ? (
+                  section.groups.map((group) => (
+                    <div className="points-group" key={group.heading}>
+                      <h3>{group.heading}</h3>
+                      <ul className="points">
+                        {group.items.map((item) => (
+                          <li key={item.title}>
+                            <b>{item.title}</b>
+                            {item.body ? (
+                              <span className="li-body">{renderInlineCopy(item.body, `${section.id}-item`)}</span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                ) : section.items?.length ? (
                   <ul className="points">
                     {section.items.map((item) => (
                       <li key={item.title}>
@@ -156,8 +172,7 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
               <a href="/bass-increaser-online/">bass increaser online</a>. Same engine, same
               presets, everything in your browser. Prefer to keep reading before you boost? The{" "}
               <a href="/bass-boosted/">bass boosted</a> guide covers the heavier club-style sound,
-              and <a href="/bass-booster-for-car/">bass booster for car</a> tunes the low end for
-              car systems.
+              and <a href="/bass-booster-for-car/">bass booster for car</a> for in-car tuning.
             </p>
             {faq.length ? (
               <section id="faq">

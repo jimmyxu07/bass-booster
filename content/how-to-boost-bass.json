@@ -49,30 +49,45 @@
       "id": "playback-tips",
       "title": "Export tips for car and headphone playback",
       "body": "Where the song will play should pick the level, and that is easier to decide before you export than after. For anyone working out how to bass boost songs for a car system versus headphones, it comes down to this:",
-      "items": [
+      "groups": [
         {
-          "title": "For the car: go heavy",
-          "body": "Car speakers and subwoofers reproduce deep lows well, so the heavy level lands the way you want. The [bass booster for car](/bass-booster-for-car/) guide tunes this in detail."
+          "heading": "In a car",
+          "items": [
+            {
+              "title": "Go heavy",
+              "body": "Car speakers and subwoofers reproduce deep lows well, so the heavy level lands the way you want. The [bass booster for car](/bass-booster-for-car/) guide tunes this in detail."
+            },
+            {
+              "title": "Keep the cutoff low",
+              "body": "Stay around 60–100 Hz so the lift stays in the sub region; if the cabin turns muddy, back off toward the medium level."
+            }
+          ]
         },
         {
-          "title": "For the car: keep the cutoff low",
-          "body": "Stay around 60–100 Hz so the lift stays in the sub region, and expect the cabin to add boom of its own — if it turns muddy, back off toward the medium level."
+          "heading": "On headphones",
+          "items": [
+            {
+              "title": "Go light",
+              "body": "Headphone drivers distort easily and small enclosures flatter the bass already, so the light level is usually enough."
+            },
+            {
+              "title": "Judge on the headphones",
+              "body": "They reveal clipped peaks that phone speakers smooth over — raise the level only if the track genuinely needs it."
+            }
+          ]
         },
         {
-          "title": "For headphones: go light",
-          "body": "Headphone drivers distort easily and small enclosures flatter the bass already, so the light level is usually enough."
-        },
-        {
-          "title": "For headphones: judge on the headphones",
-          "body": "They reveal squared-off peaks that phone and laptop speakers smooth over. Raise the level only if the track genuinely needs it."
-        },
-        {
-          "title": "Moving the file: copy the WAV as-is",
-          "body": "The exported WAV is lossless, so copy it to your phone or a USB stick unchanged."
-        },
-        {
-          "title": "Moving the file: convert only if you must",
-          "body": "If a head unit or an app only accepts MP3, convert to a high-bitrate MP3 — the boost lives in the audio itself, so it survives the conversion."
+          "heading": "Moving the file",
+          "items": [
+            {
+              "title": "Copy the WAV as-is",
+              "body": "The exported WAV is lossless, so copy it to your phone or a USB stick unchanged."
+            },
+            {
+              "title": "Convert only if you must",
+              "body": "If a head unit or an app only accepts MP3, convert to a high-bitrate MP3 — the boost lives in the audio itself, so it survives the conversion."
+            }
+          ]
         }
       ]
     },
@@ -123,7 +138,7 @@
         },
         {
           "title": "Where to go next",
-          "body": "For the heavier club-style effect, see [bass boosted](/bass-boosted/); for the general walkthrough, follow the steps above. And for music destined for a car, the [bass booster for car](/bass-booster-for-car/) guide weighs the head unit against the boosted file and tunes the low end for the cabin."
+          "body": "For the heavier club-style effect, see [bass boosted](/bass-boosted/); for the general walkthrough, follow the steps above; and for music destined for a car, see [bass booster for car](/bass-booster-for-car/)."
         }
       ]
     },
