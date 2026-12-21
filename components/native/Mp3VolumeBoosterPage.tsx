@@ -160,6 +160,7 @@ export function Mp3VolumeBoosterPage({ route, content, config }: NativeRouteProp
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
+                <a className="quiet" href="/volume-booster-extension/">Extension vs file boosting</a>
                 <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>

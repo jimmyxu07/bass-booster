@@ -1,0 +1,120 @@
+{
+  "title": "Volume Booster Extension vs Boosting an Audio File Online",
+  "description": "Browser extensions boost tab audio in Chrome, Edge and Firefox beyond 100% — but they can't fix a quiet MP3 file. Compare both ways and pick the right one.",
+  "h1": "Volume Booster Extension vs. Boosting the Audio File Itself",
+  "heroText": "These are two different jobs wearing the same name. A volume booster extension amplifies whatever a browser tab is playing, in real time, while you listen. A file boost changes the audio file itself, so it is louder everywhere it is played — in the car, on speakers, on any device. If you are after a louder quiet MP3, the extension is the wrong tool; the file is what needs fixing. This page shows what each way actually does, where each one stops working, and how to pick between them in ten seconds.",
+  "ctas": [
+    {
+      "label": "Boost the file itself — free, no upload",
+      "href": "/mp3-volume-booster/",
+      "primary": true
+    },
+    {
+      "label": "Or add bass to a file instead",
+      "href": "/bass-booster/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-extensions-work",
+      "title": "How a volume booster extension works",
+      "body": "Every browser caps tab volume at the system's 100%. An extension lifts that cap for a single tab. The general flow is the same whichever browser you use:",
+      "items": [
+        {
+          "title": "1. Install from your browser's own store",
+          "body": "Chrome extensions come from the Chrome Web Store, Edge extensions from Edge Add-ons, Firefox extensions from Firefox Add-ons. Search for a volume booster, check the reviews, and add it."
+        },
+        {
+          "title": "2. Use the extension's control on the tab you're listening to",
+          "body": "The extension adds a control — usually a slider in the toolbar. Raise it past 100% and that tab plays louder than the system would normally allow."
+        },
+        {
+          "title": "3. Know what it is actually doing",
+          "body": "The extension is amplifying playback only. It changes what your ears hear while that tab plays in that browser — it never touches the audio source. Push it too far and you amplify the distortion along with the music; if it starts sounding rough, back the slider down."
+        }
+      ]
+    },
+    {
+      "id": "where-extensions-fail",
+      "title": "Where an extension cannot help",
+      "body": "The tell is in the word tab. An extension raises the volume only while that file plays in that browser. Close the tab, and the boost is gone. Move the file anywhere else, and the boost was never in it."
+    },
+    {
+      "id": "quiet-file-example",
+      "title": "The quiet exported MP3, worked through",
+      "body": "Say a track you exported comes out quieter than everything else in your library. It is quiet in the car. It is quiet on your speakers. It is quiet on your phone. That is because the quietness lives in the file itself — the waveform simply doesn't reach very high. Turn up the volume, and everything rises together: noise, hiss, other tracks, the lot. An extension playing that MP3 in Chrome makes it louder in that tab for those few minutes, and the underlying file stays exactly as quiet as it was. The problem you are trying to solve has not moved an inch.",
+      "items": [
+        {
+          "title": "Extension on the quiet MP3",
+          "body": "Louder in that tab, in that browser, on that device, while it plays. The file on disk is unchanged."
+        },
+        {
+          "title": "The same MP3 on any other device",
+          "body": "Quiet again. The car, the speakers, another phone — none of them have your extension, and the file still carries its original level."
+        },
+        {
+          "title": "The fix",
+          "body": "Raise the file's actual loudness once, and every player everywhere inherits the louder version."
+        }
+      ]
+    },
+    {
+      "id": "when-file-boost-is-right",
+      "title": "When boosting the file is the right answer",
+      "body": "Choose a file boost when the loudness needs to travel with the audio. A song or recording you keep and replay — in the car, on speakers, on other people's devices — needs its actual level raised, not your browser's playback level. Done carelessly, raising a file's level slams its peaks into a ceiling and produces clipping distortion: a harsh, crackling edge on the loudest notes. Done properly, the process guards against it, leaving you with a file that is genuinely louder and still clean.",
+      "items": [
+        {
+          "title": "The loudness lives in the file",
+          "body": "Every player, on every device, plays the louder version — no extension required anywhere."
+        },
+        {
+          "title": "Anti-clipping care keeps it clean",
+          "body": "A good file boost watches the peaks as it raises the level and pulls the result back before it distorts. Louder, but not crunchy."
+        },
+        {
+          "title": "One pass, permanent result",
+          "body": "You do the job once and keep the fixed file, instead of re-amplifying the same quiet track every time you listen."
+        }
+      ]
+    },
+    {
+      "id": "file-based-route",
+      "title": "The file-based route: the MP3 volume booster",
+      "body": "For a quiet MP3, use the [MP3 volume booster](/mp3-volume-booster/). It raises the file's volume right in your browser — the audio never leaves your device, so there is no upload — and it guards against clipping distortion, so the louder file stays clean. It is the same free, no-sign-up, no-watermark engine behind this site: the [bass booster](/bass-booster/) on the home page uses it to lift the low end instead of the overall level. Either way, the change goes into the file, and the file goes everywhere."
+    },
+    {
+      "id": "quick-chooser",
+      "title": "Quick chooser: which one do you need?",
+      "body": "One question settles it: does the volume problem exist only while you listen in this browser, or does it travel with the file?",
+      "items": [
+        {
+          "title": "Pick an extension if...",
+          "body": "You want real-time listening boost — a quiet video stream in Chrome, Edge or Firefox that you just want louder right now. The tab is the whole scope; that is fine when the tab is the whole job."
+        },
+        {
+          "title": "Pick a file boost if...",
+          "body": "You have music files you export and play anywhere. The loudness has to be inside the file, or it does not follow the file."
+        },
+        {
+          "title": "Not sure? Ask where you'll hear the file next",
+          "body": "If the answer is \"in the car\" or \"on my speakers,\" that is a device without a browser extension — boost the file."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-does",
+      "title": "What this site does — and doesn't do",
+      "body": "To be straight with you: this site does not offer an extension, and it does not boost streaming or tab audio. It works on the files you give it — MP3, WAV, FLAC and OGG — changing the audio itself, in your browser, before you take the result anywhere. If your problem is a quiet tab, an extension from your browser's store is the tool for it. If your problem is a quiet file, start at the [MP3 volume booster](/mp3-volume-booster/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use an extension and a file boost together?",
+      "answer": "Yes, and they don't conflict — they act at different points. The file boost raises the audio's actual level before it plays; the extension then amplifies that tab's playback on top. If the file is already boosted, most people find the extension unnecessary for that track."
+    },
+    {
+      "question": "Will an extension make a quiet file louder on other devices?",
+      "answer": "No. An extension only changes playback in the browser it is installed on. Other devices play the file at its original level, which is why the file itself needs the boost if it is going anywhere."
+    }
+  ]
+}

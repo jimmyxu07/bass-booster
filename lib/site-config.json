@@ -239,6 +239,17 @@
       "navLabel": "Bass Boost Tool",
       "lastModified": "2026-12-18",
       "canonical": "/bass-boost-tool/"
+    },
+    {
+      "path": "/volume-booster-extension/",
+      "contentKey": "volume-booster-extension",
+      "role": "guide",
+      "title": "Volume Booster Extension vs Boosting an Audio File Online",
+      "description": "Browser extensions boost tab audio in Chrome, Edge and Firefox beyond 100% — but they can't fix a quiet MP3 file. Compare both ways and pick the right one.",
+      "index": true,
+      "navLabel": "Extension vs file",
+      "lastModified": "2026-12-21",
+      "canonical": "/volume-booster-extension/"
     }
   ],
   "nav": [
@@ -279,6 +290,10 @@
       "href": "/mp3-volume-booster/"
     },
     {
+      "label": "Extension vs file",
+      "href": "/volume-booster-extension/"
+    },
+    {
       "label": "Pricing",
       "href": "/pricing/"
     },
@@ -288,21 +303,57 @@
     }
   ],
   "navGroups": [],
-    "navMore": [],
-    "headerActions": {
-      "/": { "label": "Pro Pass – $9", "href": "/pricing/" },
-      "/pricing": { "label": "Open free tool", "href": "/" },
-      "/how-to-boost-bass": { "label": "Boost a track", "href": "/bass-boost-tool/" },
-      "/bass-boost-tool": { "label": "Read the guide", "href": "/how-to-boost-bass/" },
-      "/massively-bass-boost-mp3": { "label": "Open boost tool", "href": "/bass-boost-tool/" },
-      "/bass-booster": { "label": "Boost bass free", "href": "/" },
-      "/bass-boosted": { "label": "Boost a song", "href": "/bass-boost-tool/" },
-      "/bass-increaser-online": { "label": "Try presets", "href": "/bass-boost-tool/" },
-      "/bass-booster-for-car": { "label": "Car bass boost", "href": "/bass-boost-tool/" },
-      "/mp3-volume-booster": { "label": "Free MP3 tool", "href": "/" },
-      "/about": { "label": "See pricing", "href": "/pricing/" },
-      "/contact": { "label": "Try it free", "href": "/" }
+  "navMore": [],
+  "headerActions": {
+    "/": {
+      "label": "Pro Pass – $9",
+      "href": "/pricing/"
     },
+    "/pricing": {
+      "label": "Open free tool",
+      "href": "/"
+    },
+    "/how-to-boost-bass": {
+      "label": "Boost a track",
+      "href": "/bass-boost-tool/"
+    },
+    "/bass-boost-tool": {
+      "label": "Read the guide",
+      "href": "/how-to-boost-bass/"
+    },
+    "/massively-bass-boost-mp3": {
+      "label": "Open boost tool",
+      "href": "/bass-boost-tool/"
+    },
+    "/bass-booster": {
+      "label": "Boost bass free",
+      "href": "/"
+    },
+    "/bass-boosted": {
+      "label": "Boost a song",
+      "href": "/bass-boost-tool/"
+    },
+    "/bass-increaser-online": {
+      "label": "Try presets",
+      "href": "/bass-boost-tool/"
+    },
+    "/bass-booster-for-car": {
+      "label": "Car bass boost",
+      "href": "/bass-boost-tool/"
+    },
+    "/mp3-volume-booster": {
+      "label": "Free MP3 tool",
+      "href": "/"
+    },
+    "/about": {
+      "label": "See pricing",
+      "href": "/pricing/"
+    },
+    "/contact": {
+      "label": "Try it free",
+      "href": "/"
+    }
+  },
   "design": {
     "background": "#17140f",
     "surface": "#241e15",
@@ -1133,6 +1184,10 @@
         {
           "label": "MP3 Volume Booster",
           "href": "/mp3-volume-booster/"
+        },
+        {
+          "label": "Extension vs file",
+          "href": "/volume-booster-extension/"
         }
       ]
     },
