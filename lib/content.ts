@@ -59,6 +59,7 @@ export type PageSection = {
   title: string;
   body: string;
   items?: { title: string; body: string; recommended?: boolean }[];
+  groups?: { heading: string; items: { title: string; body: string }[] }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -194,6 +195,10 @@ export function sanitizePageContent(page: PageContent): PageContent {
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      groups: section.groups?.map((group) => ({
+        heading: sanitizeHeading(group.heading),
+        items: group.items.map((item) => ({ title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
