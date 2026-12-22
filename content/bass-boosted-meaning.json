@@ -11,7 +11,14 @@
     {
       "id": "what-it-means",
       "title": "What \u201cbass boosted\u201d means",
-      "body": "A bass boosted song is an ordinary track that has been re-exported with extra gain in the low end. The boost is a filter, not a new recording: the frequencies that carry the kick drum and the lowest notes of the bass line are made louder relative to everything else, so the track thumps harder — in a car, on a Bluetooth speaker, on headphones with real low-end — without the vocals getting louder with it. That last part is the whole point. Raising the volume raises every frequency equally; a bass boost raises one band, so the mix keeps its shape while the low end gains weight."
+      "body": "A bass boosted song is an ordinary track that has been re-exported with extra gain in the low end. The boost is a filter, not a new recording: the frequencies that carry the kick drum and the lowest notes of the bass line are made louder relative to everything else, so the track thumps harder — in a car, on a Bluetooth speaker, on headphones with real low-end — without the vocals getting louder with it. That last part is the whole point. Raising the volume raises every frequency equally; a bass boost raises one band, so the mix keeps its shape while the low end gains weight.",
+      "figure": {
+        "src": "/images/diagram-spectrum-before-after.svg",
+        "alt": "Two spectrum bars compared: a thin low end before the boost, a taller low end after it.",
+        "caption": "The edit in one picture: the same song before and after a bass boost — only the band around 60–150 Hz grows taller.",
+        "width": 1200,
+        "height": 460
+      }
     },
     {
       "id": "where-it-comes-from",
@@ -44,7 +51,14 @@
     {
       "id": "how-its-made",
       "title": "How a bass boosted edit is made",
-      "body": "The edit itself is one pass through a bass boost tool: load the track, choose a boost strength and a frequency to lift, keep the anti-clipping guard on, export. The site\u2019s [bass boosted guide](/bass-boosted/) walks through that edit with the free tool at the top of it — it runs in your browser, with no upload and no watermark. Need the result in another format too? The [Bass Booster Converter](/bass-booster-converter/) boosts the bass first and converts in the same pass."
+      "body": "The edit itself is one pass through a bass boost tool: load the track, choose a boost strength and a frequency to lift, keep the anti-clipping guard on, export. The site\u2019s [bass boosted guide](/bass-boosted/) walks through that edit with the free tool at the top of it — it runs in your browser, with no upload and no watermark. Need the result in another format too? The [Bass Booster Converter](/bass-booster-converter/) boosts the bass first and converts in the same pass.",
+      "figure": {
+        "src": "/images/diagram-boost-workflow.svg",
+        "alt": "Four-step flow diagram: choose a song, drop it in, set the boost, download the WAV.",
+        "caption": "How the edit is made here: four steps from song to boosted WAV, drawn end to end.",
+        "width": 1200,
+        "height": 460
+      }
     }
   ],
   "faq": [
