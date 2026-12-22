@@ -1,0 +1,57 @@
+{
+  "title": "Bass Boosted Meaning – What \u201cBass Boosted\u201d Actually Means",
+  "description": "What \u201cbass boosted\u201d means: a song whose low frequencies have been lifted above the rest of the mix. Where the term comes from, what a bass boosted song sounds like, and how the edit is made.",
+  "h1": "Bass Boosted Meaning: What \u201cBass Boosted\u201d Actually Means",
+  "heroText": "\u201cBass boosted\u201d describes a song, edit or playlist whose low frequencies have been lifted above the rest of the mix — usually with an equalizer-style filter that adds gain around 60–150 Hz while leaving vocals, guitars and cymbals where they were. The phrase is not a genre of music; it names an edit made to an existing track.",
+  "ctas": [
+    { "label": "Boost a song now", "href": "/", "primary": true },
+    { "label": "How to boost bass", "href": "/how-to-boost-bass/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "what-it-means",
+      "title": "What \u201cbass boosted\u201d means",
+      "body": "A bass boosted song is an ordinary track that has been re-exported with extra gain in the low end. The boost is a filter, not a new recording: the frequencies that carry the kick drum and the lowest notes of the bass line are made louder relative to everything else, so the track thumps harder — in a car, on a Bluetooth speaker, on headphones with real low-end — without the vocals getting louder with it. That last part is the whole point. Raising the volume raises every frequency equally; a bass boost raises one band, so the mix keeps its shape while the low end gains weight."
+    },
+    {
+      "id": "where-it-comes-from",
+      "title": "Where the term comes from",
+      "body": "The phrase spread through YouTube in the mid-2010s: uploads titled \u201csong name — BASS BOOSTED\u201d with a car interior or a neon speaker in the thumbnail, made for people who wanted their music to hit harder than the original master allowed. From there it became a playlist category on streaming apps and a routine search filter. None of those uploads are new songs — they are edits, which is why the term travels with words like \u201cedit\u201d, \u201cversion\u201d or \u201cremix\u201d but never carries an artist credit for the boost itself."
+    },
+    {
+      "id": "what-you-hear",
+      "title": "What you actually hear in a bass boosted edit",
+      "items": [
+        { "title": "More weight under the beat", "body": "The kick and the bass line sit louder in the mix, so the track pushes harder on the chest in a car or on over-ear headphones." },
+        { "title": "Same vocals, same top end", "body": "A well-made boost adds nothing outside the low band: voices stay at the level they were and cymbals don\u2019t turn harsher." },
+        { "title": "Less headroom, sometimes a pump", "body": "A careless boost pushes the whole waveform toward clipping, which is why bad edits distort or breathe on heavy notes. A good edit makes room before it adds gain." }
+      ]
+    },
+    {
+      "id": "boost-vs-volume",
+      "title": "Bass boosted vs. just turning it up",
+      "table": {
+        "caption": "What changes with each move",
+        "columns": ["", "Turning the volume up", "A bass boost"],
+        "rows": [
+          ["What gains", "Every frequency equally", "One low band, around 60–150 Hz"],
+          ["Vocals", "Get louder too", "Stay where they were"],
+          ["Small speakers", "Get louder, not deeper", "Sound fuller and warmer"],
+          ["The risk", "Nothing but your ears", "Clipping when the boost is too big"]
+        ]
+      }
+    },
+    {
+      "id": "how-its-made",
+      "title": "How a bass boosted edit is made",
+      "body": "The edit itself is one pass through a bass boost tool: load the track, choose a boost strength and a frequency to lift, keep the anti-clipping guard on, export. The site\u2019s [bass boosted guide](/bass-boosted/) walks through that edit with the free tool at the top of it — it runs in your browser, with no upload and no watermark. Need the result in another format too? The [Bass Booster Converter](/bass-booster-converter/) boosts the bass first and converts in the same pass."
+    }
+  ],
+  "faq": [
+    { "question": "Is \u201cbass boosted\u201d a music genre?", "answer": "No. It names an edit made to an existing track, not a style of music written that way. Any song — hip-hop, pop, rock, phonk — can be given a bass boosted edit." },
+    { "question": "Does bass boosting damage the song or my speakers?", "answer": "The edit itself damages nothing. A boost that is too strong can clip the audio, which you hear as distortion, and sustained clipping is hard on small speakers. A tool with a clipping guard makes room before it adds gain — which is why this site\u2019s tool has one." },
+    { "question": "Why does bass boosted music sound better in a car?", "answer": "Factory car audio often leaves the low end thin, and road noise masks it further. A moderate boost restores the weight that playback chain loses — that is where the whole \u201cbass boosted for the car\u201d tradition started." },
+    { "question": "Can I undo a bass boost?", "answer": "Not fully. The edit was baked in when the file was re-exported, so the extra low end is part of the audio. You can cut it back with an equalizer, but the cleanest source is always the original track before the edit." },
+    { "question": "Is making a bass boosted edit legal?", "answer": "Editing a track for your own listening is normal personal use. Publishing or monetising a bass boosted edit of a song you don\u2019t hold rights to is a copyright question, not a technical one — the edit doesn\u2019t create a new licence." }
+  ]
+}

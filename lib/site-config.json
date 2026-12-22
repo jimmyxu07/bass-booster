@@ -185,6 +185,17 @@
       "canonical": "/bass-boosted/"
     },
     {
+      "path": "/bass-boosted-meaning/",
+      "contentKey": "bass-boosted-meaning",
+      "role": "guide",
+      "title": "Bass Boosted Meaning – What “Bass Boosted” Actually Means",
+      "description": "What “bass boosted” means: a song whose low frequencies have been lifted above the rest of the mix. Where the term comes from, what it sounds like, and how the edit is made.",
+      "index": true,
+      "navLabel": "Bass Boosted Meaning",
+      "lastModified": "2026-12-22",
+      "canonical": "/bass-boosted-meaning/"
+    },
+    {
       "path": "/about/",
       "contentKey": "about",
       "role": "about",
@@ -250,6 +261,17 @@
       "navLabel": "Extension vs file",
       "lastModified": "2026-12-21",
       "canonical": "/volume-booster-extension/"
+    },
+    {
+      "path": "/bass-booster-converter/",
+      "contentKey": "bass-booster-converter",
+      "role": "tool_adjacent",
+      "title": "Bass Booster Converter: Boost Bass First, Then Convert Once",
+      "description": "A converter doesn't add bass. Boost the low end first, export a lossless WAV, then convert to MP3, AAC or OGG once — without stacking compression loss.",
+      "index": true,
+      "navLabel": "Bass Booster Converter",
+      "lastModified": "2026-12-22",
+      "canonical": "/bass-booster-converter/"
     }
   ],
   "nav": [
@@ -280,6 +302,10 @@
     {
       "label": "Bass Increaser",
       "href": "/bass-increaser-online/"
+    },
+    {
+      "label": "Bass Booster Converter",
+      "href": "/bass-booster-converter/"
     },
     {
       "label": "Bass Booster for Car",
@@ -1180,6 +1206,14 @@
         {
           "label": "Bass Boost Tool",
           "href": "/bass-boost-tool/"
+        },
+        {
+          "label": "Bass Booster Converter",
+          "href": "/bass-booster-converter/"
+        },
+        {
+          "label": "Bass Boosted Meaning",
+          "href": "/bass-boosted-meaning/"
         },
         {
           "label": "MP3 Volume Booster",
