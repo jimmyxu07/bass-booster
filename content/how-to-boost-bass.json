@@ -24,7 +24,7 @@
     {
       "id": "step-2-gain-level",
       "title": "Step 2: Choose a gain level (light / medium / heavy)",
-      "body": "One decision does most of the work: how hard to lift the low end. Light is the Gentle preset (6 dB around 90 Hz) — warmth and weight without changing the mix, right for headphones and finished tracks. Medium is Strong (10 dB at 150 Hz) — the thump becomes obvious and small speakers fill out. Heavy is Deep or Extreme (14–18 dB) — the club-style sound the term bass boosted usually means, best for cars and systems with real sub-bass drivers. Leave the anti-clipping guard on either way, and flip the A/B preview to hear exactly what each level does before you commit."
+      "body": "One decision does most of the work: how hard to lift the low end. Light is the Gentle preset (6 dB around 90 Hz) — warmth and weight without changing the mix, right for headphones and finished tracks. Medium is Strong (10 dB at 150 Hz) — the thump becomes obvious and small speakers fill out. Heavy is Deep or Extreme (14–18 dB) — the club-style sound the term bass boosted usually means, best for cars and systems with real sub-bass drivers. For the loudest end of that range, the guide on [how to massively bass boost an mp3 file](/massively-bass-boost-mp3/) walks through the extreme settings step by step. Leave the anti-clipping guard on either way, and flip the A/B preview to hear exactly what each level does before you commit."
     },
     {
       "id": "step-3-export",
@@ -180,7 +180,7 @@
         },
         {
           "title": "After the club-style sound?",
-          "body": "And if the sound you are really after is the heavy club-style effect, our guide to [making your own bass boosted song](/bass-boosted/) walks through that recipe step by step, with real before-and-after audio you can play."
+          "body": "And if the sound you are really after is the heavy club-style effect, our guide to how to [make your own bass boosted song](/bass-boosted/) walks through that recipe step by step, with real before-and-after audio you can play."
         }
       ]
     },
