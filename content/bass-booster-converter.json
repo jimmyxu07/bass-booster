@@ -2,7 +2,7 @@
   "title": "Bass Booster Converter: Boost Bass First, Then Convert Once",
   "description": "A converter doesn't add bass. Boost the low end first, export a lossless WAV, then convert to MP3, AAC or OGG once — without stacking compression loss.",
   "h1": "Bass Booster Converter: Boost Bass First, Then Convert",
-  "heroText": "A format converter does not change the sound — it only recodes the file. So if you searched for a bass booster converter hoping it would make your music heavier, here's the honest answer: the real way to get a bass boosted converted file is to boost the bass first and convert afterwards, in that order. This page runs the site's own bass engine set up for exactly that job — boost the low end, download a lossless WAV, then run one conversion to MP3, AAC or OGG in any converter you like.",
+  "heroText": "A boosted WAV converted once to a 320 kbps MP3 keeps the weight you added — the thinning people blame on the conversion actually comes from boosting an already-compressed copy and encoding it a second time. So if you searched for a bass booster converter hoping it would make your music heavier, here's the honest answer: the real way to get a bass boosted converted file is to boost the bass first and convert afterwards, in that order. This page runs the site's own bass engine set up for exactly that job — boost the low end, download a lossless WAV, then run one conversion to MP3, AAC or OGG in any converter you like.",
   "ctas": [
     {
       "label": "Boost the bass",

@@ -59,7 +59,7 @@
             },
             {
               "title": "Keep the cutoff low",
-              "body": "Stay around 60–100 Hz so the lift stays in the sub region; if the cabin turns muddy, back off toward the medium level."
+              "body": "Set the cutoff where the sub region starts and no higher — right where a car head unit's own crossover sits, so the dedicated low-end drivers carry the lift; if the cabin turns muddy, back off toward the medium level."
             }
           ]
         },
@@ -107,7 +107,7 @@
         },
         {
           "title": "2. Choose a preset or set the boost yourself",
-          "body": "Pick a preset ranging from Gentle — a good starting point for headphones — up to Extreme. If you'd rather dial it in yourself, set the boost strength anywhere from 2 to 18 dB and choose the bass frequency to lift, anywhere from 40 to 250 Hz. Presets are just starting points: you can always adjust from one."
+          "body": "Pick a preset ranging from Gentle — a good starting point for headphones — up to Extreme. If you'd rather dial it in yourself, set the boost strength anywhere from 2 to 18 dB and choose the bass frequency to lift anywhere across the low end. Presets are just starting points: you can always adjust from one."
         },
         {
           "title": "3. Keep anti-clipping protection on",
@@ -156,8 +156,8 @@
           "body": "Car speakers and home stereos usually have dedicated drivers that reproduce deep lows well, so pick a lower bass frequency in the 60–100 Hz range for music destined for those systems."
         },
         {
-          "title": "Thin voice recordings: 150–250 Hz",
-          "body": "Voice recordings that sound thin or tinny benefit from a higher boost point — around 150–250 Hz — which adds warmth and body to speech rather than a sub-bass rumble."
+          "title": "Thin voice recordings: raise the boost point",
+          "body": "Voice recordings that sound thin or tinny benefit from a higher boost point — up in the upper-bass band rather than the sub region — so the lift adds warmth and body to speech instead of a sub-bass rumble."
         },
         {
           "title": "Judge on headphones first",
@@ -199,7 +199,7 @@
         },
         {
           "title": "Why boosts smear vocals",
-          "body": "A bass boost raises everything below the frequency you set, not just the bassline. If the cutoff climbs toward 150–250 Hz, it lifts the bottom of the vocal along with the bass, and words lose their definition. That is why knowing how to bass boost audio well is mostly about choosing the right frequency, not chasing the biggest number."
+          "body": "A bass boost raises everything below the frequency you set, not just the bassline. If the cutoff climbs into the upper-bass band, it lifts the bottom of the vocal along with the bass, and words lose their definition. That is why knowing how to bass boost audio well is mostly about choosing the right frequency, not chasing the biggest number."
         }
       ]
     },
@@ -210,7 +210,7 @@
       "items": [
         {
           "title": "An equalizer lift",
-          "body": "A general equalizer raises chosen frequency bands by chosen amounts. It is the right tool when you are fixing a mix — nudging 100 Hz up 3 dB because the track sounds thin, for instance. It is precise, but every band has to be set by hand, and nothing stops the result from clipping."
+          "body": "A general equalizer raises chosen frequency bands by chosen amounts. It is the right tool when you are fixing a mix — nudging the low shelf up 3 dB because the track sounds thin, for instance. It is precise, but every band has to be set by hand, and nothing stops the result from clipping."
         },
         {
           "title": "A dedicated bass booster",
@@ -233,7 +233,7 @@
         },
         {
           "title": "2. Set the strength",
-          "body": "Pick one of the five presets — Gentle through Extreme — or dial the boost intensity anywhere from 2 to 18 dB and set the bass frequency anywhere from 40 to 250 Hz yourself. Leave the anti-clipping guard on so the added bass cannot push the signal past its ceiling and distort."
+          "body": "Pick one of the five presets — Gentle through Extreme — or dial the boost intensity anywhere from 2 to 18 dB and set the bass frequency anywhere across the low end yourself. Leave the anti-clipping guard on so the added bass cannot push the signal past its ceiling and distort."
         },
         {
           "title": "3. Preview and download",
@@ -290,7 +290,7 @@
       "items": [
         {
           "title": "Electronic: EDM, hip-hop, trap",
-          "body": "8–12 dB with the cutoff low, around 60–100 Hz. These genres are built around the low end, so a strong bass boost lands the way the producer intended; stay under about 14 dB unless the track is genuinely thin."
+          "body": "8–12 dB with the cutoff low, at the sub-region range the tuning section above gives for car and home systems. These genres are built around the low end, so a strong bass boost lands the way the producer intended; stay under about 14 dB unless the track is genuinely thin."
         },
         {
           "title": "Pop and rock",
@@ -298,7 +298,7 @@
         },
         {
           "title": "Podcast and voice",
-          "body": "2–4 dB with the cutoff high, around 150–250 Hz, to add warmth and body to speech. Never more: a deep boost on voice makes it boomy and buries consonants, which is exactly the opposite of what a listener needs."
+          "body": "2–4 dB with the cutoff high, at the thin-voice boost point the tuning section above gives, to add warmth and body to speech. Never more: a deep boost on voice makes it boomy and buries consonants, which is exactly the opposite of what a listener needs."
         }
       ]
     },
@@ -313,7 +313,7 @@
         },
         {
           "title": "Muddiness",
-          "body": "The blurred, crowded sound of too much energy between 100 and 250 Hz. It comes from setting the bass frequency too high, so the boost lifts the bottom of the vocals along with the bass. Drop the cutoff toward 80 Hz and the lift concentrates in the sub region where it belongs."
+          "body": "The blurred, crowded sound of too much energy in the upper-bass band. It comes from setting the bass frequency too high, so the boost lifts the bottom of the vocals along with the bass. Drop the cutoff toward 80 Hz and the lift concentrates in the sub region where it belongs."
         },
         {
           "title": "Buried vocals",
