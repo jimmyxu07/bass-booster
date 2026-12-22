@@ -152,7 +152,7 @@
     {
       "id": "formats-in-out",
       "title": "Formats: MP3, WAV, FLAC, OGG",
-      "body": "The same audio volume booster takes all four common formats as inputs, with no conversion step in front of it: MP3 and OGG (lossy), FLAC (lossless) and WAV (uncompressed) all decode in the browser and take the gain the same way. The output is always WAV — uncompressed, so the boost survives exactly and the file imports into any editor, DJ deck or car head unit. The starting format matters only for what you keep: boosting a WAV or FLAC preserves every original sample, while boosting an MP3 keeps the lossy compression already applied to it — the boost itself adds no new loss."
+      "body": "The same audio volume booster takes all four common formats as inputs, with no conversion step in front of it: MP3 and OGG (lossy), FLAC (lossless) and WAV (uncompressed) all decode in the browser and take the gain the same way. The output is always WAV — uncompressed, so the boost survives exactly and the file imports into any editor, DJ deck or car head unit. The starting format matters only for what you keep: boosting a WAV or FLAC preserves every original sample, while boosting an MP3 keeps the lossy compression already applied to it — the boost itself adds no new loss. Need bass as well as a format change? The [Bass Booster Converter](/bass-booster-converter/) boosts the low end first and converts to the format you need in the same pass."
     },
     {
       "id": "steps",

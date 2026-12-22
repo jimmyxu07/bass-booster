@@ -195,6 +195,7 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
                 <a className="quiet" href="/bass-increaser-online/">Bass increaser online</a>
                 <a className="quiet" href="/bass-boost-tool/">Bass Boost Tool</a>
+                <a className="quiet" href="/bass-booster-converter/">Bass Booster Converter</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
               </p>

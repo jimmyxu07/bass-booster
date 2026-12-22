@@ -209,7 +209,7 @@
   "closing": {
     "id": "boost-now",
     "title": "Back to the tool and finish your song",
-    "body": "That's everything a bass booster tool needs from you: a file, one bass frequency, one gain, an anti-clip guard that has your back, and a free WAV at the end. Drop in your track, pick the preset that matches where you'll listen, and export. Prefer more depth first? The plain definition lives on [bass booster](/bass-booster/), the scene-by-scene settings on [the how-to guide](/how-to-boost-bass/), and the extreme end of the range on [massive MP3 bass boost](/massively-bass-boost-mp3/). If a question this page didn't answer is still open, the [contact page](/contact/) is read by a person. Otherwise the tool at the top of this page is waiting — the A/B preview makes trying one more setting cost nothing.",
+    "body": "That's everything a bass booster tool needs from you: a file, one bass frequency, one gain, an anti-clip guard that has your back, and a free WAV at the end. Drop in your track, pick the preset that matches where you'll listen, and export. Prefer more depth first? The plain definition lives on [bass booster](/bass-booster/), the scene-by-scene settings on [the how-to guide](/how-to-boost-bass/), and the extreme end of the range on [massive MP3 bass boost](/massively-bass-boost-mp3/). If a question this page didn't answer is still open, the [contact page](/contact/) is read by a person. Otherwise the tool at the top of this page is waiting — the A/B preview makes trying one more setting cost nothing. Need the result in a different format too? The [Bass Booster Converter](/bass-booster-converter/) runs this same engine and converts after the boost.",
     "cta": {
       "label": "Boost the bass now",
       "href": "#tool"

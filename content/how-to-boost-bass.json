@@ -244,7 +244,7 @@
     {
       "id": "format-notes",
       "title": "Format notes: MP3, WAV and FLAC",
-      "body": "The tool reads MP3, WAV, FLAC and OGG, and a bass boost works the same way on all of them — but a few things are worth knowing about each format before you export.",
+      "body": "The tool reads MP3, WAV, FLAC and OGG, and a bass boost works the same way on all of them — but a few things are worth knowing about each format before you export. And if you also need the file in a different format afterwards, the [Bass Booster Converter](/bass-booster-converter/) boosts the bass first and converts in the same pass, so you never re-encode twice.",
       "items": [
         {
           "title": "MP3",
