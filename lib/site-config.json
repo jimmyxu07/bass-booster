@@ -272,6 +272,17 @@
       "navLabel": "Bass Booster Converter",
       "lastModified": "2026-12-22",
       "canonical": "/bass-booster-converter/"
+    },
+    {
+      "path": "/bass-booster-chrome-extension/",
+      "contentKey": "bass-booster-chrome-extension",
+      "role": "guide",
+      "title": "Bass Booster Chrome Extension: What It Can and Can't Do",
+      "description": "What a bass booster Chrome extension can do in the browser, what it can't, and when to boost the bass of a downloaded file with the online tool instead.",
+      "index": true,
+      "navLabel": "Chrome extension",
+      "lastModified": "2026-12-23",
+      "canonical": "/bass-booster-chrome-extension/"
     }
   ],
   "nav": [
@@ -318,6 +329,10 @@
     {
       "label": "Extension vs file",
       "href": "/volume-booster-extension/"
+    },
+    {
+      "label": "Chrome extension",
+      "href": "/bass-booster-chrome-extension/"
     },
     {
       "label": "Pricing",
@@ -1222,6 +1237,10 @@
         {
           "label": "Extension vs file",
           "href": "/volume-booster-extension/"
+        },
+        {
+          "label": "Chrome extension",
+          "href": "/bass-booster-chrome-extension/"
         }
       ]
     },

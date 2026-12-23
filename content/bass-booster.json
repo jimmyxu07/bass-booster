@@ -63,7 +63,7 @@
       "items": [
         {
           "title": "What a bass booster extension does",
-          "body": "After a one-time install from your browser's add-on store, it adds a toolbar button that opens a small panel: a strength slider, sometimes a few presets, usually an on/off switch. Turn it on for the tab you are listening in and every sound that tab plays gets the low shelf applied live — a streaming service, a video site, a web player. Nothing is processed into a file and nothing is saved: the effect exists only while the extension is switched on."
+          "body": "After a one-time install from your browser's add-on store, it adds a toolbar button that opens a small panel: a strength slider, sometimes a few presets, usually an on/off switch. Turn it on for the tab you are listening in and every sound that tab plays gets the low shelf applied live — a streaming service, a video site, a web player. Nothing is processed into a file and nothing is saved: the effect exists only while the extension is switched on. Our [bass booster Chrome extension guide](/bass-booster-chrome-extension/) walks through exactly what it can and can't do."
         },
         {
           "title": "Who it suits",

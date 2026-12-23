@@ -1,0 +1,158 @@
+{
+  "title": "Bass Booster Chrome Extension: What It Can and Can't Do",
+  "description": "What a bass booster Chrome extension can do in the browser, what it can't, and when to boost the bass of a downloaded file with the online tool instead.",
+  "h1": "Bass Booster Chrome Extension: What It Can and Can't Do",
+  "heroText": "A bass booster Chrome extension does one thing well: it adds bass to whatever audio is playing in a browser tab — a YouTube video, the Spotify web player — using the Web Audio API to shape the sound before it reaches your speakers. That makes it perfect for instant listening and useless for everything else: it can't change system-wide sound, it can't process a downloaded MP3, and it can't make a small Bluetooth speaker produce deeper lows. This guide covers what these extensions can and can't do, how to install one safely, and where the online bass booster on the home page takes over.",
+  "ctas": [
+    {
+      "label": "Boost the bass of a file instead",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-can-do",
+      "title": "What a bass booster extension can do",
+      "body": "A bass booster extension lives inside Chrome and listens to the audio of the tabs you allow it to. When you turn it on, it taps that tab's audio stream and processes it with the Web Audio API — the same browser audio technology the tools on this site are built on — applying a low-shelf or bass boost filter before the sound is handed to your output device. In practice, that means it can:",
+      "items": [
+        {
+          "title": "Boost bass on streaming sites",
+          "body": "YouTube, the Spotify web player, SoundCloud, Bandcamp — any site that plays audio through a normal tab. Turn the slider up and the low end of that tab gets heavier immediately, without reloading or re-uploading anything."
+        },
+        {
+          "title": "React in real time",
+          "body": "Because the filter sits between the tab and your speakers, you hear every slider move instantly. Nudge it while a chorus plays and you hear the change mid-note — no export, no preview step."
+        },
+        {
+          "title": "Work per-tab or per-site",
+          "body": "Most extensions let you set different levels for different tabs, so a heavy boost on a music site doesn't bleed into a video call or a podcast in another tab."
+        }
+      ]
+    },
+    {
+      "id": "what-it-cant-do",
+      "title": "What a bass booster extension can't do",
+      "body": "The same browser boundary that makes an extension instant also limits it to the browser. Three things sit permanently outside what any Chrome extension can reach:",
+      "items": [
+        {
+          "title": "System-wide sound",
+          "body": "Audio from apps outside Chrome — your music player, a game, a video editor's preview — never passes through the extension. If you want the whole computer to have heavier bass, that's an operating-system equalizer or audio driver job, not an extension job."
+        },
+        {
+          "title": "Local audio files",
+          "body": "An MP3 or WAV sitting in your Downloads folder isn't tab audio. Double-clicking it may even open in Chrome's player, but the extension's filter still won't reach it — and even if a particular extension could, it would only change what you hear, not the file itself. For a permanent bass boost baked into a downloaded file, use the free online tool on the home page instead: it processes the file locally and exports a new one."
+        },
+        {
+          "title": "The physical response of your speakers",
+          "body": "An extension adds bass to the signal, not to the hardware. A small Bluetooth speaker with no real low-end driver will simply give up below a certain frequency no matter how far you push the slider — beyond that point you get distortion, not depth. The boost is only as deep as the driver playing it."
+        }
+      ]
+    },
+    {
+      "id": "how-to-install",
+      "title": "How to install and use one, step by step",
+      "body": "If your goal is instant bass on streaming sites, here is the whole procedure from an empty browser to a heavier low end:",
+      "items": [
+        {
+          "title": "1. Search the Chrome Web Store",
+          "body": "Open the Chrome Web Store and search for \"bass booster\" or \"bass booster / equalizer\". You'll get a page of extensions with names in exactly that style."
+        },
+        {
+          "title": "2. Check before you click Add",
+          "body": "Look at the rating, the number of reviews, and the permissions the extension requests before installing — the safety section below tells you what to look for. Well-rated and few permissions is the combination you want."
+        },
+        {
+          "title": "3. Install, then open a tab with audio",
+          "body": "Click Add to Chrome, confirm, and the extension's icon appears in the toolbar. Open YouTube or the Spotify web player and start something playing."
+        },
+        {
+          "title": "4. Set the slider",
+          "body": "Click the extension icon and raise its bass slider. Start low — the pitfalls section explains why — and raise it until the low end feels right."
+        },
+        {
+          "title": "5. Refresh the page",
+          "body": "If nothing changes, refresh the tab: most extensions can only attach to a page loaded after they were installed. One refresh is almost always the fix."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a YouTube track, from install to checked result",
+      "body": "Say you find a hip-hop track on YouTube that sounds thin on your desk setup, and you want more thump for tonight — not a new file, just louder low end right now. Here's what the session looks like, input to checked output:",
+      "items": [
+        {
+          "title": "Input: a thin-sounding YouTube track at default volume",
+          "body": "The kick is audible but the bassline has no weight. You install a well-rated extension that requests only tab-audio access, open the video, click the icon, and set the slider to a modest first step — around a quarter of the range."
+        },
+        {
+          "title": "Check: listen for the two failure signs",
+          "body": "Refresh the page and listen. If the bass got warmer and the kick gained knock, you're on the right track — nudge the slider up another small step. If the low end suddenly turns rough, grainy, or the vocal starts buzzing, the signal is clipping; back the slider off until it cleans up. Pushing bass into a track that's already near its ceiling is the fastest way to make it worse."
+        },
+        {
+          "title": "Output: heavier bass in the tab, and nothing saved",
+          "body": "The track now plays with the thump you wanted — and that's the whole deliverable. When you close the tab, it's gone. That's the moment to notice whether you actually wanted a file: if you were planning to put this song on a USB stick for the car, an extension can't help, and the online tool on the home page is the next step."
+        }
+      ]
+    },
+    {
+      "id": "where-the-line-sits",
+      "title": "Where the line sits: instant listening vs. a permanent file",
+      "body": "Both tools add bass; they differ in what they change and how long it lasts. An extension is for instant listening only — it shapes the sound of a live tab and leaves no trace. If what you want is a permanently bass boosted MP3 or WAV that you can copy to a phone, a USB stick, or a car head unit, you need the file processed and exported, and that is exactly the job of the free online bass booster on the home page: drop in the file, pick a strength, preview the before and after, and download the finished track. Nothing is uploaded, so it's as fast and private as the extension was instant. A simple rule covers it: playing in a tab right now → extension; a downloaded file you'll play anywhere later → the online tool. And if what you're after is more loudness in general rather than more low end specifically, the guide on the [volume booster Chrome extension](/volume-booster-extension/) covers that adjacent job.",
+      "items": [
+        {
+          "title": "Choose an extension when",
+          "body": "The audio lives on a streaming site, you want the effect now, and you don't need to keep it. Settings, mixes and playlists you'll revisit in the browser are its home ground."
+        },
+        {
+          "title": "Choose the online tool when",
+          "body": "The song is a file on your device, and you want the bass boost to survive — on another player, another device, or offline. The boost has to live in the file itself, and only a file processor can put it there."
+        }
+      ]
+    },
+    {
+      "id": "common-pitfalls",
+      "title": "Common pitfalls and how to fix them",
+      "body": "Two failure modes account for almost every disappointing result with a bass booster extension. Both are avoidable if you know them going in:",
+      "items": [
+        {
+          "title": "DRM-protected streams stay silent",
+          "body": "Extensions can't tap audio that the browser protects at a lower level. Some Netflix playback and other DRM-protected pages route their audio so the extension never sees it: the slider moves, the sound doesn't. There is no fix on the extension's side — that audio is off limits by design. If it works on some Netflix titles and not others, that's the reason, not a broken install."
+        },
+        {
+          "title": "Too much gain causes clipping distortion",
+          "body": "Every audio signal has a ceiling. Bass energy carries a lot of power, so a hard boost pushes the waveform into that ceiling, where its peaks flatten into clipping — the buzz and crackle that make a boosted track sound worse than the original. Start with a small amount of gain and increase gradually, backing off the moment you hear roughness. The online tool on the home page automates this with anti-clipping protection that normalizes the boosted audio; a slider extension has no such guard, so your ears are the safety net."
+        }
+      ]
+    },
+    {
+      "id": "safety-note",
+      "title": "Choosing an extension safely",
+      "body": "A bass booster extension needs one permission: access to tab audio, so its filter can process the sound. That's the permission you should see. Be wary of extensions that ask for much more — broad permissions like reading your browsing history or data on all websites are far wider than a bass boost requires, and a request like that is a reason to pick a different extension, not to approve it. Stick to extensions with a solid rating and a substantial number of reviews in the Chrome Web Store, read what the permissions dialog says before accepting it, and remove the extension from chrome://extensions when you stop using it. Fewer installed extensions with narrow permissions is the whole rule.",
+      "items": [
+        {
+          "title": "Green flags",
+          "body": "High rating with many reviews, a permission list limited to tab audio, a recent update, and a description that explains exactly what the slider does."
+        },
+        {
+          "title": "Red flags",
+          "body": "Requests to read browsing history or change data on all sites, a fresh install with almost no reviews, and a description that reads like it was written for a different extension entirely."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a bass booster extension work on the Spotify desktop app?",
+      "answer": "No. The extension only shapes audio playing in Chrome tabs, and the desktop Spotify app plays its audio outside the browser entirely. Use the Spotify web player in Chrome if you want the extension's boost on Spotify."
+    },
+    {
+      "question": "Can I use a bass booster extension and a volume booster extension at the same time?",
+      "answer": "Usually yes — they chain in the order Chrome loads them — but stacking boosts raises the clipping risk, since each one pushes the signal closer to its ceiling. Keep both gains modest and listen for roughness as you add them."
+    },
+    {
+      "question": "Will the boost still be there if I download the song from YouTube?",
+      "answer": "No. The extension only filters the sound while it plays in the tab; a downloaded file carries the original audio. To get a bass boosted file, run the download through the free online tool on the home page, which bakes the boost into the file itself."
+    }
+  ]
+}
