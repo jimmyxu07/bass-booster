@@ -67,6 +67,13 @@ export function VolumeBoosterExtensionPage({ route, content, config }: NativeRou
                 ) : null}
               </section>
             ))}
+            <p className="related-note">
+              Reading about extensions because you want more low end? That is a different job: our{" "}
+              <a href="/bass-booster-chrome-extension/">bass booster Chrome extension</a> guide
+              covers what a bass-focused extension can and can't do, and the{" "}
+              <a href="/bass-booster/">bass booster</a> guide explains the file-based route that
+              changes the audio itself instead of the playback.
+            </p>
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
