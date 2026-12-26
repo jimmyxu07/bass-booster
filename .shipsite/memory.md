@@ -27,7 +27,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-01 · Maker chose build: On / the whole tool loop — inputs, start button, result, adjust controls, download/share — sits inside one 1440x900 first screen (tighten the 65px header and 24 — why: QA blocked on two frontend defects on the core page: the tool loop starts at 399px and its reset control ends at 935px, below the 900px fold, and the demo-track path errors 0.1s after start (primary button stays disabled, "Choose an audio f (from run_5e0891aa-f74-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-26 · QA keeps finding: semantic:backend:visitor-link:/api/pay/checkout?plan=pro&billing=monthly:the link "Get Pro" to /api/pay/checkout?plan=pro&billing=monthly on /pricing/ answers HTTP 405 text/html: an error page in place  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_1dcfd6f0-483-infra-qa)
 
 ## Lessons
 - 2026-12-20 · Site event sends (lib/telemetry.ts) must use keepalive fetch first with sendBeacon only as a fallback: the measurement kit suppresses its own coverage of a step once the site reports it, and a beacon's "queued" is not de — why: Post-launch re-check found no export row in the visitor behavior log though the tool download worked; replay on the preview Worker with fetch-first recorded export ×1. (from run_0d1f60c7-007)

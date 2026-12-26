@@ -81,6 +81,18 @@ function clientFor(env) {
   return { pay, client };
 }
 
+// The store's one-time products, listed over Waffo GraphQL. The SDK's product
+// resource only creates, updates and publishes: `client.products` does not
+// exist, so a catalog lookup must go through the query resource.
+async function listStoreProducts(client, storeId) {
+  const res = await client.graphql.query({
+    query: `query($id: String!) { onetimeProducts(storeId: $id, limit: 50) { id name status metadata } }`,
+    variables: { id: storeId },
+  });
+  const items = res?.data?.onetimeProducts;
+  return Array.isArray(items) ? items : [];
+}
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
@@ -167,7 +179,7 @@ export async function payStatus(env) {
     for (const tier of Object.values(PAY_TIERS)) {
       let productId = null;
       try {
-        const list = await client.products.listProducts({ storeId: env.WAFFO_STORE_ID });
+        const list = await listStoreProducts(client, env.WAFFO_STORE_ID);
         const found = (list?.items ?? list ?? []).find(
           (p) => p?.metadata?.shipsite_tier_id === tier.tier || p?.metadata?.shipsite_tier_id === tier.passId
         );
@@ -360,8 +372,7 @@ function productIdForTier(env, tier) {
   if (!productIdForTier.cache[key]) {
     productIdForTier.cache[key] = (async () => {
       const { client } = clientFor(env);
-      const list = await client.products.listProducts({ storeId: env.WAFFO_STORE_ID });
-      const items = list?.items ?? list ?? [];
+      const items = await listStoreProducts(client, env.WAFFO_STORE_ID);
       const found = items.find(
         (p) => p?.metadata?.shipsite_tier_id === tier.tier && (p?.status ?? "active") === "active"
       );
