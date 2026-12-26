@@ -172,7 +172,9 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
               <a href="/bass-increaser-online/">bass increaser online</a>. Same engine, same
               presets, everything in your browser. Prefer to keep reading before you boost? The{" "}
               <a href="/bass-boosted/">bass boosted</a> guide covers the heavier club-style sound,
-              and <a href="/bass-booster-for-car/">bass booster for car</a> for in-car tuning.
+              and <a href="/bass-booster-for-car/">bass booster for car</a> for in-car tuning. Want the
+              full recipe with a setting for every step? <a href="/how-to-make-bass-boosted-song/">how
+              to make a bass boosted song</a> walks one track through each slider.
             </p>
             {faq.length ? (
               <section id="faq">
@@ -192,7 +194,8 @@ export function HowToBoostBassPage({ route, content, config }: NativeRouteProps)
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
                 <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
-                <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
+                <a className="quiet" href="/bass-boosted/">Bass boosted examples</a>
+                <a className="quiet" href="/how-to-make-bass-boosted-song/">Make a bass boosted song</a>
                 <a className="quiet" href="/bass-increaser-online/">Bass increaser online</a>
                 <a className="quiet" href="/bass-boost-tool/">Bass Boost Tool</a>
                 <a className="quiet" href="/bass-booster-converter/">Bass Booster Converter</a>
