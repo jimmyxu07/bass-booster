@@ -2282,6 +2282,15 @@ main li a {
      short rows at the panel's real width */
   .share-card .upgrade-note { min-height: 0; padding: 0 2px; }
 }
+/* the paywall's buy control sits inside the quiet note line, sized as the
+   card's other chips (never a second heavy button next to share) */
+.share-card .upgrade-note .paywall-buy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  margin-left: 8px;
+}
 @media (min-width: 721px) {
   .panel[data-state="success"] > .hint[data-ab-hint] { display: none; }
 }

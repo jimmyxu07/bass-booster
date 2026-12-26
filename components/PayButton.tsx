@@ -40,7 +40,10 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
     <a
       className="pp-buy"
       href={`/api/pay/checkout?plan=${plan}&from=/pricing/`}
-      onClick={() => track("checkout_start", { plan, from: "/pricing/" })}
+      // Every press reports checkout_started (the funnel's alias maps it)
+      // with the offer and the page it came from; a retry after a failed
+      // checkout is a fresh press and is counted again.
+      onClick={() => track("checkout_start", { offer: plan, plan, from: "/pricing/" })}
     >
       {label}
       {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}

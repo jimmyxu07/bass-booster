@@ -294,6 +294,15 @@ export function BassBoosterTool({
   // Selling readiness from /api/pay/status (see the load effect): the
   // upgrade note renders only where the pass can actually be bought.
   const [sellingReady, setSellingReady] = useState(false);
+  // The result-page buy button opens checkout from wherever the visitor is
+  // (the paywall itself, /pricing/ or a guide that led here): the offer and
+  // the source page ride on both the URL and the funnel event, so the funnel
+  // can tell press buy → checkout page opens → paid apart. A retry after a
+  // failed checkout is a fresh press and reports again.
+  const paywallFrom = typeof window === "undefined" ? "/" : window.location.pathname;
+  const checkoutHref = `/api/pay/checkout?plan=pro&from=${encodeURIComponent(paywallFrom)}`;
+  const startCheckout = () =>
+    track("checkout_start", { offer: "pro", plan: "pro", from: paywallFrom });
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -1361,24 +1370,22 @@ export function BassBoosterTool({
             {t.freeSampleAction}
           </a>
           {/* The pass state beside the result's share row: a paid visitor
-              sees the pass is active; a free visitor sees the one quiet
-              upgrade note (never a second buy button) — the pass buys on
-              the pricing page, and the note links there once. */}
+              sees the pass is active; a free visitor sees the paywall — the
+              benefits, a buy button that opens checkout from this page
+              (owner ask: the paywall buys, not only /pricing/), and the
+              quiet /pricing/ link as the second look. Every press of the buy
+              button reports checkout_started (the funnel's alias maps it)
+              with the offer and the page it came from; a retry after a failed
+              checkout is a fresh press and counts again. */}
           {passTier ? (
-            <span className="upgrade-note" data-shipsite-pass-active>
-              {t.passActive}
-            </span>
+            <span className="upgrade-note" data-shipsite-pass-active>{t.passActive}</span>
           ) : sellingReady ? (
-            <span
-              className="upgrade-note"
-              data-shipsite-paywall
-              data-shipsite-moment="result"
-              data-shipsite-offer="pro"
-            >
+            <span className="upgrade-note" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro">
               {t.upgradeAsk}{" "}
-              <a href="/pricing/" className="quiet" data-shipsite-cta>
-                {t.upgradeSee}
-              </a>
+              <a className="btn-ghost paywall-buy" data-shipsite-cta href={checkoutHref} onClick={startCheckout}>
+                {t.upgradeBuy}
+              </a>{" "}
+              <a href="/pricing/" className="quiet" data-shipsite-cta>{t.upgradeSee}</a>
             </span>
           ) : null}
         </div>
