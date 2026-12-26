@@ -25,7 +25,7 @@
           "title": "Pro Pass — $9, once",
           "price": "$9",
           "period": "once, yours for good",
-          "body": "One payment, no renewal, no subscription. The pass covers every Pro feature the day it ships: batch runs of up to 10 files in one go, cloud processing for files past your browser's memory (about 500 MB), and MP3 export out alongside WAV. Paid once, it is yours for good — including everything Pro adds later. The free tier stays exactly as it is today."
+          "body": "One payment, no renewal, no subscription. The pass covers every Pro feature the day it ships: cloud renders that finish in seconds, batch runs of up to 10 files at up to 2 GB each, MP3 export out alongside WAV, and 30 days of cloud boost history. Paid once, it is yours for good — including everything Pro adds later. The free tier stays exactly as it is today."
         },
         {
           "title": "Studio — coming soon",
@@ -43,7 +43,9 @@
         "rows": [
           { "cells": ["Boost jobs", "No daily cap", "No daily cap", "No daily cap"] },
           { "cells": ["Batch", "One file at a time", "Up to 10 files per run", "Up to 25 files per run"] },
-          { "cells": ["File size", "Up to ~100 MB (browser memory)", "About 500 MB via cloud", "About 500 MB via cloud"] },
+          { "cells": ["File size", "Up to ~100 MB (browser memory)", "Up to 2 GB via cloud", "Up to 2 GB via cloud"] },
+          { "cells": ["Cloud render", "— (runs in this tab)", "Seconds per file", "Seconds per file"] },
+          { "cells": ["History", "— (files stay on your device)", "30 days of cloud history", "30 days of cloud history"] },
           { "cells": ["Processing", "In this browser tab, on your device", "In the cloud, as it ships", "In the cloud, as it ships"] },
           { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus MP3 out, as it ships", "Same, plus MP3 and FLAC out"] },
           { "cells": ["Preset sync", "—", "—", "Planned: synced across devices (with sign-in)"] },
