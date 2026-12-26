@@ -70,6 +70,7 @@ NEXT_PUBLIC_SITE_URL = "https://bassbooster.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_851942ab-a37"
 WAFFO_STORE_ID = "STO_6476FlAnSXwosRf8XMph0b"
+SHIPSITE_MAIL_FORWARD_SHA256 = "99541bb5709453a450dd16cec2f9a2d33b2954bbf8de359baf5d335c9ad2bbb9"
 
 [[env.production.d1_databases]]
 binding = "DB"
