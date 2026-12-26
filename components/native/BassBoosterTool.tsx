@@ -261,7 +261,23 @@ export function BassBoosterTool({
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    let dead = false;
+    fetch("/api/pay/plan")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!dead && d?.paid && d?.plan) setPassTier(String(d.plan));
+      })
+      .catch(() => {});
+    return () => {
+      dead = true;
+    };
+  }, []);
   const [savedNote, setSavedNote] = useState(false);
+  // The pass this visitor already holds (their own grant, read once on load
+  // from the plan route): a paid visitor must not be shown the buy ask as a
+  // paywall on every result — the note switches to a quiet pass-active line.
+  const [passTier, setPassTier] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -1303,20 +1319,27 @@ export function BassBoosterTool({
               Bass Booster
             </a>
           </span>
-          {/* The planned upgrade note: one quiet line beside the result's
-              share row, never a buy button — nothing is on sale until the
-              sign-in and payment rails open (the release hold stands). */}
-          <span
-            className="upgrade-note"
-            data-shipsite-paywall
-            data-shipsite-moment="result"
-            data-shipsite-offer="pro"
-          >
-            {t.upgradeAsk}{" "}
-            <a href="/pricing/" className="quiet" data-shipsite-cta>
-              {t.upgradeSee}
-            </a>
-          </span>
+          {/* The pass state beside the result's share row: a paid visitor
+              sees the pass is active; a free visitor sees the one quiet
+              upgrade note (never a second buy button) — the pass buys on
+              the pricing page, and the note links there once. */}
+          {passTier ? (
+            <span className="upgrade-note" data-shipsite-pass-active>
+              {t.passActive}
+            </span>
+          ) : (
+            <span
+              className="upgrade-note"
+              data-shipsite-paywall
+              data-shipsite-moment="result"
+              data-shipsite-offer="pro"
+            >
+              {t.upgradeAsk}{" "}
+              <a href="/pricing/" className="quiet" data-shipsite-cta>
+                {t.upgradeSee}
+              </a>
+            </span>
+          )}
         </div>
       )}
 

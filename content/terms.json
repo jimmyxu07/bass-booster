@@ -1,6 +1,6 @@
 {
   "title": "Terms of Use – Bass Booster",
-  "description": "The simple terms for using Bass Booster: use the tool at your own discretion, and use only audio you have the rights to.",
+  "description": "The simple terms for using Bass Booster: use the tool at your own discretion, use only audio you have the rights to, and see how refunds and account measures work for paid passes.",
   "h1": "Terms of Use",
   "heroText": "The terms are short because the tool is simple: it changes a copy of the file you give it, on your own device, and claims nothing from you.",
   "ctas": [
@@ -20,6 +20,16 @@
       "id": "your-files",
       "title": "Your files and your rights",
       "body": "Use the tool only with audio you have the rights to work with. The tool claims no rights over your files and keeps no copies of them. What you may do with a boosted file — share it, publish it, play it publicly — depends on the rights in the original recording, which remains your responsibility."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds for paid passes",
+      "body": "Paid products such as the $9 Pro Pass are one-time digital purchases: access is granted to your browser session immediately after payment, which is why passes are generally **not refundable** once access has been delivered. A refund is available in these cases: the payment went through but the pass never activated; you were charged twice for the same pass; or the charge was unauthorized. To request a refund, contact us within 14 days of the charge through the [contact form](/contact/) with the date, amount and a short description of the problem. We review every request and reply within 2 business days; approved refunds are returned to the original payment method, typically within 5–10 business days, processed by our payment processor Waffo Pancake. Questions before buying are welcome through the same form."
+    },
+    {
+      "id": "breach",
+      "title": "Suspension and termination",
+      "body": "If you break these terms — for example by processing audio you have no rights to, abusing or automating the tool to circumvent its limits, or attempting fraudulent payments — we may take measures proportionate to the breach: warn you, remove or block the affected content or results, limit or revoke a paid pass without refund where the pass was used in the breach, suspend access, or permanently terminate your use of the service. Where practical and lawful, we will tell you which measure was taken and why. Serious breaches (such as fraud or repeat copyright infringement) may end access immediately without prior notice. You remain responsible for any damage caused by your breach, and nothing here limits rights the site owner has under applicable law."
     },
     {
       "id": "no-warranty",

@@ -8,7 +8,7 @@
 // not raw JSON: a visitor who opens one of these addresses in a browser gets
 // words, and a probe that never existed gets a 405.
 
-import { handlePay } from "./payments.mjs";
+import { handlePay, planForRequest } from "./payments.mjs";
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const MAX_PROPS_BYTES = 2048;
@@ -216,10 +216,11 @@ function humanFallback() {
 
 // ---- Plans: the free / paid boundary --------------------------------------
 // GET /api/pay/plan answers every caller the plan facts: whether this visitor
-// is on a paid plan (not yet — the sign-in and checkout a purchase needs are
-// not set up on this Worker), their own limits, and every plan's limits so
-// the pricing page and any future checkout quote the same numbers. No prices:
-// nothing is on sale, so no product, price or checkout exists to quote.
+// holds a paid pass right now (read from the same grant the webhook and the
+// checkout return write, with one bounded server-side refresh of a pending
+// order when the webhook has not landed yet), their own limits, and every
+// plan's limits so the pricing page and checkout quote the same numbers.
+// Prices are not quoted here: the pricing page's own copy owns them.
 const PLAN_LIMITS = {
   free: {
     max_file_mb: 100,
@@ -247,11 +248,12 @@ const PLAN_LIMITS = {
   },
 };
 
-function planAnswer() {
+async function planAnswer(env, request) {
+  const pass = await planForRequest(env, request);
   return {
-    paid: false,
-    plan: null,
-    limits: { ...PLAN_LIMITS.free },
+    paid: Boolean(pass),
+    plan: pass ? pass.tier ?? null : null,
+    limits: { ...PLAN_LIMITS[pass ? "pro" : "free"] },
     used: {},
     plans: {
       free: { id: "free", name: "Free", status: "available", limits: { ...PLAN_LIMITS.free } },
@@ -553,7 +555,7 @@ export async function handleSiteApi(request, env, ctx) {
     if (handled) return handled;
   }
   if (request.method === "GET" && pathname === "/api/pay/plan") {
-    return json(planAnswer(), 200);
+    return json(await planAnswer(env, request), 200);
   }
   if (request.method === "GET" && pathname === "/api/auth/config") {
     return json({ sign_in_ready: signInReady(env) }, 200);
