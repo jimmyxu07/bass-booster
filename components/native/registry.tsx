@@ -19,6 +19,7 @@ import { BassIncreaserOnlinePage } from "./BassIncreaserOnlinePage";
 import { BassBoostToolPage } from "./BassBoostToolPage";
 import { BassBoosterConverterPage } from "./BassBoosterConverterPage";
 import { BassBoostedMeaningPage } from "./BassBoostedMeaningPage";
+import { HowToMakeBassBoostedSongPage } from "./HowToMakeBassBoostedSongPage";
 import { BassBoosterChromeExtensionPage } from "./BassBoosterChromeExtensionPage";
 import { PricingPage } from "./PricingPage";
 import { AboutPage } from "./AboutPage";
@@ -44,6 +45,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/bass-booster/": BassBoosterGuidePage,
   "/how-to-boost-bass/": HowToBoostBassPage,
+  "/how-to-make-bass-boosted-song/": HowToMakeBassBoostedSongPage,
   "/massively-bass-boost-mp3/": MassivelyBassBoostMp3Page,
   "/bass-boosted/": BassBoostedPage,
   "/bass-increaser-online/": BassIncreaserOnlinePage,

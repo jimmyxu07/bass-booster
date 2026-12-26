@@ -283,6 +283,17 @@
       "navLabel": "Chrome extension",
       "lastModified": "2026-12-23",
       "canonical": "/bass-booster-chrome-extension/"
+    },
+    {
+      "path": "/how-to-make-bass-boosted-song/",
+      "contentKey": "how-to-make-bass-boosted-song",
+      "role": "guide",
+      "title": "How to Make a Bass Boosted Song (Step-by-Step Guide)",
+      "description": "Make a bass boosted song step by step: pick the low-shelf frequency and gain, stop clipping, and boost your track right here in the browser.",
+      "index": true,
+      "navLabel": "Make a bass boosted song",
+      "lastModified": "2026-12-26",
+      "canonical": "/how-to-make-bass-boosted-song/"
     }
   ],
   "nav": [
@@ -297,6 +308,10 @@
     {
       "label": "How to boost bass",
       "href": "/how-to-boost-bass/"
+    },
+    {
+      "label": "Make a bass boosted song",
+      "href": "/how-to-make-bass-boosted-song/"
     },
     {
       "label": "Massive MP3 bass boost",
@@ -371,6 +386,10 @@
       "href": "/"
     },
     "/bass-boosted": {
+      "label": "Boost a song",
+      "href": "/bass-boost-tool/"
+    },
+    "/how-to-make-bass-boosted-song": {
       "label": "Boost a song",
       "href": "/bass-boost-tool/"
     },
@@ -1215,6 +1234,10 @@
           "href": "/bass-boosted/"
         },
         {
+          "label": "Make a bass boosted song",
+          "href": "/how-to-make-bass-boosted-song/"
+        },
+        {
           "label": "Bass Increaser",
           "href": "/bass-increaser-online/"
         },
@@ -1270,6 +1293,12 @@
   "footerNote": "Bass Booster is an independent site and is not affiliated with any audio software or player brand. Your audio is processed on your own device and never uploaded.",
   "contactEmail": "hello@bassbooster.online",
   "attribution": false,
+  "freeFirstLaunch": {
+    "reason": "owner_chose",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-R996NP6J6W",
     "clarity": "zl67q00t1z",
@@ -1279,11 +1308,5 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bassbooster.online"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "owner_chose",
-    "deferred": [
-      "google_sign_in"
-    ]
   }
 }
