@@ -169,6 +169,31 @@ export async function passForRequest(env, request) {
     .bind(token)
     .first();
   if (!row) return null;
+  // Conversion milestone: the first real read of a paid pass on this order.
+  // Recorded once per order, server-side; never blocks the pass itself.
+  try {
+    const raw = new Uint8Array(8);
+    crypto.getRandomValues(raw);
+    await env.DB
+      .prepare(
+        `INSERT INTO shipsite_events (id, name, path, props, occurred_at)
+         SELECT ?, 'used_after_pay', ?, ?, ?
+         WHERE NOT EXISTS (
+           SELECT 1 FROM shipsite_events
+           WHERE name = 'used_after_pay' AND json_extract(props, '$.order_id') = ?
+         )`,
+      )
+      .bind(
+        "evt_" + Array.from(raw, (b) => b.toString(16).padStart(2, "0")).join(""),
+        "/",
+        JSON.stringify({ order_id: row.id, tier: row.tier }),
+        new Date().toISOString(),
+        row.id,
+      )
+      .run();
+  } catch {
+    // Analytics must never break a pass read.
+  }
   return { tier: row.tier, passId: PAY_TIERS[row.tier]?.passId ?? row.tier, grantedAt: row.granted_at, email: row.customer_email };
 }
 
@@ -300,6 +325,16 @@ export async function handlePay(request, env, ctx) {
     if (!checkoutUrl) {
       return Response.redirect(`${site}/pricing/?checkout=failed`, 303);
     }
+    // The provider session exists: the funnel's "created" step, recorded
+    // here (server-side) so it is never conflated with a cta_click.
+    ctx?.waitUntil?.(
+      recordPayEvent(db, "checkout_created", {
+        order_id: order.id,
+        tier: tier.tier,
+        mode: pay.mode,
+        project: env.SHIPSITE_PROJECT_ID ?? null,
+      })
+    );
     return new Response(null, {
       status: 303,
       headers: { location: checkoutUrl, "set-cookie": passCookie(order.token, request) },
@@ -385,6 +420,45 @@ function productIdForTier(env, tier) {
 
 function payModeTag(env) {
   return payEnv(env).mode;
+}
+
+// Conversion milestones land in the same shipsite_events stream the site's
+// funnel reads: checkout_created once the provider session exists, paid once
+// the grant flips. Both are written server-side only — never from a browser's
+// word — and a failure to record never stands between a buyer and checkout.
+const eventsSchemaReady = new Map();
+async function ensureEventsTable(db) {
+  let ready = eventsSchemaReady.get(db);
+  if (!ready) {
+    ready = db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS shipsite_events (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          path TEXT NOT NULL DEFAULT '/',
+          props TEXT,
+          occurred_at TEXT NOT NULL
+        )`,
+      )
+      .run();
+    eventsSchemaReady.set(db, ready);
+  }
+  await ready;
+}
+
+async function recordPayEvent(db, name, props, path) {
+  try {
+    await ensureEventsTable(db);
+    const raw = new Uint8Array(8);
+    crypto.getRandomValues(raw);
+    const id = "evt_" + Array.from(raw, (b) => b.toString(16).padStart(2, "0")).join("");
+    await db
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, path || "/pricing/", JSON.stringify(props ?? {}), new Date().toISOString())
+      .run();
+  } catch {
+    // Analytics must never break a payment.
+  }
 }
 
 // Waffo signs its webhooks with its own public key — verifyWebhook checks the
@@ -485,7 +559,20 @@ async function grantOrderIfVerified(env, db, row, { order, metadata, providerOrd
     )
     .bind(providerOrderId, email, now, now, row.id)
     .run();
-  return { granted: (result?.meta?.changes ?? 0) > 0 };
+  const granted = (result?.meta?.changes ?? 0) > 0;
+  if (granted) {
+    // Conversion milestone: the payment actually settled and the pass flipped.
+    // Server-side only, from the verified grant — never a browser's word.
+    await recordPayEvent(db, "paid", {
+      order_id: row.id,
+      tier: row.tier,
+      mode: row.mode,
+      amount_usd: row.amount_cents / 100,
+      provider: row.provider ?? "waffo",
+      provider_order_id: providerOrderId || null,
+    }, row.from_path || undefined);
+  }
+  return { granted };
 }
 
 // Server-side verification of a pending order — used by the checkout return

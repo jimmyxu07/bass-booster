@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@/lib/telemetry";
 
 /** The pricing page's buy control. It shows a buy link only once
  * /api/pay/status reports this environment is actually ready to sell (test
@@ -36,7 +37,11 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
     return <p className="pp-down">Pro Pass is not on sale here yet — the free tool stays exactly as it is.</p>;
   }
   return (
-    <a className="pp-buy" href={`/api/pay/checkout?plan=${plan}&from=/pricing/`}>
+    <a
+      className="pp-buy"
+      href={`/api/pay/checkout?plan=${plan}&from=/pricing/`}
+      onClick={() => track("checkout_start", { plan, from: "/pricing/" })}
+    >
       {label}
       {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}
     </a>

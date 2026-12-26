@@ -1346,6 +1346,20 @@ export function BassBoosterTool({
               Bass Booster
             </a>
           </span>
+          {/* A free, downloadable taste of a finished boost (owner ask):
+              a 30-second excerpt of the demo's boosted render, standard MP3,
+              so a visitor can hear an end result without paying. The click
+              is reported as a download, like the visitor's own export. */}
+          <a
+            className="quiet"
+            href="/audio/free-bass-boosted-sample.mp3"
+            download="bass-booster-free-sample.mp3"
+            title={t.freeSampleLead}
+            aria-label={t.freeSampleAria}
+            onClick={() => track("download", { kind: "free-sample", format: "mp3", seconds: 20 })}
+          >
+            {t.freeSampleAction}
+          </a>
           {/* The pass state beside the result's share row: a paid visitor
               sees the pass is active; a free visitor sees the one quiet
               upgrade note (never a second buy button) — the pass buys on
