@@ -269,6 +269,19 @@ export function BassBoosterTool({
         if (!dead && d?.paid && d?.plan) setPassTier(String(d.plan));
       })
       .catch(() => {});
+    // Whether this environment is actually selling (keys bound, the pro
+    // product live): where no sale can complete, the upgrade note degrades
+    // to nothing instead of a paywall ask that ends on a not-on-sale page.
+    fetch("/api/pay/status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s) => {
+        if (dead) return;
+        const pro = (s?.products ?? []).find(
+          (p: { tier?: string; productId?: unknown }) => p?.tier === "pro",
+        );
+        setSellingReady(Boolean(s?.ready && s?.keysBound && pro?.productId));
+      })
+      .catch(() => {});
     return () => {
       dead = true;
     };
@@ -278,6 +291,9 @@ export function BassBoosterTool({
   // from the plan route): a paid visitor must not be shown the buy ask as a
   // paywall on every result — the note switches to a quiet pass-active line.
   const [passTier, setPassTier] = useState<string | null>(null);
+  // Selling readiness from /api/pay/status (see the load effect): the
+  // upgrade note renders only where the pass can actually be bought.
+  const [sellingReady, setSellingReady] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -1327,7 +1343,7 @@ export function BassBoosterTool({
             <span className="upgrade-note" data-shipsite-pass-active>
               {t.passActive}
             </span>
-          ) : (
+          ) : sellingReady ? (
             <span
               className="upgrade-note"
               data-shipsite-paywall
@@ -1339,7 +1355,7 @@ export function BassBoosterTool({
                 {t.upgradeSee}
               </a>
             </span>
-          )}
+          ) : null}
         </div>
       )}
 
