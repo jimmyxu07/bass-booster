@@ -136,6 +136,14 @@ export async function ensureOrdersTable(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_orders_email ON shipsite_orders (customer_email)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS idx_orders_tier_status ON shipsite_orders (tier, status)`),
   ]);
+  // The project the order was opened for, persisted before the redirect (an
+  // ALTER on a table the batch just created in an older version; ignored when
+  // the column is already there).
+  try {
+    await db.prepare(`ALTER TABLE shipsite_orders ADD COLUMN project_id TEXT`).run();
+  } catch {
+    // column exists
+  }
 }
 
 // The buyer's grant, read from their cookie: what /api/pay/plan reports.
@@ -213,17 +221,20 @@ export async function handlePay(request, env, ctx) {
       token: randomBytes(24).toString("hex"),
     };
     const now = new Date().toISOString();
-    // Persist the opaque order before the buyer leaves: store, mode, tier,
-    // price, and the page to return them to.
+    // Persist the opaque order before the buyer leaves: project, store, mode,
+    // tier, price, and the page to return them to. The order id is also the
+    // merchant reference sent to Waffo (orderMerchantExternalId), so the
+    // returned session joins back to exactly this row.
     await db
       .prepare(
         `INSERT INTO shipsite_orders
-         (id, provider, store_id, mode, tier, period, status, amount_cents, currency, session_key, from_path, created_at, updated_at)
-         VALUES (?, 'waffo', ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`
+         (id, provider, store_id, project_id, mode, tier, period, status, amount_cents, currency, session_key, from_path, created_at, updated_at)
+         VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         order.id,
         env.WAFFO_STORE_ID,
+        env.SHIPSITE_PROJECT_ID ?? null,
         pay.mode,
         tier.tier,
         tier.period,
@@ -249,6 +260,10 @@ export async function handlePay(request, env, ctx) {
       session = await client.checkout.createSession({
         productId: productIdForTier(env, tier),
         currency: tier.currency,
+        // The merchant reference is what survives on Waffo's order, payment,
+        // refund and webhook payloads even if checkout metadata does not —
+        // every callback joins on it, never on the session id.
+        orderMerchantExternalId: order.id,
         metadata: {
           order_id: order.id,
           shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
@@ -285,13 +300,24 @@ export async function handlePay(request, env, ctx) {
     if (!orderId) return Response.redirect(`${site}/pricing/?checkout=failed`, 303);
     const row = await db.prepare(`SELECT * FROM shipsite_orders WHERE id = ? LIMIT 1`).bind(orderId).first();
     const from = keptPath(row?.from_path, site) ?? "/pricing/";
-    if (outcome !== "success" || !row || row.status !== "granted") {
-      // Canceled, failed, or still unpaid (the webhook drives the grant): the
-      // kept page says which, and polls /api/pay/plan either way.
-      const q = outcome === "success" ? "success" : outcome;
-      return Response.redirect(`${site}${from}${from.includes("?") ? "&" : "?"}checkout=${q}&order=${orderId}`, 303);
+    let q;
+    if (!row || row.provider !== "waffo") {
+      q = "mismatch";
+    } else if (outcome !== "success") {
+      q = outcome;
+    } else if (row.status === "granted") {
+      q = "success";
+    } else if (row.status === "pending") {
+      // A success URL alone proves nothing: verify the settled payment
+      // server-side against Waffo with this environment's own credentials
+      // before the kept page may say success. Unverifiable stays pending.
+      const verdict = await verifyPendingOrder(env, db, row);
+      q = verdict.granted ? "success" : verdict.mismatch ? "mismatch" : "pending";
+    } else {
+      // mismatch, failed, refunded — the row already says which.
+      q = row.status === "mismatch" ? "mismatch" : "failed";
     }
-    return Response.redirect(`${site}${from}${from.includes("?") ? "&" : "?"}checkout=success&order=${orderId}`, 303);
+    return Response.redirect(`${site}${from}${from.includes("?") ? "&" : "?"}checkout=${q}&order=${orderId}`, 303);
   }
 
   if (request.method === "POST" && path === "/api/pay/webhook") {
@@ -352,6 +378,10 @@ function payModeTag(env) {
 
 // Waffo signs its webhooks with its own public key — verifyWebhook checks the
 // signature; we check project, store, mode, order and amount before granting.
+// Waffo's real envelope is { eventType, storeId, mode, data }: order.* events
+// carry the order (with orderMetadata and the merchant reference) in `data`;
+// checkout.* carry only { sessionId, status, orderId }, no amount, so they can
+// never grant on their own — they are acknowledged without side effects.
 async function handleWebhook(request, env, ctx) {
   const raw = await request.text();
   let event;
@@ -360,57 +390,230 @@ async function handleWebhook(request, env, ctx) {
   } catch {
     return json({ error: "bad_signature" }, 400);
   }
-  const type = String(event?.type ?? event?.eventType ?? "");
-  const order = event?.order ?? event?.data?.order ?? event?.data ?? {};
-  const status = String(order?.status ?? "").toLowerCase();
-  const paid = ["paid", "completed", "succeeded", "complete"].includes(status) ||
-    type === "order.completed" || type === "order.paid";
-  const refunded = type === "order.refunded" || status === "refunded";
-  const metadata = order?.orderMetadata ?? order?.metadata ?? {};
-  const orderId = String(metadata.order_id ?? "");
-  if (!orderId) return json({ received: true, matched: false });
-
   const db = env.DB;
-  const row = await db.prepare(`SELECT * FROM shipsite_orders WHERE id = ? LIMIT 1`).bind(orderId).first();
-  if (!row) return json({ received: true, matched: false });
+  const type = String(event?.eventType ?? event?.type ?? "");
+  const data = event?.data ?? {};
+  const order = data?.order ?? data;
+  const metadata = order?.orderMetadata ?? order?.metadata ?? {};
+  // The join key is the merchant reference we wrote before the redirect. A
+  // session id is not an order id; a missing reference is acknowledged and
+  // never joined by "the last pending row".
+  const reference = String(data?.orderMerchantExternalId ?? metadata?.order_id ?? "").trim();
+  if (!reference) return json({ received: true, matched: false });
+  const row = await db.prepare(`SELECT * FROM shipsite_orders WHERE id = ? LIMIT 1`).bind(reference).first();
+  if (!row || row.provider !== "waffo") return json({ received: true, matched: false });
+  const eventStore = String(event?.storeId ?? order?.storeId ?? "");
+  if (eventStore && eventStore !== row.store_id) return json({ received: true, matched: false });
 
+  const refunded = type === "order.refunded" || type === "refund.completed";
   if (refunded) {
     await db
       .prepare(`UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status = 'granted'`)
-      .bind(new Date().toISOString(), orderId)
+      .bind(new Date().toISOString(), row.id)
       .run();
     return json({ received: true, refunded: true });
   }
+  const paid =
+    ["order.completed", "order.paid"].includes(type) ||
+    ["paid", "completed", "succeeded", "complete"].includes(
+      String(order?.status ?? data?.status ?? "").toLowerCase(),
+    );
   if (!paid) return json({ received: true, matched: true });
 
-  // Every binding must hold before the grant: project, store, mode, tier and
-  // the approved amount. Anything else stays ungranted.
+  const providerOrderId = String(order?.id ?? order?.orderId ?? data?.orderId ?? "");
+  const amountKnown =
+    Number.isFinite(Number(order?.amount ?? order?.totalAmount ?? NaN)) ||
+    Number.isFinite(Number(order?.amountCents ?? order?.totalAmountCents ?? NaN));
+  if (!amountKnown) {
+    // This event carries no amount to check: verify the whole order
+    // server-side with our credentials instead of trusting the event's word
+    // for it — same lookup the checkout return uses.
+    const verdict = await verifyPendingOrder(env, db, row);
+    return json({ received: true, granted: verdict.granted, reason: verdict.reason ?? undefined });
+  }
+  const outcome = await grantOrderIfVerified(env, db, row, {
+    order: order,
+    metadata,
+    providerOrderId,
+  });
+  return json({ received: true, granted: outcome.granted, reason: outcome.reason ?? undefined });
+}
+
+// The single grant both the webhook and the return verification go through:
+// every binding must hold before an order flips from pending to granted, and
+// the flip itself is atomic and idempotent — only a pending row updates, so a
+// duplicate callback or a retried delivery grants exactly once.
+async function grantOrderIfVerified(env, db, row, { order, metadata, providerOrderId }) {
   const tier = PAY_TIERS[row.tier];
+  const amount = Number(order?.amount ?? order?.totalAmount ?? NaN);
+  const amountCents = Number(order?.amountCents ?? order?.totalAmountCents ?? NaN);
   const amountOk =
-    Number(order?.amount ?? order?.totalAmount ?? NaN) === row.amount_cents / 100 ||
-    Number(order?.amountCents ?? order?.totalAmountCents ?? NaN) === row.amount_cents;
-  const projectOk = !env.SHIPSITE_PROJECT_ID || metadata.shipsite_project_id === env.SHIPSITE_PROJECT_ID;
-  const storeOk = String(metadata.store_id ?? row.store_id) === row.store_id;
-  const modeOk = String(metadata.mode ?? row.mode) === row.mode;
+    amount === row.amount_cents / 100 || amountCents === row.amount_cents;
+  // Absent metadata proves nothing (Waffo may drop it past the checkout);
+  // metadata that conflicts with the row we joined by reference is a mismatch.
+  const projectOk =
+    !env.SHIPSITE_PROJECT_ID ||
+    metadata?.shipsite_project_id === undefined ||
+    String(metadata.shipsite_project_id) === env.SHIPSITE_PROJECT_ID;
+  const storeOk = String(metadata?.store_id ?? row.store_id) === row.store_id;
+  const modeOk = String(metadata?.mode ?? row.mode) === row.mode;
   if (!tier || !projectOk || !storeOk || !modeOk || !amountOk) {
     await db
       .prepare(`UPDATE shipsite_orders SET status = 'mismatch', updated_at = ? WHERE id = ? AND status = 'pending'`)
-      .bind(new Date().toISOString(), orderId)
+      .bind(new Date().toISOString(), row.id)
       .run();
-    return json({ received: true, granted: false, reason: "binding_mismatch" });
+    return { granted: false, reason: "binding_mismatch" };
   }
   const email = String(order?.buyerEmail ?? order?.customerEmail ?? order?.email ?? "").trim().toLowerCase();
-  // Atomic idempotent grant: only a pending order flips to granted, exactly once.
   const now = new Date().toISOString();
   const result = await db
     .prepare(
       `UPDATE shipsite_orders
-       SET status = 'granted', provider_order_id = ?, customer_email = COALESCE(NULLIF(?, ''), customer_email), granted_at = ?, updated_at = ?
+       SET status = 'granted', provider_order_id = COALESCE(NULLIF(?, ''), provider_order_id), customer_email = COALESCE(NULLIF(?, ''), customer_email), granted_at = COALESCE(granted_at, ?), updated_at = ?
        WHERE id = ? AND status = 'pending'`
     )
-    .bind(String(order?.id ?? order?.orderId ?? ""), email, now, now, orderId)
+    .bind(providerOrderId, email, now, now, row.id)
     .run();
-  return json({ received: true, granted: (result?.meta?.changes ?? 0) > 0 });
+  return { granted: (result?.meta?.changes ?? 0) > 0 };
+}
+
+// Server-side verification of a pending order — used by the checkout return
+// and the bounded plan refresh. Neither may trust the success URL: the
+// settled payment is retrieved by the merchant reference we wrote before the
+// redirect (never "the last pending row"; a session id is not an order id),
+// the original order is retrieved with this environment's own credentials,
+// and every binding — store, project, product, mode, currency, and the amount
+// on both the order and the payment, discounts included — must hold before
+// the row grants through the same atomic idempotent path the webhook uses.
+// A payment that has not settled yet leaves the row pending; a binding that
+// conflicts marks it mismatch.
+const VERIFY_TTL_MS = 24 * 3600 * 1000;
+const SETTLED_STATUSES = ["succeeded", "paid", "completed", "complete"];
+export async function verifyPendingOrder(env, db, row) {
+  const fail = (reason) => ({ verified: false, granted: false, reason });
+  if (!row || row.provider !== "waffo") return fail("not_waffo");
+  if (row.status !== "pending") return fail(`status_${row.status}`);
+  const created = Date.parse(row.created_at ?? "");
+  if (!Number.isFinite(created) || Date.now() - created > VERIFY_TTL_MS) return fail("expired");
+  const { client } = clientFor(env);
+  if (!client || !env.WAFFO_STORE_ID || row.store_id !== env.WAFFO_STORE_ID) return fail("not_ready");
+  if (env.SHIPSITE_PROJECT_ID && row.project_id !== env.SHIPSITE_PROJECT_ID) return fail("project_mismatch");
+  if (!PAY_TIERS[row.tier]) return fail("tier_unknown");
+
+  // 1. The settled payment, joined by this order's own merchant reference.
+  let payment = null;
+  try {
+    const res = await client.graphql.query({
+      query: `query ($ref: String!) {
+        payments(filter: { orderMerchantExternalId: { eq: $ref } }) {
+          id orderId status orderMerchantExternalId
+          snapshotAmountDetails { currency subtotal taxAmount total }
+        }
+      }`,
+      variables: { ref: row.id },
+    });
+    const payments = res?.data?.payments ?? res?.payments ?? [];
+    payment = payments.find((p) => p?.orderMerchantExternalId === row.id) ?? null;
+  } catch {
+    return fail("lookup_failed");
+  }
+  if (!payment) return fail("no_payment");
+  if (!SETTLED_STATUSES.includes(String(payment.status ?? "").toLowerCase())) {
+    return fail(`payment_${String(payment.status ?? "unknown").toLowerCase()}`);
+  }
+  const providerOrderId = String(payment.orderId ?? payment.onetimeOrder?.id ?? "");
+  if (!providerOrderId) return fail("no_order");
+
+  // 2. The original checkout's own order, retrieved with the same credentials.
+  let order = null;
+  try {
+    const res = await client.graphql.query({
+      query: `query ($id: String!) {
+        onetimeOrder(id: $id) {
+          id buyerEmail currency status testMode
+          priceSnapshot { currency subtotal taxAmount total }
+          onetimeProduct { id }
+          payments { id status snapshotAmountDetails { currency subtotal taxAmount total } }
+        }
+      }`,
+      variables: { id: providerOrderId },
+    });
+    order = res?.data?.onetimeOrder ?? res?.onetimeOrder ?? null;
+  } catch {
+    return fail("lookup_failed");
+  }
+  if (!order) return fail("order_missing");
+
+  // 3. Every binding, from the provider's own data.
+  let expectedProduct = null;
+  try {
+    expectedProduct = await productIdForTier(env, PAY_TIERS[row.tier]);
+  } catch {
+    expectedProduct = null;
+  }
+  const orderCents = Math.round(Number(order.priceSnapshot?.total) * 100);
+  const payCents = Math.round(Number(payment.snapshotAmountDetails?.total) * 100);
+  const settled = (order.payments ?? []).find(
+    (p) =>
+      p?.id === payment.id &&
+      SETTLED_STATUSES.includes(String(p?.status ?? "").toLowerCase()),
+  );
+  const checks = [
+    [Boolean(expectedProduct) && order.onetimeProduct?.id === expectedProduct, "product_mismatch"],
+    [order.testMode === (row.mode === "test"), "mode_mismatch"],
+    [
+      String(order.currency ?? "").toUpperCase() === String(row.currency ?? "USD").toUpperCase(),
+      "currency_mismatch",
+    ],
+    [orderCents === row.amount_cents, "amount_mismatch"],
+    [payCents === row.amount_cents, "amount_mismatch"],
+    [Boolean(settled), "payment_missing"],
+  ];
+  const bad = checks.find(([ok]) => !ok);
+  if (bad) {
+    await db
+      .prepare(`UPDATE shipsite_orders SET status = 'mismatch', updated_at = ? WHERE id = ? AND status = 'pending'`)
+      .bind(new Date().toISOString(), row.id)
+      .run();
+    return { verified: false, granted: false, reason: bad[1], mismatch: true };
+  }
+
+  // 4. Grant through the shared atomic idempotent path, with the bindings the
+  //    provider itself returned (the row was joined by its own reference).
+  const outcome = await grantOrderIfVerified(env, db, row, {
+    order: { status: order.status, buyerEmail: order.buyerEmail, amount: orderCents / 100, amountCents: orderCents },
+    metadata: {
+      order_id: row.id,
+      shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+      shipsite_tier_id: row.tier,
+      store_id: row.store_id,
+      mode: row.mode,
+    },
+    providerOrderId: order.id,
+  });
+  return { verified: true, granted: outcome.granted, reason: outcome.reason ?? undefined };
+}
+
+// What the page and the pricing rails read: the buyer's own grant, plus one
+// bounded server-side refresh — if this session's newest pending Waffo order
+// verifies against the provider right now (the webhook may not have landed
+// yet), it grants now; anything unverifiable, refunded or mismatched stays
+// ungranted and re-reads as free.
+export async function planForRequest(env, request) {
+  const direct = await passForRequest(env, request);
+  if (direct || !env.DB) return direct;
+  const token = readPassCookie(request);
+  if (!token) return null;
+  const row = await env.DB
+    .prepare(
+      `SELECT * FROM shipsite_orders WHERE session_key = ? AND provider = 'waffo' AND status = 'pending'
+       ORDER BY created_at DESC LIMIT 1`,
+    )
+    .bind(token)
+    .first();
+  if (!row) return null;
+  await verifyPendingOrder(env, env.DB, row);
+  return passForRequest(env, request);
 }
 
 export function constantTimeEqual(a, b) {
