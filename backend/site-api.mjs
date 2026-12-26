@@ -9,6 +9,7 @@
 // words, and a probe that never existed gets a 405.
 
 import { handlePay, planForRequest } from "./payments.mjs";
+import { settleTrialTask } from "./trial-task.mjs";
 
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const MAX_PROPS_BYTES = 2048;
@@ -143,15 +144,20 @@ async function storeEvent(request, env, ctx) {
   const name = str(body.name);
   if (!EVENT_NAME.test(name)) return json({ error: "invalid_name" }, 400);
   const path = str(body.path).slice(0, 512) || "/";
+  const propsObj =
+    typeof body.props === "object" && body.props !== null && !Array.isArray(body.props) ? body.props : null;
   let propsJson = "{}";
-  if (typeof body.props === "object" && body.props !== null && !Array.isArray(body.props)) {
+  if (propsObj) {
     try {
-      propsJson = JSON.stringify(body.props);
+      propsJson = JSON.stringify(propsObj);
     } catch {
       propsJson = "{}";
     }
   }
   if (propsJson.length > MAX_PROPS_BYTES) propsJson = "{}";
+  // trial_task is the Worker's own settlement, written only server-side from
+  // the job's existing completion reporting — never from a browser's word.
+  if (name === "trial_task") return json({ error: "forbidden" }, 403);
   const id = hexId("evt_");
   const occurredAt = new Date().toISOString();
   await env.DB
@@ -166,6 +172,9 @@ async function storeEvent(request, env, ctx) {
       .bind(new Date(Date.now() - NINETY_DAYS_MS).toISOString())
       .run()
   );
+  // The trial_task settlement row for this job is derived here, from what the
+  // server itself can see (the reserved entitlement), not from props.
+  ctx.waitUntil(settleTrialTask(env, request, name, propsObj, ctx));
   return json({ ok: true, id }, 201);
 }
 

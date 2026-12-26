@@ -318,6 +318,10 @@ export function BassBoosterTool({
   // moment it started, and what the last job ran with (retry vs adjust).
   const pendingJobRef = useRef<PendingJob | null>(null);
   const jobStartedAtRef = useRef(0);
+  // The job's own settlement id (the server's trial_task row keys on it) and
+  // whether the job's input came from the sample library (excluded there).
+  const jobIdRef = useRef("");
+  const demoJobRef = useRef(false);
   const lastJobSettingsRef = useRef<{ intensity: number; cutoff: number; anticlip: boolean } | null>(null);
   const lastJobFileRef = useRef<{ name: string; size: number; lastModified: number } | null>(null);
 
@@ -430,7 +434,10 @@ export function BassBoosterTool({
 
   const doBoost = useCallback(
     async (source: LoadedAudio, generation: number, fromChain = false) => {
-      if (!fromChain) jobStartedAtRef.current = Date.now();
+      if (!fromChain) {
+        jobStartedAtRef.current = Date.now();
+        jobIdRef.current = crypto.randomUUID();
+      }
       // A job still unreported from before ends here: the visitor's first
       // action was to render again — retry on the same input and settings,
       // adjust when the settings moved.
@@ -486,6 +493,8 @@ export function BassBoosterTool({
         setDataState("success");
         track("task_complete", {
           capability: "bass-boost",
+          job_id: jobIdRef.current,
+          demo: demoJobRef.current,
           intensity,
           cutoff,
           limited: boost.limited,
@@ -516,7 +525,7 @@ export function BassBoosterTool({
         setProgress(0);
         setError({ body: t.errorJob });
         setDataState("error");
-        track("task_error", { capability: "bass-boost", reason });
+        track("task_error", { capability: "bass-boost", job_id: jobIdRef.current, demo: demoJobRef.current, reason });
         lastJobSettingsRef.current = { intensity, cutoff, anticlip };
         lastJobFileRef.current = {
           name: source.file.name,
@@ -564,6 +573,8 @@ export function BassBoosterTool({
       demoAbortRef.current?.abort();
       demoAbortRef.current = null;
       jobStartedAtRef.current = Date.now();
+      jobIdRef.current = crypto.randomUUID();
+      demoJobRef.current = stageKey === "demo";
       // New input while a previous job is unreported: the same file again
       // is a retry, a different one is another.
       if (pendingJobRef.current) {
@@ -642,7 +653,7 @@ export function BassBoosterTool({
           cutoffHz: settingsRef.current.cutoff,
           guard: settingsRef.current.anticlip ? 1 : 0,
         };
-        track("task_error", { capability: "bass-boost", reason });
+        track("task_error", { capability: "bass-boost", job_id: jobIdRef.current, demo: demoJobRef.current, reason });
         if (decodeError instanceof AudioDecodeError) {
           setError({
             body:
@@ -738,7 +749,7 @@ export function BassBoosterTool({
       // funnel's failure step never sees a stopped job and start→result
       // becomes unmeasurable for every cancel.
       if (stage === "boosting" || stage === "finishing") {
-        track("task_error", { capability: "bass-boost", reason: "cancelled" });
+        track("task_error", { capability: "bass-boost", job_id: jobIdRef.current, demo: demoJobRef.current, reason: "cancelled" });
       }
       lastJobSettingsRef.current = { ...settingsRef.current };
       if (loaded) {
@@ -879,7 +890,7 @@ export function BassBoosterTool({
       stopEstimate();
       // A newer job owns the panel: leave its state alone.
       if (generationRef.current !== generation) return;
-      track("task_error", { capability: "bass-boost", reason: "demo_fetch_failed" });
+      track("task_error", { capability: "bass-boost", job_id: jobIdRef.current, demo: true, reason: "demo_fetch_failed" });
       pendingJobRef.current = {
         outcome: "error",
         reason: "demo_fetch_failed",
@@ -1467,7 +1478,7 @@ export function BassBoosterTool({
                   download={loaded ? outputFileName(loaded.file.name) : "bass-boosted.wav"}
                   onClick={() => {
                     reportJob("download");
-                    track("export", { capability: "bass-boost", format: "wav" });
+                    track("export", { capability: "bass-boost", format: "wav", job_id: jobIdRef.current, demo: demoJobRef.current });
                   }}
                 >
                   {t.downloadWav}
