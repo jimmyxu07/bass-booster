@@ -46,6 +46,14 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     ))}
                   </div>
                 ) : null}
+                {/* Pass holders manage or cancel from here; new passes are
+                    not on sale yet, so the control always shows. */}
+                <p className="portal-row">
+                  <a className="quiet" href="/api/pay/portal" data-shipsite-billing-portal>
+                    Manage Pro Pass
+                  </a>
+                  <span> Already bought a pass? Manage or cancel it here — new passes are coming soon.</span>
+                </p>
               </section>
             ) : null}
             {table ? (

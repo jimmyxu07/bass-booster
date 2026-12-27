@@ -2324,6 +2324,16 @@ main li a {
 .plan-card.recommended {
   border-color: var(--accent);
 }
+.portal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+}
+.portal-row span {
+  color: var(--text-muted);
+}
 .plan-card p.plan-badge {
   display: inline-block;
   margin: 0 0 8px;

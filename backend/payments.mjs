@@ -156,6 +156,13 @@ export async function ensureOrdersTable(db) {
   } catch {
     // column exists
   }
+  try {
+    await db.prepare(`ALTER TABLE shipsite_orders ADD COLUMN from_path TEXT`).run();
+  } catch {
+    // column exists — but a table made by the 0003 migration lacks it, and
+    // the checkout INSERT writes it: without this ALTER every checkout on
+    // such a database dies into ?checkout=failed.
+  }
 }
 
 // The buyer's grant, read from their cookie: what /api/pay/plan reports.
@@ -206,7 +213,7 @@ export async function payStatus(env) {
       try {
         const list = await listStoreProducts(client, env.WAFFO_STORE_ID);
         const found = (list?.items ?? list ?? []).find(
-          (p) => p?.metadata?.shipsite_tier_id === tier.tier || p?.metadata?.shipsite_tier_id === tier.passId
+          (p) => productMeta(p)?.shipsite_tier_id === tier.tier || productMeta(p)?.shipsite_tier_id === tier.passId
         );
         productId = found?.id ?? null;
       } catch {
@@ -223,6 +230,91 @@ export async function payStatus(env) {
     store: env.WAFFO_STORE_ID ?? null,
     products,
   };
+}
+
+// Waffo's GraphQL has been seen returning product.metadata as a JSON string
+// rather than an object: the tier lookup misses and checkout reports
+// product_missing. Normalize both shapes before reading a tier tag.
+function productMeta(p) {
+  if (!p?.metadata) return null;
+  if (typeof p.metadata === "string") {
+    try {
+      return JSON.parse(p.metadata);
+    } catch {
+      return null;
+    }
+  }
+  return p.metadata;
+}
+
+// GET /api/pay/portal — the pass holder's manage page: pass tier, status and
+// the contact path to cancel or ask about a charge. A visitor without a
+// granted pass cookie is redirected to pricing.
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+  );
+}
+
+async function payPortal(request, env, db) {
+  const site = siteOrigin(request);
+  const token = readPassCookie(request);
+  let row = null;
+  if (token) {
+    row = await db
+      .prepare(
+        `SELECT id, tier, status, granted_at, customer_email, amount_cents, currency FROM shipsite_orders
+         WHERE session_key = ? AND status = 'granted' ORDER BY granted_at DESC LIMIT 1`
+      )
+      .bind(token)
+      .first();
+  }
+  if (!row) return Response.redirect(`${site}/pricing/`, 303);
+  const title = PAY_TIERS[row.tier]?.title ?? "Pro Pass";
+  const amount = row.amount_cents != null ? `$${(row.amount_cents / 100).toFixed(2)}` : "$9";
+  const granted = row.granted_at ? esc(String(row.granted_at).slice(0, 10)) : "—";
+  const email = row.customer_email ? esc(row.customer_email) : "—";
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manage your ${esc(title)} – Bass Booster</title>
+<style>
+  body { margin: 0; background: #faf9f6; color: #1c1917; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 8px; }
+  p { line-height: 1.6; margin: 12px 0; }
+  .card { background: #fff; border: 1px solid #e7e2d9; border-radius: 12px; padding: 8px 24px; margin: 24px 0; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #f0ece4; }
+  .row:last-child { border-bottom: none; }
+  .k { color: #78716c; }
+  .v { font-weight: 600; text-align: right; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>Manage your ${esc(title)}</h1>
+<p>Your pass is active on this browser. Here is what it covers, and how to change it.</p>
+<div class="card">
+  <div class="row"><span class="k">Pass</span><span class="v">${esc(title)}</span></div>
+  <div class="row"><span class="k">Price</span><span class="v">${esc(amount)} · one-time, no renewal</span></div>
+  <div class="row"><span class="k">Status</span><span class="v">Active</span></div>
+  <div class="row"><span class="k">Activated</span><span class="v">${granted}</span></div>
+  <div class="row"><span class="k">Receipt sent to</span><span class="v">${email}</span></div>
+</div>
+<p>To cancel your pass, or to ask about a charge or a refund, write to
+<a href="mailto:hello@bassbooster.online">hello@bassbooster.online</a> or use the
+<a href="/contact/">contact form</a>. We review every request and reply within 2 business days.</p>
+<p><a href="/pricing/">Back to pricing</a> · <a href="/">Back to the tool</a></p>
+</main>
+</body>
+</html>`;
+  return new Response(html, {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
 }
 
 // A bot probing the checkout address: a real browser navigation is a redirect,
@@ -243,14 +335,29 @@ export async function handlePay(request, env, ctx) {
     return json(await payStatus(env));
   }
 
+  // The pass holder's manage page (tier, status, cancel contact path);
+  // anyone else is sent back to pricing.
+  if (request.method === "GET" && path === "/api/pay/portal") {
+    return payPortal(request, env, db);
+  }
+
   if (request.method === "GET" && path === "/api/pay/checkout") {
-    if (isCrawler(request)) return new Response("Not found", { status: 404 });
+    if (isCrawler(request)) return Response.redirect(`${site}/pricing/?checkout=coming-soon`, 303);
     const tierId = (url.searchParams.get("plan") ?? "").trim();
     const tier = PAY_TIERS[tierId];
     const { pay, client } = clientFor(env);
     if (!tier || !client || !env.WAFFO_STORE_ID) {
-      // Nothing to sell from here: no live keys (production) or no pass.
-      return Response.redirect(`${site}/pricing/?checkout=failed`, 303);
+      // Nothing to sell from here: no keys bound in this environment or no
+      // pass to sell — sales are not open. The buyer goes back to pricing
+      // as coming-soon, never a 404 or a raw error.
+      return Response.redirect(`${site}/pricing/?checkout=coming-soon`, 303);
+    }
+    // The tier's product must exist in this store before any order is opened:
+    // a missing product (product_missing) means sales are not open for this
+    // tier yet, and the buyer is redirected, never shown an error.
+    const productId = await productIdForTier(env, tier).catch(() => null);
+    if (!productId) {
+      return Response.redirect(`${site}/pricing/?checkout=coming-soon`, 303);
     }
     const back = keptPath(url.searchParams.get("from"), site);
     const order = {
@@ -262,27 +369,33 @@ export async function handlePay(request, env, ctx) {
     // tier, price, and the page to return them to. The order id is also the
     // merchant reference sent to Waffo (orderMerchantExternalId), so the
     // returned session joins back to exactly this row.
-    await db
-      .prepare(
-        `INSERT INTO shipsite_orders
-         (id, provider, store_id, project_id, mode, tier, period, status, amount_cents, currency, session_key, from_path, created_at, updated_at)
-         VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .bind(
-        order.id,
-        env.WAFFO_STORE_ID,
-        env.SHIPSITE_PROJECT_ID ?? null,
-        pay.mode,
-        tier.tier,
-        tier.period,
-        tier.priceCents,
-        tier.currency,
-        order.token,
-        back ?? "/",
-        now,
-        now
-      )
-      .run();
+    try {
+      await db
+        .prepare(
+          `INSERT INTO shipsite_orders
+           (id, provider, store_id, project_id, mode, tier, period, status, amount_cents, currency, session_key, from_path, created_at, updated_at)
+           VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?)`
+        )
+        .bind(
+          order.id,
+          env.WAFFO_STORE_ID,
+          env.SHIPSITE_PROJECT_ID ?? null,
+          pay.mode,
+          tier.tier,
+          tier.period,
+          tier.priceCents,
+          tier.currency,
+          order.token,
+          back ?? "/",
+          now,
+          now
+        )
+        .run();
+    } catch {
+      // The order could not be opened (database unavailable): send the buyer
+      // back to pricing instead of failing their navigation with a raw error.
+      return Response.redirect(`${site}/pricing/?checkout=failed`, 303);
+    }
     let session;
     try {
       const referer = (() => {
@@ -295,7 +408,7 @@ export async function handlePay(request, env, ctx) {
       })();
       const from = back ?? keptPath(referer, site) ?? "/";
       session = await client.checkout.createSession({
-        productId: productIdForTier(env, tier),
+        productId,
         currency: tier.currency,
         // The merchant reference is what survives on Waffo's order, payment,
         // refund and webhook payloads even if checkout metadata does not —
@@ -409,11 +522,16 @@ function productIdForTier(env, tier) {
       const { client } = clientFor(env);
       const items = await listStoreProducts(client, env.WAFFO_STORE_ID);
       const found = items.find(
-        (p) => p?.metadata?.shipsite_tier_id === tier.tier && (p?.status ?? "active") === "active"
+        (p) => productMeta(p)?.shipsite_tier_id === tier.tier && (p?.status ?? "active") === "active"
       );
       if (!found) throw new Error(`product_missing:${tier.tier}`);
       return found.id;
-    })();
+    })().catch((err) => {
+      // A failed lookup must not poison the cache: once the product is
+      // published, the next checkout resolves it without a redeploy.
+      delete productIdForTier.cache[key];
+      throw err;
+    });
   }
   return productIdForTier.cache[key];
 }
