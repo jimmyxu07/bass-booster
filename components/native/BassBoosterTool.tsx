@@ -279,7 +279,7 @@ export function BassBoosterTool({
         const pro = (s?.products ?? []).find(
           (p: { tier?: string; productId?: unknown }) => p?.tier === "pro",
         );
-        setSellingReady(Boolean(s?.ready && s?.keysBound && pro?.productId));
+        setSellingReady(Boolean(s?.salesOpen && s?.ready && s?.keysBound && pro?.productId));
       })
       .catch(() => {});
     return () => {
@@ -1387,7 +1387,16 @@ export function BassBoosterTool({
               </a>{" "}
               <a href="/pricing/" className="quiet" data-shipsite-cta>{t.upgradeSee}</a>
             </span>
-          ) : null}
+          ) : (
+            /* Sales closed (SALES_OPEN false): the paywall renders as a
+               coming-soon note — the offer stays described, but there is no
+               buy control and no link into checkout, only the pricing page
+               that explains the pass and its launch. */
+            <span className="upgrade-note" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro" data-shipsite-sales-closed="true">
+              {t.upgradeAsk}{" "}
+              <a href="/pricing/" className="quiet" data-shipsite-cta>{t.upgradeSee}</a>
+            </span>
+          )}
         </div>
       )}
 

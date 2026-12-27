@@ -2,7 +2,7 @@
   "title": "Pricing – Bass Booster Free, Pro and Studio",
   "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes, and what the Pro Pass ($9 once) adds.",
   "h1": "Pricing",
-  "heroText": "Every boost on this site runs free, right in your browser. The Pro Pass locks in the paid extras — batch runs, cloud processing past your browser's memory, MP3 export — at today's price. Here is exactly what each tier includes, and what never changes.",
+  "heroText": "Every boost on this site runs free, right in your browser. The Pro Pass is coming soon and will lock in the paid extras — batch runs, cloud processing past your browser's memory, MP3 export — when it launches. Here is exactly what each tier includes, and what never changes.",
   "ctas": [
     {
       "label": "Boost a song now",
@@ -22,10 +22,10 @@
           "body": "All five presets. Boosts with no daily cap. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
         },
         {
-          "title": "Pro Pass — $9, once",
+          "title": "Pro Pass — $9, once (coming soon)",
           "price": "$9",
           "period": "once, yours for good",
-          "body": "One payment, no renewal, no subscription. The pass covers every Pro feature the day it ships: cloud renders that finish in seconds, batch runs of up to 10 files at up to 2 GB each, MP3 export out alongside WAV, and 30 days of cloud boost history. Paid once, it is yours for good — including everything Pro adds later. The free tier stays exactly as it is today."
+          "body": "Coming soon — not on sale yet. Planned as one payment, no renewal, no subscription. The pass covers every Pro feature the day it ships: cloud renders that finish in seconds, batch runs of up to 10 files at up to 2 GB each, MP3 export out alongside WAV, and 30 days of cloud boost history. Paid once, it is yours for good — including everything Pro adds later. The free tier stays exactly as it is today."
         },
         {
           "title": "Studio — coming soon",
@@ -56,7 +56,7 @@
     {
       "id": "when",
       "title": "What is on sale today",
-      "body": "The Pro Pass is on sale now: the buy button on this page opens the hosted checkout, and your pass activates the moment payment clears. Paid and the page did not catch up? The receipt email brings the pass back — no account needed. Studio is not on sale yet: it opens when preset sync ships, and this page will say so the day it does. The free tool stays exactly as it is."
+      "body": "Nothing yet. The Pro Pass is coming soon and is not on sale while it is not: there is no buy button anywhere on the site today, and nothing is being charged. When it launches, buying opens the hosted checkout here and the pass activates the moment payment clears. Buying will never need an account either: the receipt email that follows payment carries a restore link, so the pass follows you to any new browser or device. Studio opens later still, when preset sync ships, and this page will say so the day either goes on sale. The free tool stays exactly as it is."
     },
     {
       "id": "why",
@@ -74,8 +74,8 @@
       "answer": "Bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices.\n\nThe exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
     },
     {
-      "question": "Is the Pro Pass on sale now, and what does it cost?",
-      "answer": "Yes — $9 once, no renewal, no subscription.\n\nYou never make an account to buy: the receipt email that follows payment carries a restore link, so the pass follows you to any new browser or device. Studio opens later; its price will be announced here the day it opens."
+      "question": "Is the Pro Pass on sale yet, and what will it cost?",
+      "answer": "Not yet — it is coming soon, planned at $9 once, no renewal, no subscription. There is no buy button anywhere on the site while it is not on sale, and nothing is being charged today.\n\nWhen it launches you still never make an account to buy: the receipt email that follows payment carries a restore link, so the pass follows you to any new browser or device. Studio opens later; its price will be announced here the day it opens."
     }
   ],
   "schema": {
