@@ -2334,6 +2334,37 @@ main li a {
   font-size: 13px;
   font-weight: 700;
 }
+.pp-buy {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #17140f;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pp-buy:hover {
+  filter: brightness(1.06);
+}
+.pp-buy.pp-pending {
+  background: var(--surface-2, transparent);
+  color: var(--text-muted, inherit);
+  border: 1px dashed var(--border);
+  cursor: not-allowed;
+  font-weight: 600;
+}
+/* pricing: the manage/cancel control that points at /api/pay/portal */
+.billing-portal-row {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-muted, inherit);
+}
+.billing-portal-row a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
 /* pricing: a code-drawn status strip so the run of text under "When Pro
    and Studio open" carries something the eye can land on */
 .tier-status {

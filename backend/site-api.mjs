@@ -232,32 +232,34 @@ function humanFallback() {
 // Prices are not quoted here: the pricing page's own copy owns them.
 const PLAN_LIMITS = {
   free: {
-    max_file_mb: 100,
+    max_file_mb: 500,
     max_duration_min: 90,
     batch_files: 1,
     processing: "in-browser",
-    export_formats: ["wav"],
+    export_formats: ["wav", "mp3"],
     preset_sync: false,
   },
   pro: {
-    max_file_mb: 2048,
+    max_file_mb: 2000,
     max_duration_min: 180,
     batch_files: 10,
     processing: "cloud",
     cloud_render: "seconds",
+    renders_per_month: 60,
     history_days: 30,
     export_formats: ["wav", "mp3"],
     preset_sync: false,
   },
-  studio: {
-    max_file_mb: 2048,
+  "pro-annual": {
+    max_file_mb: 2000,
     max_duration_min: 180,
-    batch_files: 25,
+    batch_files: 10,
     processing: "cloud",
     cloud_render: "seconds",
+    renders_per_month: 60,
     history_days: 30,
-    export_formats: ["wav", "mp3", "flac"],
-    preset_sync: true,
+    export_formats: ["wav", "mp3"],
+    preset_sync: false,
   },
 };
 
@@ -266,16 +268,17 @@ async function planAnswer(env, request) {
   return {
     paid: Boolean(pass),
     plan: pass ? pass.tier ?? null : null,
-    limits: { ...PLAN_LIMITS[pass ? "pro" : "free"] },
+    limits: { ...PLAN_LIMITS[pass ? (PLAN_LIMITS[pass.tier] ? pass.tier : "pro") : "free"] },
     used: {},
     plans: {
       free: { id: "free", name: "Free", status: "available", limits: { ...PLAN_LIMITS.free } },
-      pro: { id: "pro", name: "Pro", status: "available", limits: { ...PLAN_LIMITS.pro } },
-      studio: {
-        id: "studio",
-        name: "Studio",
-        status: "coming_soon",
-        limits: { ...PLAN_LIMITS.studio },
+      pro: { id: "pro", name: "Pro", status: "available", billing_period: "month", limits: { ...PLAN_LIMITS.pro } },
+      "pro-annual": {
+        id: "pro-annual",
+        name: "Pro",
+        status: "available",
+        billing_period: "year",
+        limits: { ...PLAN_LIMITS["pro-annual"] },
       },
     },
   };

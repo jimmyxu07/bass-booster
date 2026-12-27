@@ -1,25 +1,38 @@
-// The site's own sales rail: one-time passes (Waffo checkout).
-//   GET  /api/pay/status    — { ready, keysBound, mode, project, products }
-//   GET  /api/pay/checkout?plan=pro[&from=/path] — persist order, open Waffo hosted checkout
+// The site's own sales rail: Pro subscriptions (Waffo checkout).
+//   GET  /api/pay/status    — { ready, keysBound, mode, project, products, salesOpen }
+//   GET  /api/pay/checkout?plan=pro|pro-annual[&from=/path] — persist order, open Waffo hosted checkout
 //   GET  /api/pay/return    — bring the buyer back to where they pressed buy
 //   POST /api/pay/webhook   — Waffo webhook: verify + atomic idempotent grant
-//   POST /api/pay/restore   — a past buyer recovers their pass by receipt email
+//   POST /api/pay/restore   — a past buyer recovers their plan by receipt email
 // Plans/pricing stay served by backend/site-api.mjs GET /api/pay/plan, which
 // reads the grant this module writes.
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 
-// The pass: what the site sells. One-time purchase, no renewal, so no billing
-// portal and no cancel path — the pass steps (buy; "you have this pass") only.
+// What the site sells (Monetization Contract monetization/1.3): one paid tier,
+// Pro, on monthly and annual billing — cloud render lane, batch of 10, files to
+// 2 GB, 60 cloud renders a month, 30-day render history. Monthly $5, annual
+// $50. No one-time pass, no second paid tier.
 export const PAY_TIERS = {
   pro: {
     tier: "pro",
     passId: "pro",
-    title: "Pro Pass",
-    kind: "onetime",
-    priceCents: 900,
+    title: "Pro",
+    kind: "subscription",
+    priceCents: 500,
     currency: "USD",
-    period: "onetime",
+    period: "month",
+    annualOf: null,
+  },
+  "pro-annual": {
+    tier: "pro-annual",
+    passId: "pro",
+    title: "Pro",
+    kind: "subscription",
+    priceCents: 5000,
+    currency: "USD",
+    period: "year",
+    annualOf: "pro",
   },
 };
 
@@ -81,15 +94,30 @@ function clientFor(env) {
   return { pay, client };
 }
 
-// The store's one-time products, listed over Waffo GraphQL. The SDK's product
-// resource only creates, updates and publishes: `client.products` does not
-// exist, so a catalog lookup must go through the query resource.
+// The store's subscription products, listed over Waffo GraphQL (the SDK's
+// product resource only creates, updates and publishes, so a catalog lookup
+// goes through the query resource). Waffo's subscription products expose no
+// queryable metadata, so tier matching joins on billing period + USD price —
+// never on metadata that may not survive.
+function waffoBillingPeriod(period) {
+  return period === "year" ? "yearly" : "monthly";
+}
+
+function matchesTierProduct(product, tier) {
+  if (String(product?.billingPeriod ?? "").toLowerCase() !== waffoBillingPeriod(tier.period)) return false;
+  const usd = Array.isArray(product?.prices)
+    ? product.prices.find((p) => String(p?.currency ?? "").toUpperCase() === "USD")
+    : product?.prices?.USD;
+  const amount = Number(usd?.priceInfo?.amount ?? usd?.amount ?? NaN);
+  return Number.isFinite(amount) && Math.round(amount * 100) === tier.priceCents;
+}
+
 async function listStoreProducts(client, storeId) {
   const res = await client.graphql.query({
-    query: `query($id: String!) { onetimeProducts(storeId: $id, limit: 50) { id name status metadata } }`,
+    query: `query($id: String!) { subscriptionProducts(storeId: $id) { id name billingPeriod status prices { currency priceInfo { amount } } } }`,
     variables: { id: storeId },
   });
-  const items = res?.data?.onetimeProducts;
+  const items = res?.data?.subscriptionProducts;
   return Array.isArray(items) ? items : [];
 }
 
@@ -205,9 +233,7 @@ export async function payStatus(env) {
       let productId = null;
       try {
         const list = await listStoreProducts(client, env.WAFFO_STORE_ID);
-        const found = (list?.items ?? list ?? []).find(
-          (p) => p?.metadata?.shipsite_tier_id === tier.tier || p?.metadata?.shipsite_tier_id === tier.passId
-        );
+        const found = (Array.isArray(list) ? list : list?.items ?? []).find((p) => matchesTierProduct(p, tier));
         productId = found?.id ?? null;
       } catch {
         productId = null;
@@ -247,6 +273,46 @@ export async function handlePay(request, env, ctx) {
     return json(await payStatus(env));
   }
 
+  // The buyer's own subscription management: cancel or update the Pro
+  // subscription on the payment platform. The buyer identity is the email the
+  // settled payment carried — never browser input; a visitor without a
+  // granted pass (or a portal that cannot be opened) lands back on the
+  // pricing page, never on an error page.
+  if (request.method === "GET" && path === "/api/pay/portal") {
+    if (isCrawler(request)) return new Response("Not found", { status: 404 });
+    const pricing = `${site}/pricing/?portal=none`;
+    const { pay, client } = clientFor(env);
+    let email = null;
+    const token = readPassCookie(request);
+    if (token && db) {
+      const row = await db
+        .prepare(
+          `SELECT customer_email FROM shipsite_orders
+           WHERE session_key = ? AND status = 'granted'
+           ORDER BY granted_at DESC LIMIT 1`
+        )
+        .bind(token)
+        .first();
+      const value = String(row?.customer_email ?? "").trim().toLowerCase();
+      if (value) email = value;
+    }
+    if (!client || !env.WAFFO_STORE_ID || !email) return Response.redirect(pricing, 303);
+    try {
+      const link = await client.auth.createCustomerPortalLink({
+        storeId: env.WAFFO_STORE_ID,
+        buyerIdentity: email,
+      });
+      const portalUrl = link?.portalUrl;
+      if (!portalUrl) throw new Error("no_portal_url");
+      return new Response(null, {
+        status: 303,
+        headers: { location: portalUrl, "cache-control": "no-store" },
+      });
+    } catch {
+      return Response.redirect(pricing, 303);
+    }
+  }
+
   if (request.method === "GET" && path === "/api/pay/checkout") {
     if (isCrawler(request)) return new Response("Not found", { status: 404 });
     // Sales are closed while SALES_OPEN is not "true" (the pricing
@@ -278,7 +344,7 @@ export async function handlePay(request, env, ctx) {
       .prepare(
         `INSERT INTO shipsite_orders
          (id, provider, store_id, project_id, mode, tier, period, status, amount_cents, currency, session_key, from_path, created_at, updated_at)
-         VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?)`
+         VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         order.id,
@@ -307,7 +373,7 @@ export async function handlePay(request, env, ctx) {
       })();
       const from = back ?? keptPath(referer, site) ?? "/";
       session = await client.checkout.createSession({
-        productId: productIdForTier(env, tier),
+        productId: await productIdForTier(env, tier),
         currency: tier.currency,
         // The merchant reference is what survives on Waffo's order, payment,
         // refund and webhook payloads even if checkout metadata does not —
@@ -421,7 +487,7 @@ function productIdForTier(env, tier) {
       const { client } = clientFor(env);
       const items = await listStoreProducts(client, env.WAFFO_STORE_ID);
       const found = items.find(
-        (p) => p?.metadata?.shipsite_tier_id === tier.tier && (p?.status ?? "active") === "active"
+        (p) => matchesTierProduct(p, tier) && String(p?.status ?? "active").toLowerCase() === "active"
       );
       if (!found) throw new Error(`product_missing:${tier.tier}`);
       return found.id;
@@ -617,6 +683,7 @@ export async function verifyPendingOrder(env, db, row) {
       query: `query ($ref: String!) {
         payments(filter: { orderMerchantExternalId: { eq: $ref } }) {
           id orderId status orderMerchantExternalId
+          subscriptionOrder { id }
           snapshotAmountDetails { currency subtotal taxAmount total }
         }
       }`,
@@ -631,24 +698,26 @@ export async function verifyPendingOrder(env, db, row) {
   if (!SETTLED_STATUSES.includes(String(payment.status ?? "").toLowerCase())) {
     return fail(`payment_${String(payment.status ?? "unknown").toLowerCase()}`);
   }
-  const providerOrderId = String(payment.orderId ?? payment.onetimeOrder?.id ?? "");
+  const providerOrderId = String(payment.orderId ?? payment.subscriptionOrder?.id ?? "");
   if (!providerOrderId) return fail("no_order");
 
-  // 2. The original checkout's own order, retrieved with the same credentials.
+  // 2. The original checkout's own subscription order, retrieved with the
+  //    same credentials: its store, billing period, product and price
+  //    snapshot must all be the ones this row was written with.
   let order = null;
   try {
     const res = await client.graphql.query({
       query: `query ($id: String!) {
-        onetimeOrder(id: $id) {
-          id buyerEmail currency status testMode
-          priceSnapshot { currency subtotal taxAmount total }
-          onetimeProduct { id }
+        subscriptionOrder(id: $id) {
+          id buyerEmail status billingPeriod
+          priceSnapshot { currency specialPhase { subtotal taxAmount total } regularPhase { subtotal taxAmount total } }
+          subscriptionProduct { id }
           payments { id status snapshotAmountDetails { currency subtotal taxAmount total } }
         }
       }`,
       variables: { id: providerOrderId },
     });
-    order = res?.data?.onetimeOrder ?? res?.onetimeOrder ?? null;
+    order = res?.data?.subscriptionOrder ?? res?.subscriptionOrder ?? null;
   } catch {
     return fail("lookup_failed");
   }
@@ -661,18 +730,25 @@ export async function verifyPendingOrder(env, db, row) {
   } catch {
     expectedProduct = null;
   }
-  const orderCents = Math.round(Number(order.priceSnapshot?.total) * 100);
+  const orderCents = Math.round(
+    Number(order.priceSnapshot?.regularPhase?.total ?? order.priceSnapshot?.total ?? NaN) * 100,
+  );
   const payCents = Math.round(Number(payment.snapshotAmountDetails?.total) * 100);
   const settled = (order.payments ?? []).find(
     (p) =>
       p?.id === payment.id &&
       SETTLED_STATUSES.includes(String(p?.status ?? "").toLowerCase()),
   );
+  const tier = PAY_TIERS[row.tier];
   const checks = [
-    [Boolean(expectedProduct) && order.onetimeProduct?.id === expectedProduct, "product_mismatch"],
-    [order.testMode === (row.mode === "test"), "mode_mismatch"],
+    [Boolean(expectedProduct) && order.subscriptionProduct?.id === expectedProduct, "product_mismatch"],
+    // Subscription orders carry no testMode flag: the mode binding is the
+    // credentials themselves — this environment's client only ever reaches
+    // its own mode's data, and the row must have been written for this mode.
+    [row.mode === payEnv(env).mode, "mode_mismatch"],
+    [waffoBillingPeriod(tier.period) === String(order.billingPeriod ?? "").toLowerCase(), "period_mismatch"],
     [
-      String(order.currency ?? "").toUpperCase() === String(row.currency ?? "USD").toUpperCase(),
+      String(order.priceSnapshot?.currency ?? "").toUpperCase() === String(row.currency ?? "USD").toUpperCase(),
       "currency_mismatch",
     ],
     [orderCents === row.amount_cents, "amount_mismatch"],

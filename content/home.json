@@ -71,9 +71,42 @@
     },
     {
       "id": "what-is-bass-booster",
-      "title": "What is a bass booster?",
-      "body": "A bass booster is a tool that raises the low frequencies of an audio file, so kicks, basslines and sub bass hit harder. This one does it in your browser: drop in an MP3, WAV, FLAC or OGG file, choose how much bass to add with a preset or two sliders, and download the boosted track. Nothing is uploaded, no account is needed, and the download carries no watermark."
-    },
+    "title": "What is a bass booster?",
+    "body": "A bass booster is a tool that raises the low frequencies of an audio file, so kicks, basslines and sub bass hit harder. This one does it in your browser: drop in an MP3, WAV, FLAC or OGG file, choose how much bass to add with a preset or two sliders, and download the boosted track. Nothing is uploaded, no account is needed, and the download carries no watermark.",
+    "table": {
+      "caption": "The bass booster on this page, at a glance",
+      "columns": [
+        "Question",
+        "This tool"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Where it runs",
+            "In your browser — nothing is uploaded"
+          ]
+        },
+        {
+          "cells": [
+            "Formats accepted",
+            "MP3, WAV, FLAC, OGG"
+          ]
+        },
+        {
+          "cells": [
+            "How you set the boost",
+            "A preset or two sliders"
+          ]
+        },
+        {
+          "cells": [
+            "What it costs",
+            "Free — no account, no watermark on the download"
+          ]
+        }
+      ]
+    }
+  },
     {
       "id": "what-is-a-bass-boost-generator",
       "title": "What is a bass boost generator? The two-sentence answer",

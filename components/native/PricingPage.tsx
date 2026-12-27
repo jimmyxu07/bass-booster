@@ -1,12 +1,12 @@
 import type { NativeRouteProps } from "./registry.tsx";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { PayButton } from "@/components/PayButton";
 import { renderInlineCopy } from "@/lib/md-inline";
 
-/** The pricing page: what the free tier includes today, what the planned Pro
- * tier will add, one comparison table, and an FAQ. Nothing is on sale, so
- * there is no buy control and no price anywhere — the page says so plainly
- * (owner-accounts: while sign-in is not set up, plans render as coming soon
- * with no buy control). */
+/** The pricing page: what the free tier includes today, what the Pro plans
+ * add, one comparison table, and an FAQ. Buy controls render only while
+ * /api/pay/status reports sales actually open (SALES_OPEN + keys + products);
+ * with sales closed the plans keep their prices and the buttons stay off. */
 export function PricingPage({ route, content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
@@ -41,11 +41,24 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                       <div className={item.recommended ? "plan-card recommended" : "plan-card"} key={item.title}>
                         {item.recommended ? <p className="plan-badge">Recommended</p> : null}
                         <h3>{item.title}</h3>
+                        {item.price ? (
+                          <p className="plan-price">
+                            {item.price}
+                            {item.period ? <span className="plan-period">{` ${item.period}`}</span> : null}
+                          </p>
+                        ) : null}
                         <p>{renderCopy(item.body)}</p>
+                        {item.tier && item.tier !== "free" && item.cta ? (
+                          <PayButton plan={item.tier} label={item.cta} />
+                        ) : null}
                       </div>
                     ))}
                   </div>
                 ) : null}
+                <p className="billing-portal-row">
+                  <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage or cancel your Pro subscription</a>
+                  <span> — this opens your payment provider&apos;s billing portal. No pass in this browser yet? The receipt email from your purchase carries a restore link.</span>
+                </p>
               </section>
             ) : null}
             {table ? (
@@ -88,15 +101,20 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 <h2>{section.title}</h2>
                 {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
                 {section.id === "when" ? (
-                  /* the tier status strip: the run of text under this
-                     heading carries a code-drawn diagram for the eye */
+                  /* the tier status strip: a code-drawn diagram for the eye,
+                     driven by the same content that states the sale */
                   <ul className="tier-status" aria-label="Tier availability today">
-                    <li className="tier-cell"><b>Free</b><span className="pill live">Live</span></li>
-                    <li className="tier-cell"><b>Pro</b><span className="pill">Not yet</span></li>
-                    <li className="tier-cell"><b>Studio</b><span className="pill">Not yet</span></li>
+                    {section.items?.map((item) => (
+                      <li className="tier-cell" key={item.title}>
+                        <b>{item.title}</b>
+                        <span className={item.pillLive ? "pill live" : "pill"}>{item.pill}</span>
+                        {item.body ? <span>{` ${item.body}`}</span> : null}
+                        {item.body2 ? <span>{` ${item.body2}`}</span> : null}
+                      </li>
+                    ))}
                   </ul>
                 ) : null}
-                {section.items?.length ? (
+                {section.items?.length && section.id !== "when" ? (
                   <ul>
                     {section.items.map((item) => (
                       <li key={item.title}>
