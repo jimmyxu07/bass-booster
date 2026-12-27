@@ -6,6 +6,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { isPreviewDeployment } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteAnalytics, type AnalyticsTags } from "./SiteAnalytics";
+import { AccountArea } from "@/components/AccountArea";
 
 type NavLink = { label: string; href: string };
 type FooterGroup = { title: string; links: NavLink[] };
@@ -54,6 +55,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span>{config.brandName}</span>
           </a>
+          <div className="header-end">
           <nav className="site-nav" aria-label={t.navAria}>
             {inlineEntries.map((entry) => (
               <a key={entry.href} href={entry.href} aria-current={here === normalizePath(entry.href) ? "page" : undefined}>
@@ -77,6 +79,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               </button>
             ) : null}
           </nav>
+          <AccountArea />
+          </div>
         </div>
         <nav id="mobile-nav" className="mobile-nav" aria-label={t.navAria} hidden={!menuOpen}>
           {navEntries.map((entry) => (

@@ -99,11 +99,11 @@ function clientFor(env) {
 // goes through the query resource). Waffo's subscription products expose no
 // queryable metadata, so tier matching joins on billing period + USD price —
 // never on metadata that may not survive.
-function waffoBillingPeriod(period) {
+export function waffoBillingPeriod(period) {
   return period === "year" ? "yearly" : "monthly";
 }
 
-function matchesTierProduct(product, tier) {
+export function matchesTierProduct(product, tier) {
   if (String(product?.billingPeriod ?? "").toLowerCase() !== waffoBillingPeriod(tier.period)) return false;
   const usd = Array.isArray(product?.prices)
     ? product.prices.find((p) => String(p?.currency ?? "").toUpperCase() === "USD")
@@ -112,7 +112,7 @@ function matchesTierProduct(product, tier) {
   return Number.isFinite(amount) && Math.round(amount * 100) === tier.priceCents;
 }
 
-async function listStoreProducts(client, storeId) {
+export async function listStoreProducts(client, storeId) {
   const res = await client.graphql.query({
     query: `query($id: String!) { subscriptionProducts(storeId: $id) { id name billingPeriod status prices { currency priceInfo { amount } } } }`,
     variables: { id: storeId },
@@ -187,6 +187,37 @@ export async function ensureOrdersTable(db) {
 }
 
 // The buyer's grant, read from their cookie: what /api/pay/plan reports.
+// The signed-in visitor's verified email, read from the shipsite session
+// cookie the Google callback set (backend/site-api.mjs serves /api/auth/me
+// from the same row). This — never a browser-stated address — is the verified
+// identity POST /api/pay/restore matches against the paid email.
+const SESSION_COOKIE = "shipsite_session";
+
+async function sessionTokenHash(request) {
+  const cookie = request.headers.get("cookie") ?? "";
+  const match = new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([^;]+)`).exec(cookie);
+  if (!match) return null;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(match[1]));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verifiedEmailForRequest(request, db) {
+  const tokenHash = await sessionTokenHash(request);
+  if (!tokenHash || !db) return null;
+  try {
+    const row = await db
+      .prepare(`SELECT user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?`)
+      .bind(tokenHash)
+      .first();
+    if (!row) return null;
+    if (row.expires_at && row.expires_at <= new Date().toISOString()) return null;
+    const email = String(row.user_email ?? "").trim().toLowerCase();
+    return email || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function passForRequest(env, request) {
   const token = readPassCookie(request);
   if (!token || !env.DB) return null;
@@ -456,8 +487,13 @@ export async function handlePay(request, env, ctx) {
     } catch {
       return json({ error: "bad_request" }, 400);
     }
-    const email = String(body?.email ?? "").trim().toLowerCase();
-    if (!email || email.length > 200) return json({ error: "bad_request" }, 400);
+    const typedEmail = String(body?.email ?? "").trim().toLowerCase();
+    if (typedEmail.length > 200) return json({ error: "bad_request" }, 400);
+    // A signed-in visitor's verified email outranks typed input; a guest
+    // supplies the address on their receipt. Either way the match happens
+    // here, against the order row the server holds.
+    const email = (await verifiedEmailForRequest(request, db)) || typedEmail;
+    if (!email) return json({ error: "email_required" }, 400);
     const row = await db
       .prepare(
         `SELECT id, session_key, tier FROM shipsite_orders

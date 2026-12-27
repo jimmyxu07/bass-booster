@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry.tsx";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { PayButton } from "@/components/PayButton";
+import { RestorePurchase } from "@/components/RestorePurchase";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 /** The pricing page: what the free tier includes today, what the Pro plans
@@ -57,8 +58,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 ) : null}
                 <p className="billing-portal-row">
                   <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage or cancel your Pro subscription</a>
-                  <span> — this opens your payment provider&apos;s billing portal. No pass in this browser yet? The receipt email from your purchase carries a restore link.</span>
+                  <span> — this opens your payment provider&apos;s billing portal. No pass in this browser yet? Restore it below with the email on your receipt.</span>
                 </p>
+                <RestorePurchase />
               </section>
             ) : null}
             {table ? (

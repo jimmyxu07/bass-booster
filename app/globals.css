@@ -200,6 +200,128 @@
   display: none;
 }
 
+/* ---------- header account area (Google sign-in when configured) ---------- */
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.site-header [data-shipsite-account] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+}
+.site-header [data-shipsite-account] .aa-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  font: inherit;
+  font-size: 15px;
+  padding: 12px 10px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.site-header [data-shipsite-account] .aa-link:hover {
+  color: var(--text);
+}
+.site-header [data-shipsite-account] .aa-link:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.site-header [data-shipsite-account] .aa-email {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.site-header [data-shipsite-account] .aa-signed-note {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- restore purchase (pricing, guest sales) ---------- */
+.restore-purchase {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+}
+.restore-purchase .restore-title {
+  margin: 0;
+  font-weight: 700;
+}
+.restore-purchase .restore-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.restore-purchase .restore-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.restore-purchase label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.restore-purchase input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--text);
+  background: var(--background);
+}
+.restore-purchase button {
+  align-self: start;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--edge);
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 44px;
+}
+.restore-purchase button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.restore-purchase button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.restore-purchase .restore-ok {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.restore-purchase .restore-miss {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
 /* ---------- footer ---------- */
 
 .site-footer {
