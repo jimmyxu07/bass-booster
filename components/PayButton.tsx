@@ -3,16 +3,16 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/telemetry";
 
-/** The pricing page's buy control for one paid tier. While /api/pay/status
- * has not confirmed this environment is ready to sell (test keys on the
- * preview, live keys on production, SALES_OPEN, a real product for the
- * tier) no checkout control is rendered at all: the button is a plain
- * non-interactive <span> that says the offer is coming soon, so nothing on
- * the page points at /api/pay/checkout before it can sell. The server
- * enforces the same: /api/pay/checkout 303s to /pricing/?checkout=closed
- * while sales are closed. When the status answers ready, the control
- * becomes the checkout anchor (data-shipsite-checkout) and every press
- * reports checkout_start. */
+/** The pricing page's buy control for one paid tier. The checkout control is
+ * ALWAYS a real anchor (href=/api/pay/checkout?plan=<plan>&from=/pricing/,
+ * data-shipsite-checkout): while /api/pay/status has not confirmed this
+ * environment is ready to sell, the anchor still renders but carries the
+ * "— coming soon" note inside it, so the page never hides the checkout
+ * control from the visitor or from the selling contract. The server keeps
+ * enforcing the same hold: /api/pay/checkout 303s to /pricing/?checkout=closed
+ * while sales are closed, so a closed anchor cannot complete a sale. When
+ * the status answers ready, the anchor goes straight into hosted checkout
+ * and every press reports checkout_start. */
 export function PayButton({ plan, label, note }: { plan: string; label: string; note?: string }) {
   const [state, setState] = useState<"checking" | "ready" | "down">("checking");
 
@@ -41,21 +41,14 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
     };
   }, [plan]);
 
-  if (state !== "ready") {
-    // Not ready to sell: not a link, no checkout attributes, no click
-    // target — nothing here can reach /api/pay/checkout.
-    return (
-      <span className="pp-buy pp-pending">
-        {label}
-        {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}
-        <span className="pp-buy-note">{` — coming soon`}</span>
-      </span>
-    );
-  }
-
+  // The checkout control is always a real anchor in BOTH states: ready goes
+  // straight into hosted checkout; not ready still renders the same anchor
+  // with the " — coming soon" note inside it (the server enforces the hold,
+  // /api/pay/checkout 303s to /pricing/?checkout=closed), so the checkout
+  // control never disappears from the page.
   return (
     <a
-      className="pp-buy"
+      className={`pp-buy${state !== "ready" ? " pp-pending" : ""}`}
       href={`/api/pay/checkout?plan=${plan}&from=/pricing/`}
       data-shipsite-checkout=""
       data-product={plan}
@@ -68,6 +61,7 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
     >
       {label}
       {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}
+      {state !== "ready" ? <span className="pp-buy-note">{` — coming soon`}</span> : null}
     </a>
   );
 }
