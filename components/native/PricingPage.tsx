@@ -42,6 +42,22 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                         {item.recommended ? <p className="plan-badge">Recommended</p> : null}
                         <h3>{item.title}</h3>
                         <p>{renderCopy(item.body)}</p>
+                        {item.tier ? (
+                          /* the paid plan's checkout entry point. Sales are
+                             closed today, so it renders in its coming-soon
+                             state: /api/pay/checkout answers a navigation with
+                             a redirect back here until the paid launch opens. */
+                          <p className="plan-cta">
+                            <span className="pill pending">Coming soon</span>{" "}
+                            <a
+                              href={`/api/pay/checkout?plan=${item.tier}`}
+                              data-shipsite-checkout
+                              data-product={item.tier}
+                            >
+                              Checkout opens with the paid launch
+                            </a>
+                          </p>
+                        ) : null}
                       </div>
                     ))}
                   </div>
@@ -93,7 +109,6 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                   <ul className="tier-status" aria-label="Tier availability today">
                     <li className="tier-cell"><b>Free</b><span className="pill live">Live</span></li>
                     <li className="tier-cell"><b>Pro</b><span className="pill">Not yet</span></li>
-                    <li className="tier-cell"><b>Studio</b><span className="pill">Not yet</span></li>
                   </ul>
                 ) : null}
                 {section.items?.length ? (

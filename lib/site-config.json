@@ -50,7 +50,7 @@
       "role": "pricing",
       "routeArchetype": "pricing",
       "title": "Pricing – Bass Booster Free vs Pro",
-      "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes and what planned Pro and Studio tiers add.",
+      "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes and what the planned Pro plan adds.",
       "index": true,
       "navLabel": "Pricing",
       "lastModified": "2026-12-04",
@@ -362,7 +362,7 @@
   "navMore": [],
   "headerActions": {
     "/": {
-      "label": "Pro Pass – $9",
+      "label": "Pro – coming soon",
       "href": "/pricing/"
     },
     "/pricing": {
@@ -1087,9 +1087,9 @@
       "Take an uploaded MP3, WAV, FLAC or OGG audio file, boost its low frequencies by a chosen intensity with anti-clipping protection, offline in the browser with no upload, and render a downloadable boosted copy with a before/after preview."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1293,12 +1293,6 @@
   "footerNote": "Bass Booster is an independent site and is not affiliated with any audio software or player brand. Your audio is processed on your own device and never uploaded.",
   "contactEmail": "hello@bassbooster.online",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "owner_chose",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-R996NP6J6W",
     "clarity": "zl67q00t1z",

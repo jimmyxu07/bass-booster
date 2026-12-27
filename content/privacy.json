@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy – Bass Booster",
-  "description": "How Bass Booster handles your data: your audio is processed on your own device and never uploaded, with no tracking cookies.",
+  "description": "How Bass Booster handles your data: your audio is processed on your own device and never uploaded, and the only data the site collects is aggregate visit analytics.",
   "h1": "Privacy Policy",
-  "heroText": "This tool is built so there is very little to say: your audio never leaves your device, and the site runs no tracking.",
+  "heroText": "This tool is built so there is very little to say: your audio never leaves your device, and the analytics the site runs only count visits — this page names every analytics tool and cookie involved.",
   "ctas": [
     {
       "label": "Back to the tool",
@@ -19,23 +19,23 @@
     {
       "id": "data-collected",
       "title": "What the site collects",
-      "body": "The site uses no cookies for tracking and no advertising or analytics identifiers. The only records are aggregate, non-identifying counts — for example, how many times the tool was used — kept to understand whether the site is useful."
+      "body": "The site measures how it is used with privacy-respecting, cookie-free analytics — Plausible and Cloudflare Insights — plus, for now, Google Analytics (loaded through Google Tag Manager) and Microsoft Clarity, which set analytics cookies (_ga, _ga_R996NP6J6W, _clck and _clsk) to count visits and see which pages are read. No advertising cookies are set. Your audio files still never leave your device, and none of these tools receive them."
     },
     {
       "id": "third-parties",
       "title": "Third parties",
-      "body": "One processor is involved: the hosting provider that serves these pages, which keeps ordinary aggregate server logs. No audio, no account data and no identifiers are shared with anyone else, because none are collected."
+      "body": "These processors are involved: the hosting provider that serves these pages (ordinary aggregate server logs); Cloudflare (hosting and Insights); Google (Analytics, loaded via Google Tag Manager); Microsoft (Clarity); and Plausible. Each receives only visit and analytics data — page views and coarse usage counts. No audio, no account data and no file contents ever reach them."
     },
     {
       "id": "your-rights",
       "title": "Your choices and rights",
-      "body": "Since your files stay on your device and the site collects no personal data, there is normally nothing to request or delete. If you believe data about you has reached the site in some other way, use the [contact form](/contact/) and it will be removed or answered."
+      "body": "Your files stay on your device, and the analytics identifiers above are ordinary cookies your browser controls: clearing them removes the counts tied to your visits. If you believe data about you has reached the site in some other way, use the [contact form](/contact/) and it will be removed or answered."
     }
   ],
   "faq": [
     {
       "question": "Does this site use cookies?",
-      "answer": "No tracking cookies, no advertising identifiers and no analytics identifiers are set. The only records kept are aggregate, non-identifying counts of how the site is used."
+      "answer": "Yes, a small set of analytics cookies: Google Analytics and Microsoft Clarity set _ga, _ga_R996NP6J6W, _clck and _clsk to count visits and pages read. No advertising cookies are set, and the Plausible and Cloudflare Insights counts run without cookies. Your audio files never leave your device."
     }
   ],
   "schema": {

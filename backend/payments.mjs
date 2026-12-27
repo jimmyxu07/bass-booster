@@ -9,17 +9,37 @@
 import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 
-// The pass: what the site sells. One-time purchase, no renewal, so no billing
-// portal and no cancel path — the pass steps (buy; "you have this pass") only.
+// What the site sells, per the approved pricing contract (monetization/1.3):
+// Pro at $5/month and Pro annual at $50/year — the same entitlements on both
+// (cloud render lane, batches of 10, files up to 2 GB, 60 renders a month,
+// history kept 30 days). The grant machinery below still issues a one-time
+// grant per order; the subscription wiring (renewals, billing portal, cancel
+// path) is added at the paid launch, when the owner's live Waffo subscription
+// products are bound — until then no checkout control is shown anywhere.
+// The paid launch gate: SALES_OPEN flips to true only when the owner's live
+// Waffo subscription products are bound (the paid launch). While it is false
+// payStatus reports salesOpen:false, so no buy control renders on any page
+// and /api/pay/checkout opens no session — Pro reads as "coming soon", never
+// "on sale now" (Waffo review, 2026-12).
+export const SALES_OPEN = false;
 export const PAY_TIERS = {
   pro: {
     tier: "pro",
     passId: "pro",
-    title: "Pro Pass",
+    title: "Pro",
     kind: "onetime",
-    priceCents: 900,
+    priceCents: 500,
     currency: "USD",
-    period: "onetime",
+    period: "month",
+  },
+  "pro-annual": {
+    tier: "pro-annual",
+    passId: "pro",
+    title: "Pro (annual)",
+    kind: "onetime",
+    priceCents: 5000,
+    currency: "USD",
+    period: "year",
   },
 };
 
@@ -200,7 +220,7 @@ export async function passForRequest(env, request) {
 export async function payStatus(env) {
   const { pay, client } = clientFor(env);
   const products = [];
-  if (client) {
+  if (client && SALES_OPEN) {
     for (const tier of Object.values(PAY_TIERS)) {
       let productId = null;
       try {
@@ -216,6 +236,9 @@ export async function payStatus(env) {
     }
   }
   return {
+    // salesOpen:false keeps every buy control off the page (Pro "coming
+    // soon"); the rest of the readiness facts stay reported for the funnel.
+    salesOpen: SALES_OPEN,
     ready: pay.keysBound && Boolean(env.WAFFO_STORE_ID),
     keysBound: pay.keysBound,
     mode: pay.mode,
@@ -248,9 +271,10 @@ export async function handlePay(request, env, ctx) {
     const tierId = (url.searchParams.get("plan") ?? "").trim();
     const tier = PAY_TIERS[tierId];
     const { pay, client } = clientFor(env);
-    if (!tier || !client || !env.WAFFO_STORE_ID) {
-      // Nothing to sell from here: no live keys (production) or no pass.
-      return Response.redirect(`${site}/pricing/?checkout=failed`, 303);
+    if (!SALES_OPEN || !tier || !client || !env.WAFFO_STORE_ID) {
+      // Nothing to sell from here: not the paid launch yet (Pro "coming
+      // soon"), no live keys (production) or no pass.
+      return Response.redirect(`${site}/pricing/?checkout=coming-soon`, 303);
     }
     const back = keptPath(url.searchParams.get("from"), site);
     const order = {

@@ -18,6 +18,7 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
       .then((status) => {
         if (!alive) return;
         const ok =
+          status?.salesOpen &&
           status?.ready &&
           status?.keysBound &&
           Array.isArray(status?.products) &&
@@ -34,7 +35,7 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
 
   if (state === "checking") return null;
   if (state === "down") {
-    return <p className="pp-down">Pro Pass is not on sale here yet — the free tool stays exactly as it is.</p>;
+    return <p className="pp-down">Pro is not on sale here yet — it is coming soon. The free tool stays exactly as it is.</p>;
   }
   return (
     <a

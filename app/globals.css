@@ -2334,6 +2334,20 @@ main li a {
   font-size: 13px;
   font-weight: 700;
 }
+.plan-card p.plan-cta {
+  margin-top: 10px;
+}
+.plan-cta .pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
 /* pricing: a code-drawn status strip so the run of text under "When Pro
    and Studio open" carries something the eye can land on */
 .tier-status {

@@ -279,7 +279,7 @@ export function BassBoosterTool({
         const pro = (s?.products ?? []).find(
           (p: { tier?: string; productId?: unknown }) => p?.tier === "pro",
         );
-        setSellingReady(Boolean(s?.ready && s?.keysBound && pro?.productId));
+    setSellingReady(Boolean(s?.salesOpen && s?.ready && s?.keysBound && pro?.productId));
       })
       .catch(() => {});
     return () => {
@@ -1387,7 +1387,17 @@ export function BassBoosterTool({
               </a>{" "}
               <a href="/pricing/" className="quiet" data-shipsite-cta>{t.upgradeSee}</a>
             </span>
-          ) : null}
+          ) : (
+            /* Pro is coming soon, not on sale: beside the result the note says
+               what the paid plan will add — no buy button, nothing gated — and
+               a quiet /pricing/ link carries the details. The free result above
+               is complete either way: the download button stays live, so a
+               visitor browsing presets never hits a wall, only this note. */
+            <span className="upgrade-note" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro">
+              {t.upgradeAsk}{" "}
+              <a href="/pricing/" className="quiet" data-shipsite-cta>{t.upgradeSee}</a>
+            </span>
+          )}
         </div>
       )}
 

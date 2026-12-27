@@ -245,19 +245,21 @@ const PLAN_LIMITS = {
     batch_files: 10,
     processing: "cloud",
     cloud_render: "seconds",
+    cloud_renders_per_month: 60,
     history_days: 30,
     export_formats: ["wav", "mp3"],
     preset_sync: false,
   },
-  studio: {
+  "pro-annual": {
     max_file_mb: 2048,
     max_duration_min: 180,
-    batch_files: 25,
+    batch_files: 10,
     processing: "cloud",
     cloud_render: "seconds",
+    cloud_renders_per_month: 60,
     history_days: 30,
-    export_formats: ["wav", "mp3", "flac"],
-    preset_sync: true,
+    export_formats: ["wav", "mp3"],
+    preset_sync: false,
   },
 };
 
@@ -270,12 +272,15 @@ async function planAnswer(env, request) {
     used: {},
     plans: {
       free: { id: "free", name: "Free", status: "available", limits: { ...PLAN_LIMITS.free } },
-      pro: { id: "pro", name: "Pro", status: "available", limits: { ...PLAN_LIMITS.pro } },
-      studio: {
-        id: "studio",
-        name: "Studio",
+      // Pro and its annual twin are the paid launch's tiers: the entitlements
+      // are quoted here so every page agrees on the numbers, but the status
+      // stays coming_soon until the paid launch (no checkout anywhere yet).
+      pro: { id: "pro", name: "Pro", status: "coming_soon", limits: { ...PLAN_LIMITS.pro } },
+      "pro-annual": {
+        id: "pro-annual",
+        name: "Pro (annual)",
         status: "coming_soon",
-        limits: { ...PLAN_LIMITS.studio },
+        limits: { ...PLAN_LIMITS["pro-annual"] },
       },
     },
   };
