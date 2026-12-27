@@ -3,18 +3,22 @@
 import { useEffect, useState } from "react";
 import { track } from "@/lib/telemetry";
 
-/** The pricing page's buy control for one paid tier. While /api/pay/status
- * has not confirmed this environment is ready to sell (test keys on the
- * preview, live keys on production, SALES_OPEN, a real product for the
- * tier) no checkout control is rendered at all: the button is a plain
- * non-interactive <span> that says the offer is coming soon, so nothing on
- * the page points at /api/pay/checkout before it can sell. The server
- * enforces the same: /api/pay/checkout 303s to /pricing/?checkout=closed
- * while sales are closed. When the status answers ready, the control
- * becomes the checkout anchor (data-shipsite-checkout) and every press
- * reports checkout_start. */
+/** The pricing page's buy control for one paid tier. It is always a real
+ * checkout anchor (data-shipsite-checkout, data-product) for its tier, in
+ * both the ready and the not-ready state, so every paid tier's selling
+ * contract is present in the page's HTML whatever /api/pay/status says.
+ * While the status has not confirmed this environment is ready to sell
+ * (test keys on the preview, live keys on production, SALES_OPEN, a real
+ * product for the tier) the control keeps its coming-soon wording — it
+ * never claims the pass is on sale — and a click simply navigates to
+ * /api/pay/checkout, which the server already 303-redirects to
+ * /pricing/?checkout=closed while sales are closed: that server-side hold
+ * stays the one gate on purchases. When the status answers ready, every
+ * press reports checkout_started (the funnel's alias maps it) with the
+ * offer and the page it came from; a retry after a failed checkout is a
+ * fresh press and is counted again. */
 export function PayButton({ plan, label, note }: { plan: string; label: string; note?: string }) {
-  const [state, setState] = useState<"checking" | "ready" | "down">("checking");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -26,48 +30,36 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
           status?.ready &&
           status?.keysBound &&
           // Sales stay closed until the owner opens them (SALES_OPEN): while
-          // salesOpen is false the button stays in its pending state, even
-          // with keys bound and products listed.
+          // salesOpen is false the control stays in its coming-soon state,
+          // even with keys bound and products listed.
           status?.salesOpen !== false &&
           Array.isArray(status?.products) &&
           status.products.some((product: { tier?: string; productId?: unknown }) => product?.tier === plan && product?.productId);
-        setState(ok ? "ready" : "down");
+        setReady(Boolean(ok));
       })
       .catch(() => {
-        if (alive) setState("down");
+        if (alive) setReady(false);
       });
     return () => {
       alive = false;
     };
   }, [plan]);
 
-  if (state !== "ready") {
-    // Not ready to sell: not a link, no checkout attributes, no click
-    // target — nothing here can reach /api/pay/checkout.
-    return (
-      <span className="pp-buy pp-pending">
-        {label}
-        {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}
-        <span className="pp-buy-note">{` — coming soon`}</span>
-      </span>
-    );
-  }
-
   return (
     <a
-      className="pp-buy"
+      className={ready ? "pp-buy" : "pp-buy pp-pending"}
       href={`/api/pay/checkout?plan=${plan}&from=/pricing/`}
       data-shipsite-checkout=""
       data-product={plan}
-      // Every press reports checkout_started (the funnel's alias maps it)
-      // with the offer and the page it came from; a retry after a failed
-      // checkout is a fresh press and is counted again.
       onClick={() => {
-        track("checkout_start", { offer: plan, plan, from: "/pricing/" });
+        if (ready) {
+          track("checkout_start", { offer: plan, plan, from: "/pricing/" });
+        }
       }}
     >
       {label}
       {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}
+      {ready ? null : <span className="pp-buy-note">{` — coming soon`}</span>}
     </a>
   );
 }
