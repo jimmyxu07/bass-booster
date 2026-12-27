@@ -49,6 +49,16 @@
       }
     },
     {
+      "id": "make-it-in-three-steps",
+      "title": "Make a bass boosted edit in three steps",
+      "body": "The definition is easier to trust once you have made the edit yourself, and that takes about a minute in the site\u2019s [browser bass boost tool](/). The worked example below runs on the demo track the tool ships with; your own MP3, WAV or FLAC takes the same three steps. It doubles as a vocabulary check: the bass booster meaning — what the tool itself does to a file — is this same low-shelf lift applied once, while \u201cwhat is bass boosted music\u201d, the style label people search for, names a playlist of edits made exactly this way.",
+      "items": [
+        { "title": "Load the demo track", "body": "Open the tool and load its demo track — or drop your own file in. Everything runs in your browser, so the audio never leaves your device." },
+        { "title": "Set a low-shelf boost around 60–150 Hz", "body": "For a first pass, +6 dB at 80 Hz is a sensible amount: enough weight to hear the edit clearly, well inside what the mix can absorb. Keep the clipping guard on — past roughly +10 dB on a loud master the low band runs out of headroom, and the excess boost clips, which you hear as distortion on the heavy notes. What counts as reasonable depends on the playback: +3 to +6 dB suits headphones and small speakers, +6 to +10 dB a car." },
+        { "title": "Export, then check the result", "body": "Export the WAV and play it against the original: the kick and the bass line push harder while the vocals sit exactly where they were. The before/after demo audio on this page — just above, under what you actually hear — is this same edit at a stronger preset, so you can hear a finished result before making your own." }
+      ]
+    },
+    {
       "id": "how-its-made",
       "title": "How a bass boosted edit is made",
       "body": "The edit itself is one pass through a bass boost tool: load the track, choose a boost strength and a frequency to lift, keep the anti-clipping guard on, export. The site\u2019s [bass boosted guide](/bass-boosted/) walks through that edit with the free tool at the top of it — it runs in your browser, with no upload and no watermark. Need the result in another format too? The [Bass Booster Converter](/bass-booster-converter/) boosts the bass first and converts in the same pass.",

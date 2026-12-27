@@ -110,7 +110,34 @@
     {
       "id": "what-is-a-bass-boost-generator",
       "title": "What is a bass boost generator? The two-sentence answer",
-      "body": "A bass boost generator is a tool that takes an audio file and rewrites its low end: it raises every frequency below a point you choose, by an amount you choose, and hands you back a new file with the bass lifted. Some people call the same tool a bass boosting generator or a bass boost maker — under any of those names, the one on this page runs the whole job in your browser, so your song is never uploaded."
+      "body": "A bass boost generator is a tool that takes an audio file and rewrites its low end: it raises every frequency below a point you choose, by an amount you choose, and hands you back a new file with the bass lifted. Some people call the same tool a bass boosting generator or a bass boost maker — under any of those names, the one on this page runs the whole job in your browser, so your song is never uploaded.",
+      "table": {
+        "caption": "The two sentences, as the tool actually asks for them",
+        "columns": [
+          "It takes",
+          "What it changes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The point (a bass frequency)",
+              "Every frequency below that point is raised; everything above it keeps its original level"
+            ]
+          },
+          {
+            "cells": [
+              "The amount (a dB gain)",
+              "How hard the lift pushes the low end — the same 2–18 dB range the sliders here offer"
+            ]
+          },
+          {
+            "cells": [
+              "Your audio file",
+              "A new file with the bass lifted, rewritten in your browser and downloaded with no watermark"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "generator-three-steps",

@@ -2172,21 +2172,33 @@ main li a {
     column-gap: 0;
   }
 }
-/* steps read as scannable cards: the numbered bold lead and one short line
-   each, laid side by side instead of one long stack (ol.steps only;
-   ul.points keeps its bullet list) */
+/* steps and points read as scannable cards: the bold lead on its own line,
+   the short body under it, cards side by side instead of one long stack.
+   An odd last card spans the full row so none sits alone under a pair. */
 @media (min-width: 721px) {
-  ol.steps {
+  ol.steps,
+  ul.points {
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
-  ol.steps li {
+  ol.steps li,
+  ul.points li {
     display: block;
     padding: 12px 16px 14px;
     background: var(--surface-2);
     border-radius: var(--radius-sm);
   }
-  ol.steps li + li {
+  ol.steps li b,
+  ul.points li b {
+    display: block;
+    margin-bottom: 4px;
+  }
+  ol.steps li + li,
+  ul.points li + li {
     margin-top: 0;
+  }
+  ol.steps li:last-child:nth-child(odd),
+  ul.points li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
