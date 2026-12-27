@@ -1,8 +1,8 @@
 {
-  "title": "Pricing – Bass Booster Free, Pro and Studio",
-  "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes, and what the Pro Pass ($9 once) adds.",
+  "title": "Pricing – Bass Booster Free and Pro",
+  "description": "Free bass boosting in your browser: full presets, no watermark, no sign-up. What the free tier includes, and what Pro ($5/month) adds.",
   "h1": "Pricing",
-  "heroText": "Every boost on this site runs free, right in your browser. The Pro Pass is coming soon and will lock in the paid extras — batch runs, cloud processing past your browser's memory, MP3 export — when it launches. Here is exactly what each tier includes, and what never changes.",
+  "heroText": "Every boost on this site runs free, right in your browser — the whole job finishes on your device, with nothing uploading. Pro is for when you want more and faster: cloud rendering in seconds, batches of up to 10 files and files up to 2 GB, for $5 a month. Here is exactly what each tier includes.",
   "ctas": [
     {
       "label": "Boost a song now",
@@ -13,69 +13,76 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Three tiers",
-      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. The Pro Pass adds the paid extras on top; it never takes the free tool away.",
+      "title": "Free and Pro",
+      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. Pro adds the cloud lane on top: it never takes the free tool away.",
       "items": [
         {
-          "title": "Free — available now",
+          "tier": "free",
+          "title": "Free",
+          "price": "$0",
+          "period": "for good",
+          "body": "The complete bass boost, offline in your browser: drop in an MP3, WAV, FLAC or OGG, set the intensity with anti-clipping protection, preview before and after, and download your boosted file locally. No upload, no sign-in, no watermark. One file at a time, up to about 500 MB depending on your device."
+        },
+        {
+          "tier": "pro",
+          "title": "Pro",
+          "price": "$5",
+          "period": "per month, cancel anytime",
           "recommended": true,
-          "body": "All five presets. Boosts with no daily cap. MP3, WAV, FLAC and OGG in; full-length WAV out. Anti-clipping guard on by default, with a before/after A/B preview. Recommended envelope: files up to about 100 MB and 90 minutes (your browser's memory decides). No watermark, no sign-up, no upload — the file never leaves your device."
+          "cta": "Get Pro monthly",
+          "body": "Stop waiting on your own device: your files render on our cloud lane, done in seconds. Drop a whole batch at once, up to 10 files per job. Files up to 2 GB, far beyond what a phone's memory can process. Your render history is kept for 30 days."
         },
         {
-          "title": "Pro Pass — $9, once (coming soon)",
-          "price": "$9",
-          "period": "once, yours for good",
-          "body": "Coming soon — not on sale yet. Planned as one payment, no renewal, no subscription. The pass covers every Pro feature the day it ships: cloud renders that finish in seconds, batch runs of up to 10 files at up to 2 GB each, MP3 export out alongside WAV, and 30 days of cloud boost history. Paid once, it is yours for good — including everything Pro adds later. The free tier stays exactly as it is today."
-        },
-        {
-          "title": "Studio — coming soon",
-          "body": "Planned: everything the Pro Pass covers, plus batch runs of up to 25 files, FLAC export out, and preset sync — your intensity and frequency settings follow you between devices once sign-in is connected. The price is announced when Studio opens."
+          "tier": "pro-annual",
+          "title": "Pro — yearly",
+          "price": "$4.17",
+          "period": "per month — billed $50 yearly",
+          "cta": "Get Pro yearly",
+          "body": "Everything in Pro monthly, billed once a year at $50 — two months cheaper than paying monthly. Same cloud lane: seconds-fast renders, batches of up to 10 files, files up to 2 GB, and 30 days of render history."
         }
       ]
     },
     {
       "id": "compare",
-      "title": "Free, Pro and Studio, side by side",
-      "body": "These are the same numbers the site's plans endpoint serves (GET /api/pay/plan), so this page and the upgrade flow quote the same limits.",
+      "title": "Free and Pro, side by side",
+      "body": "These are the same numbers the site's plans endpoint serves, so this page and the upgrade flow quote the same limits.",
       "table": {
         "caption": "What each tier includes",
-        "columns": ["", "Free (today)", "Pro Pass ($9 once)", "Studio (coming soon)"],
+        "columns": ["", "Free", "Pro"],
         "rows": [
-          { "cells": ["Boost jobs", "No daily cap", "No daily cap", "No daily cap"] },
-          { "cells": ["Batch", "One file at a time", "Up to 10 files per run", "Up to 25 files per run"] },
-          { "cells": ["File size", "Up to ~100 MB (browser memory)", "Up to 2 GB via cloud", "Up to 2 GB via cloud"] },
-          { "cells": ["Cloud render", "— (runs in this tab)", "Seconds per file", "Seconds per file"] },
-          { "cells": ["History", "— (files stay on your device)", "30 days of cloud history", "30 days of cloud history"] },
-          { "cells": ["Processing", "In this browser tab, on your device", "In the cloud, as it ships", "In the cloud, as it ships"] },
-          { "cells": ["Export", "Full-length WAV, no watermark", "Same, plus MP3 out, as it ships", "Same, plus MP3 and FLAC out"] },
-          { "cells": ["Preset sync", "—", "—", "Planned: synced across devices (with sign-in)"] },
-          { "cells": ["Price", "$0 — for good", "$9 once, no renewal", "Announced when Studio opens"] }
+          { "cells": ["Batch", "One file at a time", "Up to 10 files per job"] },
+          { "cells": ["File size", "Up to ~500 MB (device memory)", "Up to 2 GB via cloud"] },
+          { "cells": ["Cloud render", "— (the whole job runs in this tab)", "Seconds per file"] },
+          { "cells": ["Render history", "— (files stay on your device)", "Kept 30 days"] },
+          { "cells": ["Processing", "In this browser tab, on your device", "On the cloud lane, in seconds"] },
+          { "cells": ["Export", "Full-length WAV, no watermark", "Same — the free export never changes"] },
+          { "cells": ["Price", "$0 — for good", "$5/month, or $50/year ($4.17/month)"] }
         ]
       }
     },
     {
       "id": "when",
       "title": "What is on sale today",
-      "body": "Nothing yet. The Pro Pass is coming soon and is not on sale while it is not: there is no buy button anywhere on the site today, and nothing is being charged. When it launches, buying opens the hosted checkout here and the pass activates the moment payment clears. Buying will never need an account either: the receipt email that follows payment carries a restore link, so the pass follows you to any new browser or device. Studio opens later still, when preset sync ships, and this page will say so the day either goes on sale. The free tool stays exactly as it is."
+      "body": "Nothing is on sale yet. Pro's prices are already set — $5 a month or $50 a year, one price each, no intro offers and no credit packs — and buying opens on this page as soon as the hosted checkout passes its final review. When it does, the checkout states what is charged today and what renews after, Pro can be cancelled anytime, and you never need an account to buy: the receipt email that follows payment carries a restore link, so your plan follows you to any new browser or device. Once you hold a plan, you manage or cancel it from this page. The free tool stays exactly as it is."
     },
     {
       "id": "why",
-      "title": "Why the boost is free",
-      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. The Pro Pass pays for the cloud time and the sync infrastructure behind the extras listed above, nothing else."
+      "title": "Why the boost itself is free",
+      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. Pro pays only for what your device cannot do: the cloud's seconds-fast rendering, batches in one job, and file sizes past browser memory."
     }
   ],
   "faq": [
     {
       "question": "Is Bass Booster really free?",
-      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up.\n\nThe tool runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
+      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up.\n\nThe whole job runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
     },
     {
-      "question": "What will Pro and Studio add?",
-      "answer": "Bigger batches, bigger files in the cloud, more export formats and, on Studio, preset sync across devices.\n\nThe exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
+      "question": "What does Pro add?",
+      "answer": "Cloud rendering that finishes in seconds instead of making your device wait, batches of up to 10 files in one job, files up to 2 GB, and 30 days of render history.\n\nThe exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
     },
     {
-      "question": "Is the Pro Pass on sale yet, and what will it cost?",
-      "answer": "Not yet — it is coming soon, planned at $9 once, no renewal, no subscription. There is no buy button anywhere on the site while it is not on sale, and nothing is being charged today.\n\nWhen it launches you still never make an account to buy: the receipt email that follows payment carries a restore link, so the pass follows you to any new browser or device. Studio opens later; its price will be announced here the day it opens."
+      "question": "How much does Pro cost, and can I cancel?",
+      "answer": "$5 a month, or $50 a year — the yearly plan works out to $4.17 a month, two months cheaper than paying monthly.\n\nYes, you can cancel anytime: cancelling stops the next renewal, and you manage or cancel your plan from this page."
     }
   ],
   "schema": {

@@ -1,12 +1,12 @@
 import type { NativeRouteProps } from "./registry.tsx";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { PayButton } from "@/components/PayButton";
 import { renderInlineCopy } from "@/lib/md-inline";
 
-/** The pricing page: what the free tier includes today, what the planned Pro
- * tier will add, one comparison table, and an FAQ. Nothing is on sale, so
- * there is no buy control and no price anywhere — the page says so plainly
- * (owner-accounts: while sign-in is not set up, plans render as coming soon
- * with no buy control). */
+/** The pricing page: what the free tier includes today, what the Pro plans
+ * add, one comparison table, and an FAQ. Buy controls render only while
+ * /api/pay/status reports sales actually open (SALES_OPEN + keys + products);
+ * with sales closed the plans keep their prices and the buttons stay off. */
 export function PricingPage({ route, content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
@@ -41,7 +41,16 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                       <div className={item.recommended ? "plan-card recommended" : "plan-card"} key={item.title}>
                         {item.recommended ? <p className="plan-badge">Recommended</p> : null}
                         <h3>{item.title}</h3>
+                        {item.price ? (
+                          <p className="plan-price">
+                            {item.price}
+                            {item.period ? <span className="plan-period">{` ${item.period}`}</span> : null}
+                          </p>
+                        ) : null}
                         <p>{renderCopy(item.body)}</p>
+                        {item.tier && item.tier !== "free" && item.cta ? (
+                          <PayButton plan={item.tier} label={item.cta} />
+                        ) : null}
                       </div>
                     ))}
                   </div>
@@ -93,7 +102,6 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                   <ul className="tier-status" aria-label="Tier availability today">
                     <li className="tier-cell"><b>Free</b><span className="pill live">Live</span></li>
                     <li className="tier-cell"><b>Pro</b><span className="pill">Not yet</span></li>
-                    <li className="tier-cell"><b>Studio</b><span className="pill">Not yet</span></li>
                   </ul>
                 ) : null}
                 {section.items?.length ? (
