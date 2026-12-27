@@ -58,7 +58,7 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string; recommended?: boolean; price?: string; period?: string; tier?: string; cta?: string }[];
+  items?: { title: string; body: string; body2?: string; recommended?: boolean; price?: string; period?: string; tier?: string; cta?: string; pill?: string; pillLive?: boolean }[];
   groups?: { heading: string; items: { title: string; body: string }[] }[];
   image?: PageImage;
   video?: PageVideo;

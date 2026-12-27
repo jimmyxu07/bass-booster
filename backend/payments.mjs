@@ -273,6 +273,46 @@ export async function handlePay(request, env, ctx) {
     return json(await payStatus(env));
   }
 
+  // The buyer's own subscription management: cancel or update the Pro
+  // subscription on the payment platform. The buyer identity is the email the
+  // settled payment carried — never browser input; a visitor without a
+  // granted pass (or a portal that cannot be opened) lands back on the
+  // pricing page, never on an error page.
+  if (request.method === "GET" && path === "/api/pay/portal") {
+    if (isCrawler(request)) return new Response("Not found", { status: 404 });
+    const pricing = `${site}/pricing/?portal=none`;
+    const { pay, client } = clientFor(env);
+    let email = null;
+    const token = readPassCookie(request);
+    if (token && db) {
+      const row = await db
+        .prepare(
+          `SELECT customer_email FROM shipsite_orders
+           WHERE session_key = ? AND status = 'granted'
+           ORDER BY granted_at DESC LIMIT 1`
+        )
+        .bind(token)
+        .first();
+      const value = String(row?.customer_email ?? "").trim().toLowerCase();
+      if (value) email = value;
+    }
+    if (!client || !env.WAFFO_STORE_ID || !email) return Response.redirect(pricing, 303);
+    try {
+      const link = await client.auth.createCustomerPortalLink({
+        storeId: env.WAFFO_STORE_ID,
+        buyerIdentity: email,
+      });
+      const portalUrl = link?.portalUrl;
+      if (!portalUrl) throw new Error("no_portal_url");
+      return new Response(null, {
+        status: 303,
+        headers: { location: portalUrl, "cache-control": "no-store" },
+      });
+    } catch {
+      return Response.redirect(pricing, 303);
+    }
+  }
+
   if (request.method === "GET" && path === "/api/pay/checkout") {
     if (isCrawler(request)) return new Response("Not found", { status: 404 });
     // Sales are closed while SALES_OPEN is not "true" (the pricing
@@ -304,7 +344,7 @@ export async function handlePay(request, env, ctx) {
       .prepare(
         `INSERT INTO shipsite_orders
          (id, provider, store_id, project_id, mode, tier, period, status, amount_cents, currency, session_key, from_path, created_at, updated_at)
-         VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?)`
+         VALUES (?, 'waffo', ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         order.id,
@@ -333,7 +373,7 @@ export async function handlePay(request, env, ctx) {
       })();
       const from = back ?? keptPath(referer, site) ?? "/";
       session = await client.checkout.createSession({
-        productId: productIdForTier(env, tier),
+        productId: await productIdForTier(env, tier),
         currency: tier.currency,
         // The merchant reference is what survives on Waffo's order, payment,
         // refund and webhook payloads even if checkout metadata does not —

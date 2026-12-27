@@ -62,9 +62,24 @@
     },
     {
       "id": "when",
-      "title": "What is on sale today",
-      "body": "Nothing is on sale yet. Pro's prices are already set — $5 a month or $50 a year, one price each, no intro offers and no credit packs — and buying opens on this page as soon as the hosted checkout passes its final review. When it does, the checkout states what is charged today and what renews after, Pro can be cancelled anytime, and you never need an account to buy: the receipt email that follows payment carries a restore link, so your plan follows you to any new browser or device. Once you hold a plan, you manage or cancel it from this page. The free tool stays exactly as it is."
-    },
+    "title": "What is on sale today",
+    "body": "Both Pro plans are on sale now, bought right on this page. One price for each plan — no intro offers and no credit packs — and the free tool stays exactly as it is.",
+    "items": [
+      {
+        "title": "Free tier",
+        "pill": "Live",
+        "pillLive": true,
+        "body": "The whole boost stays free: no sign-up, nothing to cancel."
+      },
+      {
+        "title": "Pro",
+        "pill": "Live",
+        "pillLive": true,
+        "body": "Buying is open above: the hosted checkout states what is charged today and what renews after, and no account is needed to buy — the receipt email carries a restore link, so your plan follows you to any new browser or device.",
+        "body2": "You can cancel anytime: the Manage or cancel link under the plans opens your payment provider's billing portal, and cancelling keeps Pro until the term you paid for ends."
+      }
+    ]
+  },
     {
       "id": "why",
       "title": "Why the boost itself is free",
@@ -82,7 +97,7 @@
     },
     {
       "question": "How much does Pro cost, and can I cancel?",
-      "answer": "$5 a month, or $50 a year — the yearly plan works out to $4.17 a month, two months cheaper than paying monthly.\n\nYes, you can cancel anytime: cancelling stops the next renewal, and you manage or cancel your plan from this page."
+      "answer": "$5 a month, or $50 a year — the yearly plan works out to $4.17 a month, two months cheaper than paying monthly.\n\nYes, you can cancel anytime: cancelling stops the next renewal, and you manage or cancel your plan from this page — the “Manage or cancel your Pro subscription” link under the plans opens your payment provider's billing portal."
     }
   ],
   "schema": {

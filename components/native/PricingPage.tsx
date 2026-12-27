@@ -55,6 +55,10 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     ))}
                   </div>
                 ) : null}
+                <p className="billing-portal-row">
+                  <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage or cancel your Pro subscription</a>
+                  <span> — this opens your payment provider&apos;s billing portal. No pass in this browser yet? The receipt email from your purchase carries a restore link.</span>
+                </p>
               </section>
             ) : null}
             {table ? (
@@ -97,14 +101,20 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 <h2>{section.title}</h2>
                 {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
                 {section.id === "when" ? (
-                  /* the tier status strip: the run of text under this
-                     heading carries a code-drawn diagram for the eye */
+                  /* the tier status strip: a code-drawn diagram for the eye,
+                     driven by the same content that states the sale */
                   <ul className="tier-status" aria-label="Tier availability today">
-                    <li className="tier-cell"><b>Free</b><span className="pill live">Live</span></li>
-                    <li className="tier-cell"><b>Pro</b><span className="pill">Not yet</span></li>
+                    {section.items?.map((item) => (
+                      <li className="tier-cell" key={item.title}>
+                        <b>{item.title}</b>
+                        <span className={item.pillLive ? "pill live" : "pill"}>{item.pill}</span>
+                        {item.body ? <span>{` ${item.body}`}</span> : null}
+                        {item.body2 ? <span>{` ${item.body2}`}</span> : null}
+                      </li>
+                    ))}
                   </ul>
                 ) : null}
-                {section.items?.length ? (
+                {section.items?.length && section.id !== "when" ? (
                   <ul>
                     {section.items.map((item) => (
                       <li key={item.title}>

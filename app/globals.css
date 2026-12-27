@@ -2354,6 +2354,17 @@ main li a {
   cursor: not-allowed;
   font-weight: 600;
 }
+/* pricing: the manage/cancel control that points at /api/pay/portal */
+.billing-portal-row {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-muted, inherit);
+}
+.billing-portal-row a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
 /* pricing: a code-drawn status strip so the run of text under "When Pro
    and Studio open" carries something the eye can land on */
 .tier-status {
