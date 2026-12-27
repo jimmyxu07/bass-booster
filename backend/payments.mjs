@@ -219,6 +219,10 @@ export async function payStatus(env) {
     ready: pay.keysBound && Boolean(env.WAFFO_STORE_ID),
     keysBound: pay.keysBound,
     mode: pay.mode,
+    // Whether the site is actually selling (the pricing contract's release
+    // authority): buy controls render only while this is true, so with
+    // SALES_OPEN false no page links into checkout even with keys bound.
+    salesOpen: env.SALES_OPEN === "true",
     project: env.SHIPSITE_PROJECT_ID ?? null,
     store: env.WAFFO_STORE_ID ?? null,
     products,
@@ -245,6 +249,14 @@ export async function handlePay(request, env, ctx) {
 
   if (request.method === "GET" && path === "/api/pay/checkout") {
     if (isCrawler(request)) return new Response("Not found", { status: 404 });
+    // Sales are closed while SALES_OPEN is not "true" (the pricing
+    // contract's release authority has public_sales paused): nobody can
+    // buy, so every entry into checkout lands back on the pricing page as
+    // its coming-soon state — before any order row is written and before
+    // any provider session is opened.
+    if (env.SALES_OPEN !== "true") {
+      return Response.redirect(`${site}/pricing/?checkout=closed`, 303);
+    }
     const tierId = (url.searchParams.get("plan") ?? "").trim();
     const tier = PAY_TIERS[tierId];
     const { pay, client } = clientFor(env);
