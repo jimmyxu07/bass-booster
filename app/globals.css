@@ -2162,6 +2162,17 @@ main li a {
 .steps li b::before {
   content: counter(step) ". ";
 }
+/* headings break between phrases, prose keeps a lone word off its last
+   line: text-wrap so wrapped titles and paragraphs break cleanly */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
 .li-body {
   min-width: 0;
 }
@@ -2187,6 +2198,11 @@ main li a {
   }
   ol.steps li + li {
     margin-top: 0;
+  }
+  /* three items read as two cards plus an orphan: the odd last item spans
+     the row instead of sitting alone under a half-empty grid */
+  ol.steps li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

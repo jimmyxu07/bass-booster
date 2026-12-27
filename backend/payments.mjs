@@ -110,7 +110,18 @@ async function listStoreProducts(client, storeId) {
     variables: { id: storeId },
   });
   const items = res?.data?.onetimeProducts;
-  return Array.isArray(items) ? items : [];
+  if (!Array.isArray(items)) return [];
+  // Waffo's GraphQL returns product.metadata as a JSON string: parse it once
+  // here so every tier lookup reads shipsite_tier_id the same way (a raw
+  // string made every lookup miss and left the product map empty).
+  return items.map((p) => {
+    if (typeof p?.metadata !== "string") return p;
+    try {
+      return { ...p, metadata: JSON.parse(p.metadata) };
+    } catch {
+      return { ...p, metadata: null };
+    }
+  });
 }
 
 function json(data, status = 200, headers = {}) {
@@ -219,20 +230,18 @@ export async function passForRequest(env, request) {
 
 export async function payStatus(env) {
   const { pay, client } = clientFor(env);
-  const products = [];
-  if (client && SALES_OPEN) {
+  // products is the tier → product id map this environment's checkout
+  // actually charges with (the same catalog lookup productIdForTier uses),
+  // reported whether or not sales are open: the readiness facts stay
+  // reported for the funnel even while SALES_OPEN keeps buy controls off.
+  const products = {};
+  if (client) {
     for (const tier of Object.values(PAY_TIERS)) {
-      let productId = null;
       try {
-        const list = await listStoreProducts(client, env.WAFFO_STORE_ID);
-        const found = (list?.items ?? list ?? []).find(
-          (p) => p?.metadata?.shipsite_tier_id === tier.tier || p?.metadata?.shipsite_tier_id === tier.passId
-        );
-        productId = found?.id ?? null;
+        products[tier.tier] = await productIdForTier(env, tier);
       } catch {
-        productId = null;
+        products[tier.tier] = null;
       }
-      products.push({ tier: tier.tier, passId: tier.passId, priceUsd: tier.priceCents / 100, productId });
     }
   }
   return {
@@ -424,8 +433,16 @@ export async function handlePay(request, env, ctx) {
 }
 
 function productIdForTier(env, tier) {
-  // The product id is resolved against the store's catalog, tagged with this
-  // project's tier id; found once per process and cached.
+  // An explicit WAFFO_PRODUCT_<TIER> var in wrangler.toml wins: the mapping
+  // this environment charges with, restored only from this project's own
+  // verified store products (tier id checked against the store's metadata;
+  // price and interval against the pricing contract). An empty or missing
+  // var falls back to the store catalog lookup, tagged with this project's
+  // tier id — so production stays unmapped until a live product exists.
+  const varName = "WAFFO_PRODUCT_" + String(tier.tier).toUpperCase().replace(/[^A-Z0-9]/g, "_");
+  const mapped = typeof env[varName] === "string" ? env[varName].trim() : "";
+  if (mapped) return Promise.resolve(mapped);
+  // The catalog lookup is found once per process and cached.
   productIdForTier.cache ??= {};
   const key = `${env.WAFFO_STORE_ID}:${tier.tier}:${payModeTag(env)}`;
   if (!productIdForTier.cache[key]) {

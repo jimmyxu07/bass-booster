@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Choose a song",
-          "body": "Drop an MP3, WAV, FLAC or OGG file onto the panel — the boost starts straight away on the default settings, with the file's duration and format shown as it works."
+          "body": "Drop an MP3, WAV, FLAC or OGG on the panel. The boost starts at once on the defaults — duration and format shown."
         },
         {
           "title": "Set the boost level",
-          "body": "Pick a scene preset, or set intensity (2–18 dB) and bass frequency (40–250 Hz) yourself. The anti-clipping guard is on by default."
+          "body": "Pick a scene preset, or set intensity (2–18 dB) and bass frequency (40–250 Hz) yourself. The anti-clipping guard is on."
         },
         {
           "title": "Preview, then download",
-          "body": "Flip between Before and After to hear what the boost changed, then download the result as a WAV file — no watermark, nothing uploaded."
+          "body": "Flip Before and After to hear the change, then download the result as a WAV — no watermark, nothing uploaded."
         }
       ]
     },
@@ -42,15 +42,15 @@
       "items": [
         {
           "title": "Your file stays yours",
-          "body": "The audio is decoded, boosted and encoded on your own device — nothing is sent anywhere and no copy of your song is left behind."
+          "body": "Decoded, boosted and encoded on your own device — nothing is sent anywhere, no copy left behind."
         },
         {
           "title": "Works wherever you do",
-          "body": "Everything runs in the browser: a laptop at home or a phone before a drive. Open the page, boost the bass, take the file."
+          "body": "Runs in the browser — a laptop at home or a phone before a drive. Open the page, boost, take the file."
         },
         {
           "title": "Free, with nothing to sign",
-          "body": "There is no plan, no trial clock and no account. Boost one song or fifty — see [what the free tier includes](/pricing/)."
+          "body": "No plan, no trial clock, no account. Boost one song or fifty — see [what the free tier includes](/pricing/)."
         }
       ]
     },
@@ -77,7 +77,16 @@
     {
       "id": "what-is-a-bass-boost-generator",
       "title": "What is a bass boost generator? The two-sentence answer",
-      "body": "A bass boost generator is a tool that takes an audio file and rewrites its low end: it raises every frequency below a point you choose, by an amount you choose, and hands you back a new file with the bass lifted. Some people call the same tool a bass boosting generator or a bass boost maker — under any of those names, the one on this page runs the whole job in your browser, so your song is never uploaded."
+      "body": "A bass boost generator is a tool that takes an audio file and rewrites its low end. Some people call the same tool a bass boosting generator or a bass boost maker — under any of those names, the one on this page runs the whole job in your browser, so your song never leaves your device.",
+      "table": {
+        "caption": "What a bass boost generator changes",
+        "columns": ["", "A bass boost generator", "The one on this page"],
+        "rows": [
+          { "cells": ["Input", "the song you already have", "an MP3, WAV, FLAC or OGG file, dropped on the panel"] },
+          { "cells": ["The change it makes", "every frequency below a point you choose, lifted by an amount you choose", "intensity 2–18 dB and bass frequency 40–250 Hz — set by slider, or by scene preset"] },
+          { "cells": ["What comes back", "a new file with the bass lifted", "the full-length track as a WAV download, no watermark"] }
+        ]
+      }
     },
     {
       "id": "generator-three-steps",
@@ -193,7 +202,17 @@
     {
       "id": "boost-now",
       "title": "Ready when your song is",
-      "body": "The bass boost on this page is browser-local and free: [drag in a file](#tool), pick a strength preset, A/B compare before and after, and export a watermark-free WAV — nothing uploaded, nothing installed."
+      "body": "The bass boost on this page is browser-local and free: [drag in a file](#tool) and it is done — nothing uploaded, nothing installed.",
+      "table": {
+        "caption": "The whole job, in four moves",
+        "columns": ["Move", "Where it happens"],
+        "rows": [
+          { "cells": ["Drop the file on", "the panel at the top of this page"] },
+          { "cells": ["Pick a strength preset", "in the panel's options — or set the two sliders yourself"] },
+          { "cells": ["Hear the change", "flip Before and After"] },
+          { "cells": ["Take the result", "a full-length, watermark-free WAV download"] }
+        ]
+      }
     }
   ],
   "faq": [
