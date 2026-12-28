@@ -87,6 +87,27 @@
   z-index: 1;
   padding-bottom: var(--space-6);
 }
+/* The frame puts every direct child of main on the content line (line 4,
+   about 660px) and centres it. A page shell that is itself narrower than
+   that line — a reading column, a tool page's .wrap — then sits centred
+   inside the line, so its text starts further in than the header's brand.
+   The article is the page shell: it spans the feature line, and .wrap
+   inside it sets the one content edge the header and footer already use. */
+.site-main > article {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+/* The frame's feature line centres a child whose width is auto, and a .wrap
+   that is a direct child of main sizes to its content (the reading column)
+   and ends up centred in the line — so on a legal or tool page the text
+   starts far in from the header's brand. The shell itself always fills the
+   line; the reading column inside it keeps its own measure. */
+.site-main > .wrap {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
 
 .visually-hidden {
   position: absolute;
@@ -312,6 +333,18 @@
   gap: 14px;
   align-items: start;
   padding-block: clamp(10px, 1.8vh, 20px) var(--space-5);
+  /* the page's .wrap already puts the tool on the header and footer's edge;
+     a second inset here would start a new line */
+  margin-inline: 0;
+  width: 100%;
+}
+/* Inner tool pages nest a second .wrap inside the page's own .wrap, which
+   doubled the side padding and set the panel on a new line. Cancel that
+   extra inset so the tool starts where the brand and the footer start. */
+.wrap > .wrap {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 
 /* the frozen h1 sits above the comp's display line in the quiet role the
@@ -1441,6 +1474,7 @@ a.primary {
   display: grid;
   gap: 10px;
   max-width: var(--measure);
+  margin-inline: 0;
 }
 details.faq-item {
   background: var(--surface-2);
@@ -1489,6 +1523,7 @@ details.faq-item p {
 .page-head {
   padding-block: var(--space-4) var(--space-3);
   max-width: var(--measure);
+  margin-inline: 0;
 }
 .page-head h1 {
   font-size: var(--type-display);
@@ -1678,7 +1713,11 @@ details.faq-item p {
 
 .legal {
   max-width: var(--measure);
-  margin-inline: auto;
+  /* left edge shared with the header and footer: the page's .wrap already
+     insets the column, so the text starts where the header's brand starts
+     instead of being centred into a second edge */
+  margin-inline: 0;
+  width: 100%;
   padding-block: var(--space-4) var(--space-5);
   display: grid;
   /* minmax(0, …): a wide child (the pricing compare table) must not stretch
@@ -2087,6 +2126,11 @@ main li a {
 .content-grid.flip .section-figure {
   order: -1;
 }
+/* A picture-less band has one track. Keep it on the shared content edge
+   instead of centring a 660px column 200px right of the header. */
+.content-grid:not(:has(figure)) {
+  justify-content: start;
+}
 @media (max-width: 1020px) {
   .content-grid,
   .content-grid.flip {
@@ -2108,6 +2152,7 @@ main li a {
 }
 .faq-intro {
   max-width: var(--measure);
+  margin-inline: 0;
 }
 
 /* one section rhythm across the pages */
