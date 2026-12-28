@@ -96,6 +96,9 @@ const primary = {
   settingsChanged: "Settings changed — press “Boost bass” to hear the new settings.",
   abHint: "Hearing little difference? Phone and laptop speakers cannot reproduce the boosted lows — compare on headphones.",
   downloadWav: "Download WAV",
+  downloadMp3: "Download MP3",
+  mp3Encoding: "Encoding MP3…",
+  mp3Error: "MP3 encoding failed — the WAV download still works, or press again.",
   downloadAria: "Download the boosted track as a WAV file",
 
   // tool: warnings and errors

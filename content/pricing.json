@@ -32,6 +32,7 @@
       "table": {
         "caption": "What separates the plans",
         "columns": [
+          "",
           "Free",
           "Pro"
         ],
@@ -39,7 +40,8 @@
           {
             "cells": [
               "Files per session",
-              "1"
+              "1",
+              "20"
             ],
             "status": "working",
             "recordKey": "cmp-files-session",
@@ -48,7 +50,8 @@
           {
             "cells": [
               "Files per month",
-              "30"
+              "30",
+              "200"
             ],
             "status": "working",
             "recordKey": "cmp-files-month",
@@ -57,6 +60,7 @@
           {
             "cells": [
               "Before/after preview",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -66,6 +70,7 @@
           {
             "cells": [
               "Export formats",
+              "MP3, WAV",
               "MP3, WAV"
             ],
             "status": "working",
@@ -75,6 +80,7 @@
           {
             "cells": [
               "Where it runs",
+              "Your browser",
               "Your browser"
             ],
             "status": "working",
@@ -84,7 +90,8 @@
           {
             "cells": [
               "Checkout",
-              "Not needed"
+              "Not needed",
+              "Coming soon"
             ],
             "status": "unconfirmed",
             "recordKey": "cmp-checkout",

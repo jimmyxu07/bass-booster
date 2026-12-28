@@ -14,8 +14,6 @@
 //                                                original, as the tool decodes it
 //        public/audio/bass-boosted-after.wav   — the tool's output for that
 //                                                excerpt (byte-sliced, no re-encode)
-//        public/images/bass-boosted-before.svg — whole-track waveform, original
-//        public/images/bass-boosted-after.svg  — whole-track waveform, boosted
 //
 // The 20 s A/B window is chosen deterministically: the highest-RMS 20 s of
 // the track, so the pair is identical on every run for the same inputs.
@@ -401,10 +399,6 @@ try {
   const beforePath = join(ROOT, "public", "audio", "bass-boosted-before.wav");
   await writeFile(beforePath, Buffer.from(beforeExcerpt.b64, "base64"));
 
-  // 8. whole-track waveform pair as SVGs in the site's palette
-  await writeFile(join(ROOT, "public", "images", "bass-boosted-before.svg"), waveformSvg(before.peaks, "#7cc7b2", "0.9"));
-  await writeFile(join(ROOT, "public", "images", "bass-boosted-after.svg"), waveformSvg(afterPeaks, "#f4a83b", "1"));
-
   const summary = {
     tool: toolState,
     original: { durationSec: Number(before.duration.toFixed(2)), sampleRate: before.sampleRate },
@@ -413,8 +407,6 @@ try {
     files: {
       "public/audio/bass-boosted-before.wav": statSync(beforePath).size,
       "public/audio/bass-boosted-after.wav": statSync(afterPath).size,
-      "public/images/bass-boosted-before.svg": statSync(join(ROOT, "public", "images", "bass-boosted-before.svg")).size,
-      "public/images/bass-boosted-after.svg": statSync(join(ROOT, "public", "images", "bass-boosted-after.svg")).size,
     },
   };
   console.log(`[evidence] DONE ${JSON.stringify(summary, null, 2)}`);

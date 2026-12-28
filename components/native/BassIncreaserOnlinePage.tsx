@@ -27,6 +27,7 @@ export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteP
               section.hero wrapper */}
           <BassBoosterTool
             uiStrings={t}
+            startSettings={{ intensity: 8, cutoff: 120 }}
             heroSlot={
               <div className="tool-hero-copy">
                 <h1>{content.h1}</h1>
@@ -92,7 +93,7 @@ export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteP
             <section id="more-on-this-site">
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/bass-booster/">The online bass booster</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>

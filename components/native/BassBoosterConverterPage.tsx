@@ -3,10 +3,9 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { BassBoosterTool } from "./BassBoosterTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
+import { SectionBody, SectionItems, SectionSteps } from "./ContentBits";
 
 type FaqEntry = { question: string; answer: string };
-
-type SectionItem = { title: string; body: string };
 
 /** The bass booster converter page: the same in-browser engine as
  * /bass-boost-tool/ (its own content page carries the boost-then-convert
@@ -58,19 +57,9 @@ export function BassBoosterConverterPage({ route, content, config }: NativeRoute
             {sections.map((section) => (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
-                ) : null}
-                {section.items?.length ? (
-                  <ul className="points">
-                    {section.items.map((item: SectionItem) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        <span>{renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 10)}`)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                <SectionBody body={section.body} keyPrefix={`${section.id}-body`} />
+                <SectionItems items={section.items} keyPrefix={section.id} />
+                <SectionSteps steps={section.steps} keyPrefix={section.id} />
               </section>
             ))}
             {faq.length ? (
@@ -96,6 +85,12 @@ export function BassBoosterConverterPage({ route, content, config }: NativeRoute
                 <a className="quiet" href="/bass-increaser-online/">Bass increaser online</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
+              </p>
+            </section>
+            <section id="try-it">
+              <p>
+                Have a file ready? <a href="#tool">Boost and export now</a> —
+                the drop zone sits at the top of this page.
               </p>
             </section>
           </article>

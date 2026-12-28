@@ -36,7 +36,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   // away in the Menu panel and in the footer. Ten nowrap links plus the
   // action cannot fit the header row beside the brand without squeezing
   // (post-launch finding, ver_4e73b3bd-349).
-  const INLINE_NAV_HREFS = ["/bass-boost-tool/", "/how-to-boost-bass/", "/pricing/", "/about/"];
+  const INLINE_NAV_HREFS = ["/pricing/", "/about/"];
   const inlineEntries = navEntries.filter((entry) => INLINE_NAV_HREFS.includes(entry.href));
 
   return (

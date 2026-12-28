@@ -18,6 +18,7 @@ import {
   BoostRenderError,
   computePeaks,
   decodeAudioFile,
+  encodeMp3,
   encodeWav,
   formatBytes,
   formatLabelFor,
@@ -69,7 +70,7 @@ const PRESETS = [
 
 type PresetKey = (typeof PRESETS)[number]["key"];
 
-const DEFAULT_SETTINGS = { intensity: 6, cutoff: 120, anticlip: true };
+const DEFAULT_SETTINGS = { intensity: 8, cutoff: 120, anticlip: true };
 
 function readSavedSettings(): typeof DEFAULT_SETTINGS | null {
   try {
@@ -214,6 +215,7 @@ export function BassBoosterTool({
   uiStrings: t,
   heroSlot,
   heroFoot,
+  startSettings,
 }: {
   uiStrings: UiStrings;
   /** When given, the component owns the hero section: the slot (the page's
@@ -223,6 +225,12 @@ export function BassBoosterTool({
   heroSlot?: ReactNode;
   /** Rendered below the hero section (and below the sample strip). */
   heroFoot?: ReactNode;
+  /** The page's own opening numbers for the sliders (a variant page's
+   * preset, e.g. the car page's 12/80): they seed the sliders and win over
+   * the visitor's saved settings on this load, because the page's job
+   * decides the numbers. A slider the visitor then moves is saved as
+   * usual. */
+  startSettings?: { intensity: number; cutoff: number };
 }) {
   const [dataState, setDataState] = useState<PanelState>("idle");
   const [shareCopied, setShareCopied] = useState(false);
@@ -233,8 +241,8 @@ export function BassBoosterTool({
   const [picking, setPicking] = useState(false);
   const pickingTimerRef = useRef<number>(0);
   const [loaded, setLoaded] = useState<LoadedAudio | null>(null);
-  const [intensity, setIntensity] = useState(DEFAULT_SETTINGS.intensity);
-  const [cutoff, setCutoff] = useState(DEFAULT_SETTINGS.cutoff);
+  const [intensity, setIntensity] = useState(startSettings?.intensity ?? DEFAULT_SETTINGS.intensity);
+  const [cutoff, setCutoff] = useState(startSettings?.cutoff ?? DEFAULT_SETTINGS.cutoff);
   const [anticlip, setAnticlip] = useState(DEFAULT_SETTINGS.anticlip);
   const [error, setError] = useState<ErrorInfo | null>(null);
   const [stage, setStage] = useState<StageKey | null>(null);
@@ -246,6 +254,13 @@ export function BassBoosterTool({
   const [originalPeaks, setOriginalPeaks] = useState<number[] | null>(null);
   const [boostedPeaks, setBoostedPeaks] = useState<number[] | null>(null);
   const [resultBytes, setResultBytes] = useState(0);
+  // The MP3 copy: encoded on demand from the boosted render, so a visitor
+  // who wants WAV never pays the encoder's cost. Each state is visible on
+  // the button (label + aria-busy) or in the line under the controls.
+  const [mp3Busy, setMp3Busy] = useState(false);
+  const [mp3Progress, setMp3Progress] = useState(0);
+  const [mp3Error, setMp3Error] = useState<string | null>(null);
+  const [mp3Url, setMp3Url] = useState<string | null>(null);
   const [limitedNote, setLimitedNote] = useState<string | null>(null);
   // What the played result was actually rendered with, recorded by doBoost —
   // never the live sliders: the meta line and the stale note read this, so
@@ -314,6 +329,11 @@ export function BassBoosterTool({
   const demoAbortRef = useRef<AbortController | null>(null);
   const estimateTimerRef = useRef<number | null>(null);
   const pendingBoostRef = useRef(false);
+  // The boosted render itself, kept for the on-demand MP3 encode; the MP3
+  // blob URL's ref twin, so the unmount cleanup can revoke what the stale
+  // closure cannot see.
+  const boostedBufferRef = useRef<AudioBuffer | null>(null);
+  const mp3UrlRef = useRef<string | null>(null);
   // Set when the demo track's own download failed, so the error state's
   // "Try again" re-runs the demo instead of handing back the drop zone.
   const demoFailedRef = useRef(false);
@@ -365,12 +385,16 @@ export function BassBoosterTool({
   );
 
   useEffect(() => {
+    // A page-set preset owns this load's opening numbers; the visitor's own
+    // saved settings only restore where the page sets none.
+    if (startSettings) return;
     const saved = readSavedSettings();
     if (saved) {
       setIntensity(saved.intensity);
       setCutoff(saved.cutoff);
       setAnticlip(saved.anticlip);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -390,6 +414,7 @@ export function BassBoosterTool({
       if (savedNoteTimerRef.current !== null) window.clearTimeout(savedNoteTimerRef.current);
       if (beforeUrl) URL.revokeObjectURL(beforeUrl);
       if (afterUrl) URL.revokeObjectURL(afterUrl);
+      if (mp3UrlRef.current) URL.revokeObjectURL(mp3UrlRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -464,6 +489,16 @@ export function BassBoosterTool({
       setStage("boosting");
       setProgress(8);
       setError(null);
+      // A fresh job invalidates the last render's MP3: drop the old blob and
+      // buffer, so a download pressed later encodes the audio just rendered.
+      boostedBufferRef.current = null;
+      setMp3Error(null);
+      setMp3Progress(0);
+      setMp3Url((current) => {
+        if (current) URL.revokeObjectURL(current);
+        mp3UrlRef.current = null;
+        return null;
+      });
       track("task_start", { capability: "bass-boost" });
       startEstimate(Math.min(12, Math.max(1.2, source.duration * 0.06)), generation);
       try {
@@ -486,6 +521,7 @@ export function BassBoosterTool({
         lastSrcRef.current = null;
         setBoostedPeaks(computePeaks(boost.buffer, PEAK_BARS));
         setOriginalPeaks((current) => current ?? computePeaks(source.buffer, PEAK_BARS));
+        boostedBufferRef.current = boost.buffer;
         setResultBytes(afterBlob.size);
         setRenderedSettings({ intensity, cutoff, anticlip });
         setLimitedNote(
@@ -1513,12 +1549,30 @@ export function BassBoosterTool({
                 >
                   {t.downloadWav}
                 </a>
+                <button
+                  type="button"
+                  className="secondary"
+                  data-download="mp3"
+                  aria-busy={mp3Busy || undefined}
+                  onClick={() => void downloadMp3()}
+                >
+                  {mp3Busy
+                    ? mp3Progress > 0
+                      ? `${t.mp3Encoding} ${Math.round(mp3Progress * 100)}%`
+                      : t.mp3Encoding
+                    : t.downloadMp3}
+                </button>
                 <button type="button" className="btn-ghost" onClick={() => { openPicker(); fileInputRef.current?.click(); }}>
                   {t.chooseAnother}
                 </button>
               </>
             )}
           </div>
+        )}
+        {mp3Error && (
+          <p className="guard-off" role="status">
+            {mp3Error}
+          </p>
         )}
         {dataState !== "success" && (busy || ready || error) && (
           <p className="hint">
@@ -1528,6 +1582,46 @@ export function BassBoosterTool({
       </div>
     </section>
   );
+
+  // The MP3 copy of the boosted render, encoded on demand: the first press
+  // encodes (progress on the button), later presses reuse the blob. A
+  // failure keeps the file, the result and the WAV download; the error
+  // shows next to the button and the press can be retried in place.
+  const downloadMp3 = async () => {
+    if (mp3Busy || !boostedBufferRef.current) return;
+    reportJob("download");
+    track("export", { capability: "bass-boost", format: "mp3", job_id: jobIdRef.current, demo: demoJobRef.current });
+    const save = (url: string) => {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = loaded ? outputFileName(loaded.file.name, "mp3") : "bass-boosted.mp3";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+    if (mp3UrlRef.current) {
+      save(mp3UrlRef.current);
+      return;
+    }
+    setMp3Busy(true);
+    setMp3Error(null);
+    setMp3Progress(0);
+    try {
+      const blob = await encodeMp3(boostedBufferRef.current, {
+        onProgress: (fraction) => setMp3Progress(fraction),
+      });
+      const url = URL.createObjectURL(blob);
+      if (mp3UrlRef.current) URL.revokeObjectURL(mp3UrlRef.current);
+      mp3UrlRef.current = url;
+      setMp3Url(url);
+      save(url);
+    } catch {
+      setMp3Error(t.mp3Error);
+    } finally {
+      setMp3Busy(false);
+      setMp3Progress(0);
+    }
+  };
 
   const demoFoot = (
     <div className="panel-foot">

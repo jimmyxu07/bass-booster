@@ -1,168 +1,98 @@
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { PayButton } from "@/components/PayButton";
 import { renderInlineCopy } from "@/lib/md-inline";
+import { SectionBody, SectionTable } from "./ContentBits";
 
-/** The pricing page: what the free tier includes today, what the Pro plans
- * add, one comparison table, and an FAQ. Buy controls render only while
- * /api/pay/status reports sales actually open (SALES_OPEN + keys + products);
- * with sales closed the plans keep their prices and the buttons stay off. */
+type FaqEntry = { question: string; answer: string };
+type PlanItem = { title: string; body: string };
+
+/** Pricing. The store has not opened (the copy says so, so the page
+ * renders no checkout control anywhere). The three plan states render as
+ * cards — the word split at the em dash is typesetting only, every word
+ * of the approved title stays — Free carrying the one usable action, the
+ * two Pro states quieter with their honest coming-soon words. Then the
+ * Free-vs-Pro fact table, the quality paragraph, and the billing FAQ. */
 export function PricingPage({ route, content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
-  const faq = content.faq ?? [];
+  const faq = (content.faq ?? []) as FaqEntry[];
   const plans = sections.find((section) => section.id === "plans");
-  const compare = sections.find((section) => section.id === "compare");
-  const rest = sections.filter((section) => section.id !== "plans" && section.id !== "compare");
-  const table = compare?.table;
+  const comparison = sections.find((section) => section.id === "comparison");
+  const billing = sections.find((section) => section.id === "faq");
+  const items = (plans?.items ?? []) as PlanItem[];
+
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="site-main">
         <div className="wrap">
-          <article className="legal">
-            <h1>{content.h1}</h1>
-            {content.heroText ? <p>{renderInlineCopy(content.heroText, "hero")}</p> : null}
-            {content.ctas?.length ? (
-              <p className="hero-ctas">
-                {content.ctas.map((cta) => (
-                  <a key={cta.href} className={cta.primary ? "primary" : "quiet"} href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
-              </p>
-            ) : null}
+          <article className="pricing">
+            <header className="pricing-head">
+              <h1>{content.h1}</h1>
+              {content.heroText ? (
+                <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+              ) : null}
+              {content.ctas?.length ? (
+                <p className="hero-ctas">
+                  {content.ctas.map((cta) =>
+                    cta.primary ? (
+                      <a key={cta.href} className="primary" href={cta.href}>
+                        {renderInlineCopy(cta.label)}
+                      </a>
+                    ) : (
+                      <a key={cta.href} className="quiet" href={cta.href}>
+                        {renderInlineCopy(cta.label)}
+                      </a>
+                    ),
+                  )}
+                </p>
+              ) : null}
+            </header>
             {plans ? (
               <section id="plans">
                 <h2>{plans.title}</h2>
-                {plans.body ? <p>{renderInlineCopy(plans.body, "plans-body")}</p> : null}
-                {plans.items?.length ? (
-                  <div className="plan-cards">
-                    {plans.items.map((item) => (
-                      <div className={item.recommended ? "plan-card recommended" : "plan-card"} key={item.title}>
-                        {item.recommended ? <p className="plan-badge">Recommended</p> : null}
-                        <h3>{item.title}</h3>
-                        {item.price ? (
-                          <p className="plan-price">
-                            {item.price}
-                            {item.period ? <span className="plan-period">{` ${item.period}`}</span> : null}
-                          </p>
-                        ) : null}
-                        <p>{renderCopy(item.body)}</p>
-                        {item.tier && item.tier !== "free" && item.cta ? (
-                          <PayButton plan={item.tier} label={item.cta} />
-                        ) : null}
+                <SectionBody body={plans.body} keyPrefix="plans-body" />
+                <div className="plan-grid">
+                  {items.map((item, index) => {
+                    const dash = item.title.indexOf(" — ");
+                    const name = dash === -1 ? item.title : item.title.slice(0, dash);
+                    const price = dash === -1 ? "" : item.title.slice(dash + 3);
+                    return (
+                      <div
+                        key={item.title}
+                        className={index === 0 ? "plan-card lead" : "plan-card soon"}
+                      >
+                        <h3 className="plan-name">{name}</h3>
+                        {price ? <p className="plan-price">{price}</p> : null}
+                        <SectionBody body={item.body} keyPrefix={`plan-${index}`} />
                       </div>
-                    ))}
-                  </div>
-                ) : null}
-                <p className="billing-portal-row">
-                  <a href="/api/pay/portal" data-shipsite-billing-portal="">Manage or cancel your Pro subscription</a>
-                  <span> — this opens your payment provider&apos;s billing portal. No pass in this browser yet? The receipt email from your purchase carries a restore link.</span>
-                </p>
-              </section>
-            ) : null}
-            {table ? (
-              <section id="compare">
-                <h2>{compare?.title}</h2>
-                {compare?.body ? <p>{renderInlineCopy(compare.body, "compare-body")}</p> : null}
-                <div className="table-scroll">
-                <table className="compare-table">
-                  {table.caption ? <caption>{table.caption}</caption> : null}
-                  <thead>
-                    <tr>
-                      {table.columns.map((column) => (
-                        <th key={column} scope="col">
-                          {column}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {table.rows.map((row) => (
-                      <tr key={row.cells[0]}>
-                        {row.cells.map((cell, index) =>
-                          index === 0 ? (
-                            <th key={index} scope="row">
-                              {cell}
-                            </th>
-                          ) : (
-                            <td key={index}>{cell}</td>
-                          ),
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    );
+                  })}
                 </div>
+                {plans.table ? <SectionTable table={plans.table} keyPrefix="plans-table" /> : null}
               </section>
             ) : null}
-            {rest.map((section) => (
-              <section id={section.id} key={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p> : null}
-                {section.id === "when" ? (
-                  /* the tier status strip: a code-drawn diagram for the eye,
-                     driven by the same content that states the sale */
-                  <ul className="tier-status" aria-label="Tier availability today">
-                    {section.items?.map((item) => (
-                      <li className="tier-cell" key={item.title}>
-                        <b>{item.title}</b>
-                        <span className={item.pillLive ? "pill live" : "pill"}>{item.pill}</span>
-                        {item.body ? <span>{` ${item.body}`}</span> : null}
-                        {item.body2 ? <span>{` ${item.body2}`}</span> : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {section.items?.length && section.id !== "when" ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        {item.body ? <span>{` ${item.body}`}</span> : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </section>
-            ))}
-            {faq.length ? (
-              <section id="faq">
-                <h2>Questions people ask</h2>
-                <div className="faq-list">
-                  {faq.map((entry) => (
-                    <details className="faq-item" key={entry.question}>
-                      <summary>{entry.question}</summary>
-                      {entry.answer.split("\n\n").map((chunk, index) => (
-                        <p key={index}>{renderInlineCopy(chunk, `faq-${entry.question.slice(0, 24)}-${index}`)}</p>
-                      ))}
-                    </details>
-                  ))}
-                </div>
+            {comparison ? (
+              <section id="comparison">
+                <h2>{comparison.title}</h2>
+                <SectionBody body={comparison.body} keyPrefix="comparison-body" />
               </section>
             ) : null}
+            <section id="faq">
+              <h2>{billing?.title ?? "Billing questions"}</h2>
+              <SectionBody body={billing?.body} keyPrefix="faq-intro" />
+              <div className="faq-list">
+                {faq.map((item) => (
+                  <details className="faq-item" key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{renderInlineCopy(item.answer, `faq-a:${item.question.slice(0, 10)}`)}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
           </article>
         </div>
       </main>
       <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
-}
-
-
-function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
-    }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
 }

@@ -86,7 +86,7 @@ export function BassBoosterChromeExtensionPage({ route, content, config }: Nativ
             <section id="more-on-this-site">
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/bass-booster/">The online bass booster</a>
                 <a className="quiet" href="/volume-booster-extension/">Extension vs file boosting</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
                 <a className="quiet" href="/bass-boost-tool/">Bass Boost Tool</a>

@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { BassBoosterTool } from "./BassBoosterTool";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
+import { SectionPicture, SectionTable } from "./ContentBits";
 
 type FaqEntry = { question: string; answer: string };
 
@@ -12,77 +13,6 @@ function splitLead(item: string) {
   const m = /^\*\*(.+?)\*\*\s*([\s\S]*)$/.exec(item);
   return m ? { lead: m[1], rest: m[2] } : { lead: item, rest: "" };
 }
-
-/** The page's own pictures, one per section row: each sits beside the prose
- * it illustrates, alternating sides the way the composition draws the rows. */
-type PagePicture = {
-  src: string;
-  width: number;
-  height: number;
-  altKey: keyof UiStrings;
-  captionKey: keyof UiStrings;
-  flip?: boolean;
-  extra?: {
-    src: string;
-    width: number;
-    height: number;
-    altKey: keyof UiStrings;
-    captionKey: keyof UiStrings;
-  };
-  extra2?: {
-    src: string;
-    width: number;
-    height: number;
-    altKey: keyof UiStrings;
-    captionKey: keyof UiStrings;
-  };
-};
-
-const PICTURES: Record<string, PagePicture> = {
-  "how-it-works": {
-    src: "/images/section-workflow.png",
-    width: 1880,
-    height: 1059,
-    altKey: "figureWorkflowAlt",
-    captionKey: "figureWorkflowCaption",
-    extra: {
-      src: "/images/diagram-boost-workflow.svg",
-      width: 1200,
-      height: 460,
-      altKey: "figureWorkflowDiagramAlt",
-      captionKey: "figureWorkflowDiagramCaption",
-    },
-    extra2: {
-      src: "/images/diagram-preset-comparison.svg",
-      width: 1200,
-      height: 480,
-      altKey: "figurePresetCompareAlt",
-      captionKey: "figurePresetCompareCaption",
-    },
-  },
-  "why-local": {
-    src: "/images/section-local.png",
-    width: 867,
-    height: 1300,
-    altKey: "figureLocalAlt",
-    captionKey: "figureLocalCaption",
-    flip: true,
-  },
-  "formats-limits": {
-    src: "/images/section-formats.png",
-    width: 1880,
-    height: 1253,
-    altKey: "figureFormatsAlt",
-    captionKey: "figureFormatsCaption",
-    extra: {
-      src: "/images/badge-audio-formats.svg",
-      width: 1200,
-      height: 420,
-      altKey: "figureFormatsBadgesAlt",
-      captionKey: "figureFormatsBadgesCaption",
-    },
-  },
-};
 
 function HomeSection({
   section,
@@ -134,10 +64,11 @@ function HomeSection({
       </section>
     );
   }
-  const picture = PICTURES[section.id];
+  const picture = section.image;
+  const flip = section.id === "privacy";
   return (
     <section className="content-section" id={section.id}>
-      <div className={`wrap content-grid${picture?.flip ? " flip" : ""}`}>
+      <div className={`wrap content-grid${flip ? " flip" : ""}`}>
         <div className="section-copy">
           <h2>{section.title}</h2>
           {section.body
@@ -169,70 +100,10 @@ function HomeSection({
               ))}
             </ul>
           ) : null}
-          {section.table ? (
-            <div className="table-scroll">
-              <table className="compare-table">
-                {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-                <thead>
-                  <tr>
-                    {section.table.columns.map((column) => (
-                      <th key={column} scope="col">
-                        {column}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.table.rows.map((row, rowIndex) => (
-                    <tr key={rowIndex}>
-                      <th scope="row">{renderInlineCopy(row.cells[0], `${section.id}-row-${rowIndex}`)}</th>
-                      {row.cells.slice(1).map((cell, cellIndex) => (
-                        <td key={cellIndex}>{renderInlineCopy(cell, `${section.id}-cell-${rowIndex}-${cellIndex}`)}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
+          {section.table ? <SectionTable table={section.table} keyPrefix={section.id} /> : null}
         </div>
-        {picture ? (
-          <figure className="section-figure">
-            <img
-              src={picture.src}
-              alt={t[picture.altKey]}
-              width={picture.width}
-              height={picture.height}
-              loading="lazy"
-            />
-            <figcaption>{t[picture.captionKey]}</figcaption>
-          </figure>
-        ) : null}
-        {picture?.extra ? (
-          <figure className="section-figure section-figure-extra">
-            <img
-              src={picture.extra.src}
-              alt={t[picture.extra.altKey]}
-              width={picture.extra.width}
-              height={picture.extra.height}
-              loading="lazy"
-            />
-            <figcaption>{t[picture.extra.captionKey]}</figcaption>
-          </figure>
-        ) : null}
-        {picture?.extra2 ? (
-          <figure className="section-figure section-figure-extra">
-            <img
-              src={picture.extra2.src}
-              alt={t[picture.extra2.altKey]}
-              width={picture.extra2.width}
-              height={picture.extra2.height}
-              loading="lazy"
-            />
-            <figcaption>{t[picture.extra2.captionKey]}</figcaption>
-          </figure>
-        ) : null}
-      </div>
+        {picture ? <SectionPicture image={picture} /> : null}
+              </div>
     </section>
   );
 }

@@ -1,64 +1,23 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
+import { BassBoosterTool } from "./BassBoosterTool";
+import { SectionBody, SectionItems, SectionPicture, SectionSteps, SectionTable } from "./ContentBits";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
-type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
 
-function sectionTable(section: { table?: unknown }): SectionTable | null {
-  const table = section.table as SectionTable | undefined;
-  return table && Array.isArray(table.columns) && Array.isArray(table.rows) ? table : null;
-}
-
-type GuideFigure = {
-  src: string;
-  width: number;
-  height: number;
-  altKey: UiStringKey;
-  captionKey: UiStringKey;
-};
-
-/** One self-authored diagram per key section, illustrating the copy. */
-const GUIDE_FIGURES: Record<string, GuideFigure> = {
-  "what-massive-means": {
-    src: "/images/diagram-spectrum-before-after.svg",
-    width: 1200,
-    height: 620,
-    altKey: "figureSpectrumAlt",
-    captionKey: "figureSpectrumCaption",
-  },
-  steps: {
-    src: "/images/diagram-boost-workflow.svg",
-    width: 1200,
-    height: 460,
-    altKey: "figureWorkflowDiagramAlt",
-    captionKey: "figureWorkflowDiagramCaption",
-  },
-  "avoid-clipping": {
-    src: "/images/diagram-clipping-guard.svg",
-    width: 1200,
-    height: 460,
-    altKey: "figureClippingGuardAlt",
-    captionKey: "figureClippingGuardCaption",
-  },
-  "mp3-or-wav": {
-    src: "/images/badge-audio-formats.svg",
-    width: 1200,
-    height: 420,
-    altKey: "figureFormatsBadgesAlt",
-    captionKey: "figureFormatsBadgesCaption",
-  },
-};
-
-/** The massive-boost guide, on the legal pages' reading column — the same
- * ink, type and section bones as /how-to-boost-bass/; the copy agent's
- * words render untouched. It answers the extreme-gain end of the job the
- * general guide leaves open (heavy low-shelf gain, where distortion
- * starts, how anti-clipping keeps it clean), then hands the reader to the
- * tool and the neighbouring pages. The CTA into the tool renders as the
- * primary button, not an underlined link — the owner rejected the quiet
- * link for the one action a visitor needs to find. */
+/** /massively-bass-boost-mp3/ — the heavy-lift variant of the tool, opened
+ * at the extreme end of its range (14 dB / 80 Hz, the tool's Deep preset)
+ * so the page arrives already tuned for the massive boost its copy explains,
+ * anti-clipping guard on. The h1 rides in the tool's hero slot and the lede
+ * + ctas below the console (heroFoot), so the first screen is the console
+ * alone; then the guide sections — the MP3-quality notes with the local
+ * picture, the file-limits table, the how-heavy steps, the closing line —
+ * the FAQ and the sibling links read underneath on the same .legal bones as
+ * the other guides. The CTA into the tool renders as the primary button,
+ * not an underlined link — the owner rejected the quiet link for the one
+ * action a visitor needs to find. */
 export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -68,101 +27,52 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="site-main">
         <div className="wrap">
+          {/* the lede and ctas render below the tool (heroFoot), like on the
+              other tool pages, so the first screen shows the console alone */}
+          <BassBoosterTool
+            uiStrings={t}
+            startSettings={{ intensity: 14, cutoff: 80 }}
+            heroSlot={
+              <div className="tool-hero-copy">
+                <h1>{content.h1}</h1>
+              </div>
+            }
+            heroFoot={
+              <div className="hero-foot">
+                {content.heroText ? (
+                  <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+                ) : null}
+                {content.ctas?.length ? (
+                  <p className="hero-ctas">
+                    {content.ctas.map((cta) =>
+                      cta.primary ? (
+                        <a key={cta.href} className="primary" href={cta.href}>
+                          {renderInlineCopy(cta.label)}
+                        </a>
+                      ) : (
+                        <a key={cta.href} className="quiet" href={cta.href}>
+                          {renderInlineCopy(cta.label)}
+                        </a>
+                      ),
+                    )}
+                  </p>
+                ) : null}
+              </div>
+            }
+          />
           <article className="legal">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p>{renderInlineCopy(content.heroText, "hero")}</p>
-            ) : null}
-            {content.ctas?.length ? (
-              <p className="hero-ctas">
-                {content.ctas.map((cta) =>
-                  cta.primary ? (
-                    <a key={cta.href} className="primary" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ) : (
-                    <a key={cta.href} className="quiet" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ),
-                )}
-              </p>
-            ) : null}
-            {sections.map((section) => {
-              const table = sectionTable(section);
-              const after = (section as { after?: string }).after;
-              return (
+            {sections.map((section) => (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
+                <SectionBody body={section.body} keyPrefix={`${section.id}-body`} />
+                {section.table ? (
+                  <SectionTable table={section.table} keyPrefix={section.id} />
                 ) : null}
-                {table ? (
-                  <div className="table-scroll">
-                    <table>
-                      {table.caption ? <caption>{table.caption}</caption> : null}
-                      <thead>
-                        <tr>
-                          {table.columns.map((column) => (
-                            <th key={column} scope="col">
-                              {column}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {table.rows.map((row) => (
-                          <tr key={row[0]}>
-                            <th scope="row">{row[0]}</th>
-                            {row.slice(1).map((cell, cellIndex) => (
-                              <td key={cellIndex}>{renderInlineCopy(cell)}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : null}
-                {section.steps?.length ? (
-                  <ol className="steps">
-                    {section.steps.map((step) => (
-                      <li key={step.title}>
-                        <b>{step.title}</b>
-                        {step.body ? (
-                          <span className="li-body">{renderInlineCopy(step.body, `${section.id}-step`)}</span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ol>
-                ) : null}
-                {section.items?.length ? (
-                  <ul className="points">
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        {item.body ? (
-                          <span className="li-body">{renderInlineCopy(item.body, `${section.id}-item`)}</span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {after ? <p>{renderInlineCopy(after, `${section.id}-after`)}</p> : null}
-                {GUIDE_FIGURES[section.id] ? (
-                  <figure className="section-figure guide-figure">
-                    <img
-                      src={GUIDE_FIGURES[section.id].src}
-                      alt={t[GUIDE_FIGURES[section.id].altKey]}
-                      width={GUIDE_FIGURES[section.id].width}
-                      height={GUIDE_FIGURES[section.id].height}
-                      loading="lazy"
-                    />
-                    <figcaption>{t[GUIDE_FIGURES[section.id].captionKey]}</figcaption>
-                  </figure>
-                ) : null}
+                <SectionPicture image={section.image} className="guide-figure" />
+                <SectionSteps steps={section.steps} keyPrefix={section.id} />
+                <SectionItems items={section.items} keyPrefix={section.id} />
               </section>
-              );
-            })}
+            ))}
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
@@ -180,11 +90,17 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/bass-booster/">The online bass booster</a>
                 <a className="quiet" href="/mp3-volume-booster/">MP3 volume booster</a>
                 <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>
+              </p>
+            </section>
+            <section id="try-it">
+              <p>
+                Have an MP3 ready? <a href="#tool">Boost it now</a> — the drop
+                zone sits at the top of this page.
               </p>
             </section>
           </article>

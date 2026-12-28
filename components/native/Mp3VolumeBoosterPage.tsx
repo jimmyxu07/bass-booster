@@ -1,55 +1,18 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
+import { SectionBody, SectionItems, SectionSteps } from "./ContentBits";
 
 type FaqEntry = { question: string; answer: string };
-type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
 
-function sectionTable(section: { table?: unknown }): SectionTable | null {
-  const table = section.table as SectionTable | undefined;
-  return table && Array.isArray(table.columns) && Array.isArray(table.rows) ? table : null;
-}
-
-type GuideFigure = {
-  src: string;
-  width: number;
-  height: number;
-  altKey: UiStringKey;
-  captionKey: UiStringKey;
-};
-
-/** One self-authored diagram per key section, illustrating the copy. */
-const GUIDE_FIGURES: Record<string, GuideFigure> = {
-  steps: {
-    src: "/images/diagram-boost-workflow.svg",
-    width: 1200,
-    height: 460,
-    altKey: "figureWorkflowDiagramAlt",
-    captionKey: "figureWorkflowDiagramCaption",
-  },
-  "prevent-clipping": {
-    src: "/images/diagram-clipping-guard.svg",
-    width: 1200,
-    height: 460,
-    altKey: "figureClippingGuardAlt",
-    captionKey: "figureClippingGuardCaption",
-  },
-  "formats-and-output": {
-    src: "/images/badge-audio-formats.svg",
-    width: 1200,
-    height: 420,
-    altKey: "figureFormatsBadgesAlt",
-    captionKey: "figureFormatsBadgesCaption",
-  },
-};
-
-/** The volume-boost guide, on the legal pages' reading column — the same
- * ink, type and section bones as /how-to-boost-bass/; the copy agent's
- * words render untouched. It answers the gain side of the job the bass
- * guides leave open (louder without clipping, what anti-clipping saves,
- * when a quiet track needs bass too), then hands the reader to the tool
- * and the neighbouring pages. */
+/** /mp3-volume-booster/: the volume-boost question as a reading page on
+ * the legal pages' bones — the same ink, type and section kit as the
+ * sibling guides (SectionBody / SectionItems / SectionSteps). It answers
+ * the gain side of the job the bass guides leave open — what louder
+ * actually does to a mix, when a quiet track needs bass instead — then
+ * walks the fix's steps and hands the reader to the tool. No figures: the
+ * copy's paired comparison rows are the page's own picture. */
 export function Mp3VolumeBoosterPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -79,69 +42,14 @@ export function Mp3VolumeBoosterPage({ route, content, config }: NativeRouteProp
                 )}
               </p>
             ) : null}
-            {sections.map((section) => {
-              const table = sectionTable(section);
-              return (
+            {sections.map((section) => (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
-                ) : null}
-                {table ? (
-                  <div className="table-scroll">
-                    <table>
-                      {table.caption ? <caption>{table.caption}</caption> : null}
-                      <thead>
-                        <tr>
-                          {table.columns.map((column) => (
-                            <th key={column} scope="col">
-                              {column}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {table.rows.map((row) => (
-                          <tr key={row[0]}>
-                            <th scope="row">{row[0]}</th>
-                            {row.slice(1).map((cell, cellIndex) => (
-                              <td key={cellIndex}>{renderInlineCopy(cell)}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : null}
-                {section.items?.length ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        {item.body ? (
-                          <span>
-                            {renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 12)}`)}
-                          </span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {GUIDE_FIGURES[section.id] ? (
-                  <figure className="section-figure guide-figure">
-                    <img
-                      src={GUIDE_FIGURES[section.id].src}
-                      alt={t[GUIDE_FIGURES[section.id].altKey]}
-                      width={GUIDE_FIGURES[section.id].width}
-                      height={GUIDE_FIGURES[section.id].height}
-                      loading="lazy"
-                    />
-                    <figcaption>{t[GUIDE_FIGURES[section.id].captionKey]}</figcaption>
-                  </figure>
-                ) : null}
+                <SectionBody body={section.body} keyPrefix={`${section.id}-body`} />
+                <SectionItems items={section.items} keyPrefix={section.id} />
+                <SectionSteps steps={section.steps} keyPrefix={section.id} />
               </section>
-              );
-            })}
+            ))}
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
@@ -155,14 +63,22 @@ export function Mp3VolumeBoosterPage({ route, content, config }: NativeRouteProp
                 </div>
               </section>
             ) : null}
+            <p className="related-note">
+              Settled on more low end? The <a href="/bass-booster/">online bass booster</a> runs
+              the same fix the steps above describe — free, in your browser, no upload. For pure
+              loudness, the <a href="/volume-booster-extension/">extension vs website</a> guide
+              explains why a browser extension cannot rescue a quiet file, and the{" "}
+              <a href="/bass-booster-converter/">Bass Booster Converter</a> boosts and re-exports
+              to MP3 in one pass.
+            </p>
             <section id="more-on-this-site">
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/bass-booster/">The online bass booster</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
-                <a className="quiet" href="/volume-booster-extension/">Extension vs file boosting</a>
+                <a className="quiet" href="/volume-booster-extension/">Extension or website for volume</a>
                 <a className="quiet" href="/massively-bass-boost-mp3/">Massive MP3 bass boost</a>
-                <a className="quiet" href="/bass-boosted/">Make a bass boosted song</a>
+                <a className="quiet" href="/bass-boosted/">Bass boosted songs</a>
                 <a className="quiet" href="/bass-booster-converter/">Bass Booster Converter</a>
                 <a className="quiet" href="/privacy/">Privacy Policy</a>
                 <a className="quiet" href="/contact/">Contact</a>

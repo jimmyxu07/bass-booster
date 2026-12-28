@@ -1,62 +1,17 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor, type UiStringKey } from "@/lib/ui-strings";
+import { BassBoosterTool } from "./BassBoosterTool";
+import { SectionBody, SectionItems, SectionSteps } from "./ContentBits";
+import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
-type SectionTable = { columns: string[]; rows: string[][]; caption?: string };
 
-function sectionTable(section: { table?: unknown }): SectionTable | null {
-  const table = section.table as SectionTable | undefined;
-  return table && Array.isArray(table.columns) && Array.isArray(table.rows) ? table : null;
-}
-
-type GuideFigure = {
-  src: string;
-  width: number;
-  height: number;
-  altKey: UiStringKey;
-  captionKey: UiStringKey;
-};
-
-/** One self-authored diagram per key section, illustrating the copy. */
-const GUIDE_FIGURES: Record<string, GuideFigure> = {
-  "three-steps": {
-    src: "/images/diagram-boost-workflow.svg",
-    width: 1200,
-    height: 460,
-    altKey: "figureWorkflowDiagramAlt",
-    captionKey: "figureWorkflowDiagramCaption",
-  },
-  "preset-strengths": {
-    src: "/images/diagram-bass-eq-curve.svg",
-    width: 1200,
-    height: 620,
-    altKey: "figureEqCurveAlt",
-    captionKey: "figureEqCurveCaption",
-  },
-  "car-frequencies": {
-    src: "/images/chart-bass-frequency-ranges.svg",
-    width: 1200,
-    height: 560,
-    altKey: "figureBassRangeChartAlt",
-    captionKey: "figureBassRangeChartCaption",
-  },
-  "safe-gain-ranges": {
-    src: "/images/diagram-clipping-guard.svg",
-    width: 1200,
-    height: 460,
-    altKey: "figureClippingGuardAlt",
-    captionKey: "figureClippingGuardCaption",
-  },
-};
-
-/** The car-audio guide, on the legal pages' reading column — the same ink,
- * type and section bones as /how-to-boost-bass/; the copy agent's words
- * render untouched. It answers the car-cabin question the general guides
- * leave open (file boost vs head-unit EQ, the three steps, which
- * frequencies matter inside a car), then hands the reader to the tool and
- * the neighbouring pages. */
+/** /bass-booster-for-car/ — the car-audio tool page. The console opens at
+ * the road-tuned starting point (12 dB / 80 Hz) with the h1 above it and
+ * the lede + actions below; the copy's sections, the FAQ and the quiet
+ * links follow on the reading column. Sections render in content order,
+ * never by id. */
 export function BassBoosterForCarPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -66,88 +21,46 @@ export function BassBoosterForCarPage({ route, content, config }: NativeRoutePro
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main" className="site-main">
         <div className="wrap">
+          <BassBoosterTool
+            uiStrings={t}
+            startSettings={{ intensity: 12, cutoff: 80 }}
+            heroSlot={
+              <div className="tool-hero-copy">
+                <h1>{content.h1}</h1>
+              </div>
+            }
+            heroFoot={
+              <div className="hero-foot">
+                {content.heroText ? (
+                  <p className="lede">{renderInlineCopy(content.heroText, "hero")}</p>
+                ) : null}
+                {content.ctas?.length ? (
+                  <p className="hero-ctas">
+                    {content.ctas.map((cta) =>
+                      cta.primary ? (
+                        <a key={cta.href} className="primary" href={cta.href}>
+                          {renderInlineCopy(cta.label)}
+                        </a>
+                      ) : (
+                        <a key={cta.href} className="quiet" href={cta.href}>
+                          {renderInlineCopy(cta.label)}
+                        </a>
+                      ),
+                    )}
+                  </p>
+                ) : null}
+              </div>
+            }
+          />
           <article className="legal">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p>{renderInlineCopy(content.heroText, "hero")}</p>
-            ) : null}
-            {content.ctas?.length ? (
-              <p className="hero-ctas">
-                {content.ctas.map((cta) =>
-                  cta.primary ? (
-                    <a key={cta.href} className="primary" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ) : (
-                    <a key={cta.href} className="quiet" href={cta.href}>
-                      {renderInlineCopy(cta.label)}
-                    </a>
-                  ),
-                )}
-              </p>
-            ) : null}
-            {sections.map((section) => {
-              const table = sectionTable(section);
-              return (
+            {sections.map((section) => (
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
-                {section.body ? (
-                  <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
-                ) : null}
-                {table ? (
-                  <div className="table-scroll">
-                    <table>
-                      {table.caption ? <caption>{table.caption}</caption> : null}
-                      <thead>
-                        <tr>
-                          {table.columns.map((column) => (
-                            <th key={column} scope="col">
-                              {column}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {table.rows.map((row) => (
-                          <tr key={row[0]}>
-                            <th scope="row">{row[0]}</th>
-                            {row.slice(1).map((cell, cellIndex) => (
-                              <td key={cellIndex}>{renderInlineCopy(cell)}</td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : null}
-                {section.items?.length ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        {item.body ? (
-                          <span>
-                            {renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 12)}`)}
-                          </span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {GUIDE_FIGURES[section.id] ? (
-                  <figure className="section-figure guide-figure">
-                    <img
-                      src={GUIDE_FIGURES[section.id].src}
-                      alt={t[GUIDE_FIGURES[section.id].altKey]}
-                      width={GUIDE_FIGURES[section.id].width}
-                      height={GUIDE_FIGURES[section.id].height}
-                      loading="lazy"
-                    />
-                    <figcaption>{t[GUIDE_FIGURES[section.id].captionKey]}</figcaption>
-                  </figure>
-                ) : null}
+                <SectionBody body={section.body} keyPrefix={`${section.id}-body`} />
+                <SectionItems items={section.items} keyPrefix={`${section.id}-items`} />
+                <SectionSteps steps={section.steps} keyPrefix={`${section.id}-steps`} />
               </section>
-            ); })}
+            ))}
             {faq.length ? (
               <section id="faq">
                 <h2>{t.faqHeading}</h2>
@@ -161,6 +74,16 @@ export function BassBoosterForCarPage({ route, content, config }: NativeRoutePro
                 </div>
               </section>
             ) : null}
+            <section id="more-on-this-site">
+              <p className="hero-ctas">
+                <a className="quiet" href="#tool">Boost a track for the car</a>
+                <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
+                <a className="quiet" href="/bass-booster/">The online bass booster</a>
+                <a className="quiet" href="/how-to-make-bass-boosted-song/">Make a bass boosted song</a>
+                <a className="quiet" href="/privacy/">Privacy Policy</a>
+                <a className="quiet" href="/contact/">Contact</a>
+              </p>
+            </section>
           </article>
         </div>
       </main>

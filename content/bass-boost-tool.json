@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Boost a File Now",
-      "href": "/bass-booster/",
+      "href": "#tool",
       "primary": true
     },
     {

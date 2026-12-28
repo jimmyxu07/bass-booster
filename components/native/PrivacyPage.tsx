@@ -5,12 +5,12 @@ import { renderInlineCopy } from "@/lib/md-inline";
 
 type FaqEntry = { question: string; answer: string };
 
-const INK = "#f4eee1";
-const MUTED = "#9a917f";
-const EDGE = "#5a5140";
-const SURFACE = "#241e15";
-const NODE = "#1d1812";
-const AMBER = "#f4a83b";
+const INK = "#eef1e6";
+const MUTED = "#8b9280";
+const EDGE = "#666f55";
+const SURFACE = "#181c16";
+const NODE = "#12140f";
+const AMBER = "#c9f24d";
 
 /** The privacy page's one figure: the file's real journey, drawn from the
  * tool's actual pipeline — everything on the device lane, one item on the
@@ -33,7 +33,7 @@ function JourneyFigure() {
         <rect x="34" y="208" width="340" height="48" rx="10" fill={NODE} stroke={AMBER} strokeWidth="2" />
         <text x="204" y="237" fontSize="14" fill={INK} textAnchor="middle">Boosted file, saved by you</text>
         {/* the gap nothing crosses */}
-        <path d="M440 24 L440 276" stroke="#3a3223" strokeWidth="2" strokeDasharray="4 7" />
+        <path d="M440 24 L440 276" stroke="#2c3327" strokeWidth="2" strokeDasharray="4 7" />
         {/* server lane */}
         <rect x="470" y="10" width="220" height="280" rx="12" fill={SURFACE} stroke={EDGE} />
         <text x="494" y="44" fontSize="13" fill={MUTED}>The site&#8217;s server</text>

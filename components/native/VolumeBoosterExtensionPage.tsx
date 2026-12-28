@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderInlineCopy } from "@/lib/md-inline";
+import { SectionItems } from "./ContentBits";
 
 type FaqEntry = { question: string; answer: string };
 type GuideSection = {
@@ -51,20 +52,7 @@ export function VolumeBoosterExtensionPage({ route, content, config }: NativeRou
                 {section.body ? (
                   <p>{renderInlineCopy(section.body, `${section.id}-body`)}</p>
                 ) : null}
-                {section.items?.length ? (
-                  <ul>
-                    {section.items.map((item) => (
-                      <li key={item.title}>
-                        <b>{item.title}</b>
-                        {item.body ? (
-                          <span>
-                            {renderInlineCopy(` ${item.body}`, `${section.id}-item:${item.title.slice(0, 12)}`)}
-                          </span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                <SectionItems items={section.items} keyPrefix={section.id} />
               </section>
             ))}
             <p className="related-note">
@@ -90,7 +78,7 @@ export function VolumeBoosterExtensionPage({ route, content, config }: NativeRou
             <section id="more-on-this-site">
               <p className="hero-ctas">
                 <a className="quiet" href="/mp3-volume-booster/">MP3 volume booster</a>
-                <a className="quiet" href="/bass-booster/">What is a bass booster?</a>
+                <a className="quiet" href="/bass-booster/">The online bass booster</a>
                 <a className="quiet" href="/">Bass Booster</a>
                 <a className="quiet" href="/how-to-boost-bass/">How to boost bass</a>
                 <a className="quiet" href="/bass-boost-tool/">Bass Boost Tool</a>

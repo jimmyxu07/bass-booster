@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Boost my MP3 now",
-      "href": "/bass-booster/",
+      "href": "#tool",
       "primary": true
     },
     {

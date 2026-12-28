@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Bass boost a song now",
-      "href": "/bass-booster/",
+      "href": "#tool",
       "primary": true
     }
   ],
@@ -48,7 +48,7 @@
     {
       "id": "closing",
       "title": "Bass boost your first song",
-      "body": "The tool is on the home page, ready to run.",
+      "body": "The tool above is ready to run: load a track, pick the intensity, and download the boosted copy.",
       "image": {
         "src": "/images/hero-car-audio.png",
         "alt": "Speakers set up in the trunk of a car",

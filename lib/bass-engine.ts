@@ -297,8 +297,72 @@ export function formatBytes(bytes: number): string {
   return `${bytes} B`;
 }
 
-export function outputFileName(sourceName: string): string {
+export function outputFileName(sourceName: string, ext = "wav"): string {
   const dot = sourceName.lastIndexOf(".");
   const stem = dot > 0 ? sourceName.slice(0, dot) : sourceName;
-  return `${stem || "track"}-bass-boosted.wav`;
+  return `${stem || "track"}-bass-boosted.${ext}`;
+}
+
+/** MP3 sample rates LAME accepts; a decoded AudioBuffer carries the audio
+ * context's rate (44.1 or 48 kHz), but the check stays honest for odd ones. */
+const MP3_SAMPLE_RATES = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000];
+
+interface LameMp3Encoder {
+  encodeBuffer(left: Int16Array, right?: Int16Array): Int8Array;
+  flush(): Int8Array;
+}
+
+/** Encode an AudioBuffer as stereo MP3 (LAME, via @breezystack/lamejs),
+ * loaded only when the visitor asks for MP3 and encoded in chunks that hand
+ * the page back between blocks, so the tab stays responsive and the button
+ * can show progress. 192 kbps keeps a boosted song at its source quality. */
+export async function encodeMp3(
+  buffer: AudioBuffer,
+  opts: { kbps?: number; onProgress?: (fraction: number) => void } = {},
+): Promise<Blob> {
+  const { kbps = 192, onProgress } = opts;
+  if (!MP3_SAMPLE_RATES.includes(buffer.sampleRate)) {
+    throw new Error(`unsupported-mp3-rate:${buffer.sampleRate}`);
+  }
+  const mod = (await import("@breezystack/lamejs")) as unknown as {
+    Mp3Encoder?: new (channels: number, sampleRate: number, kbps: number) => LameMp3Encoder;
+    default?: { Mp3Encoder: new (channels: number, sampleRate: number, kbps: number) => LameMp3Encoder };
+  };
+  const Mp3Encoder = mod.Mp3Encoder ?? mod.default?.Mp3Encoder;
+  if (!Mp3Encoder) throw new Error("mp3-encoder-missing");
+  const channels = Math.min(2, buffer.numberOfChannels);
+  const encoder = new Mp3Encoder(channels, buffer.sampleRate, kbps);
+  const left = buffer.getChannelData(0);
+  const right = channels > 1 ? buffer.getChannelData(1) : left;
+  const total = buffer.length;
+  const blockSize = 11520;
+  const parts: Uint8Array[] = [];
+  const toInt16 = (src: Float32Array, start: number, count: number): Int16Array => {
+    const out = new Int16Array(count);
+    for (let i = 0; i < count; i++) {
+      const s = src[start + i];
+      out[i] = s < -1 ? -32768 : s > 1 ? 32767 : Math.round(s * (s < 0 ? 0x8000 : 0x7fff));
+    }
+    return out;
+  };
+  for (let start = 0; start < total; start += blockSize) {
+    const count = Math.min(blockSize, total - start);
+    const l = toInt16(left, start, count);
+    const chunk =
+      channels > 1
+        ? encoder.encodeBuffer(l, toInt16(right, start, count))
+        : encoder.encodeBuffer(l);
+    if (chunk.length) {
+      parts.push(new Uint8Array(chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.byteLength)));
+    }
+    onProgress?.(Math.min(1, (start + count) / total));
+    // Hand the page back every four blocks (~1 s of audio): the visitor's
+    // sliders, playback and the progress label keep working during the encode.
+    if ((start / blockSize) % 4 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  const rest = encoder.flush();
+  if (rest.length) {
+    parts.push(new Uint8Array(rest.buffer.slice(rest.byteOffset, rest.byteOffset + rest.byteLength)));
+  }
+  return new Blob(parts as BlobPart[], { type: "audio/mpeg" });
 }

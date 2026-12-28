@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Boost and Export Now",
-      "href": "/bass-booster/",
+      "href": "#tool",
       "primary": true
     },
     {
