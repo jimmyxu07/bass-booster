@@ -97,6 +97,17 @@
   grid-column: 1 / -1;
   min-width: 0;
 }
+/* Home sections are direct children of article, which fills the feature line.
+   A section that is not itself on the lines gets placed as a grid item on the
+   content line (about 660px, centred), so its text starts ~214px right of the
+   header's brand. Each section spans the line; .wrap inside it sets the edge. */
+.site-main > article > .content-section,
+.site-main > article > .faq-band {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  justify-self: stretch;
+}
 /* The frame's feature line centres a child whose width is auto, and a .wrap
    that is a direct child of main sizes to its content (the reading column)
    and ends up centred in the line — so on a legal or tool page the text
@@ -1826,6 +1837,15 @@ details.faq-item p {
 .legal a.primary {
   color: var(--accent-ink);
   text-decoration: none;
+}
+/* A paragraph of links inside a grid track is stretched to the track and its
+   text is centred, so the CTA starts a step in from the heading. Pin it to
+   the column's shared left edge at every width. */
+.legal .hero-ctas {
+  justify-content: flex-start;
+  width: auto;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 /* the CTA's label sits on the column's shared left edge: the button's own
    22px padding would otherwise start its text a step in from every heading
