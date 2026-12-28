@@ -1,338 +1,112 @@
 {
-  "title": "What Is a Bass Booster? Meaning, Uses and Online vs Apps",
-  "description": "A bass booster lifts a track's low frequencies. What it does, when to use it, and how online tools, apps and extensions differ — with a free browser tool.",
-  "h1": "What Is a Bass Booster?",
-  "heroText": "A bass booster is a tool that raises the low frequencies of a music file so it sounds deeper and more powerful — especially on car speakers, headphones and home systems. This page explains exactly what it does to your audio, compares the three kinds you'll run into (online tools, mobile apps and browser extensions), and shows the quickest free way to get it done in your browser.",
+  "title": "Online Bass Booster – Free, No Upload | Bass Booster",
+  "description": "A free online bass booster that runs in your browser on desktop and phone. No upload, no account, and a before and after preview before you export MP3 or WAV.",
+  "h1": "Online Bass Booster",
+  "heroText": "This page is the tool, already set up for the everyday job: give a track more low end without distorting it. Load a file, pick an intensity, compare the before and after, and export MP3 or WAV. Everything happens in this tab — the file never leaves your device.",
   "ctas": [
     {
-      "label": "Try the free bass booster",
-      "href": "/",
+      "label": "Load a file to start",
+      "href": "/bass-booster/",
       "primary": true
     },
     {
-      "label": "Follow the step-by-step guide",
-      "href": "/how-to-boost-bass/"
+      "label": "Read the full how-to",
+      "href": "/how-to-boost-bass/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-it-does",
-      "title": "What a bass booster actually does to a music file",
-      "body": "Most bass boosters use one simple filter called a low-shelf filter. Think of it as a line drawn at a certain point in the sound: everything below that point gets turned up, everything above it stays as it was. Two numbers control the effect, and both are easy to understand in everyday terms. The first is the cutoff frequency, measured in Hz — it's the \"below which\" point, so 100 Hz means only the deep rumble gets lifted while vocals and melodies stay untouched. The second is the gain, measured in dB — it's how much louder those low frequencies become. A bigger gain means a heavier, more prominent bass. That's the whole trick: pick the point, set the amount, and the track takes on the deeper, heavier low end bass boosters are known for.",
-      "figure": {
-        "src": "/images/diagram-bass-eq-curve.svg",
-        "alt": "Diagram of a low-shelf boost: the curve turns up every frequency below the cutoff point and leaves higher frequencies unchanged",
-        "caption": "The low-shelf filter in one picture: below the cutoff the curve lifts, above it the track stays as it was.",
-        "width": 1200,
-        "height": 620
-      }
-    },
-    {
-      "id": "three-kinds",
-      "title": "Online tools vs. mobile apps vs. browser extensions",
-      "body": "Search for a bass booster and you'll meet three different shapes of the same idea. They differ in what they require of you, where they work, and how good the result sounds. Here's an honest comparison.",
+      "id": "online-vs-app",
+      "title": "Online tool or installed program",
+      "body": "For this one job, a web page beats installing software. There is nothing to download, nothing to update, and it works the same on Windows, Mac, Linux, Android and iPhone because your browser does the work.",
       "items": [
         {
-          "title": "Online tools (bass booster online)",
-          "body": "These run in your browser and work on a file you give them — an mp3 bass booster, for instance, takes your MP3 and returns a boosted version. Most ask you to hand the file over to their service first, which is where the waiting period comes from, and on some sites a watermark or sign-up comes on top. A few, like the one on this site's home page, do everything locally in the browser instead: nothing is uploaded and nothing leaves your device. Audio quality depends on the tool — the important thing is whether it manages the boost carefully (more on that below)."
+          "title": "No install, no storage used",
+          "body": "Desktop audio programs take hundreds of megabytes and a setup routine. Here the whole tool is one page you already loaded."
         },
         {
-          "title": "Mobile apps",
-          "body": "Bass booster apps need to be downloaded and installed from an app store, and they lock you to one platform: an iOS app won't help on an Android phone or a laptop. They take up storage, ask for permissions, and often show ads or gate features behind a subscription. For a one-off task on a file, installing an app is a lot of overhead for the same result a browser tool gives you instantly."
+          "title": "Works on phones",
+          "body": "Many desktop editors are not built for a touchscreen or officially support mobile at all. This page is designed to run in a mobile browser, so you can fix a track wherever the file is."
         },
         {
-          "title": "Browser extensions",
-          "body": "Extensions such as a Chrome bass booster adjust what you hear while listening — they shape the output of a tab or your whole system rather than editing a file. That makes them useful for live listening, but they can't produce a bass-boosted copy of a song, they exist only for the specific browser they're built for, and they require the same install-and-permissions dance as any add-on. If your goal is a finished file, an extension isn't the right shape of tool."
+          "title": "Your file stays local",
+          "body": "Free online audio tools that process on a server need your file uploaded first — AudioAlter, for example, states on its site that files are processed on its servers (as of 2 December 2026). Here the boost runs on your device, so nothing is sent anywhere."
+        },
+        {
+          "title": "Free where it counts",
+          "body": "A free session boosts one file end to end, preview included. Batch processing for people with a folder of tracks is what the planned Pro plan adds."
         }
       ],
-      "table": {
-        "caption": "The three shapes of bass booster, side by side.",
-        "columns": ["", "Online tool", "Mobile app", "Browser extension"],
-        "rows": [
-          ["Needs installing", "No", "Yes, from an app store", "Yes, from the add-on store"],
-          ["Works on", "Any device with a browser", "One platform only", "One browser only"],
-          ["Hands you a boosted file", "Yes", "Usually yes", "No — live listening only"],
-          ["Watch out for", "Sites that upload your file, watermarks or sign-up walls", "Storage, permissions, ads, subscriptions", "The boost never travels with the song"]
-        ]
+      "image": {
+        "src": "/images/hero-car-audio.png",
+        "alt": "Car speakers mounted in a trunk, ready for bass-heavy tracks",
+        "credit": "Luke Miller via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/black-car-with-speakers-on-car-trunk-13811109/"
       }
     },
     {
-      "id": "bass-booster-extension",
-      "title": "Bass booster extension: what it is, and when you actually need one",
-      "body": "A bass booster extension is a browser add-on — a Chrome extension, a Firefox add-on — that lifts the low end of what you hear while you listen, instead of editing a music file. It sits between the tab and your speakers: everything the page plays passes through its low-shelf filter first. So it answers a different question than the file tool this site is built around. An extension makes the music you are streaming right now sound heavier; it cannot hand you a bass-boosted file to keep. Both are legitimate tools — which one you need depends on where the music lives.",
-      "items": [
+      "id": "how-it-works",
+      "title": "Using it well",
+      "body": "The tool gives you one dial that matters: the boost intensity. The rest is listening. These habits get a better result than chasing the maximum setting.",
+      "steps": [
         {
-          "title": "What a bass booster extension does",
-          "body": "After a one-time install from your browser's add-on store, it adds a toolbar button that opens a small panel: a strength slider, sometimes a few presets, usually an on/off switch. Turn it on for the tab you are listening in and every sound that tab plays gets the low shelf applied live — a streaming service, a video site, a web player. Nothing is processed into a file and nothing is saved: the effect exists only while the extension is switched on. Our [bass booster Chrome extension guide](/bass-booster-chrome-extension/) walks through exactly what it can and can't do."
+          "title": "Start at a moderate intensity",
+          "body": "A heavy setting is tempting, but most recordings sound bigger with a moderate lift plus a clean mix than with the dial at maximum. Boost, listen, and only go stronger if the low end still feels thin."
         },
         {
-          "title": "Who it suits",
-          "body": "It is the right tool if you listen mainly to streaming services and never need the result as a file — you want today's playlist to hit harder on your laptop speakers and are happy re-enabling the boost each session. It suits a person, not a song. The boost does not travel with the music: play that track anywhere the extension is not installed — your phone, the car, a friend's system — and it is the original, unboosted file again."
+          "title": "Use headphones for the comparison",
+          "body": "Small laptop speakers cannot reproduce low frequencies, so the before and after preview sounds nearly the same on them. Headphones — or the system the track is really for — tell the truth."
         },
         {
-          "title": "Extension vs. boosting the file online",
-          "body": "The file tool on this site's home page takes the opposite path: it edits the song itself, so the heavier bass is baked into a WAV you can play on any device with nothing installed and nothing running. That is the route the [step-by-step guide](/how-to-boost-bass/) walks through, and the [bass boosted song](/bass-boosted/) guide shows what the result sounds like with a real before-and-after pair made with it. If it is the term itself you want unpacked — where it came from and what it promises — our guide on [what bass boosted means](/bass-boosted-meaning/) covers that. In short: an extension boosts your listening; a file tool boosts your music. The same comparison applies on the loudness side — for a quiet file, our [volume booster extension guide](/volume-booster-extension/) weighs the extension against boosting the audio file itself."
+          "title": "Watch for clipping",
+          "body": "Push a signal too hard and it distorts. The tool's anti-clipping protection scales the output down when the boosted bass would overload it, which is why a very strong setting can sound slightly quieter overall: it is protecting the file."
         },
         {
-          "title": "Setting one up",
-          "body": "Install it from your browser's official add-on store and approve the permissions it asks for — it needs access to the audio of the pages you turn it on for. Pin its icon to the toolbar so you can find it again, open a tab with music, raise the strength slider, and check the panel's on/off switch is actually on: on many extensions the boost only starts after that toggle, and it is the single most-missed step."
-        },
-        {
-          "title": "When it seems to have no effect",
-          "body": "The usual causes, in order: the boost is enabled for a different tab than the one playing; the on/off toggle inside the panel is still off; the track itself has little low end to lift (a voice recording or acoustic set barely changes); or the music is playing through a system app like a desktop streaming client, which the browser never touches. Test with a bass-heavy track in the same tab you enabled it for before blaming your speakers."
-        },
-        {
-          "title": "System sound and conflicts",
-          "body": "Most extensions boost one tab at a time; the ones that claim to boost all system sound have to hook deeper into the operating system and are the fragile ones. Two audio boosters installed together fight over the same pipeline — disable all but one. And a very strong boost can crackle on loud passages for the same reason any boost can (clipping); if the extension offers no clipping protection, keep its strength moderate."
+          "title": "Mind your ears",
+          "body": "Bass-heavy listening at high volume for long stretches is a real risk to hearing. If you cannot hear someone talking at arm's length, the volume is too high."
         }
       ],
-      "table": {
-        "columns": ["", "Bass booster extension", "Boosting the file"],
-        "rows": [
-          ["What it changes", "What you hear while listening", "The song file itself"],
-          ["Gives you a kept file", "No", "Yes — a boosted WAV to keep"],
-          ["Boost travels with the song", "No — play it anywhere else and it's the original again", "Yes — any device, nothing installed"],
-          ["Needs", "A one-time install and permissions", "Nothing but the browser"]
-        ]
+      "image": {
+        "src": "/images/section-formats.png",
+        "alt": "An audio cable on a table beside a music setup",
+        "credit": "Steve A Johnson via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-of-cable-on-table-18124421/"
       }
-    },
-    {
-      "id": "choosing-checklist",
-      "title": "Which bass booster to choose for your file and situation",
-      "body": "Whichever kind you lean toward, the best bass boosters pass every line on this list. Scan it before you commit a file to anything:",
-      "items": [
-        {
-          "title": "Nothing uploaded",
-          "body": "Your audio should be processed on your own device, not sent to a stranger's server. It's faster, and it's the only way a private file stays private."
-        },
-        {
-          "title": "No account required",
-          "body": "Bass boosting a song shouldn't need an email address, a login or a trial that asks for payment details."
-        },
-        {
-          "title": "No watermark",
-          "body": "The finished file is your music — the tool shouldn't stamp anything onto it or into it."
-        },
-        {
-          "title": "Presets plus custom dB/Hz control",
-          "body": "Presets get you a good result in one click; being able to set the gain and cutoff yourself lets you match the track and the speakers you'll play it on."
-        },
-        {
-          "title": "Anti-clipping protection",
-          "body": "A heavy boost without it distorts. The tool should handle this automatically — the next section explains what that means."
-        },
-        {
-          "title": "Free",
-          "body": "This is a one-click task. There's no reason to pay for it or to accept a crippled free tier."
-        }
-      ]
-    },
-    {
-      "id": "formats",
-      "title": "MP3, WAV, FLAC and OGG: boosting each format directly",
-      "body": "Whatever the container, the job is the same: the file is decoded, the low-shelf lift is applied, and the boosted audio is written back out. That is what makes an online bass booster so convenient — all four formats go through the same drop-in step, with no conversion tool needed first. Here is what to expect from each:",
-      "items": [
-        {
-          "title": "MP3",
-          "body": "The most common input, and the classic bass booster mp3 job: the decoder rebuilds the audio from the compressed data, the low end is lifted, and the result exports as an uncompressed WAV — so the boost doesn't stack another generation of lossy encoding on top of your music."
-        },
-        {
-          "title": "WAV",
-          "body": "Already lossless, so nothing has to be reconstructed: the boost simply reshapes the tone. Heavy boosts are as safe here as anywhere, because there is no codec quality ceiling working against you."
-        },
-        {
-          "title": "FLAC",
-          "body": "Lossless compression. The browser decodes it to exactly the raw audio a WAV would give, so boosting a FLAC sounds identical to boosting the WAV it was made from — you keep full quality and gain the heavier low end."
-        },
-        {
-          "title": "OGG",
-          "body": "A lossy format like MP3, handled the same way: decoded, boosted, exported as WAV. Unusual bitrates are fine — if your player can play the file, the browser can boost it."
-        }
-      ],
-      "table": {
-        "columns": ["", "What the format is", "What boosting does to it"],
-        "rows": [
-          ["MP3", "The most common lossy format", "Decoded, boosted, exported as WAV"],
-          ["WAV", "Lossless already", "The boost simply reshapes the tone"],
-          ["FLAC", "Lossless compression", "Decodes to exactly the WAV-quality audio"],
-          ["OGG", "Lossy, like MP3", "Decoded, boosted, exported as WAV — unusual bitrates fine"]
-        ]
-      }
-    },
-    {
-      "id": "parameters",
-      "title": "How many dB, how many Hz: setting the parameters",
-      "body": "The two numbers in every bass booster do different jobs, and most confusion comes from mixing them up. The gain, in dB, sets how much louder the low end becomes; the cutoff, in Hz, sets which part of the sound counts as \"low\". On the free tool here the gain runs from 2 to 18 dB and the cutoff from 40 to 250 Hz, which covers everything a bass boost can sensibly do. A few grounded starting points:",
-      "figure": {
-        "src": "/images/chart-bass-frequency-ranges.svg",
-        "alt": "Chart of where the bass sits in the frequency range, from sub-bass up to the point where the boost reaches voices",
-        "caption": "The chart's bands, left to right: the deepest rumble, then the chest range where kicks and bass guitars live, then the range where a boost starts to warm thin voices.",
-        "width": 1200,
-        "height": 560
-      },
-      "items": [
-        {
-          "title": "Subtle, everyday listening",
-          "body": "The smallest lift that fixes a thin-sounding track — present, but not obviously an edit. Most tracks that merely sound thin need no more than this much; the Gentle preset further down this page is calibrated for exactly it."
-        },
-        {
-          "title": "Noticeable, club-style weight",
-          "body": "One notch heavier: the low end starts to thump. This is where anti-clipping protection (next section) starts doing real work, because the low end carries most of a song's energy — it's the strength the Strong preset pairs with the car scenario."
-        },
-        {
-          "title": "Extreme",
-          "body": "The top of the range, the deliberately overcooked sound of bass-boosted edits. Fun on big speakers; expect the overall volume to sit slightly lower as the protection normalizes the peaks."
-        },
-        {
-          "title": "Where to put the cutoff",
-          "body": "40–80 Hz lifts only the deepest rumble; 100–150 Hz adds chest to kicks and bass guitars; 150–250 Hz warms up thin voice recordings. Past about 250 Hz the boost starts to thicken vocals, which is usually not what you want."
-        },
-        {
-          "title": "Why numbers beat a single slider",
-          "body": "One-knob bass boosters hide both values behind a single strength control. Being able to set dB and Hz separately is what lets you match the track and the speakers it will actually play on."
-        }
-      ]
-    },
-    {
-      "id": "anti-clipping",
-      "title": "Anti-clipping, in plain language",
-      "body": "Audio has a ceiling — a loudest level the format can represent. When a bass boost pushes a track past that ceiling, the tops of the sound wave get flat-cut, and you hear clipping distortion: a harsh, crackling edge that ruins an otherwise good boost. Anti-clipping protection prevents clipping by pulling the boosted audio's peaks back under the ceiling just enough, so you keep the added bass without the distortion. Any tool worth using does this automatically — if a booster lets you crank the low end with no protection, expect a crunchy result on loud tracks.",
-      "figure": {
-        "src": "/images/diagram-clipping-guard.svg",
-        "alt": "Diagram comparing a boosted wave whose flat-cut tops clip with one the anti-clipping guard pulls back under the ceiling",
-        "caption": "How the guard works: a raw boost flat-cuts the wave's tops; anti-clipping pulls the peaks back under the ceiling instead.",
-        "width": 1200,
-        "height": 460
-      }
-    },
-    {
-      "id": "levels",
-      "table": {
-        "columns": ["Preset", "Strength", "Cutoff", "Best for"],
-        "rows": [
-          ["Gentle", "6 dB", "90 Hz", "Headphones"],
-          ["Warm", "6 dB", "120 Hz", "Home systems"],
-          ["Strong", "10 dB", "150 Hz", "Cars"],
-          ["Deep", "14 dB", "80 Hz", "Subwoofers"],
-          ["Extreme", "18 dB", "120 Hz", "Maximum effect"]
-        ]
-      },
-      "title": "Bass booster for headphones, cars, home systems and subwoofers: how the scene changes the setting",
-      "body": "The same boosted file sounds different on each system, so the settings that flatter one can swamp another — the restraint a bass booster for headphones needs is not what a car wants.\n\n**The tool on this site gives each situation its own preset**, and they are the only place on this page where exact numbers live:\n\n**Gentle** for headphones, **Warm** for home systems, **Strong** for cars, **Deep** for subwoofers, **Extreme** for the maximum effect — each preset's exact strength and cutoff are in the table above. What each system needs around those numbers:",
-      "items": [
-        {
-          "title": "Headphones — Gentle",
-          "body": "Small drivers distort easily when fed a heavy low shelf, and headphones sit close to the ear, so restraint pays. If a boosted track starts to flap or buzz on a note it used to hold, the drivers are running out of travel — step the strength down one preset before you blame the file."
-        },
-        {
-          "title": "Home systems — Warm",
-          "body": "Bookshelf and floor-standing speakers have real bass drivers and room to breathe, so the warm setting fills the room without thickening voices. If a voice starts to sound chesty, walk the cutoff down a notch rather than cutting the strength."
-        },
-        {
-          "title": "Cars — Strong",
-          "body": "Road noise masks low bass, so car mixes carry more of it by design. Set the strength while parked, then listen again at driving volume: the boost that sounds generous in a quiet garage disappears under highway noise."
-        },
-        {
-          "title": "Subwoofers — Deep",
-          "body": "A subwoofer reproduces only the deepest band, so aim the boost there rather than at the mid-bass a sub never plays. On a system without a sub, this deep setting mostly vanishes — small speakers simply cannot reproduce that band, however loud the file asks."
-        }
-      ]
-    },
-    {
-      "id": "three-steps",
-      "title": "Three steps to finish your own song",
-      "body": "Everything on this page collapses into a loop you can run on any track in under a minute, using the [free tool](/) this site is built around:",
-      "items": [
-        {
-          "title": "1. Drop the file in",
-          "body": "Drag your MP3, WAV, FLAC or OGG onto the tool, or pick one from your device. Nothing uploads — the audio is processed on your own machine."
-        },
-        {
-          "title": "2. Pick a preset and listen",
-          "body": "Start with the preset that matches where you'll play it (the numbers above), then flip the before/after preview. Adjust the dB and Hz if the preset isn't quite right for the track."
-        },
-        {
-          "title": "3. Export",
-          "body": "Save the boosted file straight back to your device — a clean WAV with no watermark, ready for your headphones, speakers or car."
-        }
-      ]
-    },
-    {
-      "id": "try-it",
-      "title": "Boost your file right now with the browser bass booster",
-      "body": "Everything on this page is the job the [bass booster tool](/) was built for, and it runs in one pass, right in your browser:",
-      "items": [
-        {
-          "title": "Drop your file in.",
-          "body": "MP3, WAV, FLAC or OGG straight onto the tool — nothing is uploaded, so the audio is processed locally on your own device."
-        },
-        {
-          "title": "Choose how heavy.",
-          "body": "One of the five strength presets from Gentle to Extreme, or set the dB gain and Hz cutoff yourself; the anti-clipping guard manages the peaks automatically."
-        },
-        {
-          "title": "Rather skip the settings entirely?",
-          "body": "The [Bass Boost Tool](/bass-boost-tool/) runs this same engine behind one-click strength presets, with the before/after comparison front and centre."
-        },
-        {
-          "title": "Confirm it sounds right.",
-          "body": "The before/after preview lets you hear the difference before you commit."
-        },
-        {
-          "title": "Happy with it? Export.",
-          "body": "Export saves a clean, watermark-free WAV straight back to your device — no account, nothing stamped into your music."
-        },
-        {
-          "title": "Want the full walk-through with tuning tips?",
-          "body": "The [step-by-step guide](/how-to-boost-bass/) picks up exactly where this page ends."
-        },
-        {
-          "title": "Rather hear the effect than read about it?",
-          "body": "The [bass boosted song](/bass-boosted/) guide plays a real before-and-after pair made with this site's tool."
-        },
-        {
-          "title": "The job is a louder file rather than a heavier one?",
-          "body": "The [MP3 volume booster](/mp3-volume-booster/) guide covers that too — more volume without distortion, with the same anti-clipping protection."
-        },
-        {
-          "title": "Searching for a bass increaser rather than a booster?",
-          "body": "The [bass increaser online](/bass-increaser-online/) page is this same tool under that name, tuned for raising the deep end."
-        },
-        {
-          "title": "Music headed for the car?",
-          "body": "The [bass booster for car](/bass-booster-for-car/) guide weighs the head unit against the boosted file and tunes the low end for the cabin."
-        }
-      ]
     }
   ],
   "faq": [
     {
-      "question": "Can a bass booster work on streaming music like Spotify?",
-      "answer": "Not this kind. A file-based bass booster edits a music file you own — the output is a boosted copy you can play anywhere. Streaming services and live system audio need a different shape of tool, such as an equalizer extension, and can't hand you a finished bass-boosted file."
+      "question": "What is the difference between this page and the homepage?",
+      "answer": "Nothing in the engine — both run the same tool. This page is the tool as most visitors use it: one file, a chosen intensity, an MP3 or WAV out. The homepage explains the whole site; this one skips straight to the job."
     },
     {
-      "question": "Do I need a bass booster extension, or the file tool?",
-      "answer": "Ask where the music lives. If it is on a streaming service and you only want your listening to sound heavier, an extension does that live — with the install, the permissions and the per-tab toggling that come with it. If it is a file you own and you want the heavier bass to travel with the song — to your phone, the car or anyone else's speakers — a file tool is the answer, because the boost is baked into the audio itself."
+      "question": "Can I boost a FLAC file without losing quality?",
+      "answer": "You can load FLAC and export it as WAV, which keeps the audio lossless. The tool does not write FLAC files, so a WAV export is the way to keep full quality."
     },
     {
-      "question": "My bass booster extension has no effect — is it broken?",
-      "answer": "Usually not. The common causes: the boost is enabled for another tab than the one playing, the on/off toggle inside the panel is still off, or the music is playing through a system app the browser cannot touch. Try a bass-heavy track in the tab you enabled it for — if that works, the extension is fine and the setup is the issue."
+      "question": "Will the boosted file work in my car?",
+      "answer": "Yes. Export as MP3 or WAV and copy it to a USB stick or stream it like any other track. If car listening is your main goal, [the car audio page](/bass-booster-for-car/) has settings that suit road noise."
     },
     {
-      "question": "Is a bass booster the same as an equalizer?",
-      "answer": "A bass booster is really one job pulled out of an equalizer: a single low-shelf boost focused on the low end. A full equalizer gives you many adjustable bands across the whole spectrum — more control, but far more complexity than boosting bass in a song calls for."
+      "question": "Do I need to create an account?",
+      "answer": "No. There is no sign-up, no email asked for, and nothing stored about your session."
     },
     {
-      "question": "Will the boosted file play on any device?",
-      "answer": "Yes. The output is a standard audio file, so it plays anywhere the original did — car stereos, headphones, phones, laptops — with the heavier bass baked in."
+      "question": "What if the result sounds distorted?",
+      "answer": "That is clipping: the boosted low end overloaded the signal. Lower the intensity — the anti-clipping protection will then keep the file clean, and the bass will sit tighter instead of breaking up."
     },
     {
-      "question": "What is bass booster software, in one line?",
-      "answer": "A tool that applies a low-shelf boost — a lift on everything below a chosen Hz point — to a music file, so it plays deeper without touching the melody or the vocals. The rest of this page is the long version."
-    },
-    {
-      "question": "What does \"bass boosted\" mean?",
-      "answer": "It's shorthand for a track whose low end has been raised until it thumps — and the term deserves more than a line, so the whole topic lives on its own page: our [bass boosted meaning](/bass-boosted/) guide defines it properly, explains why people make boosted songs, how it sounds on different systems, and plays a real before-and-after pair made with this site's tool."
+      "question": "Can I boost several files at once?",
+      "answer": "A free session handles one file. Batch processing is planned as part of Pro; checkout is not open yet, so today you boost files one at a time."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bass Booster",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (runs in the browser)",
+    "url": "https://bassbooster.online/bass-booster/"
+  }
 }

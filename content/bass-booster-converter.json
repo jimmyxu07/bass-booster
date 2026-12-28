@@ -1,72 +1,147 @@
 {
-  "title": "Bass Booster Converter: Boost Bass First, Then Convert Once",
-  "description": "A converter doesn't add bass. Boost the low end first, export a lossless WAV, then convert to MP3, AAC or OGG once — without stacking compression loss.",
-  "h1": "Bass Booster Converter: Boost Bass First, Then Convert",
-  "heroText": "A boosted WAV converted once to a 320 kbps MP3 keeps the weight you added — the thinning people blame on the conversion actually comes from boosting an already-compressed copy and encoding it a second time. So if you searched for a bass booster converter hoping it would make your music heavier, here's the honest answer: the real way to get a bass boosted converted file is to boost the bass first and convert afterwards, in that order. This page runs the site's own bass engine set up for exactly that job — boost the low end, download a lossless WAV, then run one conversion to MP3, AAC or OGG in any converter you like.",
+  "title": "Bass Booster Converter – Boost and Export to MP3 or WAV",
+  "description": "Boost the bass of a track and export the result to MP3 or WAV, free and online. Before and after preview, anti-clipping protection, no upload, no sign-up.",
+  "h1": "Bass Booster Converter: Boost, Then Export",
+  "heroText": "Load an MP3, WAV, FLAC or OGG file, boost its low frequencies by the intensity you choose, hear the before and after, and export a boosted copy. Free, no sign-up, and it all runs offline in your browser with no upload.",
   "ctas": [
     {
-      "label": "Boost the bass",
-      "href": "/bass-booster-converter/#tool",
+      "label": "Boost and Export Now",
+      "href": "/bass-booster/",
       "primary": true
     },
     {
-      "label": "How to boost bass",
-      "href": "/how-to-boost-bass/"
+      "label": "Which fix does your track need?",
+      "href": "/mp3-volume-booster/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-tool",
-      "title": "Boost the bass, get a lossless WAV",
-      "body": "The tool on this page is the same engine that powers the [bass boost tool](/bass-boost-tool/), opened for the boost-then-convert job. Drop in your file — MP3, WAV, FLAC or OGG all load straight into the browser, nothing uploads — set the boost amount with the anti-clipping guard keeping the low end clean, listen before and after, and download the result as a lossless WAV. That WAV is your master: full quality, no compression added, ready for the one conversion you'll do next. The tool does the boosting; your converter does the converting — one job each, in the right order."
-    },
-    {
-      "id": "the-order",
-      "title": "The order that keeps the bass intact: boost, export, convert once",
-      "body": "Audio compression is a one-way door: every time a file is encoded to MP3, AAC or OGG, detail is thrown away to shrink the size. Do the bass boost on an already-compressed file and then convert again, and the low end passes through two lossy encodes — softening exactly the frequencies you worked to strengthen. The fix is to convert after boosting bass, not around it:",
+      "id": "boost-then-export",
+      "title": "Boost First, Export Second",
+      "body": "A converter here means one job with two halves: the low frequencies go up, then the result is written out as a new file. You hear the before and after preview before any export, so the copy you keep is the one you approved.",
       "items": [
         {
-          "title": "1. Boost the bass on the original file",
-          "body": "Load your untouched MP3, WAV, FLAC or OGG into the tool above and set the boost you want, checking it with the A/B listen."
+          "title": "In: four formats",
+          "body": "MP3, WAV, FLAC and OGG files from your device."
         },
         {
-          "title": "2. Export a lossless WAV",
-          "body": "The WAV download is your boosted master — no compression has touched it, so the low end is exactly what you heard."
-        },
-        {
-          "title": "3. Convert once, to one format",
-          "body": "Feed that WAV into any format converter and produce your MP3, AAC or OGG in a single pass. One compression step instead of two keeps the bass you boosted."
+          "title": "Out: the boosted copy",
+          "body": "A rendered file you download, with the heavier low end written in and the original untouched."
         }
       ]
     },
     {
-      "id": "the-mistake",
-      "title": "The mistake that dulls the bass: converting twice",
-      "body": "The most common way a bass boosted edit loses its punch is running it through a converter twice — boosting, converting, then boosting or converting again because the result isn't quite right. Each extra pass is another round of compression loss stacked on the last, and the bass goes muddy and soft a little more each time. The same trap hides in searching for an mp3 bass booster converter that promises to boost and convert in one step: it still has to encode the file, and if you then tweak and re-export, you've made a second pass without noticing. The rule is simple — one boost, one export, one conversion. If the result needs adjusting, go back to your lossless WAV master and convert from it again, never from the compressed copy."
+      "id": "picking-export-format",
+      "title": "Choosing the Export Format",
+      "body": "The format you export to decides where the file is happiest later.",
+      "items": [
+        {
+          "title": "MP3",
+          "body": "Plays on everything and stays small. Right for phones, cars, USB sticks and messaging apps."
+        },
+        {
+          "title": "WAV",
+          "body": "Uncompressed and lossless. Right when the boosted file goes into further editing, and fine when storage is not tight."
+        }
+      ]
     },
     {
-      "id": "convert-choices",
-      "title": "Which format to convert the WAV to",
-      "body": "There's a straightforward trade-off, and no single right answer. A lossless WAV keeps every bit of the boosted low end but takes up the most space — worth keeping as your master regardless. MP3, AAC and OGG are all compression formats: they trade some of that detail for much smaller files that are easier to store and share. Which of the three suits you depends on where the file is going and how much space you have; the important part isn't which one you pick, it's that you pick one and convert to it exactly once, from the WAV."
+      "id": "how-to-convert",
+      "title": "How to Boost and Export",
+      "body": "Four steps, about a minute for a typical song.",
+      "steps": [
+        {
+          "title": "Load the file",
+          "body": "Any MP3, WAV, FLAC or OGG from your device."
+        },
+        {
+          "title": "Set the intensity",
+          "body": "The amount of low end to add, moderate to start."
+        },
+        {
+          "title": "Preview before and after",
+          "body": "Confirm with your ears that the boost is the size you wanted."
+        },
+        {
+          "title": "Export the boosted copy",
+          "body": "Save the result and delete nothing; the original file is unchanged."
+        }
+      ]
     },
     {
-      "id": "get-started",
-      "title": "Boost the bass now",
-      "body": "Everything you need is at the top of this page: drop your file in, set the boost with the anti-clipping guard on, listen to the before and after, and download the lossless WAV that your single conversion will start from. If you want help choosing how much boost suits your speakers or headphones, the guide to [how to boost bass](/how-to-boost-bass/) walks through it scene by scene — and if your file is also too quiet overall, the [MP3 volume booster](/mp3-volume-booster/) raises the loudness the same local, upload-free way. Boost the bass above, convert once, done."
+      "id": "limits-honest",
+      "title": "What Conversion Does Not Cover",
+      "body": "This tool boosts what the file already contains and writes it out; it does not convert between arbitrary formats, trim or merge tracks, or restore low frequencies a recording never had. For a heavier extreme boost there is a [dedicated guide](/massively-bass-boost-mp3/)."
     }
   ],
   "faq": [
     {
-      "question": "Can a converter boost the bass?",
-      "answer": "No. A format converter only recodes a file from one format to another — it doesn't change the sound. The bass has to be added by a boosting tool, which is why the order is boost first, convert second."
+      "question": "Can I convert a FLAC file to MP3 with more bass?",
+      "answer": "Yes: load the FLAC, set the intensity, preview the result and export. The exported copy carries the boosted low end in the format you chose, and the original FLAC stays exactly as it was."
     },
     {
-      "question": "Why boost the bass before converting?",
-      "answer": "Because the boost happens on a lossless master. Exporting the boosted audio as a WAV before any compression means your single conversion is the only lossy step — the low end survives it far better than if the bass had been added to an already-compressed file and then encoded again."
+      "question": "Does exporting to WAV keep the quality higher than MP3?",
+      "answer": "WAV is uncompressed, so it carries the boosted audio without added lossy compression. For listening on phones and in cars the difference is rarely audible; for further editing, export to WAV."
     },
     {
-      "question": "Which format should I convert to?",
-      "answer": "Whichever fits your storage and player: lossless WAV keeps everything but takes the most space, while compressed formats like MP3, AAC or OGG are much smaller at the cost of some detail. Pick one and convert to it once, from the WAV master."
+      "question": "Where does the file processing happen?",
+      "answer": "In your browser, offline. No upload happens, which is also why there is no account and no wait: the [tool](/bass-boost-tool/) works on the file on your own device."
+    },
+    {
+      "question": "Is the converter free?",
+      "answer": "Yes, with no sign-up. You can boost and export as many files as you like, and no watermark is added."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Bass Booster Converter",
+        "description": "Boost the bass of a track and export the result to MP3 or WAV, free and online.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Bass Booster"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I convert a FLAC file to MP3 with more bass?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: load the FLAC, set the intensity, preview and export; the original stays unchanged."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does exporting to WAV keep the quality higher than MP3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WAV is uncompressed, so it carries the boosted audio without added lossy compression; for further editing, export to WAV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the file processing happen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your browser, offline. No upload happens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the converter free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with no sign-up, and no watermark on exported copies."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

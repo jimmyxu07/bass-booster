@@ -1,176 +1,137 @@
 {
-  "title": "Bass Booster for Car – Boost Car Music Bass Online, Free",
-  "description": "Boost the bass in your car music files online, free — MP3, WAV, FLAC & OGG. No upload, no watermark, anti-clipping so your car speakers stay clean.",
-  "h1": "Bass Booster for Car",
-  "heroText": "Yes — you can boost the bass in your car music files online for free, right in your browser. No upload, no sign-up, no watermark, and anti-clipping protection keeps the low end clean so your car speakers don't distort. This guide covers when a file boost actually beats your head unit's equalizer, walks you through the three steps, and shows you which frequencies matter inside a car cabin.",
+  "title": "Bass Booster for Car Audio – Free, Online, No Sign-Up",
+  "description": "Boost the bass in your car music files online, free, with no sign-up. Pick an intensity, hear the before and after, and export a boosted copy for the car.",
+  "h1": "Bass Booster for Car Audio: Free, Online, No Sign-Up",
+  "heroText": "Yes. Load an MP3, WAV, FLAC or OGG track, choose how much low end to add, and hear a before and after preview before you export a boosted copy for the car. It runs offline in your browser: no upload, no sign-up, free.",
   "ctas": [
     {
-      "label": "Open the Bass Booster",
-      "href": "/",
+      "label": "Boost a Track Now",
+      "href": "/bass-booster/",
       "primary": true
+    },
+    {
+      "label": "See how the boost works",
+      "href": "/how-to-boost-bass/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "does-your-car-music-need-a-boost",
-      "title": "When your car music actually needs a bass boost",
-      "body": "Bass in a car gets decided in three places, and it helps to know which one is letting you down. The head unit's equalizer can add a few dB of bass for free — but the setting lives in that one stereo, so a USB stick or phone that sounds huge in your car sounds flat everywhere else. The speakers are the other limit: small factory drivers can only reproduce so much, and asking an equalizer for more than they have just gets you distortion at volume. Boosting the file itself is the option that travels: the extra low end is baked into the audio, so it plays the same through any head unit, any aux cable, any car you borrow. If your music sounds thin in the car and you can't fix it at the stereo — or you want the weight to follow the file — boosting the file is the right move."
-    },
-    {
-      "id": "why-bass-helps-in-a-car",
-      "title": "Why bass boosting helps so much in a car",
-      "body": "A cabin is the hardest listening room most music ever plays in, and it loses the low end first. Boosting the file with an audio bass booster is the practical fix, for three reasons:",
+      "id": "why-car-sound-thin",
+      "title": "Why Car Tracks Sound Thin",
+      "body": "A song that hits at home often arrives in the car sounding flat, and the car is usually right. Road and engine noise sit exactly in the low frequencies the music needs.",
       "items": [
         {
-          "title": "Road noise masks bass before anything else",
-          "body": "Tyre roar and wind rise with speed, and both are concentrated in the low frequencies — so your kick drums and basslines disappear exactly when you accelerate. A moderate boost restores audibility rather than adding vanity bass."
+          "title": "Noise masks the lows",
+          "body": "Tyre, wind and engine noise bury the lowest notes first, so a balanced track loses the very parts you noticed at home."
         },
         {
-          "title": "Factory speakers are tuned for voices, not lows",
-          "body": "Budget drivers and no subwoofer: manufacturers roll the deep end off in the head unit's own tuning and spend the speaker budget where vocals live. A file-level boost gives those small drivers more low-end content to actually reproduce."
-        },
-        {
-          "title": "A cabin reinforces the deepest frequencies",
-          "body": "A small sealed space naturally amplifies low frequencies — car audio's version of room gain. The upside is that a little boost goes a long way; the downside is that a huge boost turns the whole cabin into one note. Moderate wins."
+          "title": "Small door speakers",
+          "body": "Most in-car speakers are small and mounted in doors. A file with more low-end weight gives them something to hold on to."
         }
       ]
     },
     {
-      "id": "three-steps",
-      "title": "How to boost bass in car music, in three steps",
-      "body": "The whole job takes under a minute, and every step happens in your browser — nothing is uploaded at any point.",
-      "items": [
+      "id": "car-preset",
+      "title": "A Setting That Works in the Car",
+      "body": "Boost hard at home and the track can distort in the car, where the head unit's own settings pile on top. Start moderate and judge it on the road.",
+      "steps": [
         {
-          "title": "1. Drop your music file in",
-          "body": "Open the tool on the home page and drag your track onto it, or pick one from your device. It decodes straight in the browser, so there's no upload screen and no wait for a server to receive the file."
+          "title": "Pick the file",
+          "body": "Choose the MP3 you actually play in the car, not a freshly downloaded copy you have never listened to."
         },
         {
-          "title": "2. Pick a strength and keep anti-clipping on",
-          "body": "Choose a preset from gentle up to extreme, or set the boost yourself. Leave anti-clipping protection switched on — it normalizes the boosted signal so the extra low end can't push past the ceiling and distort, which matters double in a car where you're playing loud."
+          "title": "Set a moderate intensity",
+          "body": "A moderate boost survives the car's own equalizer settings without turning muddy."
         },
         {
-          "title": "3. Preview, export, and play it in the car",
-          "body": "Flip the A/B preview between original and boosted, and watch the waveform to confirm the peaks stay clean. Then export — the file saves straight back to your device, ready to copy to a USB stick for the head unit or straight onto your phone."
+          "title": "Preview before and after",
+          "body": "Listen on headphones first, then export and play the boosted copy in the car at your usual volume."
+        },
+        {
+          "title": "Repeat if needed",
+          "body": "Too subtle on the road? Run the boosted file through again with another step of intensity."
         }
       ]
     },
     {
-      "id": "mp3-to-usb",
-      "title": "From MP3 file to USB stick, SD card or phone",
-      "body": "Most car libraries live as MP3s, and an MP3 bass booster that works on the file itself fits the workflow exactly: boost once, and every player that reads the file plays the boosted version. The same steps cover FLAC and WAV sources, so it works as a bass booster for MP3 libraries and lossless archives alike. The steps below take two minutes per song.",
-      "items": [
-        {
-          "title": "1. Boost the source file",
-          "body": "Load the MP3 into the [bass booster on the home page](/), pick a strength, and export. Work from your best copy of the track — boosting a low-bitrate rip amplifies its mush along with its music."
-        },
-        {
-          "title": "2. Copy the export to the stick's root folder",
-          "body": "Many head units only read the top level of a USB stick or SD card, not subfolders. Drop the exported file straight onto the stick, keep the stick formatted FAT32, and it shows up in the unit's browser."
-        },
-        {
-          "title": "3. Or send it to your phone",
-          "body": "Move the file into your phone's music library and pick it through Android Auto or CarPlay. The bass travels with the file, so it sounds identical through a cable, Bluetooth or the stick."
-        }
-      ]
+      "id": "where-it-ends",
+      "title": "Where the Promise Ends",
+      "body": "This tool shapes the audio file, not the car: it cannot tune a head unit, an amplifier or a connected phone's playback settings, and it does not change anything while music plays. If the car system itself is the problem, the boosted file will carry that problem too."
     },
     {
-      "id": "safe-gain-ranges",
-      "title": "Safe gain ranges, clipping protection and genre starting points",
-      "body": "Bass gain is safe until the signal runs out of headroom. Clipping is what happens when it doesn't: the tops of the waveform get flat-cut at the digital ceiling, and that square-edged signal is the crackle you hear through the speakers at volume. Two defences keep it out of your car — the anti-clipping guard normalizes the boosted signal so the peaks stay inside the ceiling, and a sensible gain range does the rest. For most car listening that range is roughly 4–12 dB; beyond about 14 dB you're into the exaggerated low end the [bass-boosted](/bass-boosted/) genre is built on, which is fun parked and fatiguing at motorway speed. These starting points put a number on each kind of music:",
-      "table": {
-        "caption": "Genre starting points for car listening",
-        "columns": ["Genre", "Boost", "Frequency focus", "Why it works"],
-        "rows": [
-          ["Hip-hop & trap", "10–12 dB", "70–90 Hz", "808s and kicks sit here; keeps the weight without booming a small cabin"],
-          ["EDM & house", "8–10 dB", "60–80 Hz", "the kick needs to punch through road noise without swallowing the synth mids"],
-          ["Rock & metal", "5–8 dB", "80–110 Hz", "kick and bass guitar gain weight while the guitars stay forward"],
-          ["Pop & R&B", "6–8 dB", "90–120 Hz", "adds body under vocals without blurring them"],
-          ["Acoustic, jazz, classical", "3–5 dB", "110–150 Hz", "a touch of warmth and cabin fullness; more than that sounds unnatural"]
-        ]
-      }
-    },
-    {
-      "id": "preset-strengths",
-      "title": "From light to extreme — without the distortion",
-      "body": "The presets run the full range from Gentle, a light lift that suits tracks that already have some weight, up to Extreme, the heavy effect the bass-boosted genre is built on. For car listening, most tracks land somewhere in the middle: enough boost to punch through road noise without turning the cabin into a boom box. Whatever strength you choose, anti-clipping protection normalizes the result so the peaks stay below the format's ceiling — the reason a boosted file can stay clean even at the top of the range. If you'd rather not use a preset, set the boost anywhere from 2 to 18 dB and find your own ceiling. This page is the car-specific take; the general [how to boost bass](/how-to-boost-bass/) walkthrough covers headphones and home systems with the same tool."
-    },
-    {
-      "id": "car-frequencies",
-      "title": "The frequencies that matter in a car cabin",
-      "body": "Everything you feel as bass in a car lives between 40 and 250 Hz — and the tool's frequency control covers exactly that range. Where you set it within that range changes the character of the boost:",
-      "items": [
-        {
-          "title": "40–60 Hz: the rumble you feel",
-          "body": "The deepest sub-bass is felt more than heard — and road and engine noise mask much of it while driving. Boost here for parked listening and system shakedown; judge it at real driving volume, not in your driveway."
-        },
-        {
-          "title": "60–120 Hz: the punch",
-          "body": "This is where kick drums and basslines live, and it's the sweet spot for car listening: enough weight to cut through cabin noise at speed without turning mushy. If you're picking one point for car music, start here."
-        },
-        {
-          "title": "120–250 Hz: warmth — and boom",
-          "body": "The top of the bass range adds body and warmth, but a small cabin amplifies it quickly: too much here and the whole car sounds boomy rather than deep. Use it sparingly for thin-sounding tracks, not as the main boost."
-        }
-      ]
-    },
-    {
-      "id": "equalizer-vs-file",
-      "title": "Head-unit equalizer vs boosting the file",
-      "body": "Both routes add bass, and they're not rivals — they solve different problems. The equalizer is a live, per-car correction; the file boost is a permanent change that travels with the music:",
-      "table": {
-        "caption": "In-car equalizer vs file-based bass boost",
-        "columns": ["", "Head-unit equalizer", "Boosted file"],
-        "rows": [
-          ["Where the setting lives", "In one stereo — gone when you change cars", "Inside the audio itself"],
-          ["Travels with your music", "No — the same stick sounds different elsewhere", "Yes — identical through any head unit, aux or phone"],
-          ["How far it can push", "Limited headroom before factory speakers strain", "More headroom, with anti-clipping normalizing the peaks"],
-          ["Best for", "Instant, reversible corrections while you drive", "A permanent character for a track or a whole playlist"]
-        ]
-      }
-    },
-    {
-      "id": "formats-and-quality",
-      "title": "MP3, WAV, FLAC and OGG — quality kept, no watermark",
-      "body": "All four formats load straight into the tool, so whatever your library is stored as — compressed MP3s, lossless FLAC rips, WAV or OGG — it processes without a conversion step first. A bass boost is an EQ change to the audio itself: it reshapes the low frequencies rather than degrading them, so the detail in the rest of the track is preserved. The export comes out as a clean, uncompressed WAV with no watermark stamped on it, which means it will play from any head unit, USB port or aux setup without drama. That's the honest version of a bass booster without watermark: the file you get back is exactly your audio, boosted — nothing else added to it."
-    },
-    {
-      "id": "why-in-browser",
-      "title": "Why in-browser beats upload-and-wait boosters",
-      "body": "Upload-based bass boosters make the transfer the first step, so you wait on your connection and on their queue — often close to a minute per song before processing even starts — and your music, arguably your most personal library, is handed over before you hear anything. This tool never does that: no upload — the file never leaves your device. Processing in your browser keeps your playlists private by default, and there's no transfer to wait for. It matters most for size: lossless FLAC and WAV files are big, and pushing a whole playlist's worth over mobile data is slow and expensive. In the browser, the size of the file barely matters — it's decoded locally, processed locally, and saved locally. That's what a free bass booster should look like in practice: no account, no watermark, no upload — just the file, boosted."
+      "id": "how-it-runs",
+      "title": "Free, Offline, in Your Browser",
+      "body": "The boost runs on open-source audio code in your own browser ([bass-booster on GitHub](https://github.com/jimmyxu07/bass-booster)), which is why nothing uploads and no account exists. The file never leaves your device, and the exported copy is yours to copy onto a USB stick or your phone."
     }
   ],
   "faq": [
     {
-      "question": "Can I bass boost Spotify or streaming music for my car?",
-      "answer": "Not with this tool — it works on audio files, not streams, and streaming apps don't hand over a file to process. If you own or can download the track as a file, boost that and play it from your phone or a USB stick; for streaming playback, your best option is the equalizer in the streaming app or head unit."
+      "question": "How much bass should I add for car listening?",
+      "answer": "Start with a moderate intensity. Road noise eats some of the low end, but the car's own equalizer and speakers add emphasis of their own, and a heavy boost can distort at driving volume. Export, listen in the car, and add another step if it still sounds thin."
     },
     {
-      "question": "Will a bass boost damage my car speakers?",
-      "answer": "A clean boosted file is no harder on your speakers than the original — the danger comes from clipping, the distortion that a raw over-boost creates, which stresses drivers with signal they were never meant to reproduce. Anti-clipping protection prevents that at the file level. After that, the usual car-audio rule applies: if you hear distortion at high volume, back the volume down."
+      "question": "Does the boosted file work on a USB stick in the head unit?",
+      "answer": "Yes. The boost is written into the file itself, so any player that reads the original MP3, WAV, FLAC or OGG file plays the boosted version, including head units, phones and portable players."
     },
     {
-      "question": "How much bass boost should I use for driving?",
-      "answer": "Start low and judge it at driving speed, not parked — road noise masks the low end, so a setting that sounds subtle in the driveway often lands perfectly on the motorway. The genre table above gives a starting point per kind of music; add until the kick cuts through, and stop before vocals get muddy."
+      "question": "Will my car's equalizer settings interfere?",
+      "answer": "They stack. The head unit applies its own low-frequency settings on top of whatever is in the file, which is why a moderate boost in the file works better than an extreme one. If the car bass setting is already high, keep the file boost light."
     },
     {
-      "question": "Why is the exported file bigger than my MP3?",
-      "answer": "The export is a clean, uncompressed WAV, so it takes more space than a compressed MP3 — that's deliberate. Boosting first and compressing later keeps the new low end free of extra encoding artifacts. Keep the WAV, or convert it back to MP3 with your usual tool if you need the space."
-    },
-    {
-      "question": "Can I boost the files already on my USB stick?",
-      "answer": "Yes — plug the stick into your computer, load its files into the tool, boost and export, then copy the new files back to the stick. Working from the original source files on your computer and re-copying the whole stick is usually tidier."
-    },
-    {
-      "question": "Do I need a subwoofer for a bass boost to help?",
-      "answer": "No. Factory speakers still reproduce the punch band, and that's where most of the audible benefit sits — a boosted file simply gives them more to work with. What no file boost can conjure is the deepest rumble a car without a subwoofer physically can't play."
-    },
-    {
-      "question": "Is this bass booster free, and is there a watermark?",
-      "answer": "Yes, it's free: the tool runs entirely in your browser, with no sign-up and no watermark on the export. The file that comes back is your audio, boosted, in a standard WAV."
-    },
-    {
-      "question": "Will the boosted file play in my head unit, phone and tablet?",
-      "answer": "The export is a standard WAV file, which every head unit, phone and media player handles natively. Copy it to USB or SD, or move it into your phone's music library, and it just plays."
+      "question": "Is it really free, and is my music uploaded anywhere?",
+      "answer": "Free, with no sign-up. The work happens offline in your browser, so no upload happens at any point: your music never leaves your device."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Bass Booster for Car Audio",
+        "description": "Boost the bass in car music files online, free, with no sign-up and no upload.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Bass Booster"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much bass should I add for car listening?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with a moderate intensity and judge it on the road; add another step if it still sounds thin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the boosted file work on a USB stick in the head unit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The boost is written into the file itself, so any player that reads the original file plays the boosted version."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my car's equalizer settings interfere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They stack, which is why a moderate boost in the file works better than an extreme one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it really free, and is my music uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free, with no sign-up, and no upload: the work happens offline in your browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,100 +1,94 @@
 {
-  "title": "How to Make a Bass Boosted Song (Step-by-Step Guide)",
-  "description": "Make a bass boosted song step by step: pick the low-shelf frequency and gain, stop clipping, and boost your track right here in the browser.",
+  "title": "How to Make a Bass Boosted Song (Free, No Upload) | Bass Booster",
+  "description": "Make a bass boosted song free in your browser: pick the right track, set a boost that stays clean, and save it. No upload, no account, no software to install.",
   "h1": "How to Make a Bass Boosted Song",
-  "heroText": "The tool is right below, with a royalty-free example track already loaded — press play and boost it as you read, then drop your own song in when you're ready. Nothing uploads; every step runs in your browser.",
+  "heroText": "To make a bass boosted song, run your track through a bass boost at a strong setting and save the result as a new file. You can do it free in your browser on this site, without uploading the song anywhere and without installing anything.",
   "ctas": [
     {
-      "label": "Open the bass boost tool",
+      "label": "Make a bass boosted song",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "How the tool works",
-      "href": "/bass-boost-tool/"
     }
   ],
   "sections": [
     {
-      "id": "short-answer",
-      "title": "The short answer",
-      "body": "A bass boosted song is made by boosting the low shelf of the track — lifting every frequency below a cutoff you choose — while keeping the boosted peaks under the track's ceiling so nothing distorts. That's the whole recipe: one filter, one gain amount, one guard. The tool embedded on this page does all three, and the rest of this guide turns that one sentence into steps you can follow on the example track or on your own song."
-    },
-    {
-      "id": "what-a-bass-boost-does",
-      "title": "What a bass boost actually does to a track",
-      "body": "A bass boost is a low-shelf filter. Instead of picking one note and turning it up, a shelf raises the energy of everything below a cutoff frequency — say, everything under 100 Hz — by a fixed amount, and leaves the mids and highs exactly where they were. The kick, the bassline and any sub-bass in the recording all get heavier together, while the vocal, the snare and the guitars stay put. That's why a well-made bass boost sounds like the same mix with more weight behind it, not like a different mix: the shape of the song is untouched, only the floor under it is raised."
-    },
-    {
-      "id": "step-1-load-your-song",
-      "title": "Step 1: Drop your song in",
-      "body": "Drag a song onto the tool or pick it from your device. MP3, WAV, FLAC and OGG all load as-is, and the file never leaves your machine — the audio is decoded and processed in your browser, which is why there's no upload wait. The moment the song loads, the tool starts on default settings with the anti-clipping guard already on, so the first thing you hear is a safe, usable boost rather than silence or noise. If you don't have a file handy, leave the example track that the tool loads by default: it's a real, freely licensed song, and every number in this guide is read off it, so you can follow along one-to-one."
-    },
-    {
-      "id": "step-2-set-the-shelf",
-      "title": "Step 2: Pick the low-shelf frequency and gain",
-      "body": "Two settings make the boost: where the shelf starts and how high it lifts. The cutoff can sit anywhere from 40 to 250 Hz, and the gain anywhere from 2 to 18 dB. Lower cutoffs boost only the deep sub region; higher cutoffs pull the upper bass and lower mids into the lift, which reads as more overall thump but starts to colour the mix.",
-      "items": [
+      "id": "steps",
+      "title": "Four steps from normal song to bass boosted",
+      "body": "The whole edit is one decision: how far to push the low end. These steps get you there without the distortion that ruins most amateur versions.",
+      "steps": [
         {
-          "title": "The starting point: 90 Hz, 6 dB",
-          "body": "The tool's default (the Gentle preset) lifts everything under 90 Hz by 6 dB. On the example track this is the before/after in miniature: before, the kick sits level with the rest of the mix; after, warmth and weight step forward and the vocal hasn't moved. This is the level to use when the song only needs a little more body."
+          "title": "Pick a track that survives the boost",
+          "body": "Songs with a clear, deep bassline work best. Thin acoustic recordings have little low end to boost and mostly pick up mud. Start with a track you already know sounds good on speakers."
         },
         {
-          "title": "The classic bass boosted sound: 150 Hz, 10 dB",
-          "body": "Push the gain to 10 dB and raise the cutoff to 150 Hz (the Strong preset), and the example track changes character: the thump becomes obvious, small speakers fill out, and the low end starts to dominate the way it does on tracks labelled bass boosted. This is the setting most people mean when they go looking for how to make a bass boosted song."
+          "title": "Get the song as a file",
+          "body": "You need the actual audio file, not a stream: an MP3 you own or a WAV you exported yourself. Boost a copy, never your only version of the song."
         },
         {
-          "title": "Go further only if the playback deserves it",
-          "body": "Above that, Deep and Extreme push the gain toward 14–18 dB. That much lift only lands properly on systems with real low-end drivers, and it leans hard on the anti-clipping guard — the next-but-one section explains why. Move the cutoff and gain a little at a time and check with the A/B preview after each move."
+          "title": "Push the low end hard, but check it",
+          "body": "Set a strong boost, well past what you would use for normal listening, in the [site's booster](/). Play the loudest part of the song: if the low end turns fuzzy or crackling, the boost is clipping, so back it off until the deepest notes stay clean."
+        },
+        {
+          "title": "Save and test where it will be played",
+          "body": "Save the boosted copy as a new file and test it in the setting you made it for, usually a car or portable speaker. If it is too much, redo it from the original at a lower setting instead of boosting the boosted file."
         }
       ]
     },
     {
-      "id": "settings-for-car-headphones-speakers",
-      "title": "Settings for car, headphones and speakers",
-      "body": "The same boost does not sound the same everywhere, so pick the shelf by where the song will play rather than by what sounds biggest on the device you're editing on. These are the tool's scene presets, demonstrated on the example track:",
+      "id": "settings",
+      "title": "Settings that separate good versions from bad ones",
+      "body": "Most published versions fail in the same two ways, and both are avoidable in the [tool](/bass-boost-tool/).",
       "items": [
         {
-          "title": "Car: deep and heavy",
-          "body": "Car systems have dedicated sub-bass drivers and a cabin that reinforces the lows, so they reproduce a deep, heavy shelf the way you want it. Use the Deep preset with the cutoff kept low, right where the sub region starts."
+          "title": "Too much, unchecked",
+          "body": "A boost past the clipping point adds a crackling layer over the whole low end. If your speakers rattle on clean notes, redo the edit."
         },
         {
-          "title": "Headphones: gentle",
-          "body": "Headphone drivers sit centimetres from your ear and small enclosures already flatter the bass, so the Gentle preset is usually plenty. Headphones also reveal clipping that phone speakers smooth over, so judge the final level on them."
+          "title": "Boosting a compressed copy",
+          "body": "A very small MP3 has less to work with. Use the best-quality file you have; for a finished result, export from WAV if you can. The [bass boost guide](/how-to-boost-bass/) explains why source quality matters."
         },
         {
-          "title": "Home speakers: strong",
-          "body": "Standalone speakers in a room sit between the two: they benefit from real lift but have no subwoofer to absorb an extreme shelf. The Strong preset fills them out without muddying the midrange."
+          "title": "Forgetting the purpose",
+          "body": "Decide the setting the song is for before you choose the strength. A version for portable speakers needs less than one for a car system."
         }
       ]
     },
     {
-      "id": "keep-it-from-clipping",
-      "title": "Keep it from clipping",
-      "body": "Raising part of a track raises its peaks too, and if a peak tries to go louder than the file's ceiling, it gets chopped flat — that's clipping. Clipped bass doesn't sound louder, it sounds wrong: a gritty, crackling edge on every kick, a squared-off harshness that gets worse the further you push the gain. The anti-clipping guard in the tool is on by default and normalizes the boosted audio so the lifted low end fits under that ceiling instead of slamming into it. To confirm it worked, flip the A/B before/after preview and listen to the loudest part of the song on both sides: the boosted version should sound heavier, never rougher, and the waveform should keep its smooth peaks rather than growing flat tops."
-    },
-    {
-      "id": "export-and-check",
-      "title": "Export and check it on your device",
-      "body": "When the A/B preview sounds right, export: the boosted song saves straight back to your device as a WAV — lossless, so the boost lives in the audio itself and survives any later copying or converting. Then do the check that matters: play it on the device you made it for. If the low end booms or drowns the vocal, back the gain down a step or lower the cutoff; if the top end dulls or the mix feels lifeless, the cutoff has crept too high — pull it back down so the shelf lifts only the bass. One pass of listening and adjusting is usually all it takes. And if you'd rather hear finished results than make your own, the bass boosted page has examples in the same spirit."
+      "id": "publishing",
+      "title": "Before you share it",
+      "body": "A boosted edit of a song you do not own stays the artist's property. Sharing it privately with friends is different from publishing it on a public channel: on public platforms, copyright claims are common and uploads of boosted versions are regularly removed. What the label itself means is explained on the [meaning page](/bass-boosted-meaning/). If you publish one, expect that, and credit the original track and artist in the title or description rather than presenting the edit as your own song."
     }
   ],
   "faq": [
     {
-      "question": "What is the best frequency for a bass boost?",
-      "answer": "There's no single number — it depends on where the song's own low end lives. A cut with most of its weight in true sub-bass wants a low cutoff; a cut driven by an upper-bass bassline wants a higher one. The fastest method is to start from a preset and sweep the cutoff up in small steps with the A/B preview on: stop at the point where the thump is right and the vocal starts to change, then step back one."
+      "question": "Is making a bass boosted song free?",
+      "answer": "Yes. The tool on this site runs in your browser, so boosting and saving a song costs nothing and needs no account."
     },
     {
-      "question": "Why does my track get quieter when clipping is prevented?",
-      "answer": "Normalizing fits the loudest peak of the boosted audio just under the ceiling, and boosting the bass usually creates a new loudest peak. Pulling that peak down pulls the whole track down with it, so the file plays back a little quieter overall. It's the honest trade: a slightly quieter clean file beats a loud one with chopped, distorted peaks — and you can recover the volume with your player's volume control, which you can't do to clipping."
+      "question": "Do I need to install software?",
+      "answer": "No. Everything happens in the browser on this page. There is nothing to download or install, and the song never leaves your device during the edit."
     },
     {
-      "question": "Does boosting change my original file?",
-      "answer": "No. The song you load is decoded into memory and processed there; the original file on your device is never opened for writing, let alone altered. Export produces a new WAV alongside it, so you can always compare against, or go back to, the untouched original."
+      "question": "Why does my boosted song sound distorted?",
+      "answer": "The boost is clipping, which happens when low frequencies are pushed past what the recording can carry. Redo the edit from the original file at a lower strength until the deepest notes stay clean."
     },
     {
-      "question": "Why does the same file sound different in the car than on headphones?",
-      "answer": "Because playback systems reproduce the low end very differently. A car adds cabin resonance and subwoofer output on top of what's in the file, so the same boost comes out bigger there; headphones deliver the lows directly and unforgivingly, which is why a shelf that sounds massive in the car can sound like too much on earbuds. That's exactly why the settings are tuned per playback context rather than one-size-fits-all."
+      "question": "Can I make a bass boosted song on my phone?",
+      "answer": "Yes. The tool works in a mobile browser the same as on a computer. Pick the song file from your phone, boost it, and save the result to your Files app."
+    },
+    {
+      "question": "What intensity should I use?",
+      "answer": "Stronger than normal listening, but only as far as the loudest passage stays clean. For a car version go near the maximum that does not distort; for portable speakers, well below that."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Make a Bass Boosted Song",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bass Booster",
+      "url": "https://bassbooster.online/"
+    }
+  }
 }

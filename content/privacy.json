@@ -1,46 +1,41 @@
 {
-  "title": "Privacy Policy – Bass Booster",
-  "description": "How Bass Booster handles your data: your audio is processed on your own device and never uploaded, with no tracking cookies.",
+  "title": "Privacy Policy – Your Audio Never Leaves Your Device",
+  "description": "Bass Booster processes your audio in your browser and uploads nothing. What this site collects, what it never collects, and how to reach us about it.",
   "h1": "Privacy Policy",
-  "heroText": "This tool is built so there is very little to say: your audio never leaves your device, and the site runs no tracking.",
+  "heroText": "Short version: your audio files are processed in your browser and never uploaded to us. This page covers everything the site itself does collect, and what it deliberately doesn't.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
+      "label": "Contact us about privacy",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "your-audio",
+      "id": "audio",
       "title": "Your audio files",
-      "body": "When you open a song in the tool, it is decoded and processed entirely in your own browser. It is never uploaded to a server, never stored by the site, and no copy of it exists anywhere but on your device. Closing the page leaves nothing behind on the site's side."
+      "body": "The bass boosting tool runs entirely in your browser. Your files are not uploaded to any server, are not stored by us, and are not visible to anyone but you. Closing the tab ends the job and leaves nothing behind."
     },
     {
-      "id": "data-collected",
+      "id": "site-data",
       "title": "What the site collects",
-      "body": "The site uses no cookies for tracking and no advertising or analytics identifiers. The only records are aggregate, non-identifying counts — for example, how many times the tool was used — kept to understand whether the site is useful."
+      "body": "Like most websites, the server keeps basic technical request logs (such as IP address, browser type and time of request) to keep the site running and secure. If you send a message through the contact form, we keep what you wrote so we can reply, and nothing else."
     },
     {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "One processor is involved: the hosting provider that serves these pages, which keeps ordinary aggregate server logs. No audio, no account data and no identifiers are shared with anyone else, because none are collected."
+      "id": "not-collected",
+      "title": "What we never do",
+      "body": "No accounts, no sign-up, no advertising cookies placed by us, no selling of visitor data, and no analysis of your audio. The tool works the same whether or not we know anything about you."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices and rights",
-      "body": "Since your files stay on your device and the site collects no personal data, there is normally nothing to request or delete. If you believe data about you has reached the site in some other way, use the [contact form](/contact/) and it will be removed or answered."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does this site use cookies?",
-      "answer": "No tracking cookies, no advertising identifiers and no analytics identifiers are set. The only records kept are aggregate, non-identifying counts of how the site is used."
+      "id": "requests",
+      "title": "Your requests",
+      "body": "To ask what data the site holds about you or to have a contact-form message deleted, write to us through the [contact form](/contact/) and say which message it concerns. Because audio files are never uploaded, there is no file data to delete."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy – Bass Booster"
+    "name": "Privacy Policy – Your Audio Never Leaves Your Device",
+    "url": "https://bassbooster.online/privacy/"
   }
 }

@@ -1,499 +1,807 @@
 {
-  "title": "Bass Booster – Boost Bass in MP3, WAV, FLAC & OGG Online",
-  "description": "Boost the bass of any song right in your browser. Free, no upload, no sign-up, no watermark — pick a boost level, hear it, download it. MP3, WAV, FLAC, OGG.",
+  "title": "Bass Booster – Free Online Bass Booster for MP3 & WAV",
+  "description": "Boost the bass of your MP3 or WAV right in your browser. No upload, no sign-up, no watermark — free and works on your phone.",
   "brandName": "Bass Booster",
-  "domain": "bass-booster.shipsite-preview.dev",
+  "domain": "bassbooster.online",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Bass Booster – Boost Bass in MP3, WAV, FLAC & OGG Online",
-      "description": "Boost the bass of any MP3, WAV, FLAC or OGG file right in your browser. No upload, no sign-up, no watermark — preview the result and download your bass boosted track.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Bass Booster",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "887d6a14e25241f168c1c4128707e521cb4d9eab3efd93a43b9ad931e1ae06ab",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:dea3cdb08aebe4f9f681c6c74fbd1b96293efd8d8ad80a3a53d2ecd590e12c66",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "title": "Pricing – Bass Booster Free vs Pro",
-      "description": "Free bass boosting in your browser: every preset, no watermark, no sign-up. What the free tier includes, and what the Pro plan ($5/month) adds.",
-      "index": true,
-      "navLabel": "Pricing",
-      "lastModified": "2026-12-04",
-      "canonical": "/pricing/"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Bass Booster",
-      "description": "Reach the Bass Booster team through the message form: report a result that looks wrong, suggest a feature, or ask a privacy question.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "8d9810e3f33a00fa0b71f1dc9b2801398b7b1ae6bf4136773700e836a98d1e2d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:77ba5dc3a2e9084c20109d945bed134d9eaaf3c2db6cfc5c75aeeb498440c043",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Bass Booster",
-      "description": "How Bass Booster handles your data: your audio is processed on your own device and never uploaded, with no tracking cookies.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "4167e9727f9b6ce9a5c7812b9e474ed2f043660f24382b7932477a0598c3c9e6",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:bbb24da6ecc1997a873469736656b2620af865bf00757825daec36ced1379caa",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use – Bass Booster",
-      "description": "The simple terms for using Bass Booster: use the tool at your own discretion, and use only audio you have the rights to.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "5749005326c9b7264009ede54a98d5607065334ea4d6f8264ce0ce3311631f3d",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:457792fdb7981a435810754e511d0d552bf172fabbf19093fab98f34858beae8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/how-to-boost-bass/",
-      "contentKey": "how-to-boost-bass",
-      "role": "guide",
-      "title": "Add Bass to Audio: How to Boost Bass in Audio Files Online, Free",
-      "description": "Add more bass to any track free online — Bass Booster adds bass to MP3, WAV, FLAC and OGG in your browser. No upload, no sign-up, no watermark.",
-      "index": true,
-      "navLabel": "How to boost bass",
-      "lastModified": "2026-12-11",
-      "canonical": "/how-to-boost-bass/"
-    },
-    {
-      "path": "/massively-bass-boost-mp3/",
-      "contentKey": "massively-bass-boost-mp3",
-      "role": "guide",
-      "title": "How to Massively Bass Boost an MP3 File Online (Free)",
-      "description": "Step-by-step guide to massively bass boost an MP3 file online for free with no watermark — heavy low-shelf gain, no clipping, exported right in your browser.",
-      "index": true,
-      "navLabel": "Massive MP3 bass boost",
-      "lastModified": "2026-11-30",
-      "canonical": "/massively-bass-boost-mp3/"
-    },
-    {
-      "path": "/bass-booster/",
-      "contentKey": "bass-booster",
-      "role": "guide",
-      "title": "What Is a Bass Booster? Meaning, Uses and Online vs Apps",
-      "description": "A bass booster lifts a track's low frequencies. What it does, when to use it, and how online tools, apps and extensions differ — with a free browser tool.",
-      "index": true,
-      "navLabel": "Bass Booster Guide",
-      "lastModified": "2026-12-11",
-      "canonical": "/bass-booster/"
-    },
-    {
-      "path": "/bass-boosted/",
-      "contentKey": "bass-boosted",
-      "role": "guide",
-      "title": "Bass Boosted Songs: Make Them Free Online, No Watermark",
-      "description": "What bass boosted means, and how to bass boost any song online free in your browser — MP3, WAV, FLAC, OGG. No upload, no sign-up, no watermark.",
-      "index": true,
-      "navLabel": "Bass Boosted",
-      "lastModified": "2026-12-11",
-      "canonical": "/bass-boosted/"
-    },
-    {
-      "path": "/bass-boosted-meaning/",
-      "contentKey": "bass-boosted-meaning",
-      "role": "guide",
-      "title": "Bass Boosted Meaning – What “Bass Boosted” Actually Means",
-      "description": "What “bass boosted” means: a song whose low frequencies have been lifted above the rest of the mix. Where the term comes from, what it sounds like, and how the edit is made.",
-      "index": true,
-      "navLabel": "Bass Boosted Meaning",
-      "lastModified": "2026-12-22",
-      "canonical": "/bass-boosted-meaning/"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "role": "about",
-      "routeArchetype": "article_guide",
-      "title": "About Bass Booster – Independent, Private, In-Browser",
-      "description": "Bass Booster is an independent site run by its owner. Boost bass in MP3, WAV, FLAC and OGG files right in your browser, with no upload and no account.",
-      "index": true,
-      "navLabel": "About",
-      "lastModified": "2026-12-04",
-      "canonical": "/about/"
-    },
-    {
-      "path": "/mp3-volume-booster/",
-      "contentKey": "mp3-volume-booster",
-      "role": "guide",
-      "title": "MP3 Volume Booster – Make an MP3 Louder Without Clipping",
-      "description": "Make an MP3 louder online, free, without clipping. Nothing is uploaded and no sign-up is needed — the volume boost runs in your browser and exports clean WAV.",
-      "index": true,
-      "navLabel": "MP3 Volume Booster",
-      "lastModified": "2026-12-06",
-      "canonical": "/mp3-volume-booster/"
-    },
-    {
-      "path": "/bass-booster-for-car/",
-      "contentKey": "bass-booster-for-car",
-      "role": "guide",
-      "title": "Bass Booster for Car – Boost Car Music Bass Online, Free",
-      "description": "Boost the bass in your car music files online, free — MP3, WAV, FLAC & OGG. No upload, no watermark, anti-clipping so your car speakers stay clean.",
-      "index": true,
-      "navLabel": "Bass Booster for Car",
-      "lastModified": "2026-12-08",
-      "canonical": "/bass-booster-for-car/"
-    },
-    {
-      "path": "/bass-increaser-online/",
-      "contentKey": "bass-increaser-online",
-      "role": "tool_adjacent",
-      "title": "Bass Increaser Online – Raise Bass in MP3 & WAV Free",
-      "description": "Raise the bass level of any audio file online, free, no install or sign-up. One-click presets from subtle to extreme bass, processed in your browser — nothing uploads.",
-      "index": true,
-      "navLabel": "Bass Increaser",
-      "lastModified": "2026-12-10",
-      "canonical": "/bass-increaser-online/"
-    },
-    {
-      "path": "/bass-boost-tool/",
-      "contentKey": "bass-boost-tool",
-      "role": "tool_variant",
-      "title": "Bass Boost Tool – Boost Bass Online, Free, No Upload",
-      "description": "Drag in an MP3 or WAV and boost the bass in your browser — free, no sign-up, no upload required. Compare before and after and download without watermark.",
-      "index": true,
-      "navLabel": "Bass Boost Tool",
-      "lastModified": "2026-12-18",
-      "canonical": "/bass-boost-tool/"
-    },
-    {
-      "path": "/volume-booster-extension/",
-      "contentKey": "volume-booster-extension",
-      "role": "guide",
-      "title": "Volume Booster Extension vs Boosting an Audio File Online",
-      "description": "Browser extensions boost tab audio in Chrome, Edge and Firefox beyond 100% — but they can't fix a quiet MP3 file. Compare both ways and pick the right one.",
-      "index": true,
-      "navLabel": "Extension vs file",
-      "lastModified": "2026-12-21",
-      "canonical": "/volume-booster-extension/"
-    },
-    {
-      "path": "/bass-booster-converter/",
-      "contentKey": "bass-booster-converter",
-      "role": "tool_adjacent",
-      "title": "Bass Booster Converter: Boost Bass First, Then Convert Once",
-      "description": "A converter doesn't add bass. Boost the low end first, export a lossless WAV, then convert to MP3, AAC or OGG once — without stacking compression loss.",
-      "index": true,
-      "navLabel": "Bass Booster Converter",
-      "lastModified": "2026-12-22",
-      "canonical": "/bass-booster-converter/"
-    },
-    {
-      "path": "/bass-booster-chrome-extension/",
-      "contentKey": "bass-booster-chrome-extension",
-      "role": "guide",
-      "title": "Bass Booster Chrome Extension: What It Can and Can't Do",
-      "description": "What a bass booster Chrome extension can do in the browser, what it can't, and when to boost the bass of a downloaded file with the online tool instead.",
-      "index": true,
-      "navLabel": "Chrome extension",
-      "lastModified": "2026-12-23",
-      "canonical": "/bass-booster-chrome-extension/"
-    },
-    {
-      "path": "/how-to-make-bass-boosted-song/",
-      "contentKey": "how-to-make-bass-boosted-song",
-      "role": "guide",
-      "title": "How to Make a Bass Boosted Song (Step-by-Step Guide)",
-      "description": "Make a bass boosted song step by step: pick the low-shelf frequency and gain, stop clipping, and boost your track right here in the browser.",
-      "index": true,
-      "navLabel": "Make a bass boosted song",
-      "lastModified": "2026-12-26",
-      "canonical": "/how-to-make-bass-boosted-song/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Bass Booster – Boost Bass in MP3 & WAV Online, Free",
+    "description": "Boost the bass of your MP3, WAV, FLAC or OGG right in your browser. Free, no upload, no sign-up, with a before and after preview before you download.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c9d471651975a62086947d0086dcbfabdc6b97dbe8a4f6e7a7c53dbdea19ee02",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:753a9a7d8afc3dbc83c1c9468edaa484ae69dd134ae495888dd7592693c527e2",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-booster/",
+    "contentKey": "bass-booster",
+    "title": "Online Bass Booster – Free, No Upload | Bass Booster",
+    "description": "A free online bass booster that runs in your browser on desktop and phone. No upload, no account, and a before and after preview before you export MP3 or WAV.",
+    "index": true,
+    "canonical": "/bass-booster/",
+    "navLabel": "Bass Booster",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-booster/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7b9bae4b03f800a76aa7ed4d50e60f00946e0c3f6ebc9261f8f891aebdf21f01",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c80e0fb151798d7f08cd50cad3f2ca88a46f6984a4073d73b57dc4f0880e8664",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/massively-bass-boost-mp3/",
+    "contentKey": "massively-bass-boost-mp3",
+    "title": "Bass Booster MP3 – Boost Bass in MP3 Files Online, Free",
+    "description": "Boost the bass of an MP3 file online, free, with no upload. Heavy low end, anti-clipping protection, and a before/after preview right in your browser.",
+    "index": true,
+    "canonical": "/massively-bass-boost-mp3/",
+    "navLabel": "Boost MP3",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/massively-bass-boost-mp3/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "52c6e12b388558f4911f211ed815bf23a06a07fd8f056c07ae04c5f9be17b774",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7a79f7ce0fb500fd8e3511f6a77709902390d92272b5f57e208a1390fb4b8cbd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/how-to-boost-bass/",
+    "contentKey": "how-to-boost-bass",
+    "title": "How to Boost Bass in a Song or Audio File (Free, Online)",
+    "description": "Boost the bass in any audio file online, free, without uploading it. Step-by-step guide with intensity tips, mobile use and export advice.",
+    "index": true,
+    "canonical": "/how-to-boost-bass/",
+    "navLabel": "How to Boost Bass",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b054547653c6fafb17079a2d9cbe3722963329e882de53deecb8a3a15c7db26c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Free Today, Pro Coming Soon | Bass Booster",
+    "description": "The browser bass boost tool is free. Pro adds batch boosting for heavy users, billed monthly or yearly — coming soon while checkout is being set up.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "7379ca6c39259740096cac4035feccfd0e27e8efe2e06bf95a867ad17036673d",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:3d10737b5e6946adb094da6f4aee3ffca6a99559f0cf25921fb02cac355049c6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Bass Booster | bassbooster.online",
+    "description": "Bass Booster is an independent site run by its owner. It does one job: boost the bass of your audio files in your browser, free and without uploading them.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9c348b5c928d267ef7c4c85fd75ca21c20f12243f9926df706e0eca7b1c540e3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:110d856caa50c726a79614e91e6dfc4b0c143ec3aa4560f98834abafd22b8f63",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Bass Booster",
+    "description": "Write to Bass Booster about a wrong result, a missing feature or a privacy request. Tell us what you loaded and what you expected, and we'll take a look.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "1db9d78d9e69bd3776abe18cbc4a6bcc16d5eed1a5baa399451799b65da9b17d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5bcb6848f88fafce75fbfbc1ce85d4c2a281f4b006478d8efd665718329d3095",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Your Audio Never Leaves Your Device",
+    "description": "Bass Booster processes your audio in your browser and uploads nothing. What this site collects, what it never collects, and how to reach us about it.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d33fe92d80bde892a5d81128095d1596a48a4283ab8e1d9d74d6e9eb62071ac1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service | Bass Booster",
+    "description": "The terms for using Bass Booster: free to use, your files stay yours, what you may not do with the tool, and how violations are handled.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:01353751d7e5b193815e9d13364a9987373d032c74d9fd429aadb29ab795052d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-boosted/",
+    "contentKey": "bass-boosted",
+    "title": "Bass Boosted Songs – Make Your Own, Free | Bass Booster",
+    "description": "Make bass boosted songs free in your browser: load a track, pick the intensity, preview it, download. No upload, no sign-up — and an honest word on the limits.",
+    "index": true,
+    "canonical": "/bass-boosted/",
+    "navLabel": "Bass Boosted",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-boosted/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "33a7a94fe79535280f7f421cb147cbd579a7ae411f4fdaa893d0db68646bcf19",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:24926cf97e055c240807f52a31a30eecea4facda961cbcf991582e6d4a7c39c0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-boosted-meaning/",
+    "contentKey": "bass-boosted-meaning",
+    "title": "What Does Bass Boosted Mean? The Term Explained | Bass Booster",
+    "description": "Bass boosted means a song edited so its low frequencies are far louder than the artist mixed them. What the term covers, why it spread and how it is done.",
+    "index": true,
+    "canonical": "/bass-boosted-meaning/",
+    "navLabel": "What It Means",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0b94817c0d3e668a4eee0c77d44a36b02275ed68bbe00f02644f611e31f63b6f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/how-to-make-bass-boosted-song/",
+    "contentKey": "how-to-make-bass-boosted-song",
+    "title": "How to Make a Bass Boosted Song (Free, No Upload) | Bass Booster",
+    "description": "Make a bass boosted song free in your browser: pick the right track, set a boost that stays clean, and save it. No upload, no account, no software to install.",
+    "index": true,
+    "canonical": "/how-to-make-bass-boosted-song/",
+    "navLabel": "Make Bass Boosted",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:13a1eb516607e181dbb388170aa42a8a5ac3828faae0b9cae9bbb67728c9159d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/mp3-volume-booster/",
+    "contentKey": "mp3-volume-booster",
+    "title": "MP3 Loudness: Volume Boost or Bass Boost? | Bass Booster",
+    "description": "A quiet or thin MP3 has two different fixes. Learn when a track needs more volume and when it needs a bass boost, then fix the file itself, free, in your browser.",
+    "index": true,
+    "canonical": "/mp3-volume-booster/",
+    "navLabel": "Volume vs Bass",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:202a88ab432fbd8b6229b147cfc350fd674de8ec4d4f8b67774b4d514f3edc91",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-booster-for-car/",
+    "contentKey": "bass-booster-for-car",
+    "title": "Bass Booster for Car Audio – Free, Online, No Sign-Up",
+    "description": "Boost the bass in your car music files online, free, with no sign-up. Pick an intensity, hear the before and after, and export a boosted copy for the car.",
+    "index": true,
+    "canonical": "/bass-booster-for-car/",
+    "navLabel": "For Your Car",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-booster-for-car/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "90e3fc973a0b2d2ca1683478ad1e39eea0343d69eb2e4eb82d1b7e8b34711d08",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:97571280e0cc746cfcee7657de828702b4a291e515439f4793a8b73590ddb3d9",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-increaser-online/",
+    "contentKey": "bass-increaser-online",
+    "title": "Bass Increaser Online – Free, No Upload | Bass Booster",
+    "description": "Increase the bass in an audio file online, free, with no upload. MP3, WAV, FLAC and OGG in, a boosted copy out, with a before and after preview in your browser.",
+    "index": true,
+    "canonical": "/bass-increaser-online/",
+    "navLabel": "Bass Increaser",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-increaser-online/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2622b9f4667f452f1c8b54c7165a4cab0d5b97c6b30b43597e7b6dee7225cd82",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:529ef0039ae88559d8b1b66fedbdaf36a6bbb894c2039a455dba4004fade69cc",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-boost-tool/",
+    "contentKey": "bass-boost-tool",
+    "title": "Bass Boost Tool – Boost Any Audio File in Your Browser",
+    "description": "A free bass boost tool that runs in your browser. MP3, WAV, FLAC or OGG in, an intensity you choose, a before and after preview, and a boosted copy to download.",
+    "index": true,
+    "canonical": "/bass-boost-tool/",
+    "navLabel": "Bass Boost Tool",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-boost-tool/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2f4761d69fc9a847ccf09da9dbbcdc3d72f25d56d5bbbaf9ca99d1fc3af5e9ef",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:548c7878d3988abf07c2d49506ae26d877842f99bca0592d5d79b2dd0d235656",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-booster-converter/",
+    "contentKey": "bass-booster-converter",
+    "title": "Bass Booster Converter – Boost and Export to MP3 or WAV",
+    "description": "Boost the bass of a track and export the result to MP3 or WAV, free and online. Before and after preview, anti-clipping protection, no upload, no sign-up.",
+    "index": true,
+    "canonical": "/bass-booster-converter/",
+    "navLabel": "Converter",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/bass-booster-converter/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e544023a7b1fd48cdcc5e65af5050242e4a7cf40b78f5d3f796eef8aaa83a51a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1d447892abf8a731375c888f7ff9542b341d3e9ed99bca9d36e2b724270d5095",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/volume-booster-extension/",
+    "contentKey": "volume-booster-extension",
+    "title": "Bass Booster – Louder Playback: Extension or Web Tool?",
+    "description": "Extensions make one browser tab louder; a file fix makes one file louder everywhere. Compare the two honestly and pick the right one for your track.",
+    "index": true,
+    "canonical": "/volume-booster-extension/",
+    "navLabel": "Extension?",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:864c5a1ee12f93064d3494f33f1d179211cb63912ee5a65ad3d0e93310b6f103",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/bass-booster-chrome-extension/",
+    "contentKey": "bass-booster-chrome-extension",
+    "title": "Bass Booster – Bass Boost in Chrome: Extension or Tool?",
+    "description": "Chrome extensions add bass to one tab's audio while it plays. Boosting the file adds it everywhere, permanently. A plain comparison to help you choose.",
+    "index": true,
+    "canonical": "/bass-booster-chrome-extension/",
+    "navLabel": "Chrome",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:083ce0078dba8a91371bde41cbaa9d7a8ba43d375fe08e135b2cb66cca7a5126",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Bass Booster",
+    "description": "How Bass Booster uses cookies and browser storage. Our tools process audio files in your browser, so no audio cookie or tracker is needed.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy | Bass Booster",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:23bdfa569b75635f7c35ff9cd0040c30a0873d38610ca18b176b7384cfbd889f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
   "nav": [
-    {
-      "label": "Bass Booster",
-      "href": "/"
-    },
-    {
-      "label": "Bass Boost Tool",
-      "href": "/bass-boost-tool/"
-    },
-    {
-      "label": "How to boost bass",
-      "href": "/how-to-boost-bass/"
-    },
-    {
-      "label": "Make a bass boosted song",
-      "href": "/how-to-make-bass-boosted-song/"
-    },
-    {
-      "label": "Massive MP3 bass boost",
-      "href": "/massively-bass-boost-mp3/"
-    },
-    {
-      "label": "Bass Booster Guide",
-      "href": "/bass-booster/"
-    },
-    {
-      "label": "Bass Boosted",
-      "href": "/bass-boosted/"
-    },
-    {
-      "label": "Bass Increaser",
-      "href": "/bass-increaser-online/"
-    },
-    {
-      "label": "Bass Booster Converter",
-      "href": "/bass-booster-converter/"
-    },
-    {
-      "label": "Bass Booster for Car",
-      "href": "/bass-booster-for-car/"
-    },
-    {
-      "label": "MP3 Volume Booster",
-      "href": "/mp3-volume-booster/"
-    },
-    {
-      "label": "Extension vs file",
-      "href": "/volume-booster-extension/"
-    },
-    {
-      "label": "Chrome extension",
-      "href": "/bass-booster-chrome-extension/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
-    }
-  ],
-  "navGroups": [],
-  "navMore": [],
-  "headerActions": {
-    "/": {
-      "label": "Pro – $5/month",
-      "href": "/pricing/"
-    },
-    "/pricing": {
-      "label": "Open free tool",
-      "href": "/"
-    },
-    "/how-to-boost-bass": {
-      "label": "Boost a track",
-      "href": "/bass-boost-tool/"
-    },
-    "/bass-boost-tool": {
-      "label": "Read the guide",
-      "href": "/how-to-boost-bass/"
-    },
-    "/massively-bass-boost-mp3": {
-      "label": "Open boost tool",
-      "href": "/bass-boost-tool/"
-    },
-    "/bass-booster": {
-      "label": "Boost bass free",
-      "href": "/"
-    },
-    "/bass-boosted": {
-      "label": "Boost a song",
-      "href": "/bass-boost-tool/"
-    },
-    "/how-to-make-bass-boosted-song": {
-      "label": "Boost a song",
-      "href": "/bass-boost-tool/"
-    },
-    "/bass-increaser-online": {
-      "label": "Try presets",
-      "href": "/bass-boost-tool/"
-    },
-    "/bass-booster-for-car": {
-      "label": "Car bass boost",
-      "href": "/bass-boost-tool/"
-    },
-    "/mp3-volume-booster": {
-      "label": "Free MP3 tool",
-      "href": "/"
-    },
-    "/about": {
-      "label": "See pricing",
-      "href": "/pricing/"
-    },
-    "/contact": {
-      "label": "Try it free",
-      "href": "/"
-    }
+  {
+    "label": "Home",
+    "href": "/"
   },
-  "design": {
-    "background": "#17140f",
-    "surface": "#241e15",
-    "text": "#f4eee1",
-    "accent": "#f4a83b",
-    "font": "system-ui, sans-serif"
-  },
-  "visual": {
-    "layoutArchetype": "one 1200px container; the first screen is a two-column claim",
-    "navigationModel": "a slim header with the wordmark left and Contact right; ever",
-    "heroComposition": "claim and one lede on the left at display size; the tool pan",
-    "radiusFamily": "one generous 14px corner family, inner corners 9px, nothing",
-    "buttonGeometry": "flat filled rectangles, 48px tall, 14px radius, no gradients",
-    "surfaceTreatment": "panels are one tone step of the ground (surface fill, 1px #3",
-    "backgroundTexture": "a barely-there horizontal amplitude ripple behind the first",
-    "dataDisplay": "audio facts as labelled readouts (duration, size, Hz, dB) be",
-    "iconLanguage": "simple 1.5px-stroke line icons drawn in the palette, one wei",
-    "sectionSequence": [
-      "tool-loop",
-      "how-it-works",
-      "why-local",
-      "formats-limits",
-      "faq"
-    ],
-    "density": "comfortable",
-    "motion": "responsive",
-    "motionMotifs": [
-      "waveform and curve settle in 240ms ease when a file lands",
-      "the low-shelf curve morphs continuously with the sliders",
-      "play toggles Play/Pause with a 150ms fill swap"
-    ],
-    "typeScale": 1.35,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#17140f",
-      "surface": "#241e15",
-      "text": "#f4eee1",
-      "accent": "#f4a83b",
-      "secondary": "#7cc7b2",
-      "gradient": {
-        "angle": 150,
-        "from": "#322614",
-        "to": "#59401c"
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "How to Boost",
+        "href": "/how-to-boost-bass/"
       },
-      "font": "'Instrument Sans',system-ui,sans-serif",
-      "headingFont": "'Bricolage Grotesque',system-ui,sans-serif"
-    },
-    "variantDefaults": {
-      "hero": "claim plus one lede, left-aligned, no image behind the type",
-      "media": "framed photograph with a one-line caption, cut with the site",
-      "tool": "in the success moment the boosted waveform replaces the inpu"
-    },
-    "aestheticDirection": "midnight drive hi-fi panel",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.3
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0.06,
-      "motion": {
-        "duration": 0.9,
-        "distance": 0.9,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      {
+        "label": "Bass Booster",
+        "href": "/bass-booster/"
       }
+    ]
+  }
+],
+  "navMore": [],
+  "design": {
+  "background": "#0e100d",
+  "surface": "#181c16",
+  "text": "#eef1e6",
+  "accent": "#c9f24d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One console spine: a slim header, the tool stage dominating",
+  "navigationModel": "Slim header: mark and wordmark left, four grouped links (Bas",
+  "heroComposition": "One compact centred line that reads as the tool's title, the",
+  "radiusFamily": "12px on the console card and photos, 8px on controls and but",
+  "buttonGeometry": "Filled rectangles, 48px tall, 8px radius; the primary is lim",
+  "surfaceTreatment": "Flat tone steps on the deep green-black ground: surface #181",
+  "backgroundTexture": "None: the ground is a flat dark tone; the only recurring lin",
+  "dataDisplay": "Tables in surface fill with tabular figures and a muted head",
+  "iconLanguage": "2px-stroke line glyphs drawn to match the waveform weight; n",
+  "sectionSequence": [
+    "tool-stage",
+    "short-answer",
+    "how-it-works",
+    "formats",
+    "privacy",
+    "closing-action"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "The after waveform draws in left-to-right when the boost fin",
+    "The A/B toggle crossfades the two canvases in place (~200ms)",
+    "The render progress fills one bar with the stage named in wo"
+  ],
+  "typeScale": 1.45,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 70,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#0e100d",
+    "surface": "#181c16",
+    "text": "#eef1e6",
+    "accent": "#c9f24d",
+    "secondary": "#7dd8c8",
+    "gradient": {
+      "angle": 150,
+      "from": "#242b15",
+      "to": "#465420"
     },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Feel the low end, keep the song.",
-      "lede": "Drop a song in, choose how much bass to add, hear it against the original, and download it — all in your browser, nothing uploaded."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Instrument Sans', system-ui, sans-serif",
+    "headingFont": "'Gabarito', 'Instrument Sans', sans-serif"
   },
+  "variantDefaults": {
+    "hero": "One compact line reading as the page's title, centred, no le",
+    "tool": "Console card: one bounded surface card holding the full loop",
+    "cards": "Flat surface cards one tone above the ground; no icon tiles.",
+    "faq": "Quiet accordion, question rows one tone above the ground, no",
+    "footer": "Deeper ground band, four link groups and one smallprint line",
+    "table": "Surface fill, tabular figures, muted header row; restacks as",
+    "dropzone": "Upload area: full-width, surface #181c16, 1.5px dashed #2c33",
+    "input": "Input: surface fill, 1.5px #2c3327 border (3:1 against the g",
+    "select": "Select: same family as the input, appearance:none with the s",
+    "slider": "Slider: 6px #2c3327 track, lime filled span, 24px lime thumb"
+  },
+  "aestheticDirection": "low-end console",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "More low end, no upload.",
+    "lede": "Drop in an MP3 or WAV, boost its bass in your browser, and download a boosted copy free."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "tool-stage: title line then the tool card, centred, filling",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "one compact centred line that reads as the tool's title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "console card: full-width drop zone, intensity slider and cut",
+            "capability": "bass-boost"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "variant": "short answer under the tool, reading column"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered rows at text size"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "table",
+                "variant": "surface fill, tabular figures, muted header row"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "quiet side note"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "privacy proof, reading column"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line whose action says the tool's own verb and l"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/bass-booster/": {
     "root": {
       "type": "shell",
       "children": [
@@ -501,28 +809,45 @@
           "type": "nav"
         },
         {
-          "type": "row",
+          "type": "stack",
+          "variant": "tool-stage",
           "children": [
             {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "short claim over one lede, left-aligned, no image behind it",
-                  "emphasis": "lead"
-                }
-              ]
+              "type": "hero",
+              "emphasis": "lead"
             },
+            {
+              "type": "tool",
+              "variant": "console card, default intensity 8 / cutoff 120 Hz",
+              "capability": "bass-boost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "short answer under the tool"
+        },
+        {
+          "type": "row",
+          "children": [
             {
               "type": "group",
               "span": 7,
               "children": [
                 {
-                  "type": "tool",
-                  "variant": "one bounded hi-fi panel: drop zone on the left, intensity an",
-                  "capability": "bass-boost",
-                  "motion": "on file landing the waveform settles in 240ms ease; the curv"
+                  "type": "prose",
+                  "variant": "four items as compact rows, not cards with icon tiles",
+                  "source": "online-vs-app"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "source": "online-vs-app"
                 }
               ]
             }
@@ -536,9 +861,9 @@
               "span": 7,
               "children": [
                 {
-                  "type": "prose",
-                  "source": "how-it-works",
-                  "emphasis": "lead"
+                  "type": "steps",
+                  "variant": "plain numbered rows",
+                  "source": "how-it-works"
                 }
               ]
             },
@@ -548,7 +873,6 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "framed photo with one-line caption",
                   "source": "how-it-works"
                 }
               ]
@@ -556,31 +880,44 @@
           ]
         },
         {
-          "type": "row",
+          "type": "faq",
+          "variant": "quiet accordion on the ground"
+        },
+        {
+          "type": "actions",
+          "variant": "closing line, action says the tool's own verb, links to the"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/massively-bass-boost-mp3/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool-stage",
           "children": [
             {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "framed photo with one-line caption",
-                  "source": "why-local"
-                }
-              ]
+              "type": "hero",
+              "emphasis": "lead"
             },
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "why-local",
-                  "emphasis": "lead"
-                }
-              ]
+              "type": "tool",
+              "variant": "console card preset heavy: intensity 14 / cutoff 80 Hz",
+              "capability": "bass-boost"
             }
           ]
+        },
+        {
+          "type": "prose",
+          "variant": "short answer under the tool"
         },
         {
           "type": "row",
@@ -591,8 +928,129 @@
               "children": [
                 {
                   "type": "prose",
-                  "source": "formats-limits",
-                  "emphasis": "lead"
+                  "source": "mp3-quality"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "quiet side note",
+                  "source": "file-limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "variant": "plain numbered rows",
+          "source": "how-heavy"
+        },
+        {
+          "type": "prose",
+          "source": "closing"
+        },
+        {
+          "type": "actions",
+          "variant": "closing action in the tool's own verb"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/bass-boosted/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool-stage",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "console card preset 12 / 120 Hz",
+              "capability": "bass-boost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "make-one"
+        },
+        {
+          "type": "prose",
+          "variant": "honest limits, quiet tone",
+          "source": "where-it-ends"
+        },
+        {
+          "type": "actions",
+          "variant": "closing action in the tool's own verb",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/bass-booster-for-car/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool-stage",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "console card preset 12 / 80 Hz, car USB context",
+              "capability": "bass-boost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "why-car-sound-thin"
+        },
+        {
+          "type": "prose",
+          "source": "car-preset"
+        },
+        {
+          "type": "prose",
+          "variant": "quiet tone",
+          "source": "where-it-ends"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-runs"
                 }
               ]
             },
@@ -602,23 +1060,239 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "framed photo with one-line caption",
-                  "source": "formats-limits"
+                  "source": "online-vs-app"
                 }
               ]
             }
           ]
         },
         {
+          "type": "actions",
+          "variant": "closing action in the tool's own verb"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/bass-increaser-online/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool-stage",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "console card preset 8 / 120 Hz",
+              "capability": "bass-boost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-increasing-means"
+        },
+        {
+          "type": "steps",
+          "variant": "plain numbered rows",
+          "source": "how-to-increase"
+        },
+        {
+          "type": "prose",
+          "variant": "quiet tone",
+          "source": "limits"
+        },
+        {
+          "type": "actions",
+          "variant": "closing action in the tool's own verb",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/bass-boost-tool/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool-stage",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "console card preset 8 / 120 Hz",
+              "capability": "bass-boost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-it-does"
+        },
+        {
+          "type": "prose",
+          "source": "why-browser"
+        },
+        {
+          "type": "steps",
+          "variant": "plain numbered rows",
+          "source": "how-to-use"
+        },
+        {
+          "type": "prose",
+          "source": "choosing-intensity"
+        },
+        {
+          "type": "actions",
+          "variant": "closing action in the tool's own verb"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/bass-booster-converter/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "tool-stage",
+          "children": [
+            {
+              "type": "hero",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "console card with export format select visible",
+              "capability": "bass-boost"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "boost-then-export"
+        },
+        {
+          "type": "table",
+          "variant": "surface fill, tabular figures, muted header",
+          "source": "picking-export-format"
+        },
+        {
+          "type": "steps",
+          "variant": "plain numbered rows",
+          "source": "how-to-convert"
+        },
+        {
+          "type": "prose",
+          "variant": "quiet tone",
+          "source": "limits-honest"
+        },
+        {
+          "type": "actions",
+          "variant": "closing action in the tool's own verb"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one-line headline, no prose above the plans",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "two plan cards side by side at 1440: Free at $0 with outline",
+          "source": "plans",
+          "collapse": "stack"
+        },
+        {
+          "type": "table",
+          "variant": "comparison table, recommended column tinted",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "variant": "quiet accordion, collapsed",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
           "type": "row",
           "children": [
             {
               "type": "group",
-              "span": 12,
+              "span": 7,
               "children": [
                 {
-                  "type": "faq",
-                  "source": "faq"
+                  "type": "prose",
+                  "source": "who"
+                },
+                {
+                  "type": "prose",
+                  "source": "how"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "quiet side note",
+                  "source": "not"
                 }
               ]
             }
@@ -630,677 +1304,698 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "page title and one line, same scale family as the home claim",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-write"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "framed photo with one-line caption",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cannot-help"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "reply-times"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "your-audio",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "data-collected"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "third-parties"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "your-rights"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "using-the-tool",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "your-files"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "no-warranty"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "independence"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "short claim over one lede, left-aligned, no image behind it",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "one bounded hi-fi panel: drop zone on the left, intensity an",
-                    "capability": "bass-boost",
-                    "motion": "on file landing the waveform settles in 240ms ease; the curv"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "framed photo with one-line caption",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "framed photo with one-line caption",
-                    "source": "why-local"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "why-local",
-                    "emphasis": "lead"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "formats-limits",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "framed photo with one-line caption",
-                    "source": "formats-limits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "faq",
-                    "source": "faq"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [],
-  "toolSpecs": [
-    {
-      "id": "bass-boost",
-      "title": "Bass Booster",
-      "jtbd": "Take an uploaded MP3, WAV, FLAC or OGG audio file, boost its low frequencies by a chosen intensity with anti-clipping protection, offline in the browser with no upload, and render a downloadable boosted copy with a before/after preview.",
-      "inputs": [
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "source",
-          "kind": "file",
-          "label": "Audio file",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
-          }
+          "type": "nav"
         },
         {
-          "id": "intensity",
-          "kind": "number",
-          "label": "Boost intensity (dB)",
-          "required": true
+          "type": "hero",
+          "emphasis": "lead"
         },
         {
-          "id": "cutoff",
-          "kind": "number",
-          "label": "Bass frequency (Hz)",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Boosted track",
-        "description": "Inside the same panel: the file's waveform in the original colour beside the boosted waveform in amber, a play control with a Before/After A/B toggle (the play control reads Pause while playing), dura"
-      },
-      "acceptance": [
-        {
-          "id": "boost-and-download",
-          "given": {
-            "intensity": "6",
-            "cutoff": "120"
-          },
-          "expect": [
+          "type": "row",
+          "children": [
             {
-              "kind": "contains",
-              "value": "+6 dB"
-            },
-            {
-              "kind": "contains",
-              "value": "120 Hz"
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "variant": "quiet side note",
+                  "source": "expect"
+                },
+                {
+                  "type": "prose",
+                  "variant": "quiet side note",
+                  "source": "not-helped"
+                }
+              ]
             }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download WAV",
-              "minBytes": 10000,
-              "type": "wav",
-              "minSeconds": 1
-            }
-          ],
-          "steps": [
-            "s3"
           ]
         },
         {
-          "id": "rejects-non-audio",
-          "given": {
-            "intensity": "6",
-            "cutoff": "120"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "MP3, WAV, FLAC or OGG"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "text-csv"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            }
-          ],
-          "expectedState": "error"
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
         },
         {
-          "id": "ab-preview",
-          "given": {
-            "intensity": "10",
-            "cutoff": "150"
-          },
-          "expect": [
+          "type": "stack",
+          "variant": "tool-stage: title line then the tool card, centred, filling",
+          "children": [
             {
-              "kind": "contains",
-              "value": "+10 dB"
+              "type": "hero",
+              "variant": "one compact centred line that reads as the tool's title",
+              "emphasis": "lead"
             },
             {
-              "kind": "contains",
-              "value": "150 Hz"
+              "type": "tool",
+              "variant": "console card: full-width drop zone, intensity slider and cut",
+              "capability": "bass-boost"
             }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "click",
-              "target": "[data-ab-toggle=\"after\"]"
-            },
-            {
-              "do": "expect-audio"
-            }
-          ],
-          "steps": [
-            "s2"
           ]
         },
         {
-          "id": "source-test-music",
-          "given": {},
-          "expect": [
+          "type": "prose",
+          "variant": "short answer under the tool, reading column"
+        },
+        {
+          "type": "row",
+          "children": [
             {
-              "kind": "non-empty"
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbered rows at text size"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media"
+                }
+              ]
             }
-          ],
-          "files": {
-            "source": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "surface fill, tabular figures, muted header row"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "quiet side note"
+                }
+              ]
             }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to source, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "decodeAudioData, a BiquadFilter lowshelf node and OfflineAudioContext run entirely in the visitor's browser; the file never leaves the device. The MP3 encoder is a bundled open-source library (lame.js"
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Take an uploaded MP3, WAV, FLAC or OGG audio file, boost its low frequencies by a chosen intensity with anti-clipping protection, offline in the browser with no upload, and render a downloadable boosted copy with a before/after preview."
-    ],
-    "requiresAuth": false,
-    "requiresBilling": true
-  },
-  "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "909f13425495c01fc60fee076a13d21b9d1a11ad4276254fbc8bff0acae66e29",
-  "assetPlan": [
-    {
-      "path": "/images/hero-car-audio.png",
-      "subject": "A car interior at night lit by dash light, a subwoofer box glowing softly in the boot opening, the mood of heavy low end",
-      "purpose": "",
-      "alt": "A car interior at night with warm dash light and a subwoofer glowing in the boot",
-      "source": "https://images.pexels.com/photos/13811109/pexels-photo-13811109.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/black-car-with-speakers-on-car-trunk-13811109/",
-      "license": "pexels-license",
-      "attribution": "Luke Miller via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set full-bleed behind the first screen's lower third at low exposure, screened toward the palette so it reads as night rather than stock; it never sits behind t",
-      "caption": "The moment this tool is for: a late drive with the low end turned up."
-    },
-    {
-      "path": "/images/section-workflow.png",
-      "subject": "Hands holding a phone beside a laptop, an audio file about to be worked on",
-      "purpose": "",
-      "alt": "Hands holding a phone next to a laptop on a desk",
-      "source": "https://images.pexels.com/photos/7054508/pexels-photo-7054508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-laptop-7054508/",
-      "license": "pexels-license",
-      "attribution": "Kindel Media via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Framed figure beside the how-it-works prose, 14px radius, one-line caption"
-    },
-    {
-      "path": "/images/section-local.png",
-      "subject": "A person at home in the evening wearing headphones, phone in hand",
-      "purpose": "",
-      "alt": "A person at home in the evening wearing headphones",
-      "source": "https://images.pexels.com/photos/6687759/pexels-photo-6687759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-in-brown-sweater-wearing-headphones-6687759/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-local",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Framed figure beside the why-local prose, slightly larger than the other section figures because the privacy promise is the page's core argument"
-    },
-    {
-      "path": "/images/section-formats.png",
-      "subject": "Close-up of an audio jack and cable on a dark desk",
-      "purpose": "",
-      "alt": "A close-up of an audio jack and cable on a dark desk",
-      "source": "https://images.pexels.com/photos/18124421/pexels-photo-18124421.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-cable-on-table-18124421/",
-      "license": "pexels-license",
-      "attribution": "Steve A Johnson via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "formats-limits",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small framed figure beside the formats-limits prose; quietest of the three section photos"
-    },
-    {
-      "path": "/images/contact-desk.png",
-      "subject": "A tidy desk at night with an open notebook and a lamp",
-      "purpose": "",
-      "alt": "A tidy desk at night with a notebook and a lamp",
-      "source": "https://images.pexels.com/photos/32526792/pexels-photo-32526792.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/cozy-study-desk-with-books-and-tablet-32526792/",
-      "license": "pexels-license",
-      "attribution": "Baku Kerimbekova via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small framed figure beside the form guidance, matching the home section figures' format"
-    }
-  ],
-  "recipeCss": ":root{--background:#17140f;--surface:#241e15;--surface-2:#2e271b;--text:#f4eee1;--text-muted:#c7bda9;--accent:#f4a83b;--on-accent:#17140f;--accent-ink:var(--on-accent);--original:#7cc7b2;--border:#3a3223;--radius:14px;--radius-sm:9px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--container:1200px;--measure:72ch;--font-display:'Bricolage Grotesque',system-ui,sans-serif;--font-body:'Instrument Sans',system-ui,sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;}body{margin:0;}h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-0.01em;line-height:1.15;text-wrap:balance;}p,li,figcaption{text-wrap:pretty;}a{color:var(--accent);}::selection{background:var(--accent);color:var(--accent-ink);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}}",
-  "qualityContractVersion": "site-factory-v2.1@2.1.0",
-  "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "bass-boost"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "/fonts/instrument-sans.css",
-    "/fonts/bricolage-grotesque.css"
-  ],
-  "ogImage": "/images/hero-car-audio.png",
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Tool",
-      "links": [
-        {
-          "label": "Bass Booster",
-          "href": "/"
+          ]
         },
         {
-          "label": "How to boost bass",
-          "href": "/how-to-boost-bass/"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "privacy proof, reading column"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media"
+                }
+              ]
+            }
+          ]
         },
         {
-          "label": "Massive MP3 bass boost",
-          "href": "/massively-bass-boost-mp3/"
+          "type": "actions",
+          "variant": "one closing line whose action says the tool's own verb and l"
         },
         {
-          "label": "Bass Booster Guide",
-          "href": "/bass-booster/"
-        },
-        {
-          "label": "Bass Boosted",
-          "href": "/bass-boosted/"
-        },
-        {
-          "label": "Make a bass boosted song",
-          "href": "/how-to-make-bass-boosted-song/"
-        },
-        {
-          "label": "Bass Increaser",
-          "href": "/bass-increaser-online/"
-        },
-        {
-          "label": "Bass Boost Tool",
-          "href": "/bass-boost-tool/"
-        },
-        {
-          "label": "Bass Booster Converter",
-          "href": "/bass-booster-converter/"
-        },
-        {
-          "label": "Bass Boosted Meaning",
-          "href": "/bass-boosted-meaning/"
-        },
-        {
-          "label": "MP3 Volume Booster",
-          "href": "/mp3-volume-booster/"
-        },
-        {
-          "label": "Extension vs file",
-          "href": "/volume-booster-extension/"
-        },
-        {
-          "label": "Chrome extension",
-          "href": "/bass-booster-chrome-extension/"
+          "type": "footer"
         }
       ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Bass Booster is an independent site and is not affiliated with any audio software or player brand. Your audio is processed on your own device and never uploaded.",
-  "contactEmail": "hello@bassbooster.online",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-R996NP6J6W",
-    "clarity": "zl67q00t1z",
-    "cloudflare": "ee09ed9b1f8d47e9bb80adf5ca8a11ad",
-    "gtm": "GTM-WCHMRJC5",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "bassbooster.online"
     }
   }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "bass-boost",
+    "title": "Bass boost a file",
+    "jtbd": "Take an uploaded MP3, WAV, FLAC or OGG audio file, boost its low frequencies by a chosen intensity with anti-clipping protection, offline in the browser with no upload, and render a downloadable boosted copy with a before/after preview.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Audio file",
+        "required": true
+      },
+      {
+        "id": "intensity",
+        "kind": "number",
+        "label": "Bass boost intensity",
+        "required": true
+      },
+      {
+        "id": "cutoff",
+        "kind": "select",
+        "label": "Boost frequency cutoff",
+        "required": true,
+        "options": [
+          {
+            "value": "80",
+            "label": "80 Hz"
+          },
+          {
+            "value": "120",
+            "label": "120 Hz"
+          },
+          {
+            "value": "200",
+            "label": "200 Hz"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Boosted audio file",
+      "description": "An A/B before/after waveform preview with play and pause, and a downloadable boosted MP3 or WAV copy of the file."
+    },
+    "acceptance": [
+      {
+        "id": "boost-and-preview",
+        "given": {
+          "intensity": "8",
+          "cutoff": "120"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Boosted"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "download-export",
+        "given": {
+          "intensity": "8",
+          "cutoff": "120"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in this browser. Nothing is uploaded; nothing is kept after the tab closes."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Take an uploaded MP3, WAV, FLAC or OGG audio file, boost its low frequencies by a chosen intensity with anti-clipping protection, offline in the browser with no upload, and render a downloadable boosted copy with a before/after preview."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "ab224a59bdb98649b1917e4772d89d1293058ea47795e5a29417ee29ae7fa13d",
+  "assetPlan": [
+  {
+    "path": "/images/section-workflow.png",
+    "subject": "Overhead close-up of hands using a laptop keyboard and trackpad, orange-cased phone beside",
+    "purpose": "",
+    "alt": "A person boosting the bass of an audio file on a laptop",
+    "source": "https://images.pexels.com/photos/7054508/pexels-photo-7054508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-using-a-laptop-7054508/",
+    "license": "pexels-license",
+    "attribution": "Kindel Media via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set beside the four steps at the aside's width, corners cut to the 12px radius, slightly darkened so the page's lime accents stay the brightest thing near it"
+  },
+  {
+    "path": "/images/section-local.png",
+    "subject": "A listener reclining at home with over-ear headphones, holding a phone",
+    "purpose": "",
+    "alt": "A listener with headphones using the tool on a phone",
+    "source": "https://images.pexels.com/photos/6687759/pexels-photo-6687759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-in-brown-sweater-wearing-headphones-6687759/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "privacy",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Warm-toned aside beside the privacy proof, 12px radius, no frame or border"
+  },
+  {
+    "path": "/images/hero-car-audio.png",
+    "subject": "Dark hatchback with boot open on a forest road, dual-subwoofer enclosure visible",
+    "purpose": "",
+    "alt": "Car speakers mounted in a trunk, ready for bass-heavy tracks",
+    "source": "https://images.pexels.com/photos/13811109/pexels-photo-13811109.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/black-car-with-speakers-on-car-trunk-13811109/",
+    "license": "pexels-license",
+    "attribution": "Luke Miller via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/bass-booster/",
+    "sectionId": "online-vs-app",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Dark band image beside the online-vs-app rows, its near-black tones merging into the page ground"
+  },
+  {
+    "path": "/images/section-formats.png",
+    "subject": "Monochrome close-up of a 3.5mm audio jack plug and adapter on a dark wooden desk",
+    "purpose": "",
+    "alt": "An audio cable on a table beside a music setup",
+    "source": "https://images.pexels.com/photos/18124421/pexels-photo-18124421.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-cable-on-table-18124421/",
+    "license": "pexels-license",
+    "attribution": "Steve A Johnson via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/bass-booster/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Small aside under the steps, desaturated further toward the page's green-black, 12px radius"
+  },
+  {
+    "path": "/images/entities/format-mp3.svg",
+    "subject": "MP3",
+    "purpose": "",
+    "alt": "MP3",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "format-mp3",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/format-wav.svg",
+    "subject": "WAV",
+    "purpose": "",
+    "alt": "WAV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "format-wav",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/format-flac.svg",
+    "subject": "FLAC",
+    "purpose": "",
+    "alt": "FLAC",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "format-flac",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/format-ogg.svg",
+    "subject": "OGG",
+    "purpose": "",
+    "alt": "OGG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "format-ogg",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-mp3.svg",
+    "subject": "MP3",
+    "purpose": "",
+    "alt": "MP3",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-mp3",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-wav.svg",
+    "subject": "WAV",
+    "purpose": "",
+    "alt": "WAV",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-wav",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-flac.svg",
+    "subject": "FLAC",
+    "purpose": "",
+    "alt": "FLAC",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-flac",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-ogg.svg",
+    "subject": "OGG",
+    "purpose": "",
+    "alt": "OGG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-ogg",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-files-session.svg",
+    "subject": "Files per session",
+    "purpose": "",
+    "alt": "Files per session",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-files-session",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-files-month.svg",
+    "subject": "Files per month",
+    "purpose": "",
+    "alt": "Files per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-files-month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-preview.svg",
+    "subject": "Before/after preview",
+    "purpose": "",
+    "alt": "Before/after preview",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-preview",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-export.svg",
+    "subject": "Export formats",
+    "purpose": "",
+    "alt": "Export formats",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-where.svg",
+    "subject": "Where it runs",
+    "purpose": "",
+    "alt": "Where it runs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-where",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-checkout.svg",
+    "subject": "Checkout",
+    "purpose": "",
+    "alt": "Checkout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#0e100d; --surface:#181c16; --surface-alt:#20251d; --text:#eef1e6; --text-soft:#b9bfae;\n  --accent:#c9f24d; --on-accent:#10140a; --accent-deep:#8fb32a; --line:#2c3226;\n  --radius:12px; --radius-s:8px;\n}\nbody{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.6;}\nh1,h2,h3{font-family:'Gabarito',system-ui,sans-serif;font-weight:600;letter-spacing:-0.01em;}\n::selection{background:var(--accent);color:var(--on-accent);}\na{color:var(--text);text-decoration-color:var(--accent);}\na:hover{color:var(--accent);}\n \nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-s);min-height:48px;padding:0 24px;font-family:'Gabarito',sans-serif;font-weight:600;font-size:17px;cursor:pointer;}\nbutton.ss-primary:hover{background:#d8f96e;}\nbutton.ss-primary:active{background:var(--accent-deep);}\nbutton.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:2px;}\nbutton.ss-primary[aria-disabled=\"true\"],button.ss-primary:disabled{background:var(--surface-alt);color:var(--text-soft);border:1px solid var(--line);cursor:not-allowed;}\n \nbutton.ss-secondary,.ss-secondary{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-s);min-height:44px;padding:0 18px;font-weight:500;cursor:pointer;}\nbutton.ss-secondary:hover{border-color:var(--accent);color:var(--accent);}\nbutton.ss-secondary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}\na.ss-quiet{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px;}\na.ss-quiet:hover{color:var(--accent);}\n \n.ss-drop{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);min-height:160px;transition:border-color 150ms ease,background 150ms ease;}\n.ss-drop:hover{border-color:var(--text-soft);}\n.ss-drop.dragover{border-color:var(--accent);background:var(--surface-alt);}\n.ss-drop.loaded{border-style:solid;border-color:var(--accent);}\n.ss-drop .choose{background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-s);min-height:44px;padding:0 18px;}\n.ss-drop .choose:hover{border-color:var(--accent);color:var(--accent);}\n \n.ss-field{position:relative;}\n.ss-field::after{content:\"\";position:absolute;right:16px;top:50%;width:9px;height:9px;translate:0 -50%;border-right:2px solid var(--text-soft);border-bottom:2px solid var(--text-soft);transform:rotate(45deg);pointer-events:none;}\n.ss-field input[type=text],.ss-field input[type=email],.ss-field select,.ss-tool select,.ss-tool input{appearance:none;background:var(--background);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-s);min-height:44px;padding:0 14px;font-size:16px;}\n.ss-field input:focus-visible,.ss-field select:focus-visible,.ss-tool select:focus-visible,.ss-tool input:focus-visible{outline:none;border-color:var(--accent);}\n.ss-tool input[type=range]{appearance:none;accent-color:var(--accent);height:36px;border:0;background:transparent;width:100%;}\n.ss-tool input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line);}\n.ss-tool input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);margin-top:-8px;border:2px solid var(--background);}\n.ss-tool input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}\n \n.ss-wave{width:100%;height:96px;display:block;border-radius:var(--radius-s);background:var(--background);}\n.ss-wave.after{background:var(--surface);}\n.ss-ab{display:inline-flex;border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden;min-height:44px;}\n.ss-ab button{background:transparent;color:var(--text-soft);border:0;padding:0 18px;font-size:15px;cursor:pointer;min-height:44px;}\n.ss-ab button[aria-pressed=\"true\"]{background:var(--accent);color:var(--on-accent);font-weight:600;}\n.ss-ab button:hover{color:var(--text);}\n.ss-ab button[aria-pressed=\"true\"]:hover{color:var(--on-accent);}\n.ss-progress{height:6px;border-radius:3px;background:var(--line);overflow:hidden;}\n.ss-progress>span{display:block;height:100%;background:var(--accent);}\n \n.ss-section{background:transparent;}\n.ss-section.band{background:var(--surface);}\ntable{border-collapse:collapse;width:100%;}\nth,td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left;font-variant-numeric:tabular-nums;}\nth{color:var(--text-soft);font-weight:500;}\n@media (prefers-reduced-motion: reduce){*{transition-duration:0.01ms!important;animation-duration:0.01ms!important;}}\n@media (prefers-reduced-motion: no-preference){\n  @keyframes wave-in{from{transform:scaleY(0.4);opacity:0;}to{transform:scaleY(1);opacity:1;}}\n  .ss-wave{animation:wave-in 400ms cubic-bezier(0.3,0,0.2,1);transform-origin:center;}\n  button.ss-primary{transition:background 150ms ease,color 150ms ease;}\n  .ss-drop{transition:border-color 150ms ease,background 150ms ease;}\n}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "bass-boost"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"],
+  "ogImage": "/images/section-workflow.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Bass Booster",
+        "href": "/bass-booster/"
+      },
+      {
+        "label": "Boost MP3",
+        "href": "/massively-bass-boost-mp3/"
+      },
+      {
+        "label": "Bass Increaser",
+        "href": "/bass-increaser-online/"
+      },
+      {
+        "label": "Bass Boost Tool",
+        "href": "/bass-boost-tool/"
+      },
+      {
+        "label": "Converter",
+        "href": "/bass-booster-converter/"
+      }
+    ]
+  },
+  {
+    "title": "Use it for",
+    "links": [
+      {
+        "label": "Bass Boosted Songs",
+        "href": "/bass-boosted/"
+      },
+      {
+        "label": "For Your Car",
+        "href": "/bass-booster-for-car/"
+      },
+      {
+        "label": "Volume vs Bass",
+        "href": "/mp3-volume-booster/"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How to Boost Bass",
+        "href": "/how-to-boost-bass/"
+      },
+      {
+        "label": "Make Bass Boosted",
+        "href": "/how-to-make-bass-boosted-song/"
+      },
+      {
+        "label": "What It Means",
+        "href": "/bass-boosted-meaning/"
+      },
+      {
+        "label": "Extension or Tool?",
+        "href": "/volume-booster-extension/"
+      },
+      {
+        "label": "Bass in Chrome",
+        "href": "/bass-booster-chrome-extension/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Bass Booster is an independent site run by its owner and is not affiliated with AudioAlter, TwistedWave or any other audio tool named here. Your audio is processed in your own browser and never uploaded."
 }

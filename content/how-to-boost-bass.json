@@ -1,367 +1,140 @@
 {
-  "title": "Bass Boost Online Free MP3: How to Boost Bass in an Audio File Online",
-  "description": "Bass boost online free MP3 — lift the low end of any MP3 or WAV in your browser. No upload, no sign-up, no watermark: this guide shows every step.",
-  "h1": "Bass Boost Any Audio File Online",
-  "heroText": "Yes — adding more bass to a track is a two-minute job with the free online tool below. Bass Booster adds bass to MP3, WAV, FLAC and OGG right in your browser: no upload, no sign-up, no watermark. This guide walks through exactly how to add more bass, how to tune it to where you'll play it, and how to keep the result clean.",
+  "title": "How to Boost Bass in a Song or Audio File (Free, Online)",
+  "description": "Boost the bass in any audio file online, free, without uploading it. Step-by-step guide with intensity tips, mobile use and export advice.",
+  "h1": "How to Boost Bass in a Song or Audio File",
+  "heroText": "To boost bass in an audio file, open the [free online tool](/) on this site, drop in your track, choose how much low end you want and download the boosted copy. It runs entirely in your browser: nothing is uploaded, there is no sign-up and no charge.",
   "ctas": [
     {
-      "label": "Open the free online tool",
+      "label": "Boost bass now",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "direct-answer",
-      "title": "The direct answer: three steps to make a bass boosted song",
-      "body": "How do you make a bass boosted song? You load the song into the same bass boost tool on the home page — upload your song, pick a gain level, export the result — and the whole job takes under a minute. The recipe is the same for how to make bass boosted songs of any kind, and for how to bass boost a song that only needs a little more weight: the only thing that changes is the level. The three steps follow."
-    },
-    {
-      "id": "step-1-upload",
-      "title": "Step 1: Upload your song",
-      "body": "Open the tool on the home page and drop your song in, or pick it from your device. MP3, WAV, FLAC and OGG all load as-is. The song is decoded straight in your browser — nothing is sent to a server — and its waveform appears the moment the file has loaded, so you can see what you are about to boost."
-    },
-    {
-      "id": "step-2-gain-level",
-      "title": "Step 2: Choose a gain level (light / medium / heavy)",
-      "body": "One decision does most of the work: how hard to lift the low end. Light is the Gentle preset (6 dB around 90 Hz) — warmth and weight without changing the mix, right for headphones and finished tracks. Medium is Strong (10 dB at 150 Hz) — the thump becomes obvious and small speakers fill out. Heavy is Deep or Extreme (14–18 dB) — the club-style sound the term bass boosted usually means, best for cars and systems with real sub-bass drivers. For the loudest end of that range, the guide on [how to massively bass boost an mp3 file](/massively-bass-boost-mp3/) walks through the extreme settings step by step. Leave the anti-clipping guard on either way, and flip the A/B preview to hear exactly what each level does before you commit. If the term itself is new to you, [what bass boosted means](/bass-boosted-meaning/) is explained on its own page."
-    },
-    {
-      "id": "step-3-export",
-      "title": "Step 3: Export your song",
-      "body": "When the A/B compare sounds right, export. The finished file saves straight to your device as a WAV — your MP3 song goes in, an uncompressed WAV comes out, with no watermark and no second lossy encode on top of what the MP3 already carries. A WAV plays everywhere as-is; if a particular device or app insists on MP3, any free converter makes one from it in a single step, and at 192 kbps or better the boosted low end survives intact."
-    },
-    {
-      "id": "before-after-levels",
-      "title": "Measured before/after for the three levels",
-      "body": "Numbers only mean something on a real track. Here is the same hip-hop example song described further down this page — a punchy kick, a mid-weight bassline, a clear vocal — run through the tool at the three levels, read off the A/B preview and the waveform:",
-      "table": {
-        "caption": "The same song at each gain level, anti-clipping guard on",
-        "columns": ["Level", "Boost", "Cutoff", "Before", "After"],
-        "rows": [
-          ["Light (Gentle)", "6 dB", "90 Hz", "Kick and bassline sit level with the mix", "Warmth and weight step forward; the vocal is untouched"],
-          ["Medium (Strong)", "10 dB", "150 Hz", "The low end is audible but not physical", "The thump becomes obvious and small speakers fill out; the vocal sits slightly behind"],
-          ["Heavy (Deep / Extreme)", "14–18 dB", "60–150 Hz", "A normal pop or hip-hop balance", "The sub region dominates — club-style playback; with the guard on, the peaks stay smooth instead of squaring off"]
-        ]
-      }
-    },
-    {
-      "id": "playback-tips",
-      "title": "Export tips for car and headphone playback",
-      "body": "Where the song will play should pick the level, and that is easier to decide before you export than after. For anyone working out how to bass boost songs for a car system versus headphones, it comes down to this:",
-      "groups": [
-        {
-          "heading": "In a car",
-          "items": [
-            {
-              "title": "Go heavy",
-              "body": "Car speakers and subwoofers reproduce deep lows well, so the heavy level lands the way you want. The [bass booster for car](/bass-booster-for-car/) guide tunes this in detail."
-            },
-            {
-              "title": "Keep the cutoff low",
-              "body": "Set the cutoff where the sub region starts and no higher — right where a car head unit's own crossover sits, so the dedicated low-end drivers carry the lift; if the cabin turns muddy, back off toward the medium level."
-            }
-          ]
-        },
-        {
-          "heading": "On headphones",
-          "items": [
-            {
-              "title": "Go light",
-              "body": "Headphone drivers distort easily and small enclosures flatter the bass already, so the light level is usually enough."
-            },
-            {
-              "title": "Judge on the headphones",
-              "body": "They reveal clipped peaks that phone speakers smooth over — raise the level only if the track genuinely needs it."
-            }
-          ]
-        },
-        {
-          "heading": "Moving the file",
-          "items": [
-            {
-              "title": "Copy the WAV as-is",
-              "body": "The exported WAV is lossless, so copy it to your phone or a USB stick unchanged."
-            },
-            {
-              "title": "Convert only if you must",
-              "body": "If a head unit or an app only accepts MP3, convert to a high-bitrate MP3 — the boost lives in the audio itself, so it survives the conversion."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "about-the-tool",
-      "title": "The tool this guide walks through",
-      "body": "Bass Booster is a free online bass booster for MP3, WAV, FLAC and OGG files that runs entirely in your browser. There is no upload step: the audio is processed locally on your own device, which is why it works in seconds and stays private. The free tool on the home page is the same one every step below describes — you can follow along as you read. Most people reach it by searching for a [bass increaser online](/bass-increaser-online/), which is this same engine under that name."
-    },
-    {
       "id": "steps",
-      "title": "How to boost bass, step by step",
-      "body": "The whole job takes under a minute. Here is exactly what to do, using the tool's real controls.",
-      "items": [
+      "title": "Six steps to a fuller low end",
+      "body": "The whole job takes about a minute per track. Open the [free online bass booster](/bass-booster/) and follow the steps below.",
+      "steps": [
         {
-          "title": "1. Drop in your audio file",
-          "body": "Pick one song at a time — the tool boosts a single track per pass. Drop the file in or choose it from your device, and when it finishes, the switch-music control loads the next song without reloading the page."
+          "title": "Open the tool",
+          "body": "Open the [home page](/) and you are already in the tool. There is no account to create and nothing to install."
         },
         {
-          "title": "2. Choose a preset or set the boost yourself",
-          "body": "Pick a preset ranging from Gentle — a good starting point for headphones — up to Extreme. If you'd rather dial it in yourself, set the boost strength anywhere from 2 to 18 dB and choose the bass frequency to lift anywhere across the low end. Presets are just starting points: you can always adjust from one."
+          "title": "Add your track",
+          "body": "Pick an MP3, WAV, FLAC or OGG audio file from your device. The file is processed on your machine, so a long album track is as private as a short one and works the same way."
         },
         {
-          "title": "3. Keep anti-clipping protection on",
-          "body": "Leave anti-clipping protection switched on. It normalizes the boosted audio so that raising the low end doesn't push the signal past its ceiling and distort. The next section explains what it's protecting you from and how to check the result."
+          "title": "Listen to the original once",
+          "body": "Play a few seconds of the untouched track first. The tool gives you a before-and-after preview, and knowing the original well makes the difference obvious."
         },
         {
-          "title": "4. Preview, then export",
-          "body": "Use the A/B preview to flip between the original and the boosted version, and watch the waveform to see the difference. Happy with it? Export — the processed file is saved straight back to your device, with no watermark added."
+          "title": "Choose the boost strength",
+          "body": "Start moderate. Vocals and midrange stay clear, and anti-clipping protection keeps loud passages from distorting. If the low end still feels thin, raise the strength and compare again."
+        },
+        {
+          "title": "Compare before and after",
+          "body": "Switch between the original and the boosted version. Judge it on your worst speakers, not your best: small laptop speakers and earbuds show a weak low end immediately."
+        },
+        {
+          "title": "Save the boosted copy",
+          "body": "Render the result and download it. Your original file stays untouched on your device; the boosted version is a new copy."
         }
       ]
     },
     {
-      "id": "bass-boost-online-free-mp3",
-      "title": "Bass boost online free MP3: what that search gets you",
-      "body": "Searching for a bass boost online free MP3 tool usually means one of three things, and this page covers all of them.",
+      "id": "intensity",
+      "title": "How much boost is right",
+      "body": "Three starting points cover almost every track. Treat them as presets, not rules: your speakers and the song itself decide.",
       "items": [
         {
-          "title": "Free, with no sign-up",
-          "body": "You want to boost the bass of an MP3 file online without paying: the tool on the home page is free, with no sign-up and no watermark on the export."
+          "title": "Subtle",
+          "body": "Roughly a third of the way up. Restores warmth to thin streamer copies without changing the mix. The safe first choice for most songs."
         },
         {
-          "title": "Runs in the browser",
-          "body": "You want it to work in the browser: it runs entirely on your own device — nothing is uploaded, so it works in seconds even on a slow connection."
+          "title": "Solid",
+          "body": "The middle setting. Tracks that sound flat on phone speakers, and casual listening in noisy places, come alive here."
         },
         {
-          "title": "The MP3 stays usable",
-          "body": "You want the MP3 kept usable: the boosted audio exports as a clean WAV that plays everywhere, so you can boost the bass of an MP3 for free without installing software or creating an account."
-        },
-        {
-          "title": "Where to go next",
-          "body": "For the heavier club-style effect, see [bass boosted](/bass-boosted/); for the general walkthrough, follow the steps above; and for music destined for a car, see [bass booster for car](/bass-booster-for-car/)."
+          "title": "Extreme",
+          "body": "For car audio and short edited clips. Expect the low end to dominate; anti-clipping protection keeps it clean but it will no longer be a balanced mix."
         }
       ]
     },
     {
-      "id": "scene-tuning",
-      "title": "Tune the boost to where you'll play it",
-      "body": "The right amount of bass depends on the speakers, not just your taste. A few settings that work well in common situations:",
+      "id": "mobile",
+      "title": "Boosting bass on a phone",
+      "body": "The tool works in a mobile browser exactly as on a computer, because everything runs on the device.",
       "items": [
         {
-          "title": "Start around 6 dB",
-          "body": "A moderate boost near 6 dB is the safe default for most tracks. Listen first, and only raise it if the track genuinely needs more weight — it's much easier to add bass than to undo distortion."
+          "title": "Works in any mobile browser",
+          "body": "Open the site in Chrome, Safari or Firefox on your phone. The file never leaves the device, so mobile data is only used to load the page itself."
         },
         {
-          "title": "Car speakers and home systems: around 60–100 Hz",
-          "body": "Car speakers and home stereos usually have dedicated drivers that reproduce deep lows well, so pick a lower bass frequency in the 60–100 Hz range for music destined for those systems."
+          "title": "Mind the headphones",
+          "body": "A big boost on cheap earbuds easily gets muddy or too loud. Check the result on the speakers you will actually use."
         },
         {
-          "title": "Thin voice recordings: raise the boost point",
-          "body": "Voice recordings that sound thin or tinny benefit from a higher boost point — up in the upper-bass band rather than the sub region — so the lift adds warmth and body to speech instead of a sub-bass rumble."
-        },
-        {
-          "title": "Judge on headphones first",
-          "body": "Whatever you're boosting, do your first listen on headphones. They reveal distortion and imbalance that small phone or laptop speakers smooth over, so if it sounds clean on headphones, it will hold up elsewhere."
+          "title": "Save where you can find it",
+          "body": "On phones, downloaded files land in the Downloads folder or Files app. Move the finished track to your music library from there."
         }
       ]
     },
     {
-      "id": "clipping",
-      "title": "Why boosting bass can cause distortion — and how anti-clipping protection stops it",
-      "body": "Clipping is a harsh, crackling distortion that happens when an audio signal is pushed louder than the format can represent: the tops of the waveform get flat-cut off. Bass boosts are especially prone to it because low frequencies carry the most energy — lift them by a few dB and a track that was already near its maximum level overshoots.",
+      "id": "export-tips",
+      "title": "Getting the file out",
+      "body": "A few habits make the boosted copy usable everywhere.",
       "items": [
         {
-          "title": "How the protection stops it",
-          "body": "Anti-clipping protection (normalize) prevents this by pulling the boosted signal's peaks back inside the ceiling, keeping the added bass without the distortion."
+          "title": "Keep a WAV master",
+          "body": "If your source is a WAV, render the boosted copy as WAV too and make MP3 copies from it. Each MP3 re-encode costs a little quality."
         },
         {
-          "title": "Check the result yourself",
-          "body": "You can confirm it worked: flip the before/after A/B preview and watch the waveform — a clean result keeps smooth peaks, while an over-boosted, unprotected one shows them squared off."
+          "title": "Keep the original",
+          "body": "Always keep the untouched file. A stronger boost is easy to redo from the original; it is impossible to undo from an already boosted copy."
         },
         {
-          "title": "After the club-style sound?",
-          "body": "And if the sound you are really after is the heavy club-style effect, our guide to how to [make your own bass boosted song](/bass-boosted/) walks through that recipe step by step, with real before-and-after audio you can play."
+          "title": "Export ready for anything",
+          "body": "The tool exports the format you need for sharing or burning; the [converter page](/bass-booster-converter/) covers boosting and exporting to MP3 or WAV in one pass."
         }
       ]
     },
     {
-      "id": "understand-bass",
-      "title": "Understand bass first: where the low end lives and why it muddies",
-      "body": "Before you reach for a bass boost, it helps to know what you are lifting. The low end lives roughly between 40 and 250 Hz, and it is really two different bands with two different jobs.",
-      "items": [
-        {
-          "title": "Sub-bass: 40–80 Hz",
-          "body": "Kick drums, 808s and the deepest synth notes sit here — the rumble you feel more than hear. Boosting this band adds physical weight, and it flatters systems with real low-end drivers: a car, a subwoofer, a club rig. On laptop or phone speakers most of it simply cannot reproduce."
-        },
-        {
-          "title": "Upper bass: 80–250 Hz",
-          "body": "This is the band that makes a track sound warm and full — and it overlaps with the bottom of the human voice. It is also where muddiness lives."
-        },
-        {
-          "title": "Why boosts smear vocals",
-          "body": "A bass boost raises everything below the frequency you set, not just the bassline. If the cutoff climbs into the upper-bass band, it lifts the bottom of the vocal along with the bass, and words lose their definition. That is why knowing how to bass boost audio well is mostly about choosing the right frequency, not chasing the biggest number."
-        }
-      ]
-    },
-    {
-      "id": "two-ways",
-      "title": "Two ways to add bass: equalizer lift vs a dedicated bass booster",
-      "body": "How do you bass boost a song? There are two honest answers, and they suit different jobs.",
-      "items": [
-        {
-          "title": "An equalizer lift",
-          "body": "A general equalizer raises chosen frequency bands by chosen amounts. It is the right tool when you are fixing a mix — nudging the low shelf up 3 dB because the track sounds thin, for instance. It is precise, but every band has to be set by hand, and nothing stops the result from clipping."
-        },
-        {
-          "title": "A dedicated bass booster",
-          "body": "A bass booster collapses the job into the two decisions that matter — how much lift, and where it ends — with an anti-clipping guard built in so a strong bass boost cannot distort. For the one job of making a track thump, it is faster and safer than hand-setting an EQ."
-        },
-        {
-          "title": "Which one to pick",
-          "body": "If the goal is “this song needs more bass”, the dedicated route wins. This site's [tool on the home page](/) is the dedicated kind: set strength and frequency, preview the result, download it."
-        }
-      ]
-    },
-    {
-      "id": "online-three-steps",
-      "title": "Online in three steps: load, set strength, preview and download",
-      "body": "You can bass boost audio online in three steps. Nothing uploads: the audio is processed in your own browser. If you would rather skip the manual dialling, the [bass boost tool](/bass-boost-tool/) wraps this same engine around one-click strength presets with the before/after comparison front and centre.",
-      "items": [
-        {
-          "title": "1. Load your song",
-          "body": "No file at hand? The tool's demo track loads a sample song so you can hear the whole flow before touching your own music. A real file loads straight into the browser and starts boosting on the default settings, so a preview is ready before you touch a control."
-        },
-        {
-          "title": "2. Set the strength",
-          "body": "Pick one of the five presets — Gentle through Extreme — or dial the boost intensity anywhere from 2 to 18 dB and set the bass frequency anywhere across the low end yourself. Leave the anti-clipping guard on so the added bass cannot push the signal past its ceiling and distort."
-        },
-        {
-          "title": "3. Preview and download",
-          "body": "Flip the A/B preview between Before and After to hear exactly what the boost changed, then export. The result downloads as a WAV file — no watermark, and nothing was ever sent anywhere."
-        }
-      ]
-    },
-    {
-      "id": "format-notes",
-      "title": "Format notes: MP3, WAV and FLAC",
-      "body": "The tool reads MP3, WAV, FLAC and OGG, and a bass boost works the same way on all of them — but a few things are worth knowing about each format before you export. And if you also need the file in a different format afterwards, the [Bass Booster Converter](/bass-booster-converter/) boosts the bass first and converts in the same pass, so you never re-encode twice.",
-      "items": [
-        {
-          "title": "MP3",
-          "body": "The most common input, and the format most bass boost searches start from. Because MP3 is compressed, the boosted result exports as WAV — the boost itself adds no compression losses on top of the ones the MP3 already carries."
-        },
-        {
-          "title": "WAV",
-          "body": "Uncompressed in, uncompressed out: a boosted WAV downloads as a WAV. It is the largest format on disk and the cleanest one to hand to an editor or a mastering step afterwards."
-        },
-        {
-          "title": "FLAC",
-          "body": "Lossless and the usual choice for a curated music library. FLAC decodes without losing a single sample, so boosting a FLAC gives exactly the same result as boosting its WAV equivalent — at a smaller file size."
-        },
-        {
-          "title": "OGG",
-          "body": "Also supported, and treated like MP3: it decodes in the browser and the boosted result exports as WAV."
-        }
-      ]
-    },
-    {
-      "id": "three-strengths",
-      "title": "Real example: the same song at three boost strengths",
-      "body": "Numbers on a slider mean little until you hear them. Here is the same hip-hop track — a punchy kick, a mid-weight bassline, a clear vocal — run through the tool at three strengths, all with the anti-clipping guard on. The dB and Hz values below are the tool's real preset values, so what you read here is what the sliders actually sit at.",
-      "items": [
-        {
-          "title": "Gentle: about 6 dB",
-          "body": "The track gains weight and warmth: the kick and bassline step forward, the vocal stays exactly where it was, and nothing else moves. This is the setting for headphones, laptop listening and any track that already carries a decent low end."
-        },
-        {
-          "title": "Strong: about 10 dB",
-          "body": "The Strong preset sits at 10 dB with a 150 Hz cutoff. The thump becomes obvious and the track hits harder on small speakers, because the higher cutoff warms more of the spectrum. The cost: the vocal sits slightly behind the low end, which some listeners read as “heavier”, others as “less clear”."
-        },
-        {
-          "title": "Extreme: 14–18 dB",
-          "body": "The Deep preset runs 14 dB, the Extreme preset 18 dB — the extreme end of the range. The sub region now dominates: the mix leans low, the vocal sits behind everything, and the track becomes a car or club playback rather than a headphone listen. With the guard on it stays clean, but only you can decide it still sounds like the song."
-        }
-      ]
-    },
-    {
-      "id": "genre-strengths",
-      "title": "Strength suggestions by genre (electronic/pop/podcast)",
-      "body": "Part of knowing how to bass boost audio is knowing when to stop, and that depends on the material. These starting points cover most of what people bring to the tool — fine-tune from them by ear.",
-      "items": [
-        {
-          "title": "Electronic: EDM, hip-hop, trap",
-          "body": "8–12 dB with the cutoff low, at the sub-region range the tuning section above gives for car and home systems. These genres are built around the low end, so a strong bass boost lands the way the producer intended; stay under about 14 dB unless the track is genuinely thin."
-        },
-        {
-          "title": "Pop and rock",
-          "body": "4–8 dB with the cutoff around 120 Hz. These mixes already carry a bass guitar and a kick, so a modest lift adds fullness; a big one turns the whole track boomy."
-        },
-        {
-          "title": "Podcast and voice",
-          "body": "2–4 dB with the cutoff high, at the thin-voice boost point the tuning section above gives, to add warmth and body to speech. Never more: a deep boost on voice makes it boomy and buries consonants, which is exactly the opposite of what a listener needs."
-        }
-      ]
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Common mistakes: clipping, muddiness, buried vocals",
-      "body": "Three failure modes account for nearly every bass boost that sounds wrong. All three are avoidable with the tool's own controls:",
-      "items": [
-        {
-          "title": "Clipping",
-          "body": "Keep the anti-clipping guard on, and be careful raising the strength on a track that was already loud. If the waveform still shows squared-off peaks in the A/B preview, take 2–4 dB off."
-        },
-        {
-          "title": "Muddiness",
-          "body": "The blurred, crowded sound of too much energy in the upper-bass band. It comes from setting the bass frequency too high, so the boost lifts the bottom of the vocals along with the bass. Drop the cutoff toward 80 Hz and the lift concentrates in the sub region where it belongs."
-        },
-        {
-          "title": "Buried vocals",
-          "body": "Words you have to strain to hear. That is strength, not frequency: everything below the cutoff now drowns the singing. Take 3–4 dB off the boost, use the Before/After flip to compare, and stop at the point where the vocal starts to slip behind the bass."
-        }
-      ]
+      "id": "faq",
+      "title": "Questions about boosting bass",
+      "body": "Answers to what the steps above do not cover."
     }
   ],
   "faq": [
     {
-      "question": "How do I add more bass to a track?",
-      "answer": "Open the free tool on the home page, drop your track in, pick a preset or set the boost strength and frequency yourself, keep anti-clipping protection on, then export. It runs entirely in your browser and takes under a minute."
+      "question": "Is it really free to boost bass this way?",
+      "answer": "Yes. The tool runs in your own browser, so there is no server cost per file and no charge. There is no sign-up, and one file per session: a free session boosts one file."
     },
     {
-      "question": "Does boosting bass lower audio quality?",
-      "answer": "Not if it's done carefully. Boosting low frequencies is a straightforward EQ change, and with anti-clipping protection on, the boosted file stays clean at any strength you choose. The quality loss people associate with bass boosting almost always comes from unmanaged clipping — which is exactly what the protection prevents."
+      "question": "Which file formats can I use?",
+      "answer": "MP3, WAV, FLAC and OGG. The boosted copy comes back in the same family of formats, so a podcast episode and a studio master work exactly the same way."
     },
     {
-      "question": "Which audio formats can I boost bass in?",
-      "answer": "MP3, WAV, FLAC and OGG. Drop any of them straight into the tool on the home page and they'll process in the browser."
+      "question": "Will boosting bass make the song clip or distort?",
+      "answer": "Not silently. The tool applies anti-clipping protection while it boosts, which keeps loud passages clean even at extreme settings. If a track still sounds strained, lower the strength."
     },
     {
-      "question": "What does anti-clipping protection actually do?",
-      "answer": "It normalizes the boosted audio — scaling it down just enough that the peaks stay below the maximum level the format allows. That stops the harsh distortion a strong bass boost would otherwise cause."
+      "question": "Why does the boost sound weaker on my headphones than in the car?",
+      "answer": "Small drivers reproduce less low frequency to begin with, and car speakers plus road noise mask detail. A boost that sounds mild on earbuds can be huge in a car, so always judge on the speakers you will actually use."
     },
     {
-      "question": "Is the output really a WAV file?",
-      "answer": "Yes. The boosted audio exports as WAV, so you get an uncompressed file that plays on any device with no watermark."
-    },
-    {
-      "question": "Are my files uploaded anywhere?",
-      "answer": "No. All processing happens locally in your browser — the audio never leaves your device, and no upload step ever happens. You can verify it yourself: with the tool open, your network inspector shows no audio data being sent anywhere."
-    },
-    {
-      "question": "What does \"bass boosted\" mean?",
-      "answer": "A bass boosted song is a track whose low frequencies have been pushed up hard — the heavy, club-style sound. The [bass boosted meaning](/bass-boosted/) guide explains the term and walks through making your own, step by step."
-    },
-    {
-      "question": "How do I make a bass boosted song?",
-      "answer": "In three steps: upload your song to the tool on the home page, choose a gain level — light, medium or heavy — and export. That is the whole method for how to make a bass boosted song: one low-end lift with the anti-clipping guard on, and an A/B preview to confirm it before you save. The steps at the top of this page walk through each one."
-    },
-    {
-      "question": "How do I bass boost songs on my phone?",
-      "answer": "The same way you do on a computer — the tool runs in the mobile browser, so you can make a song bass boosted on an iPhone or Android with no app, no sign-up and nothing uploaded. The exported WAV saves straight to your phone's files."
-    },
-    {
-      "question": "Which gain level should I pick?",
-      "answer": "Light for headphones and finished mixes, medium when the track needs obvious thump or will play on small speakers, heavy for car and club playback where a subwoofer carries the deep end. Step 2 above maps each level to its setting, and the measured before/after table shows what each one does to the same song."
+      "question": "What is the difference between this and a bass boosted song?",
+      "answer": "Boosting bass is the operation; a bass boosted song is the result, a track edited so its low end dominates. That term has its own story, explained on the [meaning page](/bass-boosted-meaning/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Boost Bass in a Song or Audio File",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bass Booster",
+      "url": "https://bassbooster.online/"
+    }
+  }
 }

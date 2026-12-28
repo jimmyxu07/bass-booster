@@ -5,7 +5,21 @@
     "/images/section-formats.png",
     "/images/section-local.png",
     "/images/section-workflow.png",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/format-mp3.svg",
+    "/images/entities/format-wav.svg",
+    "/images/entities/format-flac.svg",
+    "/images/entities/format-ogg.svg",
+    "/images/entities/fmt-mp3.svg",
+    "/images/entities/fmt-wav.svg",
+    "/images/entities/fmt-flac.svg",
+    "/images/entities/fmt-ogg.svg",
+    "/images/entities/cmp-files-session.svg",
+    "/images/entities/cmp-files-month.svg",
+    "/images/entities/cmp-preview.svg",
+    "/images/entities/cmp-export.svg",
+    "/images/entities/cmp-where.svg",
+    "/images/entities/cmp-checkout.svg"
   ],
   "missing": []
 }

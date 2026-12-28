@@ -1,50 +1,46 @@
 {
-  "title": "Terms of Use – Bass Booster",
-  "description": "The simple terms for using Bass Booster: use the tool at your own discretion, use only audio you have the rights to, and see how refunds and account measures work for paid passes.",
-  "h1": "Terms of Use",
-  "heroText": "The terms are short because the tool is simple: it changes a copy of the file you give it, on your own device, and claims nothing from you.",
+  "title": "Terms of Service | Bass Booster",
+  "description": "The terms for using Bass Booster: free to use, your files stay yours, what you may not do with the tool, and how violations are handled.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free tool at bassbooster.online. Plain language: use it for files you have the right to process, don't redistribute what you boost, and know that the service comes as it is.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
+      "label": "Contact us",
+      "href": "/contact/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "using-the-tool",
-      "title": "Using the tool",
-      "body": "Bass Booster is provided free of charge, as it is, for personal use. It processes an audio file in your browser and returns a modified copy of it. You choose the boost level; you listen to the preview and decide whether the result is what you want before you rely on it."
+      "id": "using",
+      "title": "Using the service",
+      "body": "The tool is free to use, with no account required. It processes audio files in your browser and returns a boosted copy. We may change, limit or discontinue the service at any time."
     },
     {
       "id": "your-files",
       "title": "Your files and your rights",
-      "body": "Use the tool only with audio you have the rights to work with. The tool claims no rights over your files and keeps no copies of them. What you may do with a boosted file — share it, publish it, play it publicly — depends on the rights in the original recording, which remains your responsibility."
+      "body": "You keep all rights to the files you load and the results you download. You confirm you have the right to process each file you load. Boosting a copy for private listening is your business; distributing a modified copy of material you don't hold rights to is not something these terms permit, and it's not something we can advise on."
     },
     {
-      "id": "refunds",
-      "title": "Refunds and cancelling Pro",
-      "body": "Pro is a subscription: **$5 a month**, or **$50 a year** billed once. You can cancel at any time from the pricing page: the “Manage or cancel your Pro subscription” link under the plans opens your payment provider's billing portal — cancelling stops every future charge, and your Pro benefits stay active until the period you have already paid for runs out. A refund is available in these cases: you were charged after cancelling; you were charged twice for the same period; the charge was unauthorized; or the paid cloud lane was unavailable to you for an entire billing period. To request a refund, contact us within 14 days of the charge through the [contact form](/contact/) with the date, amount and a short description of the problem. We review every request and reply within 2 business days; approved refunds are returned to the original payment method, typically within 5–10 business days, processed by our payment processor Waffo Pancake. Questions before subscribing are welcome through the same form."
-    },
-    {
-      "id": "breach",
-      "title": "Suspension and termination",
-      "body": "If you break these terms — for example by processing audio you have no rights to, abusing or automating the tool to circumvent its limits, or attempting fraudulent payments — we may take measures proportionate to the breach: warn you, remove or block the affected content or results, limit or revoke a paid pass without refund where the pass was used in the breach, suspend access, or permanently terminate your use of the service. Where practical and lawful, we will tell you which measure was taken and why. Serious breaches (such as fraud or repeat copyright infringement) may end access immediately without prior notice. You remain responsible for any damage caused by your breach, and nothing here limits rights the site owner has under applicable law."
+      "id": "acceptable-use",
+      "title": "Acceptable use and violations",
+      "body": "Don't use the tool to process material you have no right to process, don't attempt to disrupt or overload the site, and don't use automated means to abuse it. We may block access from visitors or networks that break these terms. To report misuse, use the [contact form](/contact/); reports are reviewed by the site's owner, and action (such as blocking access) follows where a report checks out."
     },
     {
       "id": "no-warranty",
       "title": "No warranty",
-      "body": "The tool is offered without any guarantee of a particular result. Audio processing can behave differently on different files and devices, and you use the tool at your own discretion."
+      "body": "The service is provided as is, without warranties of any kind. Audio processing involves taste and trade-offs: preview every result before relying on it. To the extent law allows, we are not liable for losses arising from use of the site."
     },
     {
-      "id": "independence",
-      "title": "Independence",
-      "body": "This is an independent site run by its owner. It is not affiliated with, endorsed by or connected to any other audio tool or platform that may be named on these pages, including Audioalter. Questions about these terms go through the [contact form](/contact/)."
+      "id": "payments",
+      "title": "Payments and refunds",
+      "body": "Nothing on this site is sold today, so there is nothing to refund. A paid plan (Pro) is planned but not yet available; when sales open, the refund and cancellation terms that apply will be published on this page and on the [pricing page](/pricing/) before any charge is taken."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use – Bass Booster"
+    "name": "Terms of Service",
+    "url": "https://bassbooster.online/terms/"
   }
 }

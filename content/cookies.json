@@ -1,0 +1,75 @@
+{
+  "title": "Cookie Policy | Bass Booster",
+  "description": "How Bass Booster uses cookies and browser storage. Our tools process audio files in your browser, so no audio cookie or tracker is needed.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains what Bass Booster stores on your device and why. Short version: we use as little as possible, because our tools work entirely in your browser.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    },
+    {
+      "label": "Boost a track now",
+      "href": "/bass-booster/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "Bass Booster runs its audio tools locally in your browser. When you boost the bass in an MP3 or WAV file, the file is processed on your own device and never uploaded to us. That design means we have no server-side sessions to track, so the only storage we use is a small amount of browser storage that remembers your preferences. Details live in our [privacy policy](/privacy/).",
+      "items": [
+        {
+          "title": "Preference storage",
+          "body": "A local entry that remembers small choices so the tool can pick up where you left off."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "We set no advertising or cross-site tracking cookies and read none from other sites."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-store",
+      "title": "What we never store",
+      "body": "Your audio files are never stored anywhere by us. A song you open in the [online bass booster](/bass-booster/) stays in your browser's memory and is discarded when you close the tab. We keep no copy, no upload and no server record of any MP3, WAV, FLAC or OGG file you process."
+    },
+    {
+      "id": "hearing-note",
+      "title": "A note on hearing safety",
+      "body": "Boosted bass can push listening levels higher than you expect. We keep this note here because it matters more than any cookie: take breaks, keep the volume at a comfortable level, and see the [hearing safety](/how-to-boost-bass/) guidance in our how-to guide before long listening sessions."
+    },
+    {
+      "id": "managing-storage",
+      "title": "Managing or clearing storage",
+      "body": "You can clear site data at any time in your browser settings. Doing so removes the preference entry above; the tools keep working exactly the same, you simply start from defaults again. Nothing else changes, because there is no account to lose."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If anything on this page is unclear, or you believe data is being stored that should not be, write to us through the form on our [contact page](/contact/) and describe what you saw in your browser. We read every message."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you use tracking cookies?",
+      "answer": "No. Bass Booster sets no advertising or cross-site tracking cookies. The only storage on your device is a small local entry that remembers your preferences."
+    },
+    {
+      "question": "Are my audio files linked to cookies?",
+      "answer": "No. Your files are processed in your own browser and never uploaded, so there is no server record to connect anything to. Closing the tab discards the file completely."
+    },
+    {
+      "question": "What happens if I clear cookies?",
+      "answer": "Nothing breaks. You lose only the remembered preferences, and the tools return to their default settings. All features keep working."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://bassbooster.online/cookies/"
+  }
+}

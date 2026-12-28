@@ -1,218 +1,145 @@
 {
-  "title": "Bass Boost Tool – Boost Bass Online, Free, No Upload",
-  "description": "Drag in an MP3 or WAV and boost the bass in your browser — free, no sign-up, no upload required. Compare before and after and download without watermark.",
-  "h1": "Bass Boost Tool",
-  "heroHint": "A free bass booster tool that runs in your browser — drop a file in below; nothing uploads.",
-  "heroText": "Drop an MP3, WAV, FLAC or OGG into the tool below, pick a strength preset, and boost the bass — free, with no sign-up and no watermark. Nothing uploads: the whole job runs in your browser, on your device, and you hear exactly what you're getting before you export.",
+  "title": "Bass Boost Tool – Boost Any Audio File in Your Browser",
+  "description": "A free bass boost tool that runs in your browser. MP3, WAV, FLAC or OGG in, an intensity you choose, a before and after preview, and a boosted copy to download.",
+  "h1": "Bass Boost Tool: Boost Any Audio File in Your Browser",
+  "heroText": "This tool boosts the low frequencies of any MP3, WAV, FLAC or OGG file you pick, with anti-clipping protection and a before and after preview. It runs offline in your browser: no upload, no sign-up, free.",
   "ctas": [
     {
-      "label": "Boost your bass",
-      "href": "/bass-boost-tool/",
+      "label": "Boost a File Now",
+      "href": "/bass-booster/",
       "primary": true
     },
     {
-      "label": "Read the how-to guide",
-      "href": "/how-to-boost-bass/"
+      "label": "Push a track to the extreme",
+      "href": "/massively-bass-boost-mp3/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "runs-in-your-browser",
-      "title": "Boost the bass in three steps",
-      "body": "This bass boost tool is built around one small loop: give it a file, tell it how much low end to add, take the result home. No timeline to learn, no account to make, no upload to wait for — the whole job runs in your browser, in three moves, each mapped to one control on the tool. By the second file you'll be working faster than you can read this page.",
+      "id": "what-it-does",
+      "title": "What the Tool Gives You",
+      "body": "Pick a file, choose an intensity, listen to the result next to the original, and export a boosted copy. Those four steps are the whole product.",
+      "items": [
+        {
+          "title": "Formats in",
+          "body": "MP3, WAV, FLAC and OGG files, straight from your device."
+        },
+        {
+          "title": "Boost with protection",
+          "body": "Anti-clipping keeps the loudest peaks of the boosted version clean instead of letting them distort."
+        },
+        {
+          "title": "Before and after",
+          "body": "The preview plays the original and the boosted version, so the decision is yours and it is audible."
+        },
+        {
+          "title": "Boosted copy out",
+          "body": "You export a new file; the original stays untouched."
+        }
+      ]
+    },
+    {
+      "id": "why-browser",
+      "title": "Why It Runs in Your Browser",
+      "body": "The boost is open-source audio code executing on your own machine ([bass-booster on GitHub](https://github.com/jimmyxu07/bass-booster)), so no upload exists anywhere in the flow. That is also why there is no account, no queue and no waiting room: your file, your device, your result."
+    },
+    {
+      "id": "how-to-use",
+      "title": "Using It",
+      "body": "The whole job fits in four steps.",
       "steps": [
         {
-          "title": "Drop your file in",
-          "body": "Drag an MP3, WAV, FLAC or OGG onto the drop zone, or tap it to pick a file from your device. The audio decodes right on the page — nothing uploads — and the waveform appears as soon as the file is read."
+          "title": "Pick the file",
+          "body": "MP3, WAV, FLAC or OGG, from your device."
         },
         {
-          "title": "Pick the bass frequency and the gain",
-          "body": "Choose where the lift sits — the bass frequency, anywhere from 40 to 250 Hz — and how much arrives there, from a light +6 dB to a heavy +18 dB. Not sure yet? Pick a preset from the table below as a starting point and adjust from there, flipping the Before/After toggle as you go."
+          "title": "Choose the intensity",
+          "body": "Moderate is a starting point, not a ceiling."
         },
         {
-          "title": "Export without clipping — free",
-          "body": "Leave the anti-clip guard on and export. The result downloads as a standard WAV file: free, no watermark, no sign-up, and it plays as-is on a phone, a laptop or a car head unit."
-        }
-      ],
-      "after": "That's the whole loop. If you want the theory behind the numbers — what the low end actually is, why a big boost can smear vocals — [the how-to guide](/how-to-boost-bass/) covers it scene by scene.",
-      "items": [
-        {
-          "title": "No account, no install",
-          "body": "The tool loads with the page. There is nothing to download, nothing to sign up for and no trial that expires — open it, drop a file, and the boost controls are already there."
+          "title": "Compare before and after",
+          "body": "Judge the preview with your own ears before you export."
         },
         {
-          "title": "Works on your phone too",
-          "body": "The same loop runs in a phone browser: the drop zone becomes a tap-to-pick file chooser, the sliders and presets stay within reach, and the export downloads straight to your device."
-        },
-        {
-          "title": "Your file stays yours",
-          "body": "Because the audio never leaves your device, there is no copy of your song sitting on anyone's server. Close the tab and the loaded file is gone with it."
-        },
-        {
-          "title": "The whole loop in under a minute",
-          "body": "For a typical three-minute MP3, decoding, boosting and the A/B check all finish about as fast as you can move the sliders, and the export itself takes a moment more. There is no queue to sit in, because there is no server doing the work — your device's own chip runs the job."
-        },
-        {
-          "title": "Nothing is locked in until you export",
-          "body": "Changed your mind about a preset after hearing it? Move one control, flip the toggle, and the preview updates. You only commit when the listen says you're done, and re-exporting at a new setting costs nothing but a click."
+          "title": "Export the boosted copy",
+          "body": "Save it and play it anywhere the original played."
         }
       ]
     },
     {
-      "id": "before-after-preview",
-      "title": "A real before-and-after listen",
-      "body": "Most bass booster online services run your file on a server and hand you a download, so you only find out whether the bass is right after you've saved it and played it somewhere else. This tool works the other way round: the A/B toggle flips between the original and the boosted version of the same file in one player, and the waveform underneath shows the difference as it plays. You judge the boost here, on the page, before anything is exported — five flips of the toggle here save five wasted exports and a folder full of almost-right files.",
-      "items": [
-        {
-          "title": "Try the demo track first",
-          "body": "A licensed sample track is loaded into the tool, so you can hear each strength level applied to a real song before you commit your own file. It's the fastest way to learn what gentle versus heavy actually sounds like."
-        },
-        {
-          "title": "Watch the waveform, not just the label",
-          "body": "A clean boost shows smooth, taller peaks in the low region; an over-boost squares them off. Your ears plus one glance at the waveform tell you more than any number on a slider."
-        },
-        {
-          "title": "Every change updates instantly",
-          "body": "Move the gain or the bass frequency and the A/B preview follows without a wait — there is no server in the loop, so a re-render costs a moment, not an upload."
-        },
-        {
-          "title": "Compare at one fixed volume",
-          "body": "A boost always reads as \"better\" when it is also louder, so settle the volume once and leave it alone while you flip. Judged at a matched level, the honest question stops being \"is this bigger?\" and becomes \"is this the low end the track was missing?\""
-        },
-        {
-          "title": "Judge on the device you'll play on",
-          "body": "Headphones, a phone speaker and a car hear three different bass lines from the same file. The A/B loop makes a second opinion cheap: flip once more with the playback device the track will actually meet, and size the boost for that."
-        }
-      ],
-      "after": "Use the listen the way an engineer would: compare a few times at an honest volume — loud playback flatters every boost — and decide on the third or fourth flip, not the first. If the boosted side only sounds better because it is louder, that's a volume illusion rather than a better setting; turn the volume down and listen again."
-    },
-    {
-      "id": "strength-presets",
-      "title": "Presets, matched to the scene: headphones, home, car, subwoofer",
-      "body": "Each strength preset is one concrete starting point — a fixed gain at a fixed bass frequency — so you never have to guess at numbers to begin. The right one depends mostly on where you'll listen: headphones hear everything and punish an over-boost first, small speakers need the help, cars mask the low end under road noise, and a subwoofer invites the heaviest push. That's also why there are five presets rather than two: the gap between a phone speaker and a subwoofer is too wide for one \"medium\" to bridge. Pick the row that matches your setup, listen on the A/B preview, and move a notch up or down from there.",
-      "table": {
-        "caption": "The five strength presets and the scene each one fits",
-        "columns": ["Preset", "Setting", "What it does", "Start here when"],
-        "rows": [
-          ["Gentle", "+6 dB at 90 Hz", "A light thickening: warmth and weight without changing the character of the mix.", "Headphones, and finished tracks that already carry some low end."],
-          ["Warm", "+6 dB at 120 Hz", "Adds chest to kicks and body to bass guitars a little higher up the low end.", "Home speakers, and voice recordings that sound thin."],
-          ["Strong", "+10 dB at 150 Hz", "An everyday punch that makes flat-sounding music move again.", "Phone and laptop speakers, casual listening around the house."],
-          ["Deep", "+14 dB at 80 Hz", "Real sub weight down low, where dedicated drivers reproduce it best.", "Car systems with decent speakers, and home setups that like a heavy low end."],
-          ["Extreme", "+18 dB at 120 Hz", "The full club-style push across the low end.", "Subwoofers and cars with a dedicated sub. Listen on the A/B preview first — it's easy to add more, hard to undo distortion."]
-        ]
-      },
-      "items": [
-        {
-          "title": "Headphones — start at Gentle",
-          "body": "Headphone drivers sit centimetres from your ear, so they resolve low-end detail, and low-end distortion, far better than any speaker. Gentle (+6 dB at 90 Hz) is the honest ceiling; move up to Warm only when the track carries almost no low end of its own."
-        },
-        {
-          "title": "Home and phone speakers — Warm or Strong",
-          "body": "Phone and laptop speakers physically cannot reproduce 80 Hz, so the help they can use arrives higher up, at 120–150 Hz — exactly where Warm and Strong sit. If the low end still won't reach the speaker, a bigger number lower down does nothing; raise the frequency instead."
-        },
-        {
-          "title": "In the car — Deep",
-          "body": "Road and engine noise mask the lowest octave while you drive, which is why a car setting can run heavier than the same song needs at home. Deep (+14 dB at 80 Hz) is the practical starting point, not an indulgence — and the cabin itself adds boom, so listen before you go heavier."
-        },
-        {
-          "title": "With a subwoofer — Extreme, carefully",
-          "body": "A sub reproduces everything you give it, which makes Extreme (+18 dB at 120 Hz) tempting and the anti-clip guard essential. Flip the A/B preview at your normal volume first: a sub hides clipping until it is already in the exported file."
-        }
-      ],
-      "after": "Treat the table as starting points, not verdicts. Being one notch off is normal; the A/B preview settles it in seconds. Two habits help. First, match the level to the scene, not to the biggest number: headphones want less, cars and subwoofers want more, and the table's last column is that decision made for you. Second, re-listen once on the device the track will actually play on — a boost sized for a car usually sounds heavy back on headphones, and the fix is one notch down."
-    },
-    {
-      "id": "frequency-and-gain",
-      "title": "How to choose the bass frequency and gain",
-      "body": "If you'd rather dial it in yourself, two numbers do the work. The bass frequency decides where the lift sits; the gain decides how much arrives there. Typical starting points, and the presets above are exactly these: a light boost of +6 dB around 90 Hz warms a track without changing it, a strong everyday boost is +10 dB around 150 Hz, and heavy boosting starts at 14–18 dB — subwoofer territory, where the anti-clip guard matters most. The two numbers pull in different directions: a lower frequency adds weight you feel more than hear, a higher one adds punch you can hear on small speakers, and neither can stand in for the other. That is why the tool gives you one frequency and one gain rather than a ten-band equalizer — most songs need one well-chosen lift, not ten delicate ones.",
-      "table": {
-        "caption": "Starting points by goal",
-        "columns": ["Goal", "Bass frequency", "Gain"],
-        "rows": [
-          ["Light thickening, warmth only", "80–100 Hz", "+4 to +6 dB"],
-          ["Everyday punch on small speakers", "120–150 Hz", "+8 to +12 dB"],
-          ["Heavy low end for a car or subwoofer", "60–90 Hz", "+14 to +18 dB"],
-          ["Warming thin voice recordings", "150–250 Hz", "+4 to +8 dB"]
-        ]
-      },
-      "after": "Two rules of thumb travel with any setting. Lower frequencies (below about 100 Hz) add weight you feel more than hear, so they reward a patient ear and a car or subwoofer; higher ones (150–250 Hz) warm the mid-low region and suit small speakers and voices. And gain compounds: if +10 dB still sounds thin, the next move is often the frequency, not always more gain.",
-      "items": [
-        {
-          "title": "Match the gain to the file, not to the number",
-          "body": "A modern, loud master already sits close to its ceiling, so the same +10 dB that sounds clean on an old acoustic recording can clip a new pop track. Start a notch lower on loud, compressed files and let the anti-clip guard confirm you have room."
-        },
-        {
-          "title": "One frequency, judged by ear",
-          "body": "Kick drums usually want 60–100 Hz, bass guitars and 808s sit near 100–150 Hz, and thin voices take a small lift around 150–250 Hz. Flip the A/B toggle after every change; two or three flips settle it faster than reading another table."
-        },
-        {
-          "title": "Change one number at a time",
-          "body": "If a result feels wrong, resist moving both controls at once. Back the gain down first — most \"wrong\" bass is simply too much of it — and only move the frequency when the amount is right but the character isn't."
-        },
-        {
-          "title": "Write down what worked",
-          "body": "When a setting lands — a car mix that finally moves, headphones that gained warmth without mud — note the two numbers. The next song from the same source will start from that point instead of from zero, and by the third file you'll have a personal preset that beats any table."
-        }
-      ]
-    },
-    {
-      "id": "anti-clipping-and-sound-quality",
-      "title": "Anti-clipping and sound quality",
-      "body": "Push bass hard and you risk clipping: the harsh, crackling distortion that arrives when the boosted signal is driven past the ceiling the format can represent. Low frequencies carry the most energy in a track, so a bass boost is the fastest way to hit that ceiling. The tool keeps the anti-clip guard on by default — it pulls the boosted peaks back inside the limit as part of the same pass, so the added bass arrives without the distortion.",
-      "items": [
-        {
-          "title": "Confirm it in the waveform",
-          "body": "A clean result shows smooth peaks; an over-boosted one squares them off. The A/B preview shows you which one you have before you export anything."
-        },
-        {
-          "title": "Export as WAV",
-          "body": "The result exports as a standard WAV — uncompressed, playable on anything, with no watermark and no sign-up. Nothing is re-compressed on the way out, because the file never leaves your device."
-        },
-        {
-          "title": "Zero audio network requests",
-          "body": "Decoding, boosting, the A/B listen and the export all run in your browser. No audio ever touches a server — you can verify that in your browser's developer tools — so the file you exported is exactly the sound you heard."
-        },
-        {
-          "title": "If the guard keeps fighting you",
-          "body": "Repeated warnings mean the track has little headroom left. Back the gain down a notch, or move the frequency lower so the boost spreads its energy over a wider band. Cutting an unrelated loud range with your track's own editor first also buys room, but for most songs a smaller gain figure is the whole fix."
-        },
-        {
-          "title": "The guard works in the same pass",
-          "body": "There is no second processing step and no extra wait: the guard watches the boosted signal against the ceiling while the boost itself is applied, and pulls the peaks back in the same pass. What you hear in the A/B preview is what the guard has already done — not a preview of a warning you'll get later."
-        },
-        {
-          "title": "WAV keeps what you made",
-          "body": "The export is a standard WAV file — the format every editor, phone, laptop and car head unit reads as-is. Being lossless, it keeps the boost exactly as you heard it in the preview, with no further encoding step standing between your setting and your file."
-        }
-      ],
-      "after": "The free download stays free and complete: every export is the full-length file, with no watermark, no length cap and no account. You keep your original untouched on your device, so you can always re-export at a different setting without re-uploading anything — there is nothing to upload in the first place. If you want a second opinion on a setting before you commit, the [how-to guide](/how-to-boost-bass/) walks the same A/B listen through every scene, and the [bass booster](/bass-booster/) page explains the low end itself in plain words."
+      "id": "choosing-intensity",
+      "title": "How Much Boost Is Right?",
+      "body": "Match the boost to the job. Voice recordings and podcasts usually need less than music; acoustic tracks take less than electronic ones; a track destined for small speakers, like a car, benefits from more. If the preview sounds boomy or muddy, step the intensity back rather than fighting it with your player's equalizer."
     }
   ],
   "faq": [
     {
-      "question": "Will boosting the bass distort or clip my track?",
-      "answer": "Not with the normalize toggle on, which is how the tool is set up — it keeps the boosted signal inside its ceiling. Try one deliberately extreme setting once — Extreme on a quiet acoustic track, say: the guard audibly holds the loud parts clean, which is exactly the protection your everyday settings get for free."
+      "question": "Does the tool work on any audio file?",
+      "answer": "On any MP3, WAV, FLAC or OGG file you have on your device. Other formats need converting first, and very short clips boost exactly like full songs do."
     },
     {
-      "question": "How do I pick a strength preset for my car, headphones or home speakers?",
-      "answer": "Start gentle on headphones — they're closest to the recording and reveal distortion first. Cars reward a heavier preset, because road noise masks the low end and their drivers handle deep bass well. Home speakers sit in between. [The how-to guide](/how-to-boost-bass/) lists specific settings and frequency ranges for each setup."
+      "question": "Can it boost bass without distorting the song?",
+      "answer": "Up to the clean maximum. Anti-clipping protection watches the peaks the new low end creates and holds them below the level where distortion starts, so a strong boost stays listenable."
     },
     {
-      "question": "How is this different from an equalizer?",
-      "answer": "An equalizer moves many frequency bands by small amounts — the right tool when you're fixing a mix, band by band. This tool does one job: lift the low end by a chosen amount, keep it from clipping, and hand you a file. That's why it's one preset instead of a rack of sliders."
+      "question": "Is my file uploaded to a server?",
+      "answer": "No. The tool runs offline in your browser, so the file never leaves your device and no upload happens at any step."
     },
     {
-      "question": "Which audio formats are supported?",
-      "answer": "All four formats on this page load straight from your device. The boosted result exports as a WAV that plays on anything — phone, car head unit, laptop — with no watermark added."
+      "question": "What does it cost?",
+      "answer": "Nothing. The tool is free, with no sign-up and no watermark on the exported copy."
     }
   ],
-  "closing": {
-    "id": "boost-now",
-    "title": "Back to the tool and finish your song",
-    "body": "That's everything a bass booster tool needs from you: a file, one bass frequency, one gain, an anti-clip guard that has your back, and a free WAV at the end. Drop in your track, pick the preset that matches where you'll listen, and export. Prefer more depth first? The plain definition lives on [bass booster](/bass-booster/), the scene-by-scene settings on [the how-to guide](/how-to-boost-bass/), and the extreme end of the range on [massive MP3 bass boost](/massively-bass-boost-mp3/). If a question this page didn't answer is still open, the [contact page](/contact/) is read by a person. Otherwise the tool at the top of this page is waiting — the A/B preview makes trying one more setting cost nothing. Need the result in a different format too? The [Bass Booster Converter](/bass-booster-converter/) runs this same engine and converts after the boost.",
-    "cta": {
-      "label": "Boost the bass now",
-      "href": "#tool"
-    }
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Bass Boost Tool",
+        "description": "A free bass boost tool that runs in your browser with anti-clipping protection and a before and after preview.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Bass Booster"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the tool work on any audio file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On any MP3, WAV, FLAC or OGG file on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it boost bass without distorting the song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Up to the clean maximum; anti-clipping protection holds the boosted peaks below the level where distortion starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my file uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool runs offline in your browser, so no upload happens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does it cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing. The tool is free, with no sign-up and no watermark on the exported copy."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

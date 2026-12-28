@@ -1,44 +1,49 @@
 {
-  "title": "About Bass Booster – Independent, Private, In-Browser",
-  "description": "Bass Booster is an independent site run by its owner. Boost bass in MP3, WAV, FLAC and OGG files right in your browser, with no upload and no account.",
+  "title": "About Bass Booster | bassbooster.online",
+  "description": "Bass Booster is an independent site run by its owner. It does one job: boost the bass of your audio files in your browser, free and without uploading them.",
   "h1": "About Bass Booster",
-  "heroText": "",
+  "heroText": "Bass Booster does one job: it boosts the bass of an audio file and gives you a usable copy, free, in your browser. This page says who is behind it, how it works, and what it deliberately does not do.",
   "ctas": [
     {
-      "label": "Boost a song now",
-      "href": "/",
+      "label": "Try the tool",
+      "href": "/bass-booster/",
       "primary": true
+    },
+    {
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "who",
-      "title": "Who this is for",
-      "body": "Bass Booster is for anyone who wants more low end in a song: a track that sounds thin in the car, a mix that needs weight, a video's audio that feels flat. You pick a file, pick an intensity, and download a boosted copy."
+      "title": "Who runs it",
+      "body": "An independent site, built and run by its owner. There is no company, no team and no brand behind it — one person who wanted this exact tool to exist and put it on the web. Questions, a result that looks wrong, or a feature you miss: [the contact page](/contact/) reaches the owner directly."
     },
     {
       "id": "how",
       "title": "How a result is made",
-      "body": "The tool reads your MP3, WAV, FLAC or OGG file, lifts its low frequencies by the intensity you chose, and applies anti-clipping protection to keep the loud parts clean. Everything runs offline in your browser: the file never leaves your device. Presets give you a starting point, and a before/after preview lets you judge the result with headphones on before you download."
+      "body": "The tool reads the file you load, raises its low frequencies by the intensity you chose, and applies anti-clipping protection so the boosted signal stays clean. All of it runs locally in your browser: nothing is uploaded, nothing is kept on a server, and the exported MP3 or WAV is written on your device. Because the work happens in the tab, it needs a current browser — a very old one may not run the audio processing at all."
     },
     {
-      "id": "limits",
+      "id": "not",
       "title": "What it does not do",
-      "body": "Bass Booster does one job. It is not an editor: no cutting, no merging, no effects beyond the bass boost and its volume protection. No account is needed for the free tool, and nothing you play or process is sent anywhere. If you need multitrack editing, a full editor is the better fit."
-    },
-    {
-      "id": "plans",
-      "title": "Free now, more on the way",
-      "body": "The bass boost is free: every preset, every format, the full-length WAV download, no watermark, no sign-up. A Pro plan — cloud processing for larger files and batch jobs, on the owner's own infrastructure — is planned next; what it will include is laid out on the [pricing page](/pricing/). There is no file-size cap and no length cap on a boost: a two-hour mix processes the same as a three-minute single, limited only by your device's memory."
-    },
-    {
-      "id": "runs",
-      "title": "Who runs it",
-      "body": "It is an independent site run by its owner, with no ties to any audio tool or platform named on these pages. Paid plans, when they arrive, keep the site running; the free tool stays free. Questions about a result, a bug, billing or privacy? [Write to the owner through the contact page](/contact/) — a person reads it the same day."
+      "body": "By choice, this is not an editor. There is no trimming, mixing, effects chain or stem separation, and no live boost of music while it plays. One job, done well: a file in, a bass boost applied, a file out. If you want the deeper background — what the term means, how people use it — [the guides](/how-to-boost-bass/) cover it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "Article",
+    "headline": "About Bass Booster",
+    "author": {
+      "@type": "Organization",
+      "name": "Bass Booster"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bass Booster"
+    },
+    "url": "https://bassbooster.online/about/"
   }
 }

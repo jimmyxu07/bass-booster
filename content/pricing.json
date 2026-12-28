@@ -1,11 +1,11 @@
 {
-  "title": "Pricing – Bass Booster Free and Pro",
-  "description": "Free bass boosting in your browser: full presets, no watermark, no sign-up. What the free tier includes, and what Pro ($5/month) adds.",
-  "h1": "Pricing",
-  "heroText": "Every boost on this site runs free, right in your browser — the whole job finishes on your device, with nothing uploading. Pro is for when you want more and faster: cloud rendering in seconds, batches of up to 10 files and files up to 2 GB, for $5 a month. Here is exactly what each tier includes.",
+  "title": "Pricing – Free Today, Pro Coming Soon | Bass Booster",
+  "description": "The browser bass boost tool is free. Pro adds batch boosting for heavy users, billed monthly or yearly — coming soon while checkout is being set up.",
+  "h1": "Pricing: free today, Pro coming soon",
+  "heroText": "Everyone can use the full-quality tool in the browser for free. Pro is for people with a batch of files to boost; it is announced below, but checkout is not open yet, so nothing can be charged today.",
   "ctas": [
     {
-      "label": "Boost a song now",
+      "label": "Start boosting free",
       "href": "/",
       "primary": true
     }
@@ -13,96 +13,136 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Free and Pro",
-      "body": "The tool you use today is the free tier — full presets, boosts with no daily cap, no watermark, no sign-up. Pro adds the cloud lane on top: it never takes the free tool away.",
+      "title": "Plans",
+      "body": "Two tiers: the free browser tool you can use right now, and Pro for batch work when it opens.",
       "items": [
         {
-          "tier": "free",
-          "title": "Free",
-          "price": "$0",
-          "period": "for good",
-          "body": "The complete bass boost, offline in your browser: drop in an MP3, WAV, FLAC or OGG, set the intensity with anti-clipping protection, preview before and after, and download your boosted file locally. No upload, no sign-in, no watermark. One file at a time, up to about 500 MB depending on your device."
+          "title": "Free — $0",
+          "body": "For the occasional track. Boost one file per session, up to 30 files a month. Before/after preview, download as MP3 or WAV, runs fully in your browser with no upload and no account."
         },
         {
-          "tier": "pro",
-          "title": "Pro",
-          "price": "$5",
-          "period": "per month, cancel anytime",
-          "recommended": true,
-          "cta": "Get Pro monthly",
-          "body": "Stop waiting on your own device: your files render on our cloud lane, done in seconds. Drop a whole batch at once, up to 10 files per job. Files up to 2 GB, far beyond what a phone's memory can process. Your render history is kept for 30 days."
+          "title": "Pro — $5/month",
+          "body": "For a folder of tracks at once. Up to 20 files per session, 200 files a month, with the same before/after preview and MP3/WAV export. Coming soon: checkout opens once payment setup finishes."
         },
         {
-          "tier": "pro-annual",
-          "title": "Pro — yearly",
-          "price": "$4.17",
-          "period": "per month — billed $50 yearly",
-          "cta": "Get Pro yearly",
-          "body": "Everything in Pro monthly, billed once a year at $50 — two months cheaper than paying monthly. Same cloud lane: seconds-fast renders, batches of up to 10 files, files up to 2 GB, and 30 days of render history."
+          "title": "Pro annual — billed $50 yearly",
+          "body": "Same Pro limits, twelve months for the price of ten. Also coming soon, on the same schedule."
         }
-      ]
-    },
-    {
-      "id": "compare",
-      "title": "Free and Pro, side by side",
-      "body": "These are the same numbers the site's plans endpoint serves, so this page and the upgrade flow quote the same limits.",
+      ],
       "table": {
-        "caption": "What each tier includes",
-        "columns": ["", "Free", "Pro"],
+        "caption": "What separates the plans",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
         "rows": [
-          { "cells": ["Batch", "One file at a time", "Up to 10 files per job"] },
-          { "cells": ["File size", "Up to ~500 MB (device memory)", "Up to 2 GB via cloud"] },
-          { "cells": ["Cloud render", "— (the whole job runs in this tab)", "Seconds per file"] },
-          { "cells": ["Render history", "— (files stay on your device)", "Kept 30 days"] },
-          { "cells": ["Processing", "In this browser tab, on your device", "On the cloud lane, in seconds"] },
-          { "cells": ["Export", "Full-length WAV, no watermark", "Same — the free export never changes"] },
-          { "cells": ["Price", "$0 — for good", "$5/month, or $50/year ($4.17/month)"] }
-        ]
+          {
+            "cells": [
+              "Files per session",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "cmp-files-session",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Files per month",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "cmp-files-month",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Before/after preview",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-preview",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Export formats",
+              "MP3, WAV"
+            ],
+            "status": "working",
+            "recordKey": "cmp-export",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "Your browser"
+            ],
+            "status": "working",
+            "recordKey": "cmp-where",
+            "observedAt": "2026-12-28"
+          },
+          {
+            "cells": [
+              "Checkout",
+              "Not needed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cmp-checkout",
+            "observedAt": "2026-12-28"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
       }
     },
     {
-      "id": "when",
-    "title": "What is on sale today",
-    "body": "Both Pro plans are on sale now, bought right on this page. One price for each plan — no intro offers and no credit packs — and the free tool stays exactly as it is.",
-    "items": [
-      {
-        "title": "Free tier",
-        "pill": "Live",
-        "pillLive": true,
-        "body": "The whole boost stays free: no sign-up, nothing to cancel."
-      },
-      {
-        "title": "Pro",
-        "pill": "Live",
-        "pillLive": true,
-        "body": "Buying is open above: the hosted checkout states what is charged today and what renews after, and no account is needed to buy — the receipt email carries a restore link, so your plan follows you to any new browser or device.",
-        "body2": "You can cancel anytime: the Manage or cancel link under the plans opens your payment provider's billing portal, and cancelling keeps Pro until the term you paid for ends."
-      }
-    ]
-  },
+      "id": "comparison",
+      "title": "Why the free tier is the whole quality",
+      "body": "Local processing has no cheaper or stronger version to sell: the file you export on the free tier is the same file Pro would give you. Pro only removes the one-file-per-session limit, which is why it exists at all."
+    },
     {
-      "id": "why",
-      "title": "Why the boost itself is free",
-      "body": "A boost costs the site nothing to run for you: it happens on your own device, in this tab. That is why every preset, the A/B preview and the full-length export are free without a cap — and why your audio never uploads. Pro pays only for what your device cannot do: the cloud's seconds-fast rendering, batches in one job, and file sizes past browser memory."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered plainly. If your question is not here, the contact page takes it."
     }
   ],
   "faq": [
     {
-      "question": "Is Bass Booster really free?",
-      "answer": "Yes. Every preset, boosts with no daily cap, full-length WAV export, no watermark and no sign-up.\n\nThe whole job runs in your browser, so a boost costs the site nothing to serve — there is nothing to meter."
+      "question": "When does Pro open?",
+      "answer": "As soon as the payment setup finishes its review. Until then every checkout button is disabled and nothing can be charged. The free tool keeps working the whole time, unchanged."
     },
     {
-      "question": "What does Pro add?",
-      "answer": "Cloud rendering that finishes in seconds instead of making your device wait, batches of up to 10 files in one job, files up to 2 GB, and 30 days of render history.\n\nThe exact numbers are in the side-by-side table above, and the free tier stays exactly as it is."
+      "question": "Can I pay today?",
+      "answer": "No. Sales are closed, so there is no way to hand over money yet — by design, not by error."
     },
     {
-      "question": "How much does Pro cost, and can I cancel?",
-      "answer": "$5 a month, or $50 a year — the yearly plan works out to $4.17 a month, two months cheaper than paying monthly.\n\nYes, you can cancel anytime: cancelling stops the next renewal, and you manage or cancel your plan from this page — the “Manage or cancel your Pro subscription” link under the plans opens your payment provider's billing portal."
+      "question": "What will cancelling Pro be like?",
+      "answer": "A subscription you can cancel anytime from the site; you keep access until the end of the paid period. These terms will be written out in full before the first payment is ever taken."
+    },
+    {
+      "question": "Will there be refunds?",
+      "answer": "A refund policy will ship with checkout, before any card is charged. Nothing is billed today, so there is nothing to refund."
+    },
+    {
+      "question": "Why is a batch plan paid when the tool is free?",
+      "answer": "The boost itself costs nothing to run on your device, so single files stay free. Pro sells convenience: many files in one go instead of one at a time."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Pricing – Bass Booster"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Bass Booster",
+        "item": "https://bassbooster.online/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://bassbooster.online/pricing/"
+      }
+    ]
   }
 }
