@@ -19,7 +19,7 @@
     {
       "id": "site-data",
       "title": "What the site collects",
-      "body": "Like most websites, the server keeps basic technical request logs (such as IP address, browser type and time of request) to keep the site running and secure. If you send a message through the contact form, we keep what you wrote so we can reply, and nothing else."
+      "body": "The site uses privacy-respecting, cookie-free aggregate analytics (Plausible, Cloudflare Insights) plus, for now, Google Analytics (via Google Tag Manager) and Microsoft Clarity, which set their own analytics cookies. The server also keeps basic technical request logs (such as IP address, browser type and time of request) to keep the site running and secure. If you send a message through the contact form, we keep what you wrote so we can reply, and nothing else."
     },
     {
       "id": "not-collected",

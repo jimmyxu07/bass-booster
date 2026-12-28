@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service | Bass Booster",
-  "description": "The terms for using Bass Booster: free to use, your files stay yours, what you may not do with the tool, and how violations are handled.",
+  "description": "The terms for using Bass Booster: free to use today, your files stay yours, what you may not do with the tool, how violations are handled, and the refund terms that will apply if a paid pass opens.",
   "h1": "Terms of Service",
   "heroText": "These terms cover the free tool at bassbooster.online. Plain language: use it for files you have the right to process, don't redistribute what you boost, and know that the service comes as it is.",
   "ctas": [
@@ -34,7 +34,17 @@
     {
       "id": "payments",
       "title": "Payments and refunds",
-      "body": "Nothing on this site is sold today, so there is nothing to refund. A paid plan (Pro) is planned but not yet available; when sales open, the refund and cancellation terms that apply will be published on this page and on the [pricing page](/pricing/) before any charge is taken."
+      "body": "Nothing on this site is sold today, so there is nothing to refund. A paid pass is planned but not yet available. If sales open, a completed one-time purchase is not refunded once the pass has been delivered to your browser session, because access starts immediately. A charge that went through without the pass being delivered, or a second charge for the same pass, can be refunded: write through the [contact form](/contact/) within 14 days of the charge. Those terms, and any cancellation terms, will be on this page and the [pricing page](/pricing/) before any charge is taken."
+    },
+    {
+      "id": "suspension",
+      "title": "Suspension and termination",
+      "body": "If you break these terms — for example using files you have no rights to, abusing or automating the tool to circumvent its limits, or misusing the service — we may limit or end your access, remove the related content, and you remain responsible for what you did with the service up to that point."
+    },
+    {
+      "id": "contact",
+      "title": "Contact",
+      "body": "Questions about these terms: [contact form](/contact/)."
     }
   ],
   "schema": {

@@ -78,6 +78,9 @@
   margin-inline: auto;
   padding-inline: clamp(16px, 4vw, 32px);
 }
+/* The header and footer already sit inside .wrap, which carries the same
+   side padding as the page sections. An earlier extra 16px on these bars
+   pushed their content edge in from the tool and the guide column. */
 
 .site-main {
   position: relative;
@@ -1792,7 +1795,7 @@ details.faq-item p {
    the button off the left edge. */
 @media (min-width: 1021px) {
   .legal a.primary {
-    margin-left: -22px;
+    margin-left: 0;
   }
 }
 
@@ -1892,6 +1895,9 @@ main li a {
   line-height: 1.5;
   max-width: 64ch;
 }
+
+/* Header and footer share .wrap's padding with the page sections. Do not add
+   a second inset here: that was the 36px content-edge offset. */
 
 /* ---------- responsive ---------- */
 
