@@ -232,9 +232,9 @@ export async function payStatus(env) {
     for (const tier of Object.values(PAY_TIERS)) {
       let productId = null;
       try {
-        const list = await listStoreProducts(client, env.WAFFO_STORE_ID);
-        const found = (Array.isArray(list) ? list : list?.items ?? []).find((p) => matchesTierProduct(p, tier));
-        productId = found?.id ?? null;
+        // Same resolution checkout charges with: an explicit WAFFO_PRODUCT_<TIER>
+        // var wins, otherwise the store catalog lookup.
+        productId = await productIdForTier(env, tier);
       } catch {
         productId = null;
       }
@@ -477,14 +477,28 @@ export async function handlePay(request, env, ctx) {
   return null;
 }
 
+// An explicit WAFFO_PRODUCT_<TIER> var in wrangler.toml wins: the product this
+// environment charges with (production maps live product ids only, preview
+// test ones). An empty or missing var falls back to the store catalog lookup.
+function mappedProductId(env, tier) {
+  const varName = "WAFFO_PRODUCT_" + String(tier.tier).toUpperCase().replace(/[^A-Z0-9]/g, "_");
+  const value = typeof env?.[varName] === "string" ? env[varName].trim() : "";
+  return value || null;
+}
+
 function productIdForTier(env, tier) {
+  const mapped = mappedProductId(env, tier);
+  if (mapped) return Promise.resolve(mapped);
   // The product id is resolved against the store's catalog, tagged with this
-  // project's tier id; found once per process and cached.
+  // project's tier id; found once per process and cached. A failed lookup is
+  // never cached: a product added (or a key bound) after the first attempt is
+  // picked up by the next call instead of failing until the isolate dies.
   productIdForTier.cache ??= {};
   const key = `${env.WAFFO_STORE_ID}:${tier.tier}:${payModeTag(env)}`;
   if (!productIdForTier.cache[key]) {
-    productIdForTier.cache[key] = (async () => {
+    const lookup = (async () => {
       const { client } = clientFor(env);
+      if (!client) throw new Error(`product_unavailable:${tier.tier}`);
       const items = await listStoreProducts(client, env.WAFFO_STORE_ID);
       const found = items.find(
         (p) => matchesTierProduct(p, tier) && String(p?.status ?? "active").toLowerCase() === "active"
@@ -492,6 +506,10 @@ function productIdForTier(env, tier) {
       if (!found) throw new Error(`product_missing:${tier.tier}`);
       return found.id;
     })();
+    productIdForTier.cache[key] = lookup;
+    lookup.catch(() => {
+      if (productIdForTier.cache?.[key] === lookup) delete productIdForTier.cache[key];
+    });
   }
   return productIdForTier.cache[key];
 }
@@ -539,6 +557,51 @@ async function recordPayEvent(db, name, props, path) {
   }
 }
 
+// Refund events: a completed refund revokes the grant at once; a failed
+// refund attempt changes nothing. Waffo's real event names are
+// refund.succeeded / refund.failed (order.refunded / refund.completed kept
+// for older payloads).
+const REFUNDED_EVENT_TYPES = new Set(["order.refunded", "refund.completed", "refund.succeeded"]);
+const REFUND_FAILED_EVENT_TYPES = new Set(["refund.failed"]);
+
+// Events that mean "this order's money was collected". One-time orders fire
+// order.completed; subscriptions fire subscription.activated for the first
+// paid period and subscription.payment_succeeded / subscription.renewed /
+// subscription.recovered for later charges.
+const PAID_EVENT_TYPES = new Set([
+  "order.completed",
+  "order.paid",
+  "subscription.activated",
+  "subscription.payment_succeeded",
+  "subscription.renewed",
+  "subscription.recovered",
+]);
+
+// The settled amount of a webhook event, in cents, or null when the event
+// carries no amount at all (then the order is verified server-side instead).
+// Subscription status events carry the plan price (amount = planPrice.total,
+// tax included); payment events carry the charged amount (amount =
+// chargedAmount). Newer payloads also expose listPrice.total.
+function eventAmountCents(order) {
+  for (const value of [order?.amountCents, order?.totalAmountCents]) {
+    if (value !== undefined && value !== null && value !== "" && Number.isFinite(Number(value))) {
+      return Math.round(Number(value));
+    }
+  }
+  for (const value of [
+    order?.amount,
+    order?.totalAmount,
+    order?.planPrice?.total,
+    order?.listPrice?.total,
+    order?.chargedAmount,
+  ]) {
+    if (value === undefined || value === null || value === "") continue;
+    const n = Number(value);
+    if (Number.isFinite(n)) return Math.round(n * 100);
+  }
+  return null;
+}
+
 // Waffo signs its webhooks with its own public key — verifyWebhook checks the
 // signature; we check project, store, mode, order and amount before granting.
 // Waffo's real envelope is { eventType, storeId, mode, data }: order.* events
@@ -549,7 +612,12 @@ async function handleWebhook(request, env, ctx) {
   const raw = await request.text();
   let event;
   try {
-    event = verifyWebhook(raw, Object.fromEntries(request.headers));
+    // verifyWebhook takes the X-Waffo-Signature header VALUE ("t=…,v1=…"),
+    // never a headers object, and this environment's own key (prod on
+    // production, test on preview).
+    event = verifyWebhook(raw, request.headers.get("x-waffo-signature"), {
+      environment: payEnv(env).environment,
+    });
   } catch {
     return json({ error: "bad_signature" }, 400);
   }
@@ -568,26 +636,27 @@ async function handleWebhook(request, env, ctx) {
   const eventStore = String(event?.storeId ?? order?.storeId ?? "");
   if (eventStore && eventStore !== row.store_id) return json({ received: true, matched: false });
 
-  const refunded = type === "order.refunded" || type === "refund.completed";
-  if (refunded) {
+  if (REFUND_FAILED_EVENT_TYPES.has(type)) return json({ received: true, refunded: false });
+  if (REFUNDED_EVENT_TYPES.has(type)) {
     await db
       .prepare(`UPDATE shipsite_orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status = 'granted'`)
       .bind(new Date().toISOString(), row.id)
       .run();
     return json({ received: true, refunded: true });
   }
+  // Subscription events carry the order status under orderStatus (not
+  // status); "active" on a subscription event is a paid, live subscription.
+  const statusText = String(
+    order?.status ?? order?.orderStatus ?? data?.status ?? data?.orderStatus ?? "",
+  ).toLowerCase();
   const paid =
-    ["order.completed", "order.paid"].includes(type) ||
-    ["paid", "completed", "succeeded", "complete"].includes(
-      String(order?.status ?? data?.status ?? "").toLowerCase(),
-    );
+    PAID_EVENT_TYPES.has(type) ||
+    ["paid", "completed", "succeeded", "complete", "active"].includes(statusText);
   if (!paid) return json({ received: true, matched: true });
 
   const providerOrderId = String(order?.id ?? order?.orderId ?? data?.orderId ?? "");
-  const amountKnown =
-    Number.isFinite(Number(order?.amount ?? order?.totalAmount ?? NaN)) ||
-    Number.isFinite(Number(order?.amountCents ?? order?.totalAmountCents ?? NaN));
-  if (!amountKnown) {
+  const amountCents = eventAmountCents(order);
+  if (amountCents === null) {
     // This event carries no amount to check: verify the whole order
     // server-side with our credentials instead of trusting the event's word
     // for it — same lookup the checkout return uses.
@@ -598,6 +667,7 @@ async function handleWebhook(request, env, ctx) {
     order: order,
     metadata,
     providerOrderId,
+    amountCents,
   });
   return json({ received: true, granted: outcome.granted, reason: outcome.reason ?? undefined });
 }
@@ -606,12 +676,10 @@ async function handleWebhook(request, env, ctx) {
 // every binding must hold before an order flips from pending to granted, and
 // the flip itself is atomic and idempotent — only a pending row updates, so a
 // duplicate callback or a retried delivery grants exactly once.
-async function grantOrderIfVerified(env, db, row, { order, metadata, providerOrderId }) {
+async function grantOrderIfVerified(env, db, row, { order, metadata, providerOrderId, amountCents }) {
   const tier = PAY_TIERS[row.tier];
-  const amount = Number(order?.amount ?? order?.totalAmount ?? NaN);
-  const amountCents = Number(order?.amountCents ?? order?.totalAmountCents ?? NaN);
-  const amountOk =
-    amount === row.amount_cents / 100 || amountCents === row.amount_cents;
+  const eventCents = Number.isFinite(amountCents) ? amountCents : eventAmountCents(order);
+  const amountOk = eventCents === row.amount_cents;
   // Absent metadata proves nothing (Waffo may drop it past the checkout);
   // metadata that conflicts with the row we joined by reference is a mismatch.
   const projectOk =

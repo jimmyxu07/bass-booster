@@ -1,16 +1,26 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderInlineCopy } from "@/lib/md-inline";
+import { PayButton } from "@/components/PayButton";
 import { SectionBody, SectionTable } from "./ContentBits";
 
 type FaqEntry = { question: string; answer: string };
 type PlanItem = { title: string; body: string };
 
-/** Pricing. The store has not opened (the copy says so, so the page
- * renders no checkout control anywhere). The three plan states render as
- * cards — the word split at the em dash is typesetting only, every word
- * of the approved title stays — Free carrying the one usable action, the
- * two Pro states quieter with their honest coming-soon words. Then the
+/** The three cards, in the order content/pricing.json lists them, and the
+ * checkout plan each one buys (the Free card has no buy control). */
+const PLAN_IDS = ["free", "pro", "pro-annual"] as const;
+const BUY_LABELS: Record<string, { label: string; note: string }> = {
+  pro: { label: "Get Pro monthly", note: "$5/month" },
+  "pro-annual": { label: "Get Pro annual", note: "$50/year" },
+};
+
+/** Pricing. Three plan cards: Free carries the free action; the two Pro
+ * cards carry a PayButton for their billing period. PayButton reads
+ * /api/pay/status and only lets a click reach checkout while the server
+ * reports this environment is ready to sell (live keys on production,
+ * SALES_OPEN, a real product for the tier); until then it renders its
+ * pending "coming soon" state and no click can start a purchase. Then the
  * Free-vs-Pro fact table, the quality paragraph, and the billing FAQ. */
 export function PricingPage({ route, content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
@@ -56,18 +66,27 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     const dash = item.title.indexOf(" — ");
                     const name = dash === -1 ? item.title : item.title.slice(0, dash);
                     const price = dash === -1 ? "" : item.title.slice(dash + 3);
+                    const planId = PLAN_IDS[index];
+                    const buy = planId ? BUY_LABELS[planId] : undefined;
                     return (
                       <div
                         key={item.title}
-                        className={index === 0 ? "plan-card lead" : "plan-card soon"}
+                        className={index === 0 ? "plan-card lead" : "plan-card"}
                       >
                         <h3 className="plan-name">{name}</h3>
                         {price ? <p className="plan-price">{price}</p> : null}
                         <SectionBody body={item.body} keyPrefix={`plan-${index}`} />
+                        {planId && buy ? (
+                          <PayButton plan={planId} label={buy.label} note={buy.note} />
+                        ) : null}
                       </div>
                     );
                   })}
                 </div>
+                <p className="billing-portal-row">
+                  Already subscribed?{" "}
+                  <a href="/api/pay/portal">Manage or cancel your subscription</a>.
+                </p>
                 {plans.table ? <SectionTable table={plans.table} keyPrefix="plans-table" /> : null}
               </section>
             ) : null}

@@ -131,8 +131,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – Free Today, Pro Coming Soon | Bass Booster",
-      "description": "The browser bass boost tool is free. Pro adds batch boosting for heavy users, billed monthly or yearly — coming soon while checkout is being set up.",
+      "title": "Pricing – Free Browser Tool, Pro Subscription | Bass Booster",
+      "description": "The browser bass boost tool is free. Pro adds cloud rendering, batches of up to 10 files, files up to 2 GB and 30 days of render history — $5/month or $50/year, cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",

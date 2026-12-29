@@ -34,7 +34,7 @@
     {
       "id": "payments",
       "title": "Payments and refunds",
-      "body": "Nothing on this site is sold today, so there is nothing to refund. A paid pass is planned but not yet available. If sales open, a completed one-time purchase is not refunded once the pass has been delivered to your browser session, because access starts immediately. A charge that went through without the pass being delivered, or a second charge for the same pass, can be refunded: write through the [contact form](/contact/) within 14 days of the charge. Those terms, and any cancellation terms, will be on this page and the [pricing page](/pricing/) before any charge is taken."
+      "body": "Pro is a subscription billed in USD at $5 per month or $50 per year through our hosted checkout. Your plan starts when the payment completes and renews automatically each period until you cancel. You can cancel at any time from the account menu (Manage subscription) or the customer portal; you keep Pro until the end of the period you already paid for. Because access starts immediately, a period that has already been delivered is not refunded once it has been used. A charge that went through without Pro being delivered, or a duplicate charge, can be refunded: write through the [contact form](/contact/) within 14 days of the charge. The same terms are linked from the [pricing page](/pricing/)."
     },
     {
       "id": "suspension",

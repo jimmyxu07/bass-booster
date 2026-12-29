@@ -35,7 +35,7 @@
         },
         {
           "title": "Free where it counts",
-          "body": "A free session boosts one file end to end, preview included. Batch processing for people with a folder of tracks is what the planned Pro plan adds."
+          "body": "A free session boosts one file end to end, preview included. Batch processing for people with a folder of tracks is what Pro adds — cloud rendering, up to 10 files at once and files up to 2 GB, from $5/month."
         }
       ],
       "image": {
@@ -98,7 +98,7 @@
     },
     {
       "question": "Can I boost several files at once?",
-      "answer": "A free session handles one file. Batch processing is planned as part of Pro; checkout is not open yet, so today you boost files one at a time."
+      "answer": "A free session handles one file. Batch processing is part of Pro ($5/month or $50/year, cancel anytime) — you can subscribe from the pricing page."
     }
   ],
   "schema": {

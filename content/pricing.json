@@ -1,8 +1,8 @@
 {
-  "title": "Pricing – Free Today, Pro Coming Soon | Bass Booster",
-  "description": "The browser bass boost tool is free. Pro adds batch boosting for heavy users, billed monthly or yearly — coming soon while checkout is being set up.",
-  "h1": "Pricing: free today, Pro coming soon",
-  "heroText": "Everyone can use the full-quality tool in the browser for free. Pro is for people with a batch of files to boost; it is announced below, but checkout is not open yet, so nothing can be charged today.",
+  "title": "Pricing – Free Browser Tool, Pro Subscription | Bass Booster",
+  "description": "The browser bass boost tool is free. Pro adds cloud rendering, batches of up to 10 files, files up to 2 GB and 30 days of render history — $5/month or $50/year, cancel anytime.",
+  "h1": "Pricing: free browser tool, Pro subscription",
+  "heroText": "Everyone can use the full-quality tool in the browser for free. Pro is a subscription for people with a batch of files to boost — $5 a month or $50 a year, paid on our hosted checkout and cancellable at any time.",
   "ctas": [
     {
       "label": "Start boosting free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Two tiers: the free browser tool you can use right now, and Pro for batch work when it opens.",
+      "body": "Two tiers: the free browser tool you can use right now, and Pro for batch work, billed monthly or yearly.",
       "items": [
         {
           "title": "Free — $0",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro — $5/month",
-          "body": "For a folder of tracks at once. Up to 20 files per session, 200 files a month, with the same before/after preview and MP3/WAV export. Coming soon: checkout opens once payment setup finishes."
+          "body": "For a folder of tracks at once. Cloud rendering on our render lane, batches of up to 10 files, files up to 2 GB, 60 cloud renders a month and 30 days of render history — with the same before/after preview and MP3/WAV export. Billed monthly; cancel anytime."
         },
         {
           "title": "Pro annual — billed $50 yearly",
-          "body": "Same Pro limits, twelve months for the price of ten. Also coming soon, on the same schedule."
+          "body": "Same Pro limits, twelve months for the price of ten — $50 billed once a year. Cancel anytime."
         }
       ],
       "table": {
@@ -41,7 +41,7 @@
             "cells": [
               "Files per session",
               "1",
-              "20"
+              "10"
             ],
             "status": "working",
             "recordKey": "cmp-files-session",
@@ -51,7 +51,7 @@
             "cells": [
               "Files per month",
               "30",
-              "200"
+              "60 cloud renders"
             ],
             "status": "working",
             "recordKey": "cmp-files-month",
@@ -81,7 +81,7 @@
             "cells": [
               "Where it runs",
               "Your browser",
-              "Your browser"
+              "Cloud render lane"
             ],
             "status": "working",
             "recordKey": "cmp-where",
@@ -91,11 +91,11 @@
             "cells": [
               "Checkout",
               "Not needed",
-              "Coming soon"
+              "Monthly or yearly subscription"
             ],
-            "status": "unconfirmed",
+            "status": "working",
             "recordKey": "cmp-checkout",
-            "observedAt": "2026-12-28"
+            "observedAt": "2026-12-29"
           }
         ],
         "lastCheckedAt": "2026-12-28"
@@ -104,7 +104,7 @@
     {
       "id": "comparison",
       "title": "Why the free tier is the whole quality",
-      "body": "Local processing has no cheaper or stronger version to sell: the file you export on the free tier is the same file Pro would give you. Pro only removes the one-file-per-session limit, which is why it exists at all."
+      "body": "The free tier already exports the same complete, unwatermarked file. Pro is for volume and heavy files: cloud rendering on our render lane, batches of up to 10 files, files up to 2 GB, 60 cloud renders a month and 30 days of render history."
     },
     {
       "id": "faq",
@@ -114,24 +114,24 @@
   ],
   "faq": [
     {
-      "question": "When does Pro open?",
-      "answer": "As soon as the payment setup finishes its review. Until then every checkout button is disabled and nothing can be charged. The free tool keeps working the whole time, unchanged."
+      "question": "How does Pro billing work?",
+      "answer": "Pro is a subscription in USD: $5 per month or $50 per year. Pick a plan on this page and pay on our hosted checkout; Pro unlocks as soon as the payment completes and renews automatically each period until you cancel."
     },
     {
-      "question": "Can I pay today?",
-      "answer": "No. Sales are closed, so there is no way to hand over money yet — by design, not by error."
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel from the account menu (Manage subscription) or the customer portal linked on this page. You keep Pro until the end of the period you already paid for, and you will not be charged again."
     },
     {
-      "question": "What will cancelling Pro be like?",
-      "answer": "A subscription you can cancel anytime from the site; you keep access until the end of the paid period. These terms will be written out in full before the first payment is ever taken."
+      "question": "Is checkout secure?",
+      "answer": "Payments are handled by our payment provider Waffo on a hosted checkout page; card details never pass through this site."
     },
     {
-      "question": "Will there be refunds?",
-      "answer": "A refund policy will ship with checkout, before any card is charged. Nothing is billed today, so there is nothing to refund."
+      "question": "What about refunds?",
+      "answer": "If a charge went through but Pro was not delivered, or you were charged twice, contact us through the contact page within 14 days and we will refund it. Because Pro starts immediately, a period already used is not refunded."
     },
     {
       "question": "Why is a batch plan paid when the tool is free?",
-      "answer": "The boost itself costs nothing to run on your device, so single files stay free. Pro sells convenience: many files in one go instead of one at a time."
+      "answer": "The boost itself costs nothing to run on your device, so single files stay free. Pro sells convenience: cloud rendering, batches of up to 10 files and files up to 2 GB instead of one file at a time."
     }
   ],
   "schema": {

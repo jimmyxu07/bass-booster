@@ -62,7 +62,7 @@ export function PayButton({ plan, label, note }: { plan: string; label: string; 
     >
       {label}
       {note ? <span className="pp-buy-note">{` ${note}`}</span> : null}
-      {pending ? <span className="pp-buy-note">{` — coming soon`}</span> : null}
+      {state === "down" ? <span className="pp-buy-note">{` — coming soon`}</span> : null}
     </a>
   );
 }
