@@ -234,11 +234,50 @@ export function siteOrigin(): string {
   return `https://${siteConfig.domain}`;
 }
 
-/** Preview workers.dev builds must never look indexable. Production is the
- *  workflow's explicit NEXT_PUBLIC_BUILD_ENV=production compile, not a
- *  contract-domain heuristic. */
+/** workers.dev and shipsite-preview hosts must never be indexed. */
+export function isPreviewHostname(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase();
+  if (!host) return false;
+  if (host === "workers.dev" || host.endsWith(".workers.dev")) return true;
+  if (host === "shipsite-preview.dev" || host.endsWith(".shipsite-preview.dev")) return true;
+  return host.split(".").includes("shipsite-preview");
+}
+
+/** The contract domain and its www twin. A preview host is never production. */
+export function isProductionHostname(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase();
+  if (!host || isPreviewHostname(host)) return false;
+  const domain = siteConfig.domain.trim().toLowerCase();
+  if (!domain) return false;
+  return host === domain || host === `www.${domain}`;
+}
+
+function hostnameFromUrl(value: string | undefined): string {
+  if (!value?.trim()) return "";
+  try {
+    return new URL(value.trim()).hostname;
+  } catch {
+    return "";
+  }
+}
+
+/** Preview workers.dev and shipsite-preview builds must never look indexable.
+ *  Production is the contract domain or a build-time production site URL, not
+ *  an explicit NEXT_PUBLIC_BUILD_ENV=production compile. A production build
+ *  that omits that variable still emits index, follow for routes whose index
+ *  is true. A preview site URL or preview host still noindexes. */
 export function isPreviewDeployment(): boolean {
-  return process.env.NEXT_PUBLIC_BUILD_ENV !== "production";
+  const configuredHost = hostnameFromUrl(process.env.NEXT_PUBLIC_SITE_URL);
+  if (configuredHost) {
+    if (isPreviewHostname(configuredHost)) return true;
+    if (isProductionHostname(configuredHost)) return false;
+  }
+  const buildEnv = process.env.NEXT_PUBLIC_BUILD_ENV?.trim().toLowerCase();
+  if (buildEnv === "production") return false;
+  // An explicit non-production build env is a preview. A missing
+  // NEXT_PUBLIC_BUILD_ENV is not: the contract domain stays indexable.
+  if (buildEnv) return true;
+  return isPreviewHostname(siteConfig.domain);
 }
 
 export function absoluteSiteUrl(path: string): string {
