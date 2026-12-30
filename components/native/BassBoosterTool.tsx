@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -92,6 +93,295 @@ function readSavedSettings(): typeof DEFAULT_SETTINGS | null {
   } catch {
     return null;
   }
+}
+
+/* Session copy of the last successful boost. Contact is a full document
+   load, so React state and blob URLs are gone on the way back and the
+   homepage otherwise resets to "Add an audio file". The flag is
+   sessionStorage (this tab only); the audio is IndexedDB. */
+const RESULT_FLAG = "bb.result.v1";
+const SESSION_ID_KEY = "bb.session.id";
+const RESULT_DB = "bb-result-session";
+const RESULT_STORE = "result";
+
+type SessionSnapshot = {
+  file: File;
+  formatLabel: string;
+  bytes: number;
+  duration: number;
+  buffer: AudioBuffer;
+  boostedBuffer: AudioBuffer;
+  beforeUrl: string;
+  afterUrl: string;
+  originalPeaks: number[];
+  boostedPeaks: number[];
+  intensity: number;
+  cutoff: number;
+  anticlip: boolean;
+  resultBytes: number;
+  limitedNote: string | null;
+  demo: boolean;
+  jobId: string;
+};
+
+type StoredSessionResult = {
+  v: 1;
+  sessionId: string;
+  fileName: string;
+  fileLastModified: number;
+  formatLabel: string;
+  bytes: number;
+  duration: number;
+  intensity: number;
+  cutoff: number;
+  anticlip: boolean;
+  resultBytes: number;
+  limitedNote: string | null;
+  originalPeaks: number[];
+  boostedPeaks: number[];
+  beforeWav: Blob;
+  afterWav: Blob;
+  demo: boolean;
+  jobId: string;
+};
+
+let memoryResult: SessionSnapshot | null = null;
+let persistToken = 0;
+let idbChain: Promise<void> = Promise.resolve();
+
+function enqueueIdb(task: () => Promise<void>): Promise<void> {
+  const run = idbChain.then(task, task);
+  idbChain = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
+}
+
+function sessionHasResult(): boolean {
+  try {
+    return sessionStorage.getItem(RESULT_FLAG) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function currentSessionId(): string | null {
+  try {
+    return sessionStorage.getItem(SESSION_ID_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function ensureSessionId(): string | null {
+  try {
+    const existing = sessionStorage.getItem(SESSION_ID_KEY);
+    if (existing) return existing;
+    const id = crypto.randomUUID();
+    sessionStorage.setItem(SESSION_ID_KEY, id);
+    return id;
+  } catch {
+    return null;
+  }
+}
+
+function isStoredResult(value: unknown): value is StoredSessionResult {
+  if (!value || typeof value !== "object") return false;
+  const r = value as StoredSessionResult;
+  return (
+    r.v === 1 &&
+    typeof r.sessionId === "string" &&
+    r.sessionId.length > 0 &&
+    typeof r.fileName === "string" &&
+    r.fileName.length > 0 &&
+    typeof r.fileLastModified === "number" &&
+    typeof r.formatLabel === "string" &&
+    typeof r.bytes === "number" &&
+    typeof r.duration === "number" &&
+    Number.isFinite(r.duration) &&
+    typeof r.intensity === "number" &&
+    typeof r.cutoff === "number" &&
+    typeof r.anticlip === "boolean" &&
+    typeof r.resultBytes === "number" &&
+    (r.limitedNote === null || typeof r.limitedNote === "string") &&
+    Array.isArray(r.originalPeaks) &&
+    Array.isArray(r.boostedPeaks) &&
+    typeof r.demo === "boolean" &&
+    typeof r.jobId === "string" &&
+    typeof Blob !== "undefined" &&
+    r.beforeWav instanceof Blob &&
+    r.afterWav instanceof Blob &&
+    r.beforeWav.size > 0 &&
+    r.afterWav.size > 0
+  );
+}
+
+function openResultDb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(RESULT_DB, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(RESULT_STORE)) db.createObjectStore(RESULT_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error ?? new Error("idb-open"));
+  });
+}
+
+async function writeStoredResult(record: StoredSessionResult, token: number): Promise<void> {
+  const db = await openResultDb();
+  try {
+    if (token !== persistToken) return;
+    await new Promise<void>((resolve, reject) => {
+      if (token !== persistToken) {
+        resolve();
+        return;
+      }
+      const tx = db.transaction(RESULT_STORE, "readwrite");
+      tx.objectStore(RESULT_STORE).put(record, "current");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error("idb"));
+      tx.onabort = () => reject(tx.error ?? new Error("idb-abort"));
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function readStoredResult(): Promise<StoredSessionResult | null> {
+  if (typeof indexedDB === "undefined") return null;
+  const db = await openResultDb();
+  try {
+    const value = await new Promise<unknown>((resolve, reject) => {
+      const tx = db.transaction(RESULT_STORE, "readonly");
+      const req = tx.objectStore(RESULT_STORE).get("current");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error ?? new Error("idb"));
+    });
+    return isStoredResult(value) ? value : null;
+  } finally {
+    db.close();
+  }
+}
+
+async function deleteStoredResult(): Promise<void> {
+  if (typeof indexedDB === "undefined") return;
+  const db = await openResultDb();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(RESULT_STORE, "readwrite");
+      tx.objectStore(RESULT_STORE).delete("current");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error ?? new Error("idb"));
+      tx.onabort = () => reject(tx.error ?? new Error("idb-abort"));
+    });
+  } finally {
+    db.close();
+  }
+}
+
+function forgetSessionResult() {
+  persistToken += 1;
+  memoryResult = null;
+  try {
+    sessionStorage.removeItem(RESULT_FLAG);
+  } catch {
+    /* ignore */
+  }
+  void enqueueIdb(() => deleteStoredResult());
+}
+
+async function commitSessionResult(input: {
+  snap: SessionSnapshot;
+  beforeWav: Blob;
+  afterWav: Blob;
+}): Promise<void> {
+  memoryResult = input.snap;
+  const sessionId = ensureSessionId();
+  if (!sessionId || typeof indexedDB === "undefined") return;
+  const token = ++persistToken;
+  const record: StoredSessionResult = {
+    v: 1,
+    sessionId,
+    fileName: input.snap.file.name,
+    fileLastModified: input.snap.file.lastModified,
+    formatLabel: input.snap.formatLabel,
+    bytes: input.snap.bytes,
+    duration: input.snap.duration,
+    intensity: input.snap.intensity,
+    cutoff: input.snap.cutoff,
+    anticlip: input.snap.anticlip,
+    resultBytes: input.snap.resultBytes,
+    limitedNote: input.snap.limitedNote,
+    originalPeaks: input.snap.originalPeaks,
+    boostedPeaks: input.snap.boostedPeaks,
+    beforeWav: input.beforeWav,
+    afterWav: input.afterWav,
+    demo: input.snap.demo,
+    jobId: input.snap.jobId,
+  };
+  try {
+    await enqueueIdb(async () => {
+      if (token !== persistToken) return;
+      await writeStoredResult(record, token);
+    });
+    if (token !== persistToken) return;
+    try {
+      sessionStorage.setItem(RESULT_FLAG, "1");
+    } catch {
+      /* this document still has the in-memory snapshot */
+    }
+  } catch {
+    /* quota or IDB unavailable: in-tab snapshot still works until reload */
+  }
+}
+
+async function snapshotFromRecord(record: StoredSessionResult): Promise<SessionSnapshot | null> {
+  const file = new File([record.beforeWav], record.fileName, {
+    type: "audio/wav",
+    lastModified: record.fileLastModified,
+  });
+  let buffer: AudioBuffer;
+  let boostedBuffer: AudioBuffer;
+  try {
+    const ctx = audioContext();
+    buffer = await decodeAudioFile(file, ctx);
+    try {
+      boostedBuffer = await decodeAudioFile(
+        new File([record.afterWav], "bass-boosted.wav", { type: "audio/wav" }),
+        ctx,
+      );
+    } catch {
+      boostedBuffer = buffer;
+    }
+  } catch {
+    try {
+      buffer = audioContext().createBuffer(1, 1, 8000);
+      boostedBuffer = buffer;
+    } catch {
+      return null;
+    }
+  }
+  return {
+    file,
+    formatLabel: record.formatLabel,
+    bytes: record.bytes,
+    duration: record.duration,
+    buffer,
+    boostedBuffer,
+    beforeUrl: URL.createObjectURL(record.beforeWav),
+    afterUrl: URL.createObjectURL(record.afterWav),
+    originalPeaks: record.originalPeaks,
+    boostedPeaks: record.boostedPeaks,
+    intensity: record.intensity,
+    cutoff: record.cutoff,
+    anticlip: record.anticlip,
+    resultBytes: record.resultBytes,
+    limitedNote: record.limitedNote,
+    demo: record.demo,
+    jobId: record.jobId,
+  };
 }
 
 /* The loaded-file waveform portrait, drawn on a real <canvas> so the
@@ -233,6 +523,8 @@ export function BassBoosterTool({
   startSettings?: { intensity: number; cutoff: number };
 }) {
   const [dataState, setDataState] = useState<PanelState>("idle");
+  // Hides the empty "Add an audio file" zone while a same-tab result is read back.
+  const [restorePending, setRestorePending] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const shareCopiedTimerRef = useRef<number | null>(null);
   // A press must answer on the page: the OS file dialog itself gives the page
@@ -408,6 +700,121 @@ export function BassBoosterTool({
     }
   }, [intensity, cutoff, anticlip]);
 
+  const restoreSnapshot = (snap: SessionSnapshot) => {
+    pendingBoostRef.current = false;
+    stopEstimate();
+    setLoaded({
+      file: snap.file,
+      formatLabel: snap.formatLabel,
+      bytes: snap.bytes,
+      duration: snap.duration,
+      buffer: snap.buffer,
+    });
+    setIntensity(snap.intensity);
+    setCutoff(snap.cutoff);
+    setAnticlip(snap.anticlip);
+    setOriginalPeaks(snap.originalPeaks);
+    setBoostedPeaks(snap.boostedPeaks);
+    setResultBytes(snap.resultBytes);
+    setRenderedSettings({
+      intensity: snap.intensity,
+      cutoff: snap.cutoff,
+      anticlip: snap.anticlip,
+    });
+    setLimitedNote(snap.limitedNote);
+    setBeforeUrl((current) => {
+      if (current && current !== snap.beforeUrl) URL.revokeObjectURL(current);
+      return snap.beforeUrl;
+    });
+    setAfterUrl((current) => {
+      if (current && current !== snap.afterUrl) URL.revokeObjectURL(current);
+      return snap.afterUrl;
+    });
+    lastSrcRef.current = null;
+    boostedBufferRef.current = snap.boostedBuffer;
+    setMp3Error(null);
+    setMp3Progress(0);
+    setMp3Busy(false);
+    setMp3Url((current) => {
+      if (current) URL.revokeObjectURL(current);
+      mp3UrlRef.current = null;
+      return null;
+    });
+    setAbSide("after");
+    setPosition(0);
+    setPlaying(false);
+    setError(null);
+    setStage(null);
+    setProgress(100);
+    setSizeWarn(snap.bytes > LARGE_FILE_BYTES);
+    demoJobRef.current = snap.demo;
+    jobIdRef.current = snap.jobId;
+    lastJobSettingsRef.current = {
+      intensity: snap.intensity,
+      cutoff: snap.cutoff,
+      anticlip: snap.anticlip,
+    };
+    lastJobFileRef.current = {
+      name: snap.file.name,
+      size: snap.file.size,
+      lastModified: snap.file.lastModified,
+    };
+    setDataState("success");
+    setRestorePending(false);
+  };
+
+  useLayoutEffect(() => {
+    if (memoryResult) {
+      restoreSnapshot(memoryResult);
+      return;
+    }
+    if (sessionHasResult()) setRestorePending(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (memoryResult) return;
+    if (!sessionHasResult()) return;
+    let cancelled = false;
+    const generationAtStart = generationRef.current;
+    void (async () => {
+      try {
+        const record = await readStoredResult();
+        if (cancelled || generationRef.current !== generationAtStart) return;
+        const sessionId = currentSessionId();
+        if (!record || !sessionId || record.sessionId !== sessionId) {
+          try {
+            sessionStorage.removeItem(RESULT_FLAG);
+          } catch {
+            /* ignore */
+          }
+          if (!cancelled) setRestorePending(false);
+          return;
+        }
+        const snap = await snapshotFromRecord(record);
+        if (cancelled || generationRef.current !== generationAtStart) {
+          if (snap) {
+            URL.revokeObjectURL(snap.beforeUrl);
+            URL.revokeObjectURL(snap.afterUrl);
+          }
+          return;
+        }
+        if (!snap) {
+          setRestorePending(false);
+          return;
+        }
+        memoryResult = snap;
+        restoreSnapshot(snap);
+      } catch {
+        if (!cancelled) setRestorePending(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     return () => {
       stopEstimate();
@@ -510,25 +917,54 @@ export function BassBoosterTool({
         const beforeBlob = encodeWav(source.buffer);
         const nextBefore = URL.createObjectURL(beforeBlob);
         const nextAfter = URL.createObjectURL(afterBlob);
+        const nextBoostedPeaks = computePeaks(boost.buffer, PEAK_BARS);
+        const nextOriginalPeaks = computePeaks(source.buffer, PEAK_BARS);
+        const note = boost.limited
+          ? formatMessage(t.guardNote, { db: boost.limitReductionDb.toFixed(1) })
+          : null;
+        const snap: SessionSnapshot = {
+          file: source.file,
+          formatLabel: source.formatLabel,
+          bytes: source.bytes,
+          duration: source.duration,
+          buffer: source.buffer,
+          boostedBuffer: boost.buffer,
+          beforeUrl: nextBefore,
+          afterUrl: nextAfter,
+          originalPeaks: nextOriginalPeaks,
+          boostedPeaks: nextBoostedPeaks,
+          intensity,
+          cutoff,
+          anticlip,
+          resultBytes: afterBlob.size,
+          limitedNote: note,
+          demo: demoJobRef.current,
+          jobId: jobIdRef.current,
+        };
+        // Finish the session write before success, so leaving for Contact
+        // cannot outrun the save. A failed write still shows the result.
+        await commitSessionResult({ snap, beforeWav: beforeBlob, afterWav: afterBlob });
+        if (generationRef.current !== generation) {
+          if (memoryResult === snap) forgetSessionResult();
+          URL.revokeObjectURL(nextBefore);
+          URL.revokeObjectURL(nextAfter);
+          return;
+        }
         setBeforeUrl((current) => {
-          if (current) URL.revokeObjectURL(current);
+          if (current && current !== nextBefore) URL.revokeObjectURL(current);
           return nextBefore;
         });
         setAfterUrl((current) => {
-          if (current) URL.revokeObjectURL(current);
+          if (current && current !== nextAfter) URL.revokeObjectURL(current);
           return nextAfter;
         });
         lastSrcRef.current = null;
-        setBoostedPeaks(computePeaks(boost.buffer, PEAK_BARS));
-        setOriginalPeaks((current) => current ?? computePeaks(source.buffer, PEAK_BARS));
+        setBoostedPeaks(nextBoostedPeaks);
+        setOriginalPeaks(nextOriginalPeaks);
         boostedBufferRef.current = boost.buffer;
         setResultBytes(afterBlob.size);
         setRenderedSettings({ intensity, cutoff, anticlip });
-        setLimitedNote(
-          boost.limited
-            ? formatMessage(t.guardNote, { db: boost.limitReductionDb.toFixed(1) })
-            : null,
-        );
+        setLimitedNote(note);
         setAbSide("after");
         setPosition(0);
         setPlaying(false);
@@ -613,6 +1049,9 @@ export function BassBoosterTool({
   const loadFile = useCallback(
     async (file: File, autoBoost: boolean, stageKey: StageKey = "decoding") => {
       const generation = ++generationRef.current;
+      // A new file replaces the kept result, so leaving mid-read does not
+      // bring back the audio the visitor just moved on from.
+      forgetSessionResult();
       // The visitor's own file takes the link at once: any in-flight demo
       // download stops now, not at its next chunk.
       demoAbortRef.current?.abort();
@@ -764,6 +1203,7 @@ export function BassBoosterTool({
   };
 
   const onPrimary = () => {
+    if (restorePending) return;
     if (dataState === "working") {
       if (stage === "decoding" || stage === "demo" || stage === "reading") {
         pendingBoostRef.current = true;
@@ -1120,7 +1560,7 @@ export function BassBoosterTool({
         </div>
       )}
 
-      {!loaded && dataState !== "working" && (
+      {!loaded && dataState !== "working" && !restorePending && (
         <div className="zone">
           <label
             className={`drop${dragging ? " dragover" : ""}`}
@@ -1510,7 +1950,7 @@ export function BassBoosterTool({
       </div>
 
       <div className="capability-actions primaryrow">
-        {(busy || ready || error || dataState === "success") && (
+        {(busy || ready || error || dataState === "success" || restorePending) && (
           <div className="actions-row">
             {/* One persistent button node for the whole loaded life-cycle
                 (working → success, and back on adjust/re-boost): the tool
@@ -1524,10 +1964,10 @@ export function BassBoosterTool({
               className={dataState === "success" ? "secondary" : "primary"}
               data-tool-primary={dataState === "success" ? undefined : "true"}
               data-jtbd-action="boost"
-              aria-busy={busy || undefined}
+              aria-busy={busy || restorePending || undefined}
               onClick={onPrimary}
             >
-              {busy ? stageText || t.boostWorking : t.boostReady}
+              {busy || restorePending ? stageText || t.boostWorking : t.boostReady}
             </button>
             {dataState === "success" && (
               <>
