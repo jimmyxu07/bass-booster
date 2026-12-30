@@ -138,6 +138,36 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Request-time search indexing. Static HTML robots meta is decided at build
+// by isPreviewDeployment in lib/site-config.ts: the contract domain
+// (bassbooster.online) and a production site URL stay indexable even when
+// NEXT_PUBLIC_BUILD_ENV is unset. This header is the other half — *.workers.dev
+// and shipsite-preview hosts stay noindex, nofollow even if that export was
+// built indexable. The production host never gets this header. Must stay
+// behavior-identical to isPreviewHostname in lib/site-config.ts.
+const CONTRACT_PRODUCTION_HOST = "bassbooster.online";
+
+export function isPreviewHostname(hostname) {
+  const host = String(hostname || "").trim().toLowerCase();
+  if (!host) return false;
+  if (host === "workers.dev" || host.endsWith(".workers.dev")) return true;
+  if (host === "shipsite-preview.dev" || host.endsWith(".shipsite-preview.dev")) return true;
+  return host.split(".").includes("shipsite-preview");
+}
+
+export function shouldNoindexResponse(requestUrl, env) {
+  let host = "";
+  try { host = new URL(requestUrl).hostname.toLowerCase(); } catch { /* fall through */ }
+  if (host) {
+    if (isPreviewHostname(host)) return true;
+    if (host === CONTRACT_PRODUCTION_HOST || host === `www.${CONTRACT_PRODUCTION_HOST}`) return false;
+    let configured = "";
+    try { configured = new URL(env?.NEXT_PUBLIC_SITE_URL).hostname.toLowerCase(); } catch { configured = ""; }
+    if (configured && !isPreviewHostname(configured) && (host === configured || host === `www.${configured}`)) return false;
+  }
+  return env?.SHIPSITE_ENVIRONMENT === "preview";
+}
+
 // - The twin host (www.example.com when the canonical host is example.com, or
 //   the other way round) used to serve the site itself, so every page existed
 //   at a second address and search engines had to pick one. The twin moves to
@@ -212,13 +242,15 @@ export default {
     if (env.SHIPSITE_ENVIRONMENT === "production") {
       const canonicalUrl = canonicalRedirectFor(request.url, env.NEXT_PUBLIC_SITE_URL);
       if (canonicalUrl) {
-        return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
+        const redirectHeaders = { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" };
+        if (shouldNoindexResponse(request.url, env)) redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+        return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
       }
     }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
       const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
-      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      if (shouldNoindexResponse(request.url, env)) redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
     }
     // The site's own /api routes (events, contact form) are worker code, not
@@ -228,7 +260,7 @@ export default {
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
       apiHeaders.set("X-Content-Type-Options", "nosniff");
-      if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      if (shouldNoindexResponse(request.url, env)) apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers: apiHeaders });
     }
 
@@ -260,9 +292,11 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    // A preview (any host that is not the production domain) stays out of
-    // search; production says neither this nor a robots meta.
-    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+    // workers.dev and shipsite-preview hosts stay out of search even when
+    // SHIPSITE_ENVIRONMENT is not "preview". The production domain does not
+    // get this header: page metadata emits index, follow for routes whose
+    // index is true, including builds that omitted NEXT_PUBLIC_BUILD_ENV.
+    if (shouldNoindexResponse(request.url, env)) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
