@@ -1,74 +1,123 @@
 {
-  "title": "Bass Booster – Louder Playback: Extension or Web Tool?",
-  "description": "Extensions make one browser tab louder; a file fix makes one file louder everywhere. Compare the two honestly and pick the right one for your track.",
-  "h1": "Browser Extension or Website: Which Makes a Track Louder?",
-  "heroText": "",
+  "title": "Bass Booster – Volume Booster Extension: Louder Playback in Chrome or in the File?",
+  "description": "A volume booster Chrome extension makes one tab louder; the in-browser bass booster makes the file itself louder everywhere. A side-by-side comparison, a worked example, and fixes for gain that resets, distortion and phone playback.",
+  "h1": "Volume Booster Extension: Louder Playback in Chrome, or a Louder File?",
+  "heroText": "Short answer: a volume booster extension makes one browser tab play louder; the in-browser bass booster makes the file itself louder everywhere — the button below opens it, free, and the comparison underneath tells you which route your track needs.",
   "ctas": [
     {
-      "label": "Fix the File Instead",
+      "label": "Open the in-browser bass booster",
       "href": "/bass-boost-tool/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-extensions-do",
-      "title": "What a Playback Extension Does",
-      "body": "A browser extension adds gain to the audio of one tab while it plays. Music on the web, videos, anything in that tab can go louder than the player's own control allows.",
+      "id": "where-gain-lives",
+      "title": "Where the Gain Lives: Tab vs File",
+      "body": "Both routes raise volume, but the gain lands in different places. A volume booster Chrome extension adds gain to one tab's playback in one browser on one computer — a Chrome volume booster for the sound coming out of that window. The in-browser bass booster changes the audio file itself, so the louder version travels with the file to every device that plays it.",
       "items": [
         {
-          "title": "Live, not written",
-          "body": "The change exists only while the extension is active on that tab. Close the tab or open the same track elsewhere and the gain is gone."
+          "title": "The extension's gain is temporary",
+          "body": "It exists only while the extension is active on that tab. Close the tab, reload the page, or play the same track in another browser, and you are back to the original level."
         },
         {
-          "title": "A real example",
-          "body": "One recent open-source project adds a mini-player to the browser toolbar with a DJ-style bass boost and EQ for whatever is playing in a tab, as of 28 December 2026 ([tidal-miniplayer-extension on GitHub](https://github.com/cornishandy/tidal-miniplayer-extension)). Useful for listening; the file itself is untouched."
+          "title": "The file's gain is written in",
+          "body": "The bass booster boosts the low frequencies of an MP3, WAV, FLAC or OGG file and exports a boosted copy. The original stays untouched; the exported copy plays louder wherever it goes."
+        },
+        {
+          "title": "Why the difference matters",
+          "body": "If you need one streaming site audible right now, playback gain is enough. If your own recording sounds thin on your laptop, your phone and in the car, only a fix written into the file follows it to all three."
         }
       ]
     },
     {
-      "id": "the-catch",
-      "title": "What Extensions Cannot Do",
-      "body": "The gain lives in one browser on one machine. Every other place the track plays gets the original, quieter version.",
+      "id": "side-by-side",
+      "title": "Side by Side: What Each One Changes",
+      "body": "The same intent — make it louder — does very different work depending on where the gain sits. Here is what changes, and what does not, for each route.",
       "items": [
         {
-          "title": "One browser, one machine",
-          "body": "Your phone, a car, a friend's laptop, a smart speaker: none of them have the extension, so none of them hear the louder version."
+          "title": "A volume booster extension changes",
+          "body": "The playback of one tab in one browser: the level goes up while the extension is on, and nothing is saved. The audio data itself is byte-for-byte identical before and after."
         },
         {
-          "title": "Nothing is permanent",
-          "body": "Reload the tab, reinstall the browser, or move to a different app, and the boost is back to zero."
+          "title": "The in-browser bass booster changes",
+          "body": "The file: low frequencies are boosted with anti-clipping protection, you hear a before and after preview, and you export a boosted MP3 or WAV. The change is permanent in the exported copy and needs no extension on any device that plays it."
         },
         {
-          "title": "Loudness is not bass",
-          "body": "Raising everything together makes the whole song louder. If the problem is weak low end, extra gain mostly makes it loudly weak."
+          "title": "What neither one does",
+          "body": "Neither route uploads your audio — the bass booster runs offline in your browser with no sign-up — and neither turns a thin track into a full one by level alone. Boost shapes the low end; a level raise just makes everything, including the thinness, louder."
         }
       ]
     },
     {
-      "id": "the-file-fix",
-      "title": "The Fix That Travels With the File",
-      "body": "Changing the file itself writes the heavier low end into the audio, so the result plays the same on every device that plays the file. One pass, done once, no extension to keep updated."
-    },
-    {
-      "id": "when-each-fits",
-      "title": "When Each One Fits",
-      "body": "They solve different problems, and picking the wrong one wastes an evening.",
+      "id": "worked-example",
+      "title": "Worked Example: One Quiet Track Through Both Routes",
+      "body": "Take a real case: a three-minute voice memo recorded on a phone, saved as quiet-memo.mp3, audible but faint on a laptop and barely there on the phone's speaker. Here is the same file through both routes, from input to the check at the end.",
       "items": [
         {
-          "title": "Use an extension when",
-          "body": "One specific website or stream plays too quietly in one browser, and you just need it audible right now."
+          "title": "Route 1 — the extension",
+          "body": "Install a volume booster extension in Chrome, open the tab where the memo plays, and drag its slider up. The memo is louder in that tab immediately. Now verify: reload the page and the gain is gone; play quiet-memo.mp3 on the phone and it is quiet again. The fix covered one tab, once."
         },
         {
-          "title": "Use a file fix when",
-          "body": "Your own tracks and recordings sound thin everywhere they play, and you want the improvement to be permanent and portable."
+          "title": "Route 2 — the file",
+          "body": "Open the in-browser bass booster, pick quiet-memo.mp3, choose a moderate intensity, listen to the before and after preview, then export the boosted copy as loud-memo.mp3. Verify: play loud-memo.mp3 on the laptop, then on the phone — the louder version plays on both, because the boost is in the audio itself."
+        },
+        {
+          "title": "Why route 2 was the right choice here",
+          "body": "The memo needed to play louder on devices that will never run a desktop extension. A file-level fix does that in one pass; the extension would have to be re-created on every device that plays the file, and on a phone it cannot exist at all."
+        }
+      ]
+    },
+    {
+      "id": "when-extension-wins",
+      "title": "When the Extension Still Wins",
+      "body": "This page recommends the file fix for your own tracks, but there are honest cases where an extension to make audio louder is the better tool for the job.",
+      "items": [
+        {
+          "title": "One site, one browser, right now",
+          "body": "A streaming site or web player that plays quietly in Chrome needs playback gain, not a re-encoded file — you usually cannot download the audio to fix it anyway."
+        },
+        {
+          "title": "No file to keep",
+          "body": "With an extension there is nothing to store, rename or re-export; switch it off and your disk is exactly as it was."
+        },
+        {
+          "title": "Instant, reversible level",
+          "body": "The slider gives immediate feedback with zero commitment, which suits a one-off listen far better than processing a file you will play once."
+        },
+        {
+          "title": "When a volume booster app fits instead",
+          "body": "On a phone there is no desktop extension: a volume booster app raises app or system volume on that device. That helps the one device it is installed on — the file itself is still quiet everywhere else."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: Gain That Resets, Distortion, Phone Playback",
+      "body": "These are the three failure reports that follow a volume booster extension around, with what is actually happening and what works instead.",
+      "items": [
+        {
+          "title": "The gain resets",
+          "body": "Reload the tab, reopen the browser or move the track to another app and the boost is back to zero. That is by design: extension gain attaches to the tab's live playback, not to the audio. If the level needs to survive a reload or a device change, write it into the file with the bass booster's export instead."
+        },
+        {
+          "title": "Distortion at high gain",
+          "body": "Pushing playback gain past its clean range clips the signal — harsh, crackling peaks. The file route avoids this differently: anti-clipping protection watches the peaks the boost creates and holds them below the level where distortion starts, so a strong boost stays listenable in the exported copy."
+        },
+        {
+          "title": "It does not work on my phone",
+          "body": "Mobile browsers generally do not run desktop extensions, so the louder playback stays on the computer. Exporting a boosted copy from the bass booster fixes this: the boosted MP3 or WAV plays at its new level on the phone like anywhere else."
+        },
+        {
+          "title": "Quick check before you re-export",
+          "body": "Use the before and after preview and trust your ears — if the preview sounds boomy or muddy, step the intensity down rather than fighting it with a player equalizer."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Can an extension damage my speakers or headphones?",
+      "question": "Can a volume booster extension damage my speakers or headphones?",
       "answer": "Pushing playback gain far past its clean range sends clipped audio to your speakers, which is harder on them and on your ears than a normal signal. If everything sounds harsh at high extension gain, the cleaner fix is boosting the file properly instead."
     },
     {
@@ -76,12 +125,12 @@
       "answer": "Extension gain raises every frequency together, so a thin track becomes a louder thin track. Weight in the low end comes from a bass boost written into the file, which plays the same everywhere."
     },
     {
-      "question": "Do extensions work on phones?",
-      "answer": "Mobile browsers generally do not support desktop extensions, so the louder playback stays on the computer. A boost written into the file plays on the phone like anywhere else."
+      "question": "Do volume booster extensions work on phones?",
+      "answer": "Mobile browsers generally do not support desktop extensions, so the louder playback stays on the computer. On a phone a volume booster app raises the device's own volume; a boost written into the file plays on the phone like anywhere else."
     },
     {
       "question": "Is a file-level boost free here?",
-      "answer": "Yes. The [tool](/bass-boost-tool/) is free, needs no sign-up, and runs offline in your browser with no upload."
+      "answer": "Yes. The [in-browser bass booster](/bass-boost-tool/) is free, needs no sign-up, and runs offline in your browser with no upload."
     }
   ],
   "schema": {
@@ -89,8 +138,8 @@
     "@graph": [
       {
         "@type": "Article",
-        "headline": "Browser Extension or Website: Which Makes a Track Louder?",
-        "description": "What playback extensions change, what they cannot, and when a file-level fix is the better answer.",
+        "headline": "Volume Booster Extension: Louder Playback in Chrome, or a Louder File?",
+        "description": "What a volume booster Chrome extension changes, what a file-level fix changes, a worked example through both routes, and fixes for resetting gain, distortion and phone playback.",
         "author": {
           "@type": "Organization",
           "name": "Bass Booster"
@@ -105,7 +154,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can an extension damage my speakers or headphones?",
+            "name": "Can a volume booster extension damage my speakers or headphones?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Pushing playback gain far past its clean range sends clipped audio to your speakers; boosting the file properly is cleaner."
@@ -121,10 +170,10 @@
           },
           {
             "@type": "Question",
-            "name": "Do extensions work on phones?",
+            "name": "Do volume booster extensions work on phones?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mobile browsers generally do not support desktop extensions; a boost written into the file plays on the phone too."
+              "text": "Mobile browsers generally do not support desktop extensions; a volume booster app raises device volume, or export a boosted copy of the file."
             }
           },
           {
@@ -132,7 +181,7 @@
             "name": "Is a file-level boost free here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool is free, needs no sign-up, and runs offline in your browser."
+              "text": "Yes. The in-browser bass booster is free, needs no sign-up, and runs offline in your browser."
             }
           }
         ]
