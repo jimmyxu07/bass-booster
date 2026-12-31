@@ -69,7 +69,9 @@ export function Mp3VolumeBoosterPage({ route, content, config }: NativeRouteProp
               loudness, the <a href="/volume-booster-extension/">extension vs website</a> guide
               explains why a browser extension cannot rescue a quiet file, and the{" "}
               <a href="/bass-booster-converter/">Bass Booster Converter</a> boosts and re-exports
-              to MP3 in one pass.
+              to MP3 in one pass. Want to shape the boost by hand on a full
+              track? The <a href="/bass-boosted/">bass boost generator</a> is
+              the same engine with a preset tuned for boosted songs.
             </p>
             <section id="more-on-this-site">
               <p className="hero-ctas">
