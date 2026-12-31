@@ -102,6 +102,11 @@ export function MassivelyBassBoostMp3Page({ route, content, config }: NativeRout
                 Have an MP3 ready? <a href="#tool">Boost it now</a> — the drop
                 zone sits at the top of this page.
               </p>
+              <p>
+                Working from a whole song instead of an MP3? The{" "}
+                <a href="/bass-boosted/">bass boost generator</a> serves the
+                same console, preset for boosted tracks.
+              </p>
             </section>
           </article>
         </div>

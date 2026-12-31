@@ -90,6 +90,12 @@ export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteP
                 </div>
               </section>
             ) : null}
+            <p className="related-note">
+              Boosting a whole song rather than increasing the bass in a file?
+              The <a href="/bass-boosted/">bass boost generator</a> runs the
+              same offline tool with a heavier preset and the same before and
+              after preview.
+            </p>
             <section id="more-on-this-site">
               <p className="hero-ctas">
                 <a className="quiet" href="/">Bass Booster</a>
