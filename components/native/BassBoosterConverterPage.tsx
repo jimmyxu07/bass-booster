@@ -58,6 +58,13 @@ export function BassBoosterConverterPage({ route, content, config }: NativeRoute
               <section id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 <SectionBody body={section.body} keyPrefix={`${section.id}-body`} />
+                {section.id === "boost-then-export" ? (
+                  <p>
+                    Not sure about the term for the result? Our short guide to{" "}
+                    <a href="/bass-boosted-meaning/">what bass boosted means</a> explains
+                    the label before you export.
+                  </p>
+                ) : null}
                 <SectionItems items={section.items} keyPrefix={section.id} />
                 <SectionSteps steps={section.steps} keyPrefix={section.id} />
               </section>
