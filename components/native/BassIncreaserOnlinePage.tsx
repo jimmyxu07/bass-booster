@@ -94,7 +94,9 @@ export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteP
               Boosting a whole song rather than increasing the bass in a file?
               The <a href="/bass-boosted/">bass boost generator</a> runs the
               same offline tool with a heavier preset and the same before and
-              after preview.
+              after preview. Wondering what the label itself names? Our page
+              on <a href="/bass-boosted-meaning/">what bass boosted means</a>
+              explains the term in plain words.
             </p>
             <section id="more-on-this-site">
               <p className="hero-ctas">
