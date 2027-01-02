@@ -96,7 +96,11 @@ export function BassIncreaserOnlinePage({ route, content, config }: NativeRouteP
               same offline tool with a heavier preset and the same before and
               after preview. Wondering what the label itself names? Our page
               on <a href="/bass-boosted-meaning/">what bass boosted means</a>
-              explains the term in plain words.
+              explains the term in plain words. Need the heaviest low end an
+              MP3 can carry? The page on{" "}
+              <a href="/massively-bass-boost-mp3/">massive MP3 bass boost</a> is
+              the tool preset to its extreme setting, with the MP3-quality
+              notes to match.
             </p>
             <section id="more-on-this-site">
               <p className="hero-ctas">
