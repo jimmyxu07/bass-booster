@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./frame.css";
 import "./globals.css";
+import { ProductionAnalyticsTags } from "../lib/production-analytics-tags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -12,5 +13,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      <ProductionAnalyticsTags />
+    </>
+  );
 }
