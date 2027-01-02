@@ -89,7 +89,11 @@ export function BassBoostedMeaningPage({ route, content, config }: NativeRoutePr
               job step by step, the <a href="/bass-boost-tool/">Bass Boost Tool</a> runs
               the same engine with heavier presets, and the{" "}
               <a href="/bass-booster-converter/">Bass Booster Converter</a> adds the
-              format change after the boost.
+              format change after the boost. Need the heavy version for a single
+              file instead? A{" "}
+              <a href="/massively-bass-boost-mp3/">massive MP3 bass boost</a> is
+              the same tool opened at its strongest setting, preset for MP3
+              files.
             </p>
             {faq.length ? (
               <section id="faq">
