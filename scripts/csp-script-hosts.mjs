@@ -25,8 +25,10 @@
 // /__shipsite/runtime.js.
 export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.googletagmanager.com/gtag/js",
+  "https://www.googletagmanager.com/gtm.js",
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",
+  "https://plausible.shipsolo.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
 ]);
 
@@ -41,6 +43,8 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
 export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.google-analytics.com",
   "https://www.google-analytics.com",
+  "https://analytics.google.com",
+  "https://*.analytics.google.com",
   "https://*.googletagmanager.com",
   "https://*.googlesyndication.com",
   "https://*.doubleclick.net",
@@ -49,6 +53,7 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
+  "https://plausible.shipsolo.io",
   "https://static.cloudflareinsights.com",
   "https://cloudflareinsights.com",
 ]);
