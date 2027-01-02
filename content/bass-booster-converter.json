@@ -27,29 +27,56 @@
         },
         {
           "title": "Out: the boosted copy",
-          "body": "A rendered file you download, with the heavier low end written in and the original untouched."
+          "body": "A rendered MP3 or WAV file you download, with the heavier low end written in and the original untouched."
         }
       ]
     },
     {
       "id": "picking-export-format",
-      "title": "Choosing the Export Format",
-      "body": "The format you export to decides where the file is happiest later.",
+      "title": "Choosing the Export Format: MP3 vs WAV",
+      "body": "The format you export to decides where the file is happiest later—and how large the download will be. Both MP3 and WAV carry the same bass boost, so the choice comes down to file size, device compatibility, lossy re-compression, and whether you plan to edit the track again.\n\nFor a concrete size benchmark on a typical 4-minute stereo song, an uncompressed CD-quality WAV file (16-bit, 44.1 kHz) runs at 1,411 kbps, or about 10.6 MB per minute (~42.3 MB total; 16-bit, 48 kHz stereo WAV runs at 1,536 kbps, or ~11.5 MB per minute and ~46.1 MB for 4 minutes). Depending on bitrate, a typical MP3 runs roughly 4× to 11× smaller: about 0.96 MB per minute (~3.8 MB for 4 minutes) at 128 kbps, 1.44 MB per minute (~5.8 MB) at 192 kbps, and 2.40 MB per minute (~9.6 MB) at 320 kbps. Over a 1-hour mix, that is the difference between ~635 MB in 16-bit, 44.1 kHz WAV and ~86–144 MB in 192–320 kbps MP3.",
       "items": [
         {
-          "title": "MP3",
-          "body": "Plays on everything and stays small. Right for phones, cars, USB sticks and messaging apps."
+          "title": "MP3: small size and universal playback",
+          "body": "Plays on everything and stays small. Right for phones, car USB head units, Bluetooth speakers, and messaging apps or email where attachment limits often sit around 10–25 MB. Because MP3 is a lossy format, exporting an already compressed MP3 or OGG source back to MP3 adds a second lossy encode (generation loss); starting from a lossless WAV or FLAC source limits you to a single lossy pass, which is rarely audible in casual listening."
         },
         {
-          "title": "WAV",
-          "body": "Uncompressed and lossless. Right when the boosted file goes into further editing, and fine when storage is not tight."
+          "title": "WAV: uncompressed PCM for editing and archiving",
+          "body": "Uncompressed and lossless, so exporting to WAV adds zero extra lossy compression artifacts on top of the boosted audio. Right when the boosted track is going into a DAW, video editor, or later format conversion—where editing an MP3 and re-exporting MP3 compounds compression loss—or when you want to avoid re-encoding an MP3 source through another MP3 pass. Note that exporting an MP3 as WAV preserves the current signal without extra loss, but cannot restore detail already discarded by the original MP3."
+        },
+        {
+          "title": "Quick rule of thumb",
+          "body": "Pick MP3 when the boosted copy is the final listening file for a phone, car, or share. Pick WAV when the file will be edited, mixed with video, or converted again later—see our [guide on how to boost bass](/how-to-boost-bass/) for tips on keeping a WAV master alongside your untouched original."
+        }
+      ]
+    },
+    {
+      "id": "scenarios-device-guide",
+      "title": "Best Format and Bass Intensity by Device and Use Case",
+      "body": "The right export settings depend on what plays the file next. Speaker size, cabin acoustics, road noise, and editing headroom all change how heavy a boost feels—so treat the starting points below as practical baselines and confirm them with the before-and-after preview on your target device. For a fuller walkthrough of intensity tiers and mobile playback, read our [step-by-step bass boosting guide](/how-to-boost-bass/).",
+      "items": [
+        {
+          "title": "Car audio (USB stick, Bluetooth, or head unit)",
+          "body": "Export MP3 for the widest compatibility with factory and aftermarket car stereos, since older USB decks often skip large WAV files. Because road noise and cabin space soak up low end, start around the middle (solid) to upper (extreme) intensity on a stock system with EQ flat at 0 dB—or drop back to subtle (roughly one-third) if your vehicle has a subwoofer or boosted bass EQ. Verifiable check: test the track at 50–70% head-unit volume with EQ flat first; if door panels buzz while the browser preview sounded clean, you have hit speaker excursion limits rather than file distortion, so lower the boost one step."
+        },
+        {
+          "title": "Headphones, earbuds, and phone speakers",
+          "body": "Export MP3 for light storage and straightforward transfer from your mobile Downloads or Files app. Start at subtle (about one-third) for bass-heavy electronic or hip-hop tracks and sensitive in-ear monitors, or solid (middle) for thin-sounding earbuds, Bluetooth speakers, and voice recordings that need light warmth without muddying vocal clarity (roughly 200 Hz–2 kHz). Avoid extreme boost for phone speakers: tiny drivers roll off sharply below roughly 80–100 Hz, so pushing sub-bass to the maximum consumes headroom without making a phone speaker reproduce deep sub-bass."
+        },
+        {
+          "title": "Secondary editing, video timelines, and further conversion",
+          "body": "Export WAV so your DAW or video editor works from uncompressed PCM (1,411 kbps at 16-bit/44.1 kHz or 1,536 kbps at 16-bit/48 kHz) instead of decoding and re-compressing an MP3 again on final render. Keep intensity at subtle (one-third) to solid (middle) so peaks stay clean below the 0 dBFS ceiling and leave headroom for voiceover, sound effects, or platform loudness normalization (such as -14 LUFS targets on major streaming and video platforms). Practical example: load a lossless FLAC or WAV track, preview at one-third to middle intensity, export a ~42.3 MB 4-minute WAV master, and generate MP3 shares only after editing is finished. If you specifically want a heavier car-ready MP3 preset, see the [massive bass boost MP3 guide](/massively-bass-boost-mp3/)."
+        },
+        {
+          "title": "Messaging apps and quick sharing",
+          "body": "Export MP3 so the file stays under common 10–25 MB chat and email caps—a typical 4-minute MP3 (~3.8–9.6 MB at 128–320 kbps) sends quickly where a ~42.3 MB WAV would be rejected. Start at solid (middle) intensity so the track stays balanced across whatever earbuds or laptop speakers the recipient uses."
         }
       ]
     },
     {
       "id": "how-to-convert",
       "title": "How to Boost and Export",
-      "body": "Four steps, about a minute for a typical song.",
+      "body": "Four steps, about a minute for a typical song. Because everything runs locally in your browser, you can re-run the untouched original anytime if you want a stronger or lighter copy.",
       "steps": [
         {
           "title": "Load the file",
@@ -65,14 +92,41 @@
         },
         {
           "title": "Export the boosted copy",
-          "body": "Save the result and delete nothing; the original file is unchanged."
+          "body": "Choose MP3 or WAV, save the result and delete nothing; the original file is unchanged."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting-export-quality",
+      "title": "Troubleshooting Clipping, Large Files, and Format Limits",
+      "body": "Most export surprises come from digital or speaker clipping, browser memory limits on long tracks, or unsupported input and output formats. Use the checks below before re-exporting.",
+      "items": [
+        {
+          "title": "Heavy bass clips, crackles, or distorts",
+          "body": "Digital audio hits a hard ceiling at 0 dBFS. Built-in anti-clipping protection keeps boosted peaks below 0 dBFS so the exported copy stays clean digitally, but pushing intensity to the maximum on an already loud master can still cause audible pumping or overload physical headphones and car speakers. Listen to the before-and-after preview first: if you hear strain in the preview, lower the intensity and export again from the original untouched file rather than boosting an already boosted copy. If the preview is clean but your speakers rattle at high volume, lower playback volume or return your player's bass EQ to 0 dB. For extreme low-end settings and trade-offs, see the [massive bass boost MP3 guide](/massively-bass-boost-mp3/)."
+        },
+        {
+          "title": "Track sounds quieter overall or vocals feel recessed",
+          "body": "When anti-clipping protection holds heavy bass peaks below 0 dBFS, overall loudness can drop slightly, and excessive low end can mask midrange vocals (roughly 200 Hz–2 kHz). Stepping intensity down to subtle or moderate usually restores clarity. If the entire track just needs more overall loudness rather than extra bass specifically, use an overall loudness tool like our [MP3 volume booster](/mp3-volume-booster/) instead of pushing bass boost higher."
+        },
+        {
+          "title": "Large WAV or FLAC files run slowly or reload a mobile tab",
+          "body": "Because processing runs locally in your browser with no upload, memory use scales directly with decoded audio length. Browser audio decoding holds stereo audio in memory as 32-bit float PCM: about 21.2 MB per minute at 44.1 kHz (~84.7 MB for a 4-minute song, or roughly 170–250 MB of working RAM once the source file, boosted buffer, and export buffer coexist) and about 23.0 MB per minute at 48 kHz (~92.2 MB for 4 minutes). A 60-minute stereo WAV or FLAC mix requires about 1.27 GB for a single decoded buffer—and over 2.5 GB while holding original, boosted, and WAV export copies—which can hit memory limits on iOS Safari or Android Chrome. For long mixes, switch to a desktop browser with plenty of free RAM and close extra tabs; on phones, keep individual files to standard track lengths (under 10–15 minutes) and export MP3 when you do not need an uncompressed WAV copy."
+        },
+        {
+          "title": "File will not load or exports only as MP3 or WAV",
+          "body": "Input is limited to unprotected local MP3, WAV, FLAC, and OGG files that your browser can decode. Files in M4A/AAC, WMA, AIFF, Opus, AMR, or video containers (MP4, MKV, MOV), as well as DRM-protected streaming downloads, cannot be opened directly and must be converted to MP3, WAV, FLAC, or OGG first. On export, the converter writes MP3 or WAV only—it does not export FLAC, OGG, or M4A, and it does not act as a general arbitrary-format converter."
+        },
+        {
+          "title": "Editing boundaries and keeping your original intact",
+          "body": "Each session processes one complete audio file and writes a new boosted copy; it does not trim intros, cut clips, splice or merge multiple tracks, batch-process folders, or synthesize sub-bass missing from the source recording. Because a heavy boost baked into an exported file cannot be cleanly undone, keep your untouched original file and re-export from it if you want a different balance—see our short note on [what bass boosted means](/bass-boosted-meaning/) for why boosted copies differ from the source mix."
         }
       ]
     },
     {
       "id": "limits-honest",
       "title": "What Conversion Does Not Cover",
-      "body": "This tool boosts what the file already contains and writes it out; it does not convert between arbitrary formats, trim or merge tracks, or restore low frequencies a recording never had. For a heavier extreme boost there is a [dedicated guide](/massively-bass-boost-mp3/)."
+      "body": "This tool boosts what the file already contains and writes it out; it does not convert between arbitrary formats, trim or merge tracks, or restore low frequencies a recording never had. For a heavier extreme boost there is a [dedicated guide](/massively-bass-boost-mp3/).\n\nThe same in-browser engine also powers our main [bass booster](/), the [bass boost tool](/bass-boost-tool/), and the [online bass increaser](/bass-increaser-online/), all running locally on your device with no upload."
     }
   ],
   "faq": [
@@ -91,6 +145,30 @@
     {
       "question": "Is the converter free?",
       "answer": "Yes, with no sign-up. You can boost and export as many files as you like, and no watermark is added."
+    },
+    {
+      "question": "Why does my boosted track clip or distort, and how do I fix it?",
+      "answer": "Distortion comes from either digital clipping above 0 dBFS or physical speaker overload. Built-in anti-clipping protection keeps boosted peaks below 0 dBFS, but extreme intensity on an already loud master can still cause audible pumping or make earbuds and car door speakers buzz. If you hear distortion in the before-and-after preview, lower the intensity and export again from the untouched original file; if the preview sounds clean but your speakers rattle, reduce playback volume or reset your player's bass EQ to 0 dB."
+    },
+    {
+      "question": "Which export format and bass strength should I choose for car audio vs headphones?",
+      "answer": "For car audio, export MP3 for the widest USB and head-unit compatibility, and start around the middle to upper intensity when road noise masks low end—or around one-third if your car has a subwoofer or boosted bass EQ. For headphones and phone speakers, export MP3 for compact storage, starting at subtle (about one-third) for bass-heavy tracks or solid (middle) for thin-sounding earbuds and speakers; avoid extreme settings on tiny phone speakers that roll off sharply below roughly 80–100 Hz."
+    },
+    {
+      "question": "How large is a WAV export compared to MP3, and can my phone handle long audio files?",
+      "answer": "An uncompressed 16-bit, 44.1 kHz stereo WAV runs at 1,411 kbps, or about 10.6 MB per minute (~42.3 MB for a 4-minute song), while a 192–320 kbps MP3 takes roughly 5.8–9.6 MB for the same track. Because everything runs locally in your browser's memory—about 21.2 MB per minute for a single decoded 44.1 kHz stereo float buffer—a typical 3–10 minute song works smoothly on phones, whereas an hour-long WAV or FLAC mix (~1.27 GB per decoded buffer) can hit mobile RAM limits and is better processed on a desktop browser."
+    },
+    {
+      "question": "Should I export to WAV if my source file is already an MP3?",
+      "answer": "Export WAV if you plan to edit the boosted track in an audio or video editor so your editor does not add another round of MP3 lossy compression on final render, or if you want to avoid re-encoding an MP3 through a second MP3 pass. Keep in mind that a 4-minute WAV (~42.3 MB) is much larger than an MP3 (~5.8–9.6 MB) and cannot restore detail already lost in the original MP3. For a single final listening copy on a phone or car stereo, exporting MP3 is usually practical—see our [guide on how to boost bass](/how-to-boost-bass/) for export workflow tips."
+    },
+    {
+      "question": "Which input and export formats are supported? Can I upload M4A, MP4, or streaming downloads?",
+      "answer": "Supported inputs are unprotected local MP3, WAV, FLAC, and OGG files only, and supported exports are MP3 or WAV only. DRM-protected streaming downloads, video files (such as MP4 or MKV), and other audio formats like M4A/AAC, WMA, AIFF, or Opus cannot be loaded directly and must be converted to MP3, WAV, FLAC, or OGG first. This converter does not convert to FLAC, OGG, or M4A and does not perform arbitrary format-to-format conversion."
+    },
+    {
+      "question": "Can I trim, cut, merge, or batch-convert multiple tracks with this converter?",
+      "answer": "No. The converter processes one complete audio file per session in your browser: it boosts the low frequencies across the track and exports a new MP3 or WAV copy. It does not trim or cut audio, splice or merge tracks, batch-convert folders, upload files to a server, or recreate sub-bass frequencies that do not exist in the original recording."
     }
   ],
   "schema": {
@@ -113,7 +191,7 @@
             "name": "Can I convert a FLAC file to MP3 with more bass?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes: load the FLAC, set the intensity, preview and export; the original stays unchanged."
+              "text": "Yes: load the FLAC, set the intensity, preview the result and export. The exported copy carries the boosted low end in the format you chose, and the original FLAC stays exactly as it was."
             }
           },
           {
@@ -121,7 +199,7 @@
             "name": "Does exporting to WAV keep the quality higher than MP3?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "WAV is uncompressed, so it carries the boosted audio without added lossy compression; for further editing, export to WAV."
+              "text": "WAV is uncompressed, so it carries the boosted audio without added lossy compression. For listening on phones and in cars the difference is rarely audible; for further editing, export to WAV."
             }
           },
           {
@@ -129,7 +207,7 @@
             "name": "Where does the file processing happen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In your browser, offline. No upload happens."
+              "text": "In your browser, offline. No upload happens, which is also why there is no account and no wait: the tool works on the file on your own device."
             }
           },
           {
@@ -137,7 +215,55 @@
             "name": "Is the converter free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, with no sign-up, and no watermark on exported copies."
+              "text": "Yes, with no sign-up. You can boost and export as many files as you like, and no watermark is added."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my boosted track clip or distort, and how do I fix it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Distortion comes from either digital clipping above 0 dBFS or physical speaker overload. Built-in anti-clipping protection keeps boosted peaks below 0 dBFS, but extreme intensity on an already loud master can still cause audible pumping or make earbuds and car door speakers buzz. If you hear distortion in the before-and-after preview, lower the intensity and export again from the untouched original file; if the preview sounds clean but your speakers rattle, reduce playback volume or reset your player's bass EQ to 0 dB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which export format and bass strength should I choose for car audio vs headphones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For car audio, export MP3 for the widest USB and head-unit compatibility, and start around the middle to upper intensity when road noise masks low end—or around one-third if your car has a subwoofer or boosted bass EQ. For headphones and phone speakers, export MP3 for compact storage, starting at subtle (about one-third) for bass-heavy tracks or solid (middle) for thin-sounding earbuds and speakers; avoid extreme settings on tiny phone speakers that roll off sharply below roughly 80–100 Hz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How large is a WAV export compared to MP3, and can my phone handle long audio files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An uncompressed 16-bit, 44.1 kHz stereo WAV runs at 1,411 kbps, or about 10.6 MB per minute (~42.3 MB for a 4-minute song), while a 192–320 kbps MP3 takes roughly 5.8–9.6 MB for the same track. Because everything runs locally in your browser's memory—about 21.2 MB per minute for a single decoded 44.1 kHz stereo float buffer—a typical 3–10 minute song works smoothly on phones, whereas an hour-long WAV or FLAC mix (~1.27 GB per decoded buffer) can hit mobile RAM limits and is better processed on a desktop browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I export to WAV if my source file is already an MP3?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export WAV if you plan to edit the boosted track in an audio or video editor so your editor does not add another round of MP3 lossy compression on final render, or if you want to avoid re-encoding an MP3 through a second MP3 pass. Keep in mind that a 4-minute WAV (~42.3 MB) is much larger than an MP3 (~5.8–9.6 MB) and cannot restore detail already lost in the original MP3. For a single final listening copy on a phone or car stereo, exporting MP3 is usually practical—see our guide on how to boost bass for export workflow tips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which input and export formats are supported? Can I upload M4A, MP4, or streaming downloads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Supported inputs are unprotected local MP3, WAV, FLAC, and OGG files only, and supported exports are MP3 or WAV only. DRM-protected streaming downloads, video files (such as MP4 or MKV), and other audio formats like M4A/AAC, WMA, AIFF, or Opus cannot be loaded directly and must be converted to MP3, WAV, FLAC, or OGG first. This converter does not convert to FLAC, OGG, or M4A and does not perform arbitrary format-to-format conversion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I trim, cut, merge, or batch-convert multiple tracks with this converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The converter processes one complete audio file per session in your browser: it boosts the low frequencies across the track and exports a new MP3 or WAV copy. It does not trim or cut audio, splice or merge tracks, batch-convert folders, upload files to a server, or recreate sub-bass frequencies that do not exist in the original recording."
             }
           }
         ]
