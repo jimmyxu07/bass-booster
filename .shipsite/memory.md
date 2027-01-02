@@ -28,6 +28,9 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-01 · Maker chose build: On /, all three blockers hold together: (1) the file input KEEPS the chosen File — input.files.length stays 1 after a file is chosen (clear the input on click b — why: QA run run_1db31940-344-infra-qa blocked on three frontend defects on the core page; I reproduced two of them live on the preview (custom DIV seek slider ignores pointer drag; readout only follows timeupdate/keyboard), and the QA agent repr (from run_1db31940-344-infra-qa)
 - 2026-12-01 · Maker chose build: On / the whole tool loop — inputs, start button, result, adjust controls, download/share — sits inside one 1440x900 first screen (tighten the 65px header and 24 — why: QA blocked on two frontend defects on the core page: the tool loop starts at 399px and its reset control ends at 935px, below the 900px fold, and the demo-track path errors 0.1s after start (primary button stays disabled, "Choose an audio f (from run_5e0891aa-f74-infra-qa)
 
+## Growth turns
+- 2027-01-02 · metadata.growthTurnId — internal-linking turn for /massively-bass-boost-mp3/ (index evidence: not_indexed, crawled_not_indexed, cause thin): added one natural in-body link with anchor "massive MP3 bass boost" to /massively-bass-boost-mp3/ from two indexed pages — components/native/BassIncreaserOnlinePage.tsx (/bass-increaser-online/) and components/native/BassBoostedMeaningPage.tsx (/bass-boosted-meaning/); all pages stay index, follow — why: /massively-bass-boost-mp3/ was the only unindexed page and needed an in-body crawl path (from ladder.take)
+
 ## Open issues
 _(none yet)_
 
